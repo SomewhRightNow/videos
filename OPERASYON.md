@@ -606,3 +606,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 neymar62 Neymar 62' FK From The Stands (X @TekkerzFoot 2127144804358541344, tribün telefon 720x1114, 31.6 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'NEYMAR · 62' FREE KICK' + 'VITÓRIA 1-2 SANTOS'. ESPN 401841332 FT Vitória 2-3 Santos (62' Neymar FK, 83' Neymar pen, Arão'ya asist). '500. kariyer golü' iddiası tek kaynak (tweet) -> ekrana konmadı. Telif DÜŞÜK. Hazır, yüklenmedi.
 - hizli.py DÜZELTME: dikey ama 9:16'dan geniş kaynak (720x1114) esniyordu (check aspect FAIL) -> artık cover-scale + crop + setsar=1.
+
+## 29.11 nicopaz45 Nico Paz 45+1' FK From The Stands (X @pitchreplay 2127149297724694780, tribün telefon 720x1280, 46.6 s) — KULLANILDI (TAMAMI)
+- hizli.py: 'NICO PAZ · 45+1' FREE KICK' + 'COMO 1-0 JUVENTUS'. ESPN 401874994 FT Como 3-0 Juventus (45+1' Paz FK, 63' + 80' Douvikas). Telif DÜŞÜK. Hazır, yüklenmedi.
+- neymar62: 500. kariyer golü doğrulandı (Itatiaia, Band, Yahoo, BNews) -> künye güncellendi.
