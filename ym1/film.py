@@ -8,27 +8,28 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1440, 2560, 30
 F = '/home/user/Filmler/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); YEL = (253, 215, 0); RED = (215, 25, 35); PLATE = (12, 13, 18); GREY = (175, 178, 190)
-CAPL = ["90 seconds. That's all Lamine Yamal needed against Deportivo.", "Dani Olmo let the ball run through his legs, and Yamal finished it.",
-        "It's his 63rd goal for Barcelona, a place in the club's all-time top 50.", "Man United have scored only 14 Premier League goals all season. Yamal has already matched that.",
+CAPL = ["Man United have scored only 14 Premier League goals all season. Yamal has already matched that.", "90 seconds. That's all Lamine Yamal needed against Deportivo.", "Dani Olmo let the ball run through his legs, and Yamal finished it.",
+        "It's his 63rd goal for Barcelona, a place in the club's all-time top 50.",
         "How many will he score this season? Tell us below."]
 DUR = [sf.info(f'audio/s{i}.wav').duration for i in range(5)]
 GAP = 0.2; T = [0.3]
 for d in DUR[:-1]: T.append(T[-1] + d + GAP)
 TOTAL = T[-1] + DUR[-1] + 0.9
 COR = Image.open('photos/cor.jpg').convert('RGB'); DRI = Image.open('photos/dri.jpg').convert('RGB')
-P = {'cor': COR, 'run': DRI.crop((0, 0, 819, 682)), 'kiss': DRI.crop((819, 1366, 1638, 2048)), 'five': DRI.crop((0, 1366, 819, 2048))}
-SEG = [('cor', 0.45), ('run', 0.5), ('kiss', 0.5), ('five', 0.5), ('cor', 0.45)]
-CHIP = ["DEPORTIVO 0-1 BARCELONA · 2'", "ASSIST: OLMO'S DUMMY", '63 GOALS FOR BARÇA', 'MAN UTD: 14 PL GOALS', '']
+P = {'winna': Image.open('photos/winna_ed.jpg').convert('RGB'), 'cor': COR, 'run': DRI.crop((0, 0, 819, 682)), 'kiss': DRI.crop((819, 1366, 1638, 2048)), 'five': DRI.crop((0, 1366, 819, 2048))}
+SEG = [('winna', 0.5), ('cor', 0.45), ('run', 0.5), ('kiss', 0.5), ('five', 0.5)]
+CHIP = ['THIS SEASON', "DEPORTIVO 0-1 BARCELONA · 2'", "ASSIST: OLMO'S DUMMY", '63 GOALS FOR BARÇA', '']
 _bg = {}
 def clip_frame(name, u):
     im = P[name]
     if name not in _bg:
         s = max(W / im.width, H / im.height); b = im.resize((int(im.width * s), int(im.height * s))).filter(ImageFilter.GaussianBlur(40))
         x = (b.width - W) // 2; y = (b.height - H) // 2; _bg[name] = Image.blend(b.crop((x, y, x + W, y + H)), Image.new('RGB', (W, H), (0, 0, 0)), 0.45)
-    bg = _bg[name].copy(); cw = 1360; z = 1.0 + 0.05 * u; s = cw / im.width * z; p = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    ch = min(p.height, 1560); x = (p.width - cw) // 2; p = p.crop((x, (p.height - ch) // 2, x + cw, (p.height - ch) // 2 + ch))
+    bg = _bg[name].copy(); sc = min(1360 / im.width, 1560 / im.height) * (1.0 + 0.04 * u); p = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+    if p.width > 1360 or p.height > 1560:
+        cx, cy = (p.width - min(p.width, 1360)) // 2, (p.height - min(p.height, 1560)) // 2; p = p.crop((cx, cy, cx + min(p.width, 1360), cy + min(p.height, 1560)))
     m = Image.new('L', p.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, p.width, p.height], 36, fill=255)
-    y0 = 640 + (1560 - ch) // 2; bg.paste(p, (40, y0), m); ImageDraw.Draw(bg).rounded_rectangle([40, y0, 40 + cw, y0 + ch], 36, outline=WHITE, width=5); return bg
+    x0 = (W - p.width) // 2; y0 = 640 + (1560 - p.height) // 2; bg.paste(p, (x0, y0), m); ImageDraw.Draw(bg).rounded_rectangle([x0, y0, x0 + p.width, y0 + p.height], 36, outline=WHITE, width=5); return bg
 def ease(u): u = max(0, min(1, u)); return 1 - (1 - u) ** 3
 def chunks():
     out = []
@@ -51,7 +52,7 @@ def frame(t):
     fc = fO(34); cw = d.textlength('MILESTONE', font=fc) + 44
     d.rounded_rectangle([px0 + 40, py0 + 30, px0 + 40 + cw, py0 + 84], 12, fill=RED); d.text((px0 + 62, py0 + 36), 'MILESTONE', font=fc, fill=WHITE)
     d.text((px0 + 60 + cw, py0 + 38), 'LALIGA  ·  FC BARCELONA', font=fO(32), fill=GREY)
-    d.text((px0 + 40, py0 + 232), "90 SECONDS. THAT'S", font=fB(160), fill=WHITE, anchor='ls'); d.text((px0 + 40, py0 + 370), 'ALL YAMAL NEEDED', font=fB(128), fill=YEL, anchor='ls')
+    d.text((px0 + 40, py0 + 232), "YAMAL HAS ALREADY", font=fB(160), fill=WHITE, anchor='ls'); d.text((px0 + 40, py0 + 370), 'MATCHED MAN UNITED', font=fB(128), fill=YEL, anchor='ls')
     sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = px1 - 40; tx0 = tx1 - sw - 70; ty0 = py1 - 4
     d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE); d.rectangle([tx0, ty0 - 6, tx1, ty0], fill=YEL)
     d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)

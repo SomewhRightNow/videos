@@ -572,3 +572,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 maddison-70 (X @Danny_coys 2127066253852283361, tribün Spurs deplasman 720x1280 90 s -> ilk 24 s, Maddison 2. gol + taraftar sevinci) — KULLANILDI (0-24 s). Dal up-maddison-70. Telif DÜŞÜK.
 
 ## 29.11 ym1 Yamal 90 saniye haberi (fotoğraflar: X @CorDelBarca_ HYTdcjNWwAAHqcH, @LilDriz23668444 HYTdESBXMAAwO2O panelleri; Winna grafiği kullanılmadı). VO Chatterbox, müzik Movement Proposition. Gerçek: ESPN 2' gol, Olmo; 63 gol = ESPN (sezon ilk golü 50.) + Oriol Jové; top-50 tek kaynak (Jové); Man Utd 14 PL golü ESPN. Dal up-yamal-90. Telif ORTA (ajans fotoğrafları/yayın kareleri).
+- 29.11 ym1 v2: kullanıcı isteğiyle Winna Man Utd-Yamal karşılaştırmasıyla açılıyor (Winna logosu VS çipiyle örtüldü, doğrulanmamış '15' -> doğrulanmış '14+').
