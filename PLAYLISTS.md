@@ -51,3 +51,4 @@ Xxd5lS02zg0 | 03OeUuF2Jh4 | FHHEhfT12lQ | AcpeCDHJ4sg | nEl6I2DtL3A | Q-zFQNaZjR
 - 28.11 kMAemv7l51o Man United Lose 4-0 at HOME -> BREAKING (listeye ekle)
 - 29.11 hBZSiBjP1To Mbappé Scores but Real Madrid LOSE -> LAST NIGHT (listeye ekle)
 - 29.11 -AO2yff8APg Senny Mayulu Opens the Scoring -> LAST NIGHT (listeye ekle)
+- 29.11 fmn95PATu5s Bellingham Sent Off (stands) -> BREAKING

@@ -529,3 +529,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 bellingham-red (X @FCB_nenn 2126845163314073772, tribün Bernabéu 720x1280, 20.5 s, Bellingham kırmızı kart; kaynakta kırmızı ok işaretleri var) — KULLANILDI (TAMAMI)
 - hizli.py: 'BELLINGHAM SENT OFF!' / 'REAL MADRID 1-2 ALAVÉS · 88'' (ESPN kırmızı kart 88'). Telif DÜŞÜK. Dal up-bellingham-red. Yüklenmedi.
+- 29.11 06:06 UTC YÜKLENDİ: https://youtube.com/shorts/fmn95PATu5s (bellingham-red, Playlist BREAKING)
