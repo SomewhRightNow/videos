@@ -52,3 +52,4 @@ Xxd5lS02zg0 | 03OeUuF2Jh4 | FHHEhfT12lQ | AcpeCDHJ4sg | nEl6I2DtL3A | Q-zFQNaZjR
 - 29.11 hBZSiBjP1To Mbappé Scores but Real Madrid LOSE -> LAST NIGHT (listeye ekle)
 - 29.11 -AO2yff8APg Senny Mayulu Opens the Scoring -> LAST NIGHT (listeye ekle)
 - 29.11 fmn95PATu5s Bellingham Sent Off (stands) -> BREAKING
+- 29.11 -g7uS8UJ5mY Mbappé Gets His Award (stands) -> BREAKING

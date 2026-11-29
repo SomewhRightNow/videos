@@ -533,3 +533,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 mbappe-potm (X @wlv_s1 2126769510015205666, tribün Bernabéu 1080x1920 25 s, Mbappé LaLiga Ekim ayın oyuncusu ödülü maç önü; filigran clean.py ile silindi, kredi yok) — KULLANILDI (TAMAMI)
 - hizli.py 'MBAPPÉ GETS HIS AWARD' / 'LALIGA PLAYER OF THE MONTH · OCTOBER'. Dal up-mbappe-potm. Telif DÜŞÜK.
+- 29.11 07:14 UTC YÜKLENDİ: https://youtube.com/shorts/-g7uS8UJ5mY (mbappe-potm, Playlist BREAKING)
