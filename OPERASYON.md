@@ -543,3 +543,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 th1 Thuram 'Lucia' GTA (X @433 2126991278407929966 sadece FOTO; Getty+Rockstar görseli KULLANILMADI). Görsel: inter.it resmi maç fotoğrafı (800x450, düşük çözünürlük) + kendi kartlarımız; VO Chatterbox; müzik yatak Cyborg Ninja (Kevin MacLeod). Gerçek: ESPN+Fotomaç (4-0, 40' 54'), 'L'/Lucia hikâyesi 433 + story ekranı. Telif DÜŞÜK. Dal up-thuram-lucia.
 - 29.11 th1 v2: kullanıcı isteğiyle gerçek görseller (433 gönderisinden Thuram 'L' fotoğrafı, gerçek story ekranı, Lucia görseli; 433 logosu kırpıldı). Story ekranında Getty filigranı görünür -> telif ORTA.
+
+## 29.11 lovric-8 (X @SerieA_EN 2127006615773823239, resmi lig sosyal klibi, saha kenarı sinematik kamera, 1080x1080 12.6 s, sadece sevinç; gol anı yok) — KULLANILDI (TAMAMI). Dal up-lovric-8. Telif ORTA-DÜŞÜK (resmi Serie A sosyal).
