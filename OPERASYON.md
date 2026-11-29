@@ -568,3 +568,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 yamal-depor (X @dosa2030 2127063331642953834, LALIGA YAYIN + saha kenarı kamera, 576x1024 29 s) — SADECE TikTok/IG için hazırlandı, YouTube 🔴. Dal yok.
 
 ## 29.11 maddison-react (X @Rufus_45 2127065319386525853, Expressions Oozing YouTuber tepki videosu 1210x672 48 s -> ilk 20 s; kullanıcı istedi) — KULLANILDI (0-20 s). Telif ORTA (başka yaratıcının içeriği, tekrar kullanılan içerik riski). Dal up-maddison-react.
+
+## 29.11 maddison-70 (X @Danny_coys 2127066253852283361, tribün Spurs deplasman 720x1280 90 s -> ilk 24 s, Maddison 2. gol + taraftar sevinci) — KULLANILDI (0-24 s). Dal up-maddison-70. Telif DÜŞÜK.
