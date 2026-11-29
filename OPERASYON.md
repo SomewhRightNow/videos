@@ -578,3 +578,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 29.11 ars-fans v2: kullanıcı isteğiyle 'Home of the Champions' tifo fotoğrafıyla açılıyor (tifo -> yürüyüş -> pankart -> ısınma).
 
 ## 29.11 gye/btr Raphinha STİL EDİT (X @BarcelonaTR 2127077600870728063, LaLiga yayını 1280x720 9.5 s): 4 referans birleşimi (S/B intro, skor kartı, isim çipi, GOAL, karartılmış sevinç, kapanış). TikTok/IG için; YouTube 🔴. ESPN: Raphinha 50' kafa, asist Yamal.
+
+## 29.11 ars_tifo Arsenal 'Home of the Champions' tifo (X @StanSportFC 2127081690564837628, Stan Sport saha kenarı telefon 1080x1920, 27.4 s) — KULLANILDI (TAMAMI)
+- hizli.py, etiket 'PRE-MATCH TIFO' (tribün DEĞİL, yayıncı çekimi -> 'FROM THE STANDS' yazılmadı). Arsenal vs Man City, ESPN 401878753. Telif 🔴 (Stan = PL yayıncısı AU). Hazır, yüklenmedi.
