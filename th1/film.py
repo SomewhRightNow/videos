@@ -17,6 +17,8 @@ for d in DUR[:-1]: T.append(T[-1] + d + GAP)
 TOTAL = T[-1] + DUR[-1] + 0.9
 SEG = ['photo', 'L', 'story', 'lucia', 'photo2']
 PH = Image.open('photos/thuram.jpg').convert('RGB')
+POST = Image.open('photos/post433.jpg').convert('RGB')
+STORY = POST.crop((62, 188, 768, 1340)); GEST = POST.crop((62, 440, 768, 1340)); LUC = POST.crop((668, 118, 982, 432))
 def ease(u): u = max(0, min(1, u)); return 1 - (1 - u) ** 3
 BG = Image.new('RGB', (W, H), (8, 10, 18)); _d = ImageDraw.Draw(BG)
 for j in range(-6, 22):  # inter stripes, dark
@@ -27,39 +29,31 @@ def photo_card(im, u, focus):
     p = PH.resize((pw, ph), Image.LANCZOS).crop((x, y, x + cw, y + ch))
     m = Image.new('L', (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw, ch], 40, fill=255)
     im.paste(p, (40, 640), m); ImageDraw.Draw(im).rounded_rectangle([40, 640, 40 + cw, 640 + ch], 40, outline=WHITE, width=5)
+def img_card(im, src, u, box=(40, 640, 1400, 2170), zoom=0.06, fx=0.5, fy=0.5, z0=1.0):
+    x0, y0, x1, y1 = box; cw, ch = x1 - x0, y1 - y0; s = max(cw / src.width, ch / src.height) * (z0 + zoom * u)
+    pw, ph = int(src.width * s), int(src.height * s); x = int(min(max(fx * pw - cw / 2, 0), pw - cw)); y = int(min(max(fy * ph - ch / 2, 0), ph - ch))
+    p = src.resize((pw, ph), Image.LANCZOS).crop((x, y, x + cw, y + ch)); m = Image.new('L', (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw, ch], 40, fill=255)
+    im.paste(p, (x0, y0), m); ImageDraw.Draw(im).rounded_rectangle([x0, y0, x1, y1], 40, outline=WHITE, width=5)
 def scene(i, u, lt):
     im = BG.copy(); d = ImageDraw.Draw(im, 'RGBA'); k = SEG[i]
     if k == 'photo':
-        photo_card(im, u, 0.62)
+        img_card(im, GEST, u, fy=0.35)
         a = ease(lt / 0.3); d.rounded_rectangle([140, 1960, W - 140, 2120], 34, fill=PLATE + (int(245 * a),)); d.rectangle([140, 1960, 160, 2120], fill=BLUE + (int(255 * a),))
         d.text((200, 2040), 'INTER', font=fB(92), fill=WHITE + (int(255 * a),), anchor='lm'); d.text((W - 200, 2040), 'GENOA', font=fB(92), fill=WHITE + (int(255 * a),), anchor='rm')
         d.text((W / 2, 2044), '4 - 0', font=fB(140), fill=YEL + (int(255 * a),), anchor='mm')
     elif k == 'photo2':
         photo_card(im, u, 0.86)
     elif k == 'L':
-        s = 1 + 0.25 * (1 - ease(lt / 0.35)); f = fB(int(1100 * s))
-        d.text((W / 2, 1350), 'L', font=f, fill=YEL, anchor='mm', stroke_width=14, stroke_fill=INK)
-        d.text((W / 2, 1980), 'THE CELEBRATION', font=fB(130), fill=WHITE, anchor='mm')
-        d.text((W / 2, 2110), "40' & 54' · TWO GOALS", font=fO(52), fill=GREY, anchor='mm')
-    elif k == 'story':  # our own 'story' mock: plain shapes, no screenshots
-        x0, y0, x1, y1 = 260, 680, W - 260, 2160; dy = int(80 * (1 - ease(lt / 0.35)))
-        d.rounded_rectangle([x0, y0 + dy, x1, y1 + dy], 50, fill=(22, 24, 34), outline=(70, 72, 90), width=4)
-        d.rectangle([x0 + 40, y0 + 40 + dy, x1 - 40, y0 + 48 + dy], fill=(90, 92, 110)); d.rectangle([x0 + 40, y0 + 40 + dy, x0 + 300, y0 + 48 + dy], fill=WHITE)
-        d.ellipse([x0 + 40, y0 + 80 + dy, x0 + 140, y0 + 180 + dy], fill=BLUE); d.text((x0 + 90, y0 + 130 + dy), 'MT', font=fB(52), fill=WHITE, anchor='mm')
-        d.text((x0 + 165, y0 + 130 + dy), 'thuram', font=fO(54), fill=WHITE, anchor='lm')
-        d.ellipse([x0 + 365, y0 + 110 + dy, x0 + 405, y0 + 150 + dy], fill=(56, 151, 240)); d.text((x0 + 385, y0 + 130 + dy), '✓', font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 26), fill=WHITE, anchor='mm')
-        if lt > 0.3:
-            d.text((W / 2, 1300 + dy), 'Lucia', font=fO(230), fill=WHITE, anchor='mm')
-            hx, hy, r = W / 2, 1560 + dy, 70  # heart
-            d.ellipse([hx - 2 * r + 10, hy - r, hx + 10, hy + r - 20], fill=RED); d.ellipse([hx - 10, hy - r, hx + 2 * r - 10, hy + r - 20], fill=RED)
-            d.polygon([(hx - 2 * r + 14, hy + 10), (hx + 2 * r - 14, hy + 10), (hx, hy + 2 * r)], fill=RED)
-        if lt > 1.6:
-            tg = '@rockstargames'; ft = fO(64); tw = d.textlength(tg, font=ft); v = ease((lt - 1.6) / 0.25)
-            d.rounded_rectangle([W / 2 - tw / 2 - 30, 1880 + dy, W / 2 + tw / 2 + 30, 1990 + dy], 22, fill=(255, 255, 255, int(235 * v))); d.text((W / 2, 1935 + dy), tg, font=ft, fill=INK + (int(255 * v),), anchor='mm')
+        img_card(im, GEST, u, zoom=0.15, fx=0.7, fy=0.05, z0=1.35)
+        v = ease(lt / 0.3); d.rounded_rectangle([W / 2 - 420, 1960, W / 2 + 420, 2110], 30, fill=YEL + (int(255 * v),)); d.text((W / 2, 2035), "THE 'L' CELEBRATION", font=fB(90), fill=INK + (int(255 * v),), anchor='mm')
+    elif k == 'story':  # his real Instagram story (via 433 post), 433 logo cropped out
+        sh = 1530; sw = int(STORY.width * sh / STORY.height); dy = int(60 * (1 - ease(lt / 0.35)))
+        img_card(im, STORY, 0, box=((W - sw) // 2, 640 + dy, (W + sw) // 2, 640 + sh + dy), zoom=0)
     elif k == 'lucia':
-        d.text((W / 2, 1180), 'LUCIA', font=fB(420), fill=PINK, anchor='mm', stroke_width=10, stroke_fill=INK)
-        v = ease(lt / 0.3); d.rounded_rectangle([W / 2 - 520, 1470, W / 2 + 520, 1620], 30, fill=YEL + (int(255 * v),)); d.text((W / 2, 1545), 'GTA VI · MAIN CHARACTER', font=fB(96), fill=INK + (int(255 * v),), anchor='mm')
-        d.text((W / 2, 1760), 'THURAM IS A FAN', font=fB(120), fill=WHITE, anchor='mm')
+        r = 430; cx, cy = W // 2, 1180; p = LUC.resize((2 * r, 2 * r), Image.LANCZOS); m = Image.new('L', (2 * r, 2 * r), 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * r, 2 * r], fill=255)
+        im.paste(p, (cx - r, cy - r), m); d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=PINK, width=10)
+        v = ease(lt / 0.3); d.text((W / 2, 1750), 'LUCIA', font=fB(220), fill=PINK, anchor='mm', stroke_width=8, stroke_fill=INK)
+        d.rounded_rectangle([W / 2 - 480, 1880, W / 2 + 480, 2010], 30, fill=YEL + (int(255 * v),)); d.text((W / 2, 1945), 'GTA VI · MAIN CHARACTER', font=fB(88), fill=INK + (int(255 * v),), anchor='mm')
     return im
 def chunks():
     out = []
