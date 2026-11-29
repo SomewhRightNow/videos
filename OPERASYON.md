@@ -573,3 +573,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 ym1 Yamal 90 saniye haberi (fotoğraflar: X @CorDelBarca_ HYTdcjNWwAAHqcH, @LilDriz23668444 HYTdESBXMAAwO2O panelleri; Winna grafiği kullanılmadı). VO Chatterbox, müzik Movement Proposition. Gerçek: ESPN 2' gol, Olmo; 63 gol = ESPN (sezon ilk golü 50.) + Oriol Jové; top-50 tek kaynak (Jové); Man Utd 14 PL golü ESPN. Dal up-yamal-90. Telif ORTA (ajans fotoğrafları/yayın kareleri).
 - 29.11 ym1 v2: kullanıcı isteğiyle Winna Man Utd-Yamal karşılaştırmasıyla açılıyor (Winna logosu VS çipiyle örtüldü, doğrulanmamış '15' -> doğrulanmış '14+').
+
+## 29.11 ars-fans (Arsenal-City maç öncesi taraftar derlemesi: X @laythy29 2127069342567404021 1-9 s yürüyüş, @Rufus_45 2127076622574743784 8-15 s 'Stay Humble' pankartı (Sun Sport logosu blur), @laythy29 2127074443872686537 1-7 s ısınma dönüşü, @SleeperFooty HYTlZEPXsAAQDbX 'Home of the Champions' tifo foto) — KULLANILDI. ItzHinaaa TV ekranı fotoları kullanılmadı. Dal up-ars-fans. Telif DÜŞÜK-ORTA (Sun Sport klibi).
