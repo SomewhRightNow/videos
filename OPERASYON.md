@@ -591,3 +591,8 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 29.11 arteta-subs (X @laythy29 2127097550402412636, tribün 1080x1920 30 s -> 0-16 s, Arteta Gyökeres/Lewis-Skelly/Eze talimat) — KULLANILDI. Dal up-arteta-subs. Telif DÜŞÜK.
 - 29.11 raphinha-stands (X @pitchreplay 2127098404748857661, tribün Riazor 720x1280 16 s, Raphinha 50' kafa + sevinç) — KULLANILDI. Dal up-raphinha-stands. Telif DÜŞÜK.
 - 29.11 raph-hat Raphinha hat-trick derlemesi (pitchreplay 3 tribün klibi: 2127098404748857661 0-11s, 2127098743292133817 0-10s, 2127099011136127235 0-10s), segment başına 'HAT-TRICK · GOAL n OF 3', beyaz flaş geçiş, 31 s. Dal up-raph-hat. Telif DÜŞÜK. (raphinha-stands ayrı yüklenmesin)
+
+## 29.11 İLLÜSTRASYON ÜRETİCİ KURULDU (kullanıcı: 'hangi ürüne ihtiyacın varsa githubtan indir'; ref X @emrahc_ 'Fenerbahçe fişi çekti' AI illüstrasyon kartı)
+- stable-diffusion.cpp (GitHub leejet, /home/user/sdcpp/build/bin/sd-cli, CPU) + FLUX.1-schnell Q4_0 GGUF (Apache 2.0) /home/user/models/flux (flux1-schnell-Q4_0.gguf, t5xxl-Q4_0.gguf, clip_l-Q8_0.gguf, ae.safetensors; second-state HF). ~10 GB.
+- Komut: sd-cli --diffusion-model flux1-schnell-Q4_0.gguf --vae ae.safetensors --clip_l clip_l-Q8_0.gguf --t5xxl t5xxl-Q4_0.gguf --cfg-scale 1.0 --sampling-method euler --steps 4 -W 576 -H 1024 -t 4 -p "<prompt>"
+- Süre: 576x1024 ~18 dk/görsel (4 CPU). Kusurlar: çift top, anlamsız pano yazısı -> prompt'a 'single ball, blank advertising boards' ekle. Gerçek yüz/isim isteme. Disk: kurulum sonrası ~2.4 GB boş (haaland ham render 1.4 GB silindi; yükleme kopyası up-haaland'da).
