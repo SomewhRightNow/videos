@@ -554,3 +554,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - Teşhis: viral dalga (Félix) bitti + günde 10 zayıf video ortalama izlenme oranını düşürüp yeni videoların test kitlesini küçülttü + hak talepleri/engeller. Öneri: günde 2-3 seçilmiş video, akşam saatleri, sadece büyük isim/an; TikTok+IG'ye aynı videolar; Studio'da 'izlendi vs kaydırıldı' oranı kontrolü.
 
 ## 29.11 szobo-derby (X @Rufus_45 2127013375561638031, tribün Hill Dickinson Stadium 4K dikey 15.6 s, Szoboszlai 5' derbi golü, Wirtz asist) — KULLANILDI (TAMAMI). Dal up-szobo-derby. Telif DÜŞÜK. Romano bilgisi (son 4 maç 2G 2A) ESPN ile doğrulandı: Palace asist, United gol (FK), Brugge asist, Everton gol.
+
+## 29.11 frimpong-og (X @SleeperFooty 2127017616074023228, tribün Everton tarafı 4K dikey 24 s, Frimpong 25' kendi kalesine, sevinç + tribün) — KULLANILDI (TAMAMI). Dal up-frimpong-og. Telif DÜŞÜK.
