@@ -519,3 +519,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 28.11 mbp1 'How Fast Is Mbappé?' (X @Kelvindot08 2126750463160660286 hız derlemesi) — SADECE tribün/antrenman parçaları KULLANILDI: 0.05-3.40, 3.45-6.90, 12.80-14.55, 28.42-30.08, 38.42-41.10, 54.72-60.30; yayın parçaları (UCL Juve, WC yakın planlar, Polonya/İngiltere/Danimarka takip) ÇIKARILDI
 - mbp1/film.py: arada kendi kartlarımız (38 km/h PSG-Monaco 2019; 37.6 km/h 2026 DK en hızlı (WorldSoccerTalk+Tuttomercato); Bolt 44.72 karşılaştırma). Müzik Kevin MacLeod Cut and Run 8. sn (KULLANILDI). 24.7 s. Kaynak 576x768 düşük çöz. Telif DÜŞÜK-ORTA (antrenman görüntüsü kaynağı belirsiz). Yüklenmedi.
+
+## 29.11 mbappe-69 (X @Rufus_45 2126791738610036964, tribün Bernabéu 1080x1920, 11.1 s; çeken @wlv_s1 filigranı + MATCH rozeti inpaint ile silindi) — KULLANILDI (TAMAMI)
+- hizli.py: 'KYLIAN MBAPPÉ · 69'' / 'REAL MADRID 1-2 ALAVÉS' (ESPN: Toni Martínez 22', Ángel Pérez 61', Mbappé 69', Bellingham 88' kırmızı; MS 1-2). Telif DÜŞÜK. Dal up-mbappe-69. Yüklenmedi.
