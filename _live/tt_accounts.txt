@@ -22,3 +22,4 @@ intermiamicf
 # Tribün / taraftar çekimi hesapları
 footballfromthestands19
 rmadridinfo
+rcdeportivo
