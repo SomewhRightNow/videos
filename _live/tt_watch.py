@@ -28,6 +28,7 @@ while True:
             src = os.path.join(d, 'src.mp4')
             if os.path.exists(src):
                 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', 'fps=0.5,scale=200:-1,tile=6x1', '-frames:v', '1', os.path.join(d, 'strip.jpg')])
+            if not os.path.exists(src): continue   # photo/audio-only post (no video)
             print(f'TT YENİ | @{u} | {age} dk önce | {title} | {url} | şerit: {d}/strip.jpg', flush=True)
     json.dump(sorted(seen), open(SEEN, 'w'))
     if first: print(f'TT AVCISI HAZIR: {len(accounts())} hesap, {len(seen)} eski video atlandı', flush=True); first = False
