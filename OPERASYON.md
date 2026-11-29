@@ -558,3 +558,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 frimpong-og (X @SleeperFooty 2127017616074023228, tribün Everton tarafı 4K dikey 24 s, Frimpong 25' kendi kalesine, sevinç + tribün) — KULLANILDI (TAMAMI). Dal up-frimpong-og. Telif DÜŞÜK.
 
 ## 29.11 burak-yilmaz (X @lemarcaspors_ 2127016707982016943, tribün Çorum 4K dikey 13.4 s, Burak Yılmaz istifa tezahüratına tepki, 85' 0-1) — KULLANILDI (TAMAMI). Dal up-burak-yilmaz. Tezahürat bilgisi tek kaynak (lemarca) -> ekranda 'reacts to fans' nötr. Telif DÜŞÜK.
+
+## 29.11 barcola (X @SleeperFooty 2127029152687767786, tribün 4K dikey 6.1 s, Barcola topla; ücret 'up to £123m' ITV+Sky+Irish Examiner) — KULLANILDI (TAMAMI). Dal up-barcola. Telif DÜŞÜK.
