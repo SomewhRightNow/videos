@@ -34,7 +34,7 @@ def place(im, k, zoom=1.0, grade=None, fx=0.5, maxh=None, fy=0.5):
     if grade == 'dark': im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.82); im = ImageEnhance.Contrast(im).enhance(1.15)
     bg = im.resize((W, int(W * im.height / im.width))).resize((int(H * im.width / im.height), H)).filter(ImageFilter.GaussianBlur(45))
     x = (bg.width - W) // 2; bg = ImageEnhance.Brightness(bg.crop((x, 0, x + W, H))).enhance(0.45)
-    vw = int(W * zoom); vh = int(vw * im.height / im.width); v = im.resize((vw, vh), Image.LANCZOS)
+    vw = int(W * zoom); vh = int(vw * im.height / im.width); v = im.resize((vw, vh), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     cx, cy = int((vw - W) * fx), 0
     cy = 0
     if maxh and vh > maxh: cy = int((vh - maxh) * fy); vh = maxh
@@ -43,11 +43,11 @@ def scorecard(d, score, pop):
     y0 = 560; d.rounded_rectangle([90, y0, W - 90, y0 + 170], 30, fill=PLATE + (240,)); d.rectangle([90, y0, 112, y0 + 170], fill=BLAU); d.rectangle([W - 112, y0, W - 90, y0 + 170], fill=GRANA)
     d.text((150, y0 + 85), 'DEPORTIVO', font=fB(74), fill=WHITE, anchor='lm'); d.text((W - 150, y0 + 85), 'BARCELONA', font=fB(74), fill=WHITE, anchor='rm')
     d.text((W / 2, y0 + 88), score, font=fB(int(120 * pop)), fill=YEL, anchor='mm')
-RK = [(4.2, 290, 395), (4.6, 310, 380), (4.8, 320, 362), (5.0, 350, 370), (5.4, 380, 385), (5.8, 420, 380)]
+RK = [(4.0, 455, 318), (4.2, 462, 312), (4.5, 480, 302), (4.8, 510, 306), (5.1, 560, 296), (5.4, 595, 300), (5.7, 595, 282)]
 def zf(st):
     if st < 2.0: return 1.7, 0.55
     u = min(1, max(0, (st - 3.6) / 0.6)) if st < 5.9 else max(0, 1 - (st - 5.9) / 0.5); u = u * u * (3 - 2 * u)
-    return 1.3 + 0.8 * u, 0.3 - 0.22 * u
+    return 1.3 + 0.45 * u, 0.3 - 0.08 * u
 def rpos(st):
     for (t0, x0, y0), (t1, x1, y1) in zip(RK, RK[1:]):
         if t0 <= st <= t1: u = (st - t0) / (t1 - t0); return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
@@ -77,7 +77,7 @@ def chrome(img, t):
 def frame(i):
     kind, st = TL[i]; t = i / FPS
     if kind == 'intro':
-        u = i / (INTRO * FPS); img, vy, vh = place(sf(st), kind, zoom=1.6 + 0.35 * u, grade='bw'); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
+        u = i / (INTRO * FPS); img, vy, vh = place(sf(st), kind, zoom=1.35 + 0.2 * u, grade='bw'); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
         s = 1 + 0.4 * math.exp(-u * 6); fz = fB(int(300 * s)); d.text((W / 2, 1900), 'RAPHINHA', font=fz, fill=WHITE + (int(255 * min(1, u * 4)),), anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
         d.text((W / 2, 2120), 'WATCH THIS', font=fO(56), fill=YEL + (int(255 * min(1, max(0, u * 3 - 0.6))),), anchor='mm')
         if u > 0.88: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (u - 0.88) / 0.12))))
@@ -85,10 +85,11 @@ def frame(i):
         zz, ff = zf(st); img, vy, vh = place(sf(st), kind, zoom=zz, fx=ff, maxh=(None if st < 2.0 else 1053), fy=0.42); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
         g = st - GOAL_T; score = '1 - 3' if g >= 0 else '1 - 2'; pop = 1 + 0.5 * math.exp(-g * 5) if g >= 0 else 1
         scorecard(d, score, pop)
-        if st < 2.0: chip(d, W * 0.66, vy + int(vh * 0.30), 'YAMAL', a=int(255 * ease(st / 0.25)))
+        if st < 2.0:
+            zx = zz * W / 1280; cx0 = int((1280 * zx - W) * ff); tag(d, 880 * zx - cx0, vy + 205 * zx, 'LAMINE YAMAL', a=int(255 * ease(st / 0.25)))
         if 2.0 <= st < GOAL_T: chip(d, W / 2, vy + vh + 70, 'YAMAL CROSS · RAPHINHA HEADER', a=int(255 * ease((st - 2.0) / 0.25)))
         rp = rpos(st)
-        if rp and st >= 2.0:
+        if rp and st >= 2.0 and st <= 5.7:
             zx = zz * W / 1280; cx0 = int((1280 * zx - W) * ff); tag(d, rp[0] * zx - cx0, vy + rp[1] * zx - place.cy, 'RAPHINHA', a=int(255 * ease((st - 4.2) / 0.2)))
         if 0 <= g < 0.12: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, 140)))
         if g >= 0:
@@ -109,7 +110,7 @@ def frame(i):
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:
-        idx = [int((INTRO + t) * FPS) for t in (4.4, 4.8, 5.1, 5.6, 6.5)]
+        idx = [5, int((INTRO + 0.8) * FPS), int((INTRO + 4.2) * FPS), int((INTRO + 4.6) * FPS), int((INTRO + 5.2) * FPS), int((INTRO + 5.6) * FPS)]
         s = Image.new('RGB', (300 * len(idx), 534)); [s.paste(frame(k).resize((300, 534)), (j * 300, 0)) for j, k in enumerate(idx)]; s.save('stills.jpg'); sys.exit()
     total = len(TL) / FPS
     # audio: intro silence-ish (celebration sound low), then original audio from 0, end tail
