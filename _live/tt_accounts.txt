@@ -1,0 +1,24 @@
+# Kulüplerin resmi TikTok hesapları (kulüp klipleri düşük risk)
+liverpoolfc
+everton
+realmadrid
+fcbarcelona
+manchesterunited
+arsenal
+chelseafc
+mancity
+spursofficial
+juventus
+acmilan
+inter
+psg
+fcbayern
+bvb
+galatasaray
+fenerbahce
+besiktas
+alnassrfc
+intermiamicf
+# Tribün / taraftar çekimi hesapları
+footballfromthestands19
+rmadridinfo
