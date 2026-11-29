@@ -42,7 +42,7 @@ trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
 lj = subprocess.run(['ffmpeg', '-hide_banner', *trim, '-i', src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
-vf = (f'[0:v]scale={W}:{H}:flags=lanczos[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
+vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
       f'color=c=0x0b0c10:s={W}x{H}:r=30[bg];[0:v]scale={W}:{vh}:flags=lanczos,unsharp=5:5:0.5[v];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]')
 out = f'{D}/{A.name}.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *trim, '-i', src, '-i', f'{D}/ov.png', '-filter_complex', vf, '-map', '[o]', '-map', '0:a', '-af', ln, '-ar', '48000',

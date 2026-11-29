@@ -602,3 +602,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 arao25 Arão 25' From The Stands (X @TekkerzFoot 2127127598345953677, tribün telefon 720x1280, 13.9 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'WILLIAN ARÃO · 25'' + 'VITÓRIA 0-1 SANTOS · NEYMAR ASSIST'. ESPN 401841332 (25' Arão kafa, Neymar korner ortası asist; 42' Baralhas). Telif DÜŞÜK. Hazır, yüklenmedi.
 - Not: ney1 (TeamNey10, Baralhas golü yayın görüntüsü) kullanıcı yarıda kesti, yapılmadı. ill1 FLUX illüstrasyon + AnimeGAN video denemesi: video-to-video bu ortamda olmuyor (GPU yok); kullanıcı fotoğraflı versiyonu istemedi.
+
+## 29.11 neymar62 Neymar 62' FK From The Stands (X @TekkerzFoot 2127144804358541344, tribün telefon 720x1114, 31.6 s) — KULLANILDI (TAMAMI)
+- hizli.py: 'NEYMAR · 62' FREE KICK' + 'VITÓRIA 1-2 SANTOS'. ESPN 401841332 FT Vitória 2-3 Santos (62' Neymar FK, 83' Neymar pen, Arão'ya asist). '500. kariyer golü' iddiası tek kaynak (tweet) -> ekrana konmadı. Telif DÜŞÜK. Hazır, yüklenmedi.
+- hizli.py DÜZELTME: dikey ama 9:16'dan geniş kaynak (720x1114) esniyordu (check aspect FAIL) -> artık cover-scale + crop + setsar=1.
