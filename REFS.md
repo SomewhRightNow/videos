@@ -51,3 +51,9 @@ macOS/Swift masaüstü editörü (Apple silicon, Xcode); bulutta ÇALIŞMAZ. İ�
 - Remotion (React) ile sinematik hareketli grafik video iş akışı: brief -> araştırma/doğrulanmış zaman çizelgesi -> hikâye (perdeler, sahneler) -> timeline.json -> sahneler + otomatik yerleşim QA (kırpılan/örtülen yazı yok) -> render. Şablon: template/ (tools/build.sh, contact_sheet.py, audio_check.py, video/qa.mjs). Örnek: examples/openai-2015-2026 (41 sahne).
 - Kullanım alanımız: uzun belgesel/tarih videoları (haftada 1 belgesel), şirket/kulüp tarihçesi; timeline.json + yerleşim QA fikri Shorts grafiklerimize de uyar. Yol: _refs/cinematic-video-skill ; beceri: ~/.claude/skills/cinematic-video.
 - Not: kendi sentez müzik üreticisi (tools/music.py) KULLANMA (kural); müzik = Kevin MacLeod / orijinal ses. Node + Remotion kurulumu gerekir (template/tools/setup.sh).
+
+## MoneyPrinterTurbo — harry0703/MoneyPrinterTurbo (MIT) — eklendi 29.11
+- Ne: konu/anahtar kelime -> LLM senaryo -> stok video (Pexels/Pixabay) -> TTS (Edge/ElevenLabs vb.) -> altyazı (whisper/edge) -> arka plan müziği -> 9:16/16:9 MP4. WebUI + API + CLI (cli.py). Python/moviepy.
+- Kullanım alanımız: SADECE parça parça fikir/kod: app/services/subtitle.py (whisper ile kelime zamanlı altyazı + satır düzeltme), video.py (klip birleştirme/kırpma, altyazı yerleşimi), task.py (uçtan uca boru hattı yapısı) -> haber/belgesel şablonlarımızda altyazı zamanlaması için.
+- KULLANMA: stok video (Pexels/Pixabay futbolla ilgisiz, kanal kimliğini bozar), içindeki BGM/free-stock müzik (kural: yasak; sadece Kevin MacLeod), Edge TTS (ses yapay; Chatterbox kullanıyoruz), ücretli API'ler (OpenAI/ElevenLabs/Seedance vb. — kural: ücretli servis yok), upload_post (yükleme Zapier ile, sadece 'yükle' deyince). Telif: üretilen içerik bizim kurallarımıza tabi.
+- Yol: _refs/moneyprinterturbo
