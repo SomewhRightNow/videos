@@ -117,7 +117,7 @@ if __name__ == '__main__':
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'src.mp4', '-filter_complex',
                     f'[0:a]atrim=4.45:4.8,asetpts=N/SR/TB,volume=0.6[a0];[0:a]asetpts=N/SR/TB[a1];anullsrc=r=48000:cl=stereo,atrim=0:{END_HOLD}[a2];[a0][a1][a2]concat=n=3:v=0:a=1,aresample=48000,loudnorm=I=-14:TP=-1.5[a]',
                     '-map', '[a]', '-ar', '48000', 'audio.wav'], check=True)
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'audio.wav', '-map', '0:v', '-map', '1:a', '-shortest',
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'warning', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'audio.wav', '-map', '0:v', '-map', '1:a', '-shortest',
                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                           '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', 'Haaland Edit.mp4'], stdin=subprocess.PIPE)
     for k in range(len(TL)): p.stdin.write(frame(k).tobytes())
