@@ -104,7 +104,7 @@ def frame(i):
     else:
         img, vy, vh = place(sf(st), 'cele', zoom=1.55, grade='dark'); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA'); scorecard(d, '1 - 3', 1)
         img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (0, 0, 0, 90))); d = ImageDraw.Draw(img, 'RGBA')
-        d.text((W / 2, 1500), 'BARÇA LEAD 3-1', font=fB(200), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0)); d.text((W / 2, 1720), 'WHO STOPS THIS TEAM?', font=fB(110), fill=YEL, anchor='mm')
+        d.text((W / 2, 1500), 'THEN HE SCORED AGAIN', font=fB(200), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0)); d.text((W / 2, 1720), "83' · DEPORTIVO 1-4 BARCELONA", font=fB(110), fill=YEL, anchor='mm')
     chrome(img, t); return img.convert('RGB')
 if __name__ == '__main__':
     import sys
