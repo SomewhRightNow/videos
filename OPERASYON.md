@@ -524,4 +524,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - hizli.py: 'KYLIAN MBAPPÉ · 69'' / 'REAL MADRID 1-2 ALAVÉS' (ESPN: Toni Martínez 22', Ángel Pérez 61', Mbappé 69', Bellingham 88' kırmızı; MS 1-2). Telif DÜŞÜK. Dal up-mbappe-69. YÜKLENDİ 29.11 02:43 UTC -> hBZSiBjP1To.
 
 ## 29.11 mayulu-32 (X @TekkerzFoot 2126846525011599529, tribün Parc des Princes 720x1280, 15.1 s) — KULLANILDI (TAMAMI)
-- hizli.py: 'SENNY MAYULU · 32'' / 'PSG 1-0 LORIENT' (ESPN; MS 2-0, Dembélé 67'). Telif DÜŞÜK. Dal up-mayulu-32. Yüklenmedi.
+- hizli.py: 'SENNY MAYULU · 32'' / 'PSG 1-0 LORIENT' (ESPN; MS 2-0, Dembélé 67'). Telif DÜŞÜK. Dal up-mayulu-32. YÜKLENDİ 29.11 03:16 UTC -> -AO2yff8APg.
