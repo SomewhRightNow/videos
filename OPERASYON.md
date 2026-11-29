@@ -585,3 +585,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 havertz40 Havertz 40' From The Stands (X @Rufus_45 2127088611690414338, tribün telefon 1080x1920, 19.5 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'KAI HAVERTZ · 40'' + 'ARSENAL 1-1 MAN CITY', FROM THE STANDS. ESPN 401878753 (34' Haaland, 40' Havertz kafa, Merino asist). Telif DÜŞÜK. Hazır, yüklenmedi.
+- 29.11 gye/fb Oğuz Aydın 53' STİL EDİT (X @ilk11tvmacyayin 2127089555710845222, Süper Lig yayını 720p; bahis/banka reklamı kırpıldı/blur). Dondurma+çember+isim etiketi. TikTok/IG; YouTube 🔴.
