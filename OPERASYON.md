@@ -590,3 +590,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 29.11 gye/rm Enzo 48' STİL EDİT (X @FutRM1902 2127095142540550248, PL yayını 6.6 s): 2 dondurma (Bouaddi ara pası, Enzo bitiriş), '1 · THROUGH BALL / 2 · FINISH' sayacı, müzik Volatile Reaction (Kevin MacLeod). Asist ESPN. TikTok/IG; YouTube 🔴.
 - 29.11 arteta-subs (X @laythy29 2127097550402412636, tribün 1080x1920 30 s -> 0-16 s, Arteta Gyökeres/Lewis-Skelly/Eze talimat) — KULLANILDI. Dal up-arteta-subs. Telif DÜŞÜK.
 - 29.11 raphinha-stands (X @pitchreplay 2127098404748857661, tribün Riazor 720x1280 16 s, Raphinha 50' kafa + sevinç) — KULLANILDI. Dal up-raphinha-stands. Telif DÜŞÜK.
+- 29.11 raph-hat Raphinha hat-trick derlemesi (pitchreplay 3 tribün klibi: 2127098404748857661 0-11s, 2127098743292133817 0-10s, 2127099011136127235 0-10s), segment başına 'HAT-TRICK · GOAL n OF 3', beyaz flaş geçiş, 31 s. Dal up-raph-hat. Telif DÜŞÜK. (raphinha-stands ayrı yüklenmesin)
