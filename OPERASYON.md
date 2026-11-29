@@ -564,3 +564,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 nr1 Neuer emeklilik (433 2127052494983635141 haberi; görüntü Neuer'in KENDİ TikTok'u @manuelneuer: 7702859065524833569 0-3s, 7673145738976660769 0-13s, 7646709870032325921 3-6s) — KULLANILDI. VO Chatterbox, müzik Take a Chance (Kevin MacLeod). Gerçek: 433 + Sky.de/Blick/Sport1 (Tem 2026), sözleşme 2027, DFB bitti. Dal up-neuer-retire. Telif DÜŞÜK.
 
 ## 29.11 maddison-35 (X @TekkerzFoot 2127058167271985311, tribün Spurs deplasman 720x1280 45.6 s -> ilk 22 s, Maddison 35' + sevinç) — KULLANILDI (0-22 s). Dal up-maddison-35. Telif DÜŞÜK.
+
+## 29.11 yamal-depor (X @dosa2030 2127063331642953834, LALIGA YAYIN + saha kenarı kamera, 576x1024 29 s) — SADECE TikTok/IG için hazırlandı, YouTube 🔴. Dal yok.
