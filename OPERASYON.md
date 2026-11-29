@@ -560,3 +560,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 burak-yilmaz (X @lemarcaspors_ 2127016707982016943, tribün Çorum 4K dikey 13.4 s, Burak Yılmaz istifa tezahüratına tepki, 85' 0-1) — KULLANILDI (TAMAMI). Dal up-burak-yilmaz. Tezahürat bilgisi tek kaynak (lemarca) -> ekranda 'reacts to fans' nötr. Telif DÜŞÜK.
 
 ## 29.11 barcola (X @SleeperFooty 2127029152687767786, tribün 4K dikey 6.1 s, Barcola topla; ücret 'up to £123m' ITV+Sky+Irish Examiner) — KULLANILDI (TAMAMI). Dal up-barcola. Telif DÜŞÜK.
+
+## 29.11 nr1 Neuer emeklilik (433 2127052494983635141 haberi; görüntü Neuer'in KENDİ TikTok'u @manuelneuer: 7702859065524833569 0-3s, 7673145738976660769 0-13s, 7646709870032325921 3-6s) — KULLANILDI. VO Chatterbox, müzik Take a Chance (Kevin MacLeod). Gerçek: 433 + Sky.de/Blick/Sport1 (Tem 2026), sözleşme 2027, DFB bitti. Dal up-neuer-retire. Telif DÜŞÜK.
