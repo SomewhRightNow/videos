@@ -28,14 +28,14 @@ for i in range(int((SRC_DUR - PLAY_END) * FPS)): TL.append(('cele', PLAY_END + i
 for i in range(int(END_HOLD * FPS)): TL.append(('end', SRC_DUR - 0.05))
 def ease(u): u = max(0, min(1, u)); return 1 - (1 - u) ** 3
 BGC = {}
-def place(im, k, zoom=1.0, grade=None):
+def place(im, k, zoom=1.0, grade=None, fx=0.5):
     im = clean(im)
     if grade == 'bw': im = ImageOps.grayscale(im).convert('RGB'); im = ImageEnhance.Contrast(im).enhance(1.35)
     if grade == 'dark': im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.82); im = ImageEnhance.Contrast(im).enhance(1.15)
     bg = im.resize((W, int(W * im.height / im.width))).resize((int(H * im.width / im.height), H)).filter(ImageFilter.GaussianBlur(45))
     x = (bg.width - W) // 2; bg = ImageEnhance.Brightness(bg.crop((x, 0, x + W, H))).enhance(0.45)
     vw = int(W * zoom); vh = int(vw * im.height / im.width); v = im.resize((vw, vh), Image.LANCZOS)
-    cx, cy = (vw - W) // 2, 0
+    cx, cy = int((vw - W) * fx), 0
     v = v.crop((cx, 0, cx + W, vh)); vy = 1340 - vh // 2; bg.paste(v, (0, vy)); return bg, vy, vh
 def scorecard(d, score, pop):
     y0 = 560; d.rounded_rectangle([90, y0, W - 90, y0 + 170], 30, fill=PLATE + (240,)); d.rectangle([90, y0, 112, y0 + 170], fill=BLAU); d.rectangle([W - 112, y0, W - 90, y0 + 170], fill=GRANA)
@@ -49,7 +49,7 @@ def chrome(img, t):
     px0, py0, px1, py1 = 24, 130, 1416, 470
     d.rounded_rectangle([px0, py0, px1, py1], 34, fill=PLATE + (250,)); d.rectangle([px0 + 40, py1 - 6, px1 - 40, py1], fill=YEL)
     d.rounded_rectangle([px0 + 40, py0 + 28, px0 + 40 + d.textlength('LALIGA', font=fO(34)) + 44, py0 + 82], 12, fill=RED); d.text((px0 + 62, py0 + 34), 'LALIGA', font=fO(34), fill=WHITE)
-    d.text((px0 + 40, py0 + 240), 'YAMAL CROSS,', font=fB(150), fill=WHITE, anchor='ls'); d.text((px0 + 40, py0 + 320 - 6), 'RAPHINHA HEADER', font=fB(110), fill=YEL, anchor='ls')
+    d.text((px0 + 40, py0 + 205), 'YAMAL CROSS,', font=fB(125), fill=WHITE, anchor='ls'); d.text((px0 + 40, py0 + 318), 'RAPHINHA HEADER', font=fB(110), fill=YEL, anchor='ls')
     sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = px1 - 40; tx0 = tx1 - sw - 70; ty0 = py1 - 4
     d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE); d.rectangle([tx0, ty0 - 6, tx1, ty0], fill=YEL)
     d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
@@ -67,11 +67,11 @@ def frame(i):
         d.text((W / 2, 2120), 'WATCH THIS', font=fO(56), fill=YEL + (int(255 * min(1, max(0, u * 3 - 0.6))),), anchor='mm')
         if u > 0.88: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (u - 0.88) / 0.12))))
     elif kind == 'play':
-        img, vy, vh = place(sf(st), kind, zoom=1.0); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
+        img, vy, vh = place(sf(st), kind, zoom=(1.7 if st < 2.0 else 1.3), fx=(0.55 if st < 2.0 else 0.3)); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
         g = st - GOAL_T; score = '1 - 3' if g >= 0 else '1 - 2'; pop = 1 + 0.5 * math.exp(-g * 5) if g >= 0 else 1
         scorecard(d, score, pop)
-        if st < 2.0: chip(d, W * 0.62, vy + 70, 'YAMAL', a=int(255 * ease(st / 0.25)))
-        if 2.0 <= st < GOAL_T: chip(d, W / 2, vy + vh + 70, 'YAMAL CROSS  ➜  RAPHINHA', a=int(255 * ease((st - 2.0) / 0.25)))
+        if st < 2.0: chip(d, W * 0.66, vy + int(vh * 0.30), 'YAMAL', a=int(255 * ease(st / 0.25)))
+        if 2.0 <= st < GOAL_T: chip(d, W / 2, vy + vh + 70, 'YAMAL CROSS · RAPHINHA HEADER', a=int(255 * ease((st - 2.0) / 0.25)))
         if 0 <= g < 0.12: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, 140)))
         if g >= 0:
             gg = g; a = int(255 * min(1, gg * 6)); s = 1 + 0.35 * math.exp(-gg * 7); word = Image.new('RGBA', (1400, 520)); wd = ImageDraw.Draw(word)
@@ -86,7 +86,7 @@ def frame(i):
     else:
         img, vy, vh = place(sf(st), 'cele', zoom=1.55, grade='dark'); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA'); scorecard(d, '1 - 3', 1)
         img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (0, 0, 0, 90))); d = ImageDraw.Draw(img, 'RGBA')
-        d.text((W / 2, 1500), 'BARÇA 3-1', font=fB(260), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0)); d.text((W / 2, 1720), 'WHO STOPS THIS TEAM?', font=fB(110), fill=YEL, anchor='mm')
+        d.text((W / 2, 1500), 'BARÇA LEAD 3-1', font=fB(200), fill=WHITE, anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0)); d.text((W / 2, 1720), 'WHO STOPS THIS TEAM?', font=fB(110), fill=YEL, anchor='mm')
     chrome(img, t); return img.convert('RGB')
 if __name__ == '__main__':
     import sys

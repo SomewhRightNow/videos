@@ -576,3 +576,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 ars-fans (Arsenal-City maç öncesi taraftar derlemesi: X @laythy29 2127069342567404021 1-9 s yürüyüş, @Rufus_45 2127076622574743784 8-15 s 'Stay Humble' pankartı (Sun Sport logosu blur), @laythy29 2127074443872686537 1-7 s ısınma dönüşü, @SleeperFooty HYTlZEPXsAAQDbX 'Home of the Champions' tifo foto) — KULLANILDI. ItzHinaaa TV ekranı fotoları kullanılmadı. Dal up-ars-fans. Telif DÜŞÜK-ORTA (Sun Sport klibi).
 - 29.11 ars-fans v2: kullanıcı isteğiyle 'Home of the Champions' tifo fotoğrafıyla açılıyor (tifo -> yürüyüş -> pankart -> ısınma).
+
+## 29.11 gye/btr Raphinha STİL EDİT (X @BarcelonaTR 2127077600870728063, LaLiga yayını 1280x720 9.5 s): 4 referans birleşimi (S/B intro, skor kartı, isim çipi, GOAL, karartılmış sevinç, kapanış). TikTok/IG için; YouTube 🔴. ESPN: Raphinha 50' kafa, asist Yamal.
