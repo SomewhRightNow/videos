@@ -537,3 +537,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 escooter (X @SkySports 2126601098903392357, taraftar telefonu 1080x1920 9 s, kaynak kredi @Daniel48662798 sol üstte -> plaka altında kaldı; Polonya rezerv maçına elektrikli scooter girdi; tek kaynak Sky Sports) — KULLANILDI (TAMAMI). Dal up-escooter.
 - 29.11 08:54 UTC YÜKLENDİ: https://youtube.com/shorts/zsZR-t8GhaA (escooter, Playlist FANS)
+
+## 29.11 blg1 Longest Bundesliga Goals (kullanıcı yüklediği Magical Eight short, Bundesliga YAYIN görüntüsü, 5 gol: Bochum/Diego/Allofs/Tzavellas/Stoppelkamp) — KULLANILDI (TAMAMI). RANK LADDER, müzik Volatile Reaction (Kevin MacLeod). Bochum mesafesi doğrulanamadı -> 'OWN HALF'. 🔴 YÜKSEK RİSK. Dal up-longest-bl.
