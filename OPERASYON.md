@@ -581,3 +581,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 ars_tifo Arsenal 'Home of the Champions' tifo (X @StanSportFC 2127081690564837628, Stan Sport saha kenarı telefon 1080x1920, 27.4 s) — KULLANILDI (TAMAMI)
 - hizli.py, etiket 'PRE-MATCH TIFO' (tribün DEĞİL, yayıncı çekimi -> 'FROM THE STANDS' yazılmadı). Arsenal vs Man City, ESPN 401878753. Telif 🔴 (Stan = PL yayıncısı AU). Hazır, yüklenmedi.
+- 29.11 gye/hal Haaland 34' STİL EDİT (X @GoalsXtra 2127086621199896634, PL yayını 4.8 s; Gvardiol asist ESPN). TikTok/IG; YouTube 🔴.
