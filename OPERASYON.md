@@ -530,3 +530,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 bellingham-red (X @FCB_nenn 2126845163314073772, tribün Bernabéu 720x1280, 20.5 s, Bellingham kırmızı kart; kaynakta kırmızı ok işaretleri var) — KULLANILDI (TAMAMI)
 - hizli.py: 'BELLINGHAM SENT OFF!' / 'REAL MADRID 1-2 ALAVÉS · 88'' (ESPN kırmızı kart 88'). Telif DÜŞÜK. Dal up-bellingham-red. Yüklenmedi.
 - 29.11 06:06 UTC YÜKLENDİ: https://youtube.com/shorts/fmn95PATu5s (bellingham-red, Playlist BREAKING)
+
+## 29.11 mbappe-potm (X @wlv_s1 2126769510015205666, tribün Bernabéu 1080x1920 25 s, Mbappé LaLiga Ekim ayın oyuncusu ödülü maç önü; filigran clean.py ile silindi, kredi yok) — KULLANILDI (TAMAMI)
+- hizli.py 'MBAPPÉ GETS HIS AWARD' / 'LALIGA PLAYER OF THE MONTH · OCTOBER'. Dal up-mbappe-potm. Telif DÜŞÜK.
