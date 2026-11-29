@@ -540,3 +540,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 blg1 Longest Bundesliga Goals (kullanıcı yüklediği Magical Eight short, Bundesliga YAYIN görüntüsü, 5 gol: Bochum/Diego/Allofs/Tzavellas/Stoppelkamp) — KULLANILDI (TAMAMI). RANK LADDER, müzik Volatile Reaction (Kevin MacLeod). Bochum mesafesi doğrulanamadı -> 'OWN HALF'. 🔴 YÜKSEK RİSK. Dal up-longest-bl.
 - 29.11 Zapier THROTTLED (kota) -> longest-bl elle yükleme önerildi.
+
+## 29.11 th1 Thuram 'Lucia' GTA (X @433 2126991278407929966 sadece FOTO; Getty+Rockstar görseli KULLANILMADI). Görsel: inter.it resmi maç fotoğrafı (800x450, düşük çözünürlük) + kendi kartlarımız; VO Chatterbox; müzik yatak Cyborg Ninja (Kevin MacLeod). Gerçek: ESPN+Fotomaç (4-0, 40' 54'), 'L'/Lucia hikâyesi 433 + story ekranı. Telif DÜŞÜK. Dal up-thuram-lucia.
