@@ -526,3 +526,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 mayulu-32 (X @TekkerzFoot 2126846525011599529, tribün Parc des Princes 720x1280, 15.1 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'SENNY MAYULU · 32'' / 'PSG 1-0 LORIENT' (ESPN; MS 2-0, Dembélé 67'). Telif DÜŞÜK. Dal up-mayulu-32. YÜKLENDİ 29.11 03:16 UTC -> -AO2yff8APg.
+
+## 29.11 bellingham-red (X @FCB_nenn 2126845163314073772, tribün Bernabéu 720x1280, 20.5 s, Bellingham kırmızı kart; kaynakta kırmızı ok işaretleri var) — KULLANILDI (TAMAMI)
+- hizli.py: 'BELLINGHAM SENT OFF!' / 'REAL MADRID 1-2 ALAVÉS · 88'' (ESPN kırmızı kart 88'). Telif DÜŞÜK. Dal up-bellingham-red. Yüklenmedi.
