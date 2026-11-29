@@ -87,4 +87,4 @@ while True:
                     if loser and isbig(lf) and not isbig(wf):
                         emit(f"{e['id']}|upset", f"😱 SÜRPRİZ SONUÇ | {score} (MS) | {L} | {links(winner, winner)}")
     if first: print(f'ALARM HAZIR v2: {len(seen)} eski olay atlandı, {len(LEAGUES)} lig izleniyor', flush=True); first = False
-    time.sleep(30)
+    time.sleep(15)
