@@ -545,3 +545,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 29.11 th1 v2: kullanıcı isteğiyle gerçek görseller (433 gönderisinden Thuram 'L' fotoğrafı, gerçek story ekranı, Lucia görseli; 433 logosu kırpıldı). Story ekranında Getty filigranı görünür -> telif ORTA.
 
 ## 29.11 lovric-8 (X @SerieA_EN 2127006615773823239, resmi lig sosyal klibi, saha kenarı sinematik kamera, 1080x1080 12.6 s, sadece sevinç; gol anı yok) — KULLANILDI (TAMAMI). Dal up-lovric-8. Telif ORTA-DÜŞÜK (resmi Serie A sosyal).
+- 29.11 lovric-8 Serie A HAK TALEBİ aldı (kullanıcı). Lig resmi hesap klipleri YÜKSEK risk sayılacak.
