@@ -19,7 +19,7 @@ def clean(im):  # cover source graphics: LaLiga score bug (ours replaces it), @F
     r = im.crop((1060, 38, 1240, 88)).filter(ImageFilter.GaussianBlur(10)); im.paste(r, (1060, 38))
     r = im.crop((50, 30, 215, 115)).filter(ImageFilter.GaussianBlur(12)); im.paste(r, (50, 30))
     return im
-GOAL_T = 6.35; PLAY_END = 7.3; INTRO = 1.6; END_HOLD = 1.2
+GOAL_T = 4.85; PLAY_END = 7.3; INTRO = 1.6; END_HOLD = 1.2
 SRC_DUR = len(SRC) / SFPS
 TL = []  # (kind, src_t)
 for i in range(int(INTRO * FPS)): TL.append(('intro', 7.6 + i / FPS * 0.9))
@@ -28,7 +28,7 @@ for i in range(int((SRC_DUR - PLAY_END) * FPS)): TL.append(('cele', PLAY_END + i
 for i in range(int(END_HOLD * FPS)): TL.append(('end', SRC_DUR - 0.05))
 def ease(u): u = max(0, min(1, u)); return 1 - (1 - u) ** 3
 BGC = {}
-def place(im, k, zoom=1.0, grade=None, fx=0.5):
+def place(im, k, zoom=1.0, grade=None, fx=0.5, maxh=None, fy=0.5):
     im = clean(im)
     if grade == 'bw': im = ImageOps.grayscale(im).convert('RGB'); im = ImageEnhance.Contrast(im).enhance(1.35)
     if grade == 'dark': im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.82); im = ImageEnhance.Contrast(im).enhance(1.15)
@@ -36,11 +36,26 @@ def place(im, k, zoom=1.0, grade=None, fx=0.5):
     x = (bg.width - W) // 2; bg = ImageEnhance.Brightness(bg.crop((x, 0, x + W, H))).enhance(0.45)
     vw = int(W * zoom); vh = int(vw * im.height / im.width); v = im.resize((vw, vh), Image.LANCZOS)
     cx, cy = int((vw - W) * fx), 0
-    v = v.crop((cx, 0, cx + W, vh)); vy = 1340 - vh // 2; bg.paste(v, (0, vy)); return bg, vy, vh
+    cy = 0
+    if maxh and vh > maxh: cy = int((vh - maxh) * fy); vh = maxh
+    v = v.crop((cx, cy, cx + W, cy + vh)); vy = 1340 - vh // 2; bg.paste(v, (0, vy)); place.cy = cy; return bg, vy, vh
 def scorecard(d, score, pop):
     y0 = 560; d.rounded_rectangle([90, y0, W - 90, y0 + 170], 30, fill=PLATE + (240,)); d.rectangle([90, y0, 112, y0 + 170], fill=BLAU); d.rectangle([W - 112, y0, W - 90, y0 + 170], fill=GRANA)
     d.text((150, y0 + 85), 'DEPORTIVO', font=fB(74), fill=WHITE, anchor='lm'); d.text((W - 150, y0 + 85), 'BARCELONA', font=fB(74), fill=WHITE, anchor='rm')
     d.text((W / 2, y0 + 88), score, font=fB(int(120 * pop)), fill=YEL, anchor='mm')
+RK = [(4.2, 290, 395), (4.6, 310, 380), (4.8, 320, 362), (5.0, 350, 370), (5.4, 380, 385), (5.8, 420, 380)]
+def zf(st):
+    if st < 2.0: return 1.7, 0.55
+    u = min(1, max(0, (st - 3.6) / 0.6)) if st < 5.9 else max(0, 1 - (st - 5.9) / 0.5); u = u * u * (3 - 2 * u)
+    return 1.3 + 0.8 * u, 0.3 - 0.22 * u
+def rpos(st):
+    for (t0, x0, y0), (t1, x1, y1) in zip(RK, RK[1:]):
+        if t0 <= st <= t1: u = (st - t0) / (t1 - t0); return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    return None
+def tag(d, X, Y, name, a=255):
+    f = fB(56); w = d.textlength(name, font=f); x0 = int(min(max(20, X - w / 2 - 22), W - w - 64)); y0 = int(Y - 150)
+    d.rounded_rectangle([x0, y0, x0 + w + 44, y0 + 70], 14, fill=YEL + (a,), outline=(8, 8, 12, a), width=3); d.text((x0 + 22 + w / 2, y0 + 35), name, font=f, fill=(8, 8, 12, a), anchor='mm')
+    d.polygon([(X - 16, y0 + 68), (X + 16, y0 + 68), (X, y0 + 94)], fill=YEL + (a,))
 def chip(d, x, y, text, col=YEL, a=255):
     f = fB(58); w = d.textlength(text, font=f) + 50; d.rounded_rectangle([x - w / 2, y - 40, x + w / 2, y + 40], 16, fill=col + (a,), outline=(8, 8, 12, a), width=3)
     d.text((x, y), text, font=f, fill=(8, 8, 12, a), anchor='mm')
@@ -67,16 +82,19 @@ def frame(i):
         d.text((W / 2, 2120), 'WATCH THIS', font=fO(56), fill=YEL + (int(255 * min(1, max(0, u * 3 - 0.6))),), anchor='mm')
         if u > 0.88: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, int(255 * (u - 0.88) / 0.12))))
     elif kind == 'play':
-        img, vy, vh = place(sf(st), kind, zoom=(1.7 if st < 2.0 else 1.3), fx=(0.55 if st < 2.0 else 0.3)); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
+        zz, ff = zf(st); img, vy, vh = place(sf(st), kind, zoom=zz, fx=ff, maxh=(None if st < 2.0 else 1053), fy=0.42); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
         g = st - GOAL_T; score = '1 - 3' if g >= 0 else '1 - 2'; pop = 1 + 0.5 * math.exp(-g * 5) if g >= 0 else 1
         scorecard(d, score, pop)
         if st < 2.0: chip(d, W * 0.66, vy + int(vh * 0.30), 'YAMAL', a=int(255 * ease(st / 0.25)))
         if 2.0 <= st < GOAL_T: chip(d, W / 2, vy + vh + 70, 'YAMAL CROSS · RAPHINHA HEADER', a=int(255 * ease((st - 2.0) / 0.25)))
+        rp = rpos(st)
+        if rp and st >= 2.0:
+            zx = zz * W / 1280; cx0 = int((1280 * zx - W) * ff); tag(d, rp[0] * zx - cx0, vy + rp[1] * zx - place.cy, 'RAPHINHA', a=int(255 * ease((st - 4.2) / 0.2)))
         if 0 <= g < 0.12: img = Image.alpha_composite(img, Image.new('RGBA', (W, H), (255, 255, 255, 140)))
         if g >= 0:
             gg = g; a = int(255 * min(1, gg * 6)); s = 1 + 0.35 * math.exp(-gg * 7); word = Image.new('RGBA', (1400, 520)); wd = ImageDraw.Draw(word)
             wd.text((700, 260), 'GOAL', font=fB(int(380 * s)), fill=(255, 255, 255, a), anchor='mm', stroke_width=22, stroke_fill=(5, 7, 11, int(a * 0.9)))
-            img.alpha_composite(word.rotate(4, resample=Image.BICUBIC), (20, 1100))
+            img.alpha_composite(word.rotate(4, resample=Image.BICUBIC), (20, vy + vh - 40))
     elif kind == 'cele':
         u = (st - PLAY_END) / max(0.1, SRC_DUR - PLAY_END); img, vy, vh = place(sf(st), kind, zoom=1.45 + 0.1 * u, grade='dark'); img = img.convert('RGBA'); d = ImageDraw.Draw(img, 'RGBA')
         scorecard(d, '1 - 3', 1)
@@ -91,7 +109,7 @@ def frame(i):
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:
-        idx = [10, int(INTRO * FPS) + 20, int((INTRO + 4) * FPS), int((INTRO + GOAL_T + 0.3) * FPS), int((INTRO + PLAY_END + 1) * FPS), len(TL) - 5]
+        idx = [int((INTRO + t) * FPS) for t in (4.4, 4.8, 5.1, 5.6, 6.5)]
         s = Image.new('RGB', (300 * len(idx), 534)); [s.paste(frame(k).resize((300, 534)), (j * 300, 0)) for j, k in enumerate(idx)]; s.save('stills.jpg'); sys.exit()
     total = len(TL) / FPS
     # audio: intro silence-ish (celebration sound low), then original audio from 0, end tail
