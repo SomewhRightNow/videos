@@ -598,3 +598,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - Süre: 576x1024 ~18 dk/görsel (4 CPU). Kusurlar: çift top, anlamsız pano yazısı -> prompt'a 'single ball, blank advertising boards' ekle. Gerçek yüz/isim isteme. Disk: kurulum sonrası ~2.4 GB boş (haaland ham render 1.4 GB silindi; yükleme kopyası up-haaland'da).
 - 29.11 gye/tim Timber 83' STİL EDİT (X @GoalsXtra 2127103797034102803, PL yayını 8.9 s): S/B intro, '1 · CORNER / 2 · THE FINISH', dondurma+çember TIMBER, müzik Cut and Run. ESPN: köşe vuruşundan, VAR onaylı. TikTok/IG; YouTube 🔴.
 - 29.11 timber-var (X @pitchreplay 2127106479895515510, tribün 720x1280 14 s: korner, gol, stadyum ekranı 'Checking Goal Possible Handball' -> 'Decision Goal'; pitchreplay başlığı kendi plakamızla örtüldü) — KULLANILDI. Dal up-timber-var. Telif DÜŞÜK.
+
+## 29.11 arao25 Arão 25' From The Stands (X @TekkerzFoot 2127127598345953677, tribün telefon 720x1280, 13.9 s) — KULLANILDI (TAMAMI)
+- hizli.py: 'WILLIAN ARÃO · 25'' + 'VITÓRIA 0-1 SANTOS · NEYMAR ASSIST'. ESPN 401841332 (25' Arão kafa, Neymar korner ortası asist; 42' Baralhas). Telif DÜŞÜK. Hazır, yüklenmedi.
+- Not: ney1 (TeamNey10, Baralhas golü yayın görüntüsü) kullanıcı yarıda kesti, yapılmadı. ill1 FLUX illüstrasyon + AnimeGAN video denemesi: video-to-video bu ortamda olmuyor (GPU yok); kullanıcı fotoğraflı versiyonu istemedi.
