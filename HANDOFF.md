@@ -89,3 +89,10 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 28.11 mu4 United 0-4 YÜKLENDİ -> kMAemv7l51o. Bekleyen: s04 Schalke 8-1.
 - 29.11 mbappe-69 YÜKLENDİ -> hBZSiBjP1To.
 - 29.11 mayulu-32 YÜKLENDİ -> -AO2yff8APg.
+
+## 29.11 22:35 UTC — YÜKLE BEKLİYOR (kullanıcı 'sen yükle' dedi; bu hesapta Zapier YOK -> Zapier'li hesap yüklesin)
+- Nico Paz 45+1' FK (Como 3-0 Juventus) raw: https://raw.githubusercontent.com/SomewhRightNow/videos/up-nicopaz45/nicopaz45.mp4
+  Title: NICO PAZ FREE KICK vs JUVENTUS! 🎯 From the Stands
+  Description: Nico Paz curls in a free kick on the stroke of half-time (45+1') and Como go on to beat Juventus 3-0. Douvikas added two more after the break. 🎥 Fan footage: @pitchreplay on X. Never miss a goal, subscribe! #nicopaz #como #juventus #seriea #freekick #football #shorts
+  Tags: nico paz, nico paz free kick, como, como vs juventus, juventus, serie a, free kick goal, from the stands, fan view, football shorts
+  Playlist: GOAL OF THE DAY. category 17, public, en, made_for_kids false.
