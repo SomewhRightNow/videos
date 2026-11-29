@@ -539,3 +539,4 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 29.11 08:54 UTC YÜKLENDİ: https://youtube.com/shorts/zsZR-t8GhaA (escooter, Playlist FANS)
 
 ## 29.11 blg1 Longest Bundesliga Goals (kullanıcı yüklediği Magical Eight short, Bundesliga YAYIN görüntüsü, 5 gol: Bochum/Diego/Allofs/Tzavellas/Stoppelkamp) — KULLANILDI (TAMAMI). RANK LADDER, müzik Volatile Reaction (Kevin MacLeod). Bochum mesafesi doğrulanamadı -> 'OWN HALF'. 🔴 YÜKSEK RİSK. Dal up-longest-bl.
+- 29.11 Zapier THROTTLED (kota) -> longest-bl elle yükleme önerildi.
