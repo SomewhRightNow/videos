@@ -552,3 +552,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 26.11: tribün klipleri 1-3.6K (Plzeň 3.6K, Cambiaso 1.4K, Suárez 1.3K). 27.11: 1.5K -> yüzler. 28-29.11: çoğu 0-30 (sadece United 327, Ronaldo direk 612, Messi 994).
 - Hacim: 5 günde 50 video (~10/gün). Aynı video 2 kez (Goals You RARELY See 26 ve 28.11). Lovrić Serie A tarafından dünya genelinde engellendi (0 izlenme).
 - Teşhis: viral dalga (Félix) bitti + günde 10 zayıf video ortalama izlenme oranını düşürüp yeni videoların test kitlesini küçülttü + hak talepleri/engeller. Öneri: günde 2-3 seçilmiş video, akşam saatleri, sadece büyük isim/an; TikTok+IG'ye aynı videolar; Studio'da 'izlendi vs kaydırıldı' oranı kontrolü.
+
+## 29.11 szobo-derby (X @Rufus_45 2127013375561638031, tribün Hill Dickinson Stadium 4K dikey 15.6 s, Szoboszlai 5' derbi golü, Wirtz asist) — KULLANILDI (TAMAMI). Dal up-szobo-derby. Telif DÜŞÜK. Romano bilgisi (son 4 maç 2G 2A) ESPN ile doğrulandı: Palace asist, United gol (FK), Brugge asist, Everton gol.
