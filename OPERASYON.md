@@ -556,3 +556,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 szobo-derby (X @Rufus_45 2127013375561638031, tribün Hill Dickinson Stadium 4K dikey 15.6 s, Szoboszlai 5' derbi golü, Wirtz asist) — KULLANILDI (TAMAMI). Dal up-szobo-derby. Telif DÜŞÜK. Romano bilgisi (son 4 maç 2G 2A) ESPN ile doğrulandı: Palace asist, United gol (FK), Brugge asist, Everton gol.
 
 ## 29.11 frimpong-og (X @SleeperFooty 2127017616074023228, tribün Everton tarafı 4K dikey 24 s, Frimpong 25' kendi kalesine, sevinç + tribün) — KULLANILDI (TAMAMI). Dal up-frimpong-og. Telif DÜŞÜK.
+
+## 29.11 burak-yilmaz (X @lemarcaspors_ 2127016707982016943, tribün Çorum 4K dikey 13.4 s, Burak Yılmaz istifa tezahüratına tepki, 85' 0-1) — KULLANILDI (TAMAMI). Dal up-burak-yilmaz. Tezahürat bilgisi tek kaynak (lemarca) -> ekranda 'reacts to fans' nötr. Telif DÜŞÜK.
