@@ -546,3 +546,9 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 29.11 lovric-8 (X @SerieA_EN 2127006615773823239, resmi lig sosyal klibi, saha kenarı sinematik kamera, 1080x1080 12.6 s, sadece sevinç; gol anı yok) — KULLANILDI (TAMAMI). Dal up-lovric-8. Telif ORTA-DÜŞÜK (resmi Serie A sosyal).
 - 29.11 lovric-8 Serie A HAK TALEBİ aldı (kullanıcı). Lig resmi hesap klipleri YÜKSEK risk sayılacak.
+
+## 29.11 KANAL TEŞHİSİ (YouTube API, son 50 video)
+- 24-25.11 zirve: Félix 206K, Ronaldo 987 41.8K, Taktik fauller 25.6K, Gyökeres 17K (dünya engelli), Deniz Gül 16.7K, sıralamalar 1.4-2.6K, Keeper booked 6.8K.
+- 26.11: tribün klipleri 1-3.6K (Plzeň 3.6K, Cambiaso 1.4K, Suárez 1.3K). 27.11: 1.5K -> yüzler. 28-29.11: çoğu 0-30 (sadece United 327, Ronaldo direk 612, Messi 994).
+- Hacim: 5 günde 50 video (~10/gün). Aynı video 2 kez (Goals You RARELY See 26 ve 28.11). Lovrić Serie A tarafından dünya genelinde engellendi (0 izlenme).
+- Teşhis: viral dalga (Félix) bitti + günde 10 zayıf video ortalama izlenme oranını düşürüp yeni videoların test kitlesini küçülttü + hak talepleri/engeller. Öneri: günde 2-3 seçilmiş video, akşam saatleri, sadece büyük isim/an; TikTok+IG'ye aynı videolar; Studio'da 'izlendi vs kaydırıldı' oranı kontrolü.
