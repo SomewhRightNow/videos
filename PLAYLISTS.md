@@ -49,3 +49,4 @@ Xxd5lS02zg0 | 03OeUuF2Jh4 | FHHEhfT12lQ | AcpeCDHJ4sg | nEl6I2DtL3A | Q-zFQNaZjR
 - 28.11 _k5RcIoe_RE Callum Wilson Silences Old Trafford -> LAST NIGHT (listeye ekle)
 - 28.11 13x7Bfn0cj8 Feyenoord Fans Are READY -> FANS (listeye ekle)
 - 28.11 kMAemv7l51o Man United Lose 4-0 at HOME -> BREAKING (listeye ekle)
+- 29.11 hBZSiBjP1To Mbappé Scores but Real Madrid LOSE -> LAST NIGHT (listeye ekle)

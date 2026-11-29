@@ -87,3 +87,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 28.11 wilson-19 YÜKLENDİ -> _k5RcIoe_RE.
 - 28.11 feyenoord-fans YÜKLENDİ -> 13x7Bfn0cj8. Bekleyen: s04 Schalke 8-1 (up-schalke81).
 - 28.11 mu4 United 0-4 YÜKLENDİ -> kMAemv7l51o. Bekleyen: s04 Schalke 8-1.
+- 29.11 mbappe-69 YÜKLENDİ -> hBZSiBjP1To.
