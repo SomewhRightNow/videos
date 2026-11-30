@@ -617,3 +617,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 30.11 bjkgs_kickoff BJK–GS derbi atmosferi (X @Forumkartal 2127456028631683181, tribün telefon 720x1280, 19.8 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'BEŞİKTAŞ vs GALATASARAY' + 'DERBY KICK-OFF · VODAFONE PARK'. ESPN 401888237 (18:00Z başladı). Telif DÜŞÜK. Hazır, yüklenmedi. Playlist FANS.
+
+## 30.11 vlahovic31 Vlahović 31' From The Stands (X @ersinalbayraak 2127472530906861623, tribün telefon 2160x3840, 26.5 s) — KULLANILDI (TAMAMI)
+- hizli.py: 'DUŠAN VLAHOVIĆ · 31'' + 'BEŞİKTAŞ 1-1 GALATASARAY'. ESPN 401888237 (17' Barış Alper Yılmaz, 31' Vlahović). Telif DÜŞÜK. Hazır, yüklenmedi.
