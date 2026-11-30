@@ -611,3 +611,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 29.11 nicopaz45 Nico Paz 45+1' FK From The Stands (X @pitchreplay 2127149297724694780, tribün telefon 720x1280, 46.6 s) — KULLANILDI (TAMAMI)
 - hizli.py: 'NICO PAZ · 45+1' FREE KICK' + 'COMO 1-0 JUVENTUS'. ESPN 401874994 FT Como 3-0 Juventus (45+1' Paz FK, 63' + 80' Douvikas). Telif DÜŞÜK. Hazır, yüklenmedi.
 - neymar62: 500. kariyer golü doğrulandı (Itatiaia, Band, Yahoo, BNews) -> künye güncellendi.
+
+## 30.11 otd30 ON THIS DAY Szczęsny saves Messi pen (30.11.2022, Poland 0-2 Argentina) — TikTok @football_game1990 ZSs5ESTGC (FIFA yayını fan edit, 720x1280 letterbox -> 720x960) KULLANILDI (TAMAMI)
+- otd30/film.py: plaka ON THIS DAY / SZCZĘSNY SAVES MESSI'S PENALTY / POLAND 0-2 ARGENTINA · WORLD CUP 2022, sağ üst blur, 'A NEW CLASSIC EVERY DAY'. Kaynak sesi 'Demons' (Imagine Dragons) -> ÇIKARILDI, Kevin MacLeod 'Cut and Run' 62. sn (KULLANILDI). ESPN (Mac Allister 46', Álvarez 67') + FIFA/Teledeporte X (Szczęsny kurtardı). Telif 🔴 FIFA. Kaynak 720p (yumuşak). Hazır, yüklenmedi.
