@@ -96,3 +96,7 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
   Description: Nico Paz curls in a free kick on the stroke of half-time (45+1') and Como go on to beat Juventus 3-0. Douvikas added two more after the break. 🎥 Fan footage: @pitchreplay on X. Never miss a goal, subscribe! #nicopaz #como #juventus #seriea #freekick #football #shorts
   Tags: nico paz, nico paz free kick, como, como vs juventus, juventus, serie a, free kick goal, from the stands, fan view, football shorts
   Playlist: GOAL OF THE DAY. category 17, public, en, made_for_kids false.
+- 30.11 YÜKLE BEKLİYOR (kullanıcı 'yükle'; bu hesapta Zapier YOK): BJK–GS derbi atmosferi raw https://raw.githubusercontent.com/SomewhRightNow/videos/up-bjkgs_kickoff/bjkgs_kickoff.mp4
+  Title: Beşiktaş vs Galatasaray: The Derby Starts Like THIS 🦅🔥
+  Description: Black and white flags everywhere as the Istanbul derby kicks off at Vodafone Park, Beşiktaş vs Galatasaray, filmed from the stands. Best derby atmosphere in Europe? 👇 Subscribe and never miss a moment! #besiktas #galatasaray #derby #istanbul #superlig #football #shorts
+  Tags: besiktas, galatasaray, besiktas vs galatasaray, istanbul derby, vodafone park, derby atmosphere, turkish football, super lig, from the stands, football shorts. Playlist FANS.
