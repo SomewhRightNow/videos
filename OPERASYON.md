@@ -614,3 +614,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 30.11 otd30 ON THIS DAY Szczęsny saves Messi pen (30.11.2022, Poland 0-2 Argentina) — TikTok @football_game1990 ZSs5ESTGC (FIFA yayını fan edit, 720x1280 letterbox -> 720x960) KULLANILDI (TAMAMI)
 - otd30/film.py: plaka ON THIS DAY / SZCZĘSNY SAVES MESSI'S PENALTY / POLAND 0-2 ARGENTINA · WORLD CUP 2022, sağ üst blur, 'A NEW CLASSIC EVERY DAY'. Kaynak sesi 'Demons' (Imagine Dragons) -> ÇIKARILDI, Kevin MacLeod 'Cut and Run' 62. sn (KULLANILDI). ESPN (Mac Allister 46', Álvarez 67') + FIFA/Teledeporte X (Szczęsny kurtardı). Telif 🔴 FIFA. Kaynak 720p (yumuşak). Hazır, yüklenmedi.
+
+## 30.11 bjkgs_kickoff BJK–GS derbi atmosferi (X @Forumkartal 2127456028631683181, tribün telefon 720x1280, 19.8 s) — KULLANILDI (TAMAMI)
+- hizli.py: 'BEŞİKTAŞ vs GALATASARAY' + 'DERBY KICK-OFF · VODAFONE PARK'. ESPN 401888237 (18:00Z başladı). Telif DÜŞÜK. Hazır, yüklenmedi. Playlist FANS.
