@@ -18,3 +18,8 @@ Kullanıcı 01.12: her video numaralı (#1, #2, #3...) ve seri sürekli gelişec
 - Akıcılık: ffmpeg minterpolate (mci, 16->48 fps) -> sahne süresine yayınca ~25-28 fps. ESRGAN gerekmedi (film.py lanczos+unsharp).
 - Ders: tek kişili, tek hareketli sahne (yürüyüş, sıçrama) en temiz; kalabalık/yazılı forma numarası bozulur -> numarasız forma çiz ya da kısa kullan.
 - Çıktı: story2/out/Messi Yamal Story.mp4 (21.6 sn, check PASS, -14.3 LUFS).
+
+## 01.12 18:30 — Messi-Yamal UZUN (16:9, 2:04) — İLK GPU BÖLÜMÜ
+- Görsel 30 sahne 1280x736 + 9 Wan klibi kullanıcının PC'sinde (RX 9070 XT, Vulkan): 17.5 dk + 15 dk (bulutta ~4 saat). Bulut: VO EN 10 dk, 4 paralel render 6 dk.
+- QC: GPU 2007 Messi'yi sakallı çizdi (s01/s05/s09 bulut sakalsız versiyonla değişti), s11 Amerikan futbolu topu (değişti), s18 Messi'nin elinde DK kupası (Copa olmalı -> sadece Yamal yarısı kırpıldı), klip s07 zarf bozulması (çıkarıldı), s25 top ikiye bölünüyor (ilk 26 kare). Ders: yaş/dönem için prompt'a 'clean-shaven, no beard' + kupa adını açık yaz; GPU'da 2 seed üret, iyisini seç.
+- Çıktı: msy_long/out/'Messi Yamal - The Baby Messi Bathed.mp4' (check PASS, -14.3 LUFS) + .TR.m4a.
