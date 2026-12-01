@@ -6,7 +6,7 @@
 #  - Yamal: Rocafonda (Mataro), La Masia, Barça debut at 15 (Apr 2023), Barça No.10 from 2025.
 #  - WC final 19.07.2026 MetLife (NJ): Spain 1-0 Argentina AET, Ferran Torres 106', Enzo Fernandez 2nd yellow, Martinez 11 saves,
 #    Messi 8 goals 4 assists (ESPN 49402253, NPR, FIFA). Messi 39, Yamal 19.
-MESSI20 = "a caricature of a young Lionel Messi at age 20, slim Argentinian footballer with shaggy shoulder-length brown hair, boyish clean-shaven face, shy kind eyes"
+MESSI20 = "a caricature of a young Lionel Messi at age 20, slim Argentinian footballer with shaggy shoulder-length brown hair, boyish clean-shaven face, shy kind eyes, bare arms with no tattoos"
 MESSI39 = "a caricature of Lionel Messi at age 39, Argentinian football legend with a full brown beard and short brown hair, calm tired eyes"
 YAMAL = "a caricature of Lamine Yamal, 19-year-old Spanish winger, slim, dark curly hair short on the sides, thin moustache, confident playful smile"
 KID = "a skinny 8-year-old boy with dark curly hair and brown skin"
