@@ -16,16 +16,10 @@ Z-Image sahne ~5 dk (sunucu) | Wan 3 sn klip ~8 dk | ESRGAN ~10 sn/kare (CPU, su
 - Kullanıcı: 'bizimki kaliteli olacak ama böyle değil' -> kod çizimi stiller (cut-paper, riso, pixel...) ANA GÖRÜNÜM OLARAK KULLANILMAZ.
 - Kullanılacak parçalar: grammar/STORY.md + FORMATS.md (hikâye kuralları), craft.md, tools/review.mjs mantığı (yazı kesilme/çakışma, telefon arayüzü altı, LUFS), kit'in ses sentezi (SFX), şekil-dönüşüm geçişleri. Test: anim_test/history-of-ai export 7 dk (60 sn).
 
-## claude-animated-shorts (GitHub mromidev, MIT) — GÖMÜLDÜ 01.12 (kullanıcı 'içine göm ilham al')
-- Yer: _skills/claude-animated-shorts (senkron) + ~/.claude/skills/cartoon-3d-short (link). Remotion projesi: /home/user/remotion (node_modules, senkron yok; src/videos/bridge = örnek, scripts/stills.mjs CPU still).
-- Ne: AI video YOK; three.js + Remotion ile kod çizimi renkli 3D dünya + 2D 'fasulye kafa' karakter kartları (yürüme döngüsü, göz kırpma, 14 ifade), mürekkep çizgisi, alan derinliği, kayan kamera, darbe sarsıntısı, sentez SFX + müzik, -14 LUFS. Avantaj: ASLA bozulma/morph yok, karakter %100 tutarlı, top/koşu/şut gibi hareket tam kontrol.
-- Bizde çalıştı (GPU yok, SwiftShader 'swangle'): still 540x960 ink+lens+bloom 48 sn, efektsiz 21 sn. Remotion render chrome GPU süreci TEK çekirdek -> yavaş; sürekli render ölçümü yapılıyor.
-- Senaryo formülü (STYLE_BIBLE, 20/20 video): 1) kanca = paradoks, ilk cümle, kurulum yok; 2) 1-2 satır ortam; 3) 3-6 tırmanış, kısa karakter repliği; 4) gizem sorusu; 5) 'You see,' -> asıl neden + günlük benzetme; 6) ironik kapanış, video son kelimede biter. 3.7 kelime/sn, duraksız tek ses.
-- Kamera: zamanın %80'i tutuş (yavaş itme), hareketler ease-out patlama 8-10 kare, kesme neredeyse yok -> nesneyi takip ederek geçiş (top!), whip pan, 6-8 kare çapraz geçiş. Efektler 2D sprite: hız çizgisi, toz, parıltı, ışık huzmesi.
-
-## İlham: X @fuckscales (12 Shorts'ta 8M izlenme 'faceless AI history' kanalı, Xishi hikâyesi 105 sn)
-- Görünüm: Samurai-Jack tarzı köşeli karakterler, AŞIRI ifadeler (göz yaşı, ekşi surat), doygun kırmızı/sarı/mor, dramatik ışık; yakın plan yüz + geniş saray planı dönüşümlü.
-- Senaryo: paradoks kanca ('ordu ile yenemediler, köylü kızla sevgiyle yıktılar'), ~35 kısa cümle, alıntı replikler ('Kill him now!' / 'He didn't.'), iğrenç-gerçek ayrıntı şaka, iki ihtimalli son, İSİM EN SONDA ('Her name was Xishi.') -> futbol: oyuncu adını sona sakla.
-- Altyazı: küçük sarı kalın + siyah kontur, 2-3 kelime, alt-orta.
-## İlham: X @Zarnab_with_Ai (Seedance 2.5, ÜCRETLİ -> kullanmayız)
-- Pixar tarzı 3D, anlatımsız sıcak aile hikâyesi, ~1.9 sn kesme, aynı karakterler her sahnede. Bizde karşılığı: Z-Image '3D animated movie still, Pixar-like' + Wan (Wan 3D çizgi filmde 2D'den daha az bozuluyor -> test edilecek).
+## claude-animated-shorts (GitHub mromidev, MIT) + X referansları — KARAR (kullanıcı 01.12)
+- Kullanıcı: 'böyle bir şey yapma; önceki çalışmamız 10 numaraydı (Messi-Yamal), sadece hareketlerde sıkıntı var. Bunları işe yarayan bir şey varsa al diye attım.'
+- => three.js/Remotion kod çizimi dünya ve 2D fasulye karakterler KULLANILMAZ (prototip silindi). Görünüm = bizim Z-Image çizimlerimiz + Wan hareketi.
+- ALINANLAR (sadece bilgi): _skills/claude-animated-shorts/references/STYLE_BIBLE.md senaryo formülü + kamera kuralları; templates/audio/sfx_gen.py (sentez SFX: vuruş, whoosh, file, tribün uğultusu) gerekirse.
+- Senaryo formülü (20/20 viral video + @fuckscales 8M kanal): 1) kanca = paradoks, ilk cümle, kurulum yok; 2) 1-2 satır ortam (yıl, yer, sayı); 3) 3-6 tırmanış + kısa karakter replikleri ('Kill him now!' / 'He didn't.'); 4) gizem sorusu; 5) 'You see,' -> asıl neden; 6) ironik kapanış, video son kelimede biter; İSMİ SONA SAKLA ('His name was ...'). 3.7 kelime/sn, duraksız. Süre 45-70 sn.
+- Kamera: zamanın çoğu yavaş itme, hareketler ease-out patlama (8-10 kare), sert kesme az; nesne takip geçişi, 6-8 kare çapraz geçiş.
+- @fuckscales görünüm notu: AŞIRI yüz ifadeleri, yakın plan yüz / geniş plan dönüşümlü, doygun renk + dramatik ışık, küçük sarı altyazı.
