@@ -31,3 +31,7 @@ Python yoksa: python.org Windows sürümü (sadece prompt okumak için; `python 
 ## 4. Gönderim (medya workspace'e girmez!)
 `ws` içinde: `git checkout --orphan gpu-<iş>` -> sadece out\img, out\mot, out\times.txt ekle -> commit -> `git push -f origin gpu-<iş>` -> `git checkout workspace`.
 Sonra HANDOFF.md'ye 'GPU İŞİ HAZIR: gpu-<iş> (<süre>)' satırı ekle, workspace'e push. Kullanıcıya 'bitti' de. Bulut oturumu dalı çekip kurguyu yapar.
+
+## 5. Temizlik (kullanıcı 01.12: PC'nin yeri dolmasın)
+Gönderim başarılı olunca (git push OK) o işin `out\` klasörünü SİL. Bilgisayarda kalıcı olan sadece sdcpp\, models\ (~20-25 GB, bir kez) ve ws\ (küçük).
+Kullanıcı tümden kaldırmak isterse: C:\Filmler klasörünü silmesi yeter (sistemde başka iz yok).
