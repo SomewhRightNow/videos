@@ -11,3 +11,7 @@ Tamamı açık kaynak, CPU (4 çekirdek), ücretsiz. Modeller /home/user/models 
 7. KURGU: story*/film.py (Ken Burns / klip, flaş, kelime kelime sarı altyazı, 'FOOTBALL STORIES #N' rozeti, imza, abone pill). Kapak: Zelva formülü (2-3 kelime dev başlık + yakın plan yüz).
 ## Ölçülen süreler
 Z-Image sahne ~5 dk (sunucu) | Wan 3 sn klip ~8 dk | ESRGAN ~10 sn/kare (CPU, sunucu çalışırken) | Shorts 6 sahne + 2 klip ≈ 45-60 dk | film 2-3 dk ≈ 3-4 saat (arka planda).
+
+## animate (GitHub cth9191/animate, MIT) — KURULDU 01.12 (~/.claude/skills/animate + _skills/animate senkron kopya)
+- Kullanıcı: 'bizimki kaliteli olacak ama böyle değil' -> kod çizimi stiller (cut-paper, riso, pixel...) ANA GÖRÜNÜM OLARAK KULLANILMAZ.
+- Kullanılacak parçalar: grammar/STORY.md + FORMATS.md (hikâye kuralları), craft.md, tools/review.mjs mantığı (yazı kesilme/çakışma, telefon arayüzü altı, LUFS), kit'in ses sentezi (SFX), şekil-dönüşüm geçişleri. Test: anim_test/history-of-ai export 7 dk (60 sn).
