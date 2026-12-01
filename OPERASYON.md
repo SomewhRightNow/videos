@@ -626,3 +626,8 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - Wan2.2 TI2V 5B (sd.cpp -M vid_gen): /home/user/models/wan/ti2v5b-Q3_K_S.gguf + umt5-Q3_K_S.gguf + taew2_2.safetensors (küçük çözücü, GitHub madebyollin/taehv) + lora/turbo.safetensors (hum-ma Wan2.2-TI2V-5B-Turbo LoRA). wan2.2_vae.safetensors (1.4 GB) yavaş/OOM -> taesd kullan.
 - Komut: sd-cli -M vid_gen --diffusion-model ti2v5b-Q3_K_S.gguf --taesd taew2_2.safetensors --t5xxl umt5-Q3_K_S.gguf --lora-model-dir lora -i <FLUX görseli> -p "<hareket tarifi><lora:turbo:1>" --cfg-scale 1.0 --flow-shift 5.0 --steps 4 -W 480 -H 832 --video-frames 33 -t 4 -> 2 sn klip ~7 dk. Sonra ffmpeg scale 720x1248 + minterpolate 30fps.
 - İlk test (hist1/anim2.avi, Neymar karakteri): hareket var ama top kayboluyor, ağız/yüz bozulması. Yer açmak için /home/user/.hf, .sdvenv, uv/supertonic önbellekleri silindi (setup_ml.sh ile geri kurulur).
+
+## 01.12 story1 'NEYMAR 500' HİKÂYE SHORT'U (ZelvaStudio tarzı, kullanıcı referansı X @BIGMayrr) — İLK TAM VİDEO
+- Hat: Z-Image Turbo Q4_K (/home/user/models/zimg, Qwen3-4B encoder, FLUX ae) ~10 dk/sahne 576x1024 -> story1/scenes.py (HERO = Neymar karikatürü tarifi) + style.txt (pastel pembe/kobalt, kalın kontur, risograph) -> vo.py (Chatterbox satır satır + whisper kelime zamanı -> lines.json) -> film.py (Ken Burns, flaş, kelime kelime sarı altyazı, imza, 'A NEW STORY EVERY DAY' pill, Kevin MacLeod 'Investigations' KULLANILDI).
+- 9 sahne, 25.3 sn, check PASS. Bilgiler: 500. kariyer golü serbest vuruş, Vitória 2-3 Santos (Itatiaia, Band, Yahoo, BNews, ESPN). Telif YOK (kendi görseller). Gerçek kişi karikatürü -> açıkça çizim, yanıltıcı değil.
+- Opsiyon: clips/<sahne>/ altına Wan2.2 Turbo küçük hareket kareleri konursa film.py otomatik kullanır.
