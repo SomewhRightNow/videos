@@ -5,6 +5,7 @@ Kullanıcı 01.12: her video numaralı (#1, #2, #3...) ve seri sürekli gelişec
 | # | Konu | Tarih | Süre | Durum |
 |---|------|-------|------|-------|
 | 1 | Neymar 500. kariyer golü (serbest vuruş, Vitória 2-3 Santos) | 01.12 | 25 sn | hazır, yüklenmedi |
+| 2 | Messi'nin yıkadığı bebek Yamal -> 2026 DK finali İspanya 1-0 Arjantin (Ferran Torres 106') | 01.12 | 22 sn | hazır, yüklenmedi; müzik Cut and Run |
 
 ## Sürümler (hat)
 - v1 (01.12): Z-Image Turbo Q4_K sahneler (~10 dk/sahne, 9 sahne ~90 dk) + Chatterbox VO + whisper kelime zamanı + Ken Burns + kelime kelime sarı altyazı + 'FOOTBALL STORIES #N' rozeti + Kevin MacLeod. Kod: story1/ (scenes.py, style.txt, gen.sh, vo.py, film.py; EP=N ortam değişkeni rozet numarası).
