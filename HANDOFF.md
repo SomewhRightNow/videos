@@ -106,6 +106,7 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 01.12 16:55 — msy_long (Messi-Yamal UZUN, 16:9 2560x1440, YouTube normal video) — DEVAM NOTU (hesap değişirse)
 - Kullanıcı: 'Messi Yamal videosunun uzun halini yap, normal video yükleyeceğim'. Senaryo + 2 kaynaklı bilgiler: msy_long/scenes.py (S 30 sahne, M 9 hareket), vo.py (EN + TR satırlar).
 - Hat: run_img.sh (Z-Image sd-server 832x480) -> all.sh (motion.sh Wan 9 klip -> ESRGAN up/ -> vo.py en/tr -> words -> film.py stills + render + TR .m4a -> check.py).
+- KONTEYNER YENİDEN BAŞLARSA (oturum uykuya geçince arka plan işleri ölür): `cd msy_long && nohup ./resume.sh &` (logo/banner + kalan sahneler + tüm zincir, kaldığı yerden).
 - Medya senkron edilmez: 20 dk'da bir `bash _sync/media_push.sh msy_long` -> dal media-msy_long. YENİ HESAPTA DEVAM: `bash setup_anim.sh && bash setup_tts.sh && bash _sync/media_pull.sh msy_long`, sonra
   `cd msy_long && nohup ./run_img.sh <eksik sahneler> & nohup ./all.sh &` (run_img/gen.py var olanı atlar; motion.sh var olan .avi'yi atlar; vo.py var olan wav'ı atlar).
 - Teslim: out/'Messi Yamal - The Baby Messi Bathed.mp4' + .TR.m4a + künye (Playlist: FOOTBALL STORIES; müzik 'Inspired' Kevin MacLeod CC BY). Klip QC: mot/<k>_sheet.jpg, bozuksa clips/<k> sil (Ken Burns kalır).
