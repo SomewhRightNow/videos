@@ -42,7 +42,7 @@ def scene_img(k, lt, dur):
     cw, ch = cw * 1.0, ch * 1.0
     cx = (src.width - cw) / 2 + dx * W * e; cy = (src.height - ch) / 2 + dy * H * e
     cx = max(0, min(src.width - cw, cx)); cy = max(0, min(src.height - ch, cy))
-    return src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))).resize((W, H), Image.BILINEAR if z > 1.0001 else Image.NEAREST)
+    return src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))).resize((W, H), Image.BICUBIC if z > 1.0001 else Image.NEAREST)
 def caption(d, words, t):
     cur = [w for w in words if w['s'] <= t + 0.05]
     if not cur: return
