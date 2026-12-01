@@ -12,3 +12,9 @@ Kullanıcı 01.12: her video numaralı (#1, #2, #3...) ve seri sürekli gelişec
 - Sıradaki iyileştirmeler: (1) hız: --flash-attn + --cache-mode cache-dit testi; sd-server ile modeli bellekte tutma; (2) Wan2.2 Turbo ile seçili sahnelere küçük hareket (göz/saç/tribün) + kalite kontrolü; (3) ses efektleri (vuruş, tribün, whoosh); (4) karakter tutarlılığı için sabit HERO tarifi + seed.
 - v1.1 (01.12): GERÇEK HAREKET işe yaradı: Wan2.2 TI2V Q5_K_M + Turbo LoRA + taew2_2, 480x832, 49 kare (3 sn), 4 adım ~8 dk. Başlangıç karesi hareket için ÖZEL kurulursa (yandan tam boy, önünde boş alan, tek eylem prompt'u) bozulma yok: story1/motion/run1.avi (topla koşu, top ayakta kalıyor, yüz sabit). Kural: her hareketli sahne için ayrı başlangıç karesi + tek basit eylem; kontrol sonrası kullan.
 - Referans kanal: Zelva (@ZelvaStudio) kapak = 2-3 kelimelik dev başlık + yakın plan duygusal yüz; şimdiki zaman kısa cümleler; parallax kamera; küçük sarı altyazı.
+
+## 01.12 15:25 — #2 Messi–Yamal HAREKETLİ sürüm (v1.2)
+- 6 sahnenin hepsi Wan2.2 TI2V Turbo ile canlandırıldı (33 kare, ~6-7 dk/klip, toplam 43 dk). QC: s1 banyo/su sıçraması, s2 anne-bebek, s3 tünelden yürüyüş, s5 top ağlarda + oyuncular zıplıyor = TEMİZ; s4 forma numarası 7->5 kayıyor -> ÇIKARILDI (Ken Burns); s6 son karelerde yüzler bozuluyor -> ilk 21 kare.
+- Akıcılık: ffmpeg minterpolate (mci, 16->48 fps) -> sahne süresine yayınca ~25-28 fps. ESRGAN gerekmedi (film.py lanczos+unsharp).
+- Ders: tek kişili, tek hareketli sahne (yürüyüş, sıçrama) en temiz; kalabalık/yazılı forma numarası bozulur -> numarasız forma çiz ya da kısa kullan.
+- Çıktı: story2/out/Messi Yamal Story.mp4 (21.6 sn, check PASS, -14.3 LUFS).
