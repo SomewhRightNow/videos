@@ -631,3 +631,6 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - Hat: Z-Image Turbo Q4_K (/home/user/models/zimg, Qwen3-4B encoder, FLUX ae) ~10 dk/sahne 576x1024 -> story1/scenes.py (HERO = Neymar karikatürü tarifi) + style.txt (pastel pembe/kobalt, kalın kontur, risograph) -> vo.py (Chatterbox satır satır + whisper kelime zamanı -> lines.json) -> film.py (Ken Burns, flaş, kelime kelime sarı altyazı, imza, 'A NEW STORY EVERY DAY' pill, Kevin MacLeod 'Investigations' KULLANILDI).
 - 9 sahne, 25.3 sn, check PASS. Bilgiler: 500. kariyer golü serbest vuruş, Vitória 2-3 Santos (Itatiaia, Band, Yahoo, BNews, ESPN). Telif YOK (kendi görseller). Gerçek kişi karikatürü -> açıkça çizim, yanıltıcı değil.
 - Opsiyon: clips/<sahne>/ altına Wan2.2 Turbo küçük hareket kareleri konursa film.py otomatik kullanır.
+
+## 01.12 ronaldo_jr Ronaldo vs Cristiano Jr Al Nassr antrenmanı (X @WinnaFC 2127664940408606740, 576x768) — KULLANILDI (TAMAMI)
+- hizli.py etiket 'VIRAL': 'RONALDO vs CRISTIANO JR' + 'AL NASSR TRAINING · DOUBLE SIUUU'. Antrenman (kulüp) görüntüsü, telif DÜŞÜK. Kaynak 576x768 (düşük çöz.). Hazır, yüklenmedi.
