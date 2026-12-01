@@ -89,6 +89,15 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'stills':
         ts = [l['start'] + l['dur'] * 0.6 for l in LINES][:: max(1, len(LINES) // 10)]; s = Image.new('RGB', (512 * 5, 288 * ((len(ts) + 4) // 5)))
         [s.paste(frame(x).resize((512, 288)), ((i % 5) * 512, (i // 5) * 288)) for i, x in enumerate(ts)]; s.save('logs/stills.jpg'); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'part':   # parallel render: part i n -> logs/part_i.mp4
+        i, n = int(sys.argv[2]), int(sys.argv[3]); N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'logs/part_{i}.mp4'], stdin=subprocess.PIPE)
+        for k in range(a, b): p.stdin.write(frame(k / FPS).tobytes())
+        p.stdin.close(); p.wait(); sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'concat':
+        n = int(sys.argv[2]); open('logs/parts.txt', 'w').write(''.join(f"file 'part_{i}.mp4'\n" for i in range(n)))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'logs/parts.txt', '-c', 'copy', 'logs/video.mp4'], check=True)
+    TR = not (len(sys.argv) > 1 and sys.argv[-1] == 'en')
     if len(sys.argv) == 1 or sys.argv[1] == 'video':
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', 'logs/video.mp4'], stdin=subprocess.PIPE)
         for n in range(int(TOTAL * FPS)): p.stdin.write(frame(n / FPS).tobytes())
@@ -96,6 +105,7 @@ if __name__ == '__main__':
     # EN mix -> final mp4 ; TR dub -> separate m4a (same timeline, lines tempo-fitted to their slot)
     mix([l['file'] for l in LINES], [l['start'] for l in LINES], 'logs/en.m4a')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'logs/video.mp4', '-i', 'logs/en.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], check=True)
+    if not TR: print('en done', round(TOTAL, 2)); sys.exit()
     import soundfile as sf
     trf, fit = [], []
     for i, l in enumerate(LINES):
