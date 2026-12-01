@@ -26,6 +26,7 @@ Python yoksa: python.org Windows sürümü (sadece prompt okumak için; `python 
 - Görsel (her S anahtarı): `sd-cli --diffusion-model zimg\zimage-*.gguf --vae flux\ae.safetensors --llm zimg\qwen3-4b-Q4_K_M.gguf -p "<S[k]>. <style.txt>" -W <w> -H <h> --steps <steps> --cfg-scale 1.0 --seed <seed> -o out\img\<k>.png`
 - Hareket (her M anahtarı, başlangıç karesi = out\img\<k>.png): `sd-cli -M vid_gen --diffusion-model wan\ti2v5b-*.gguf --vae wan\wan2.2_vae.safetensors --t5xxl wan\umt5-*.gguf --lora-model-dir wan\lora -i out\img\<k>.png -p "2D cartoon animation, <M[k]>, smooth consistent motion, same characters, same art style<lora:turbo:1>" --cfg-scale 1.0 --sampling-method euler --flow-shift 5.0 --steps 4 -W <vid_w> -H <vid_h> --video-frames <frames> --seed 9 -o out\mot\<k>.avi`
   (Görsel 1280x736 ise hareket için önce 832x480'e küçült: ffmpeg yoksa sd-cli'nin kendi -W/-H'si başlangıç karesini ölçekler.)
+- HER İŞTE (kullanıcı 01.12 'başlar bulanık'): görseller bitince `realesrgan-ncnn-vulkan -n realesr-animevideov3 -s 4 -f jpg` ile out\up\ (sahneler) ve her .avi'nin kareleri (ffmpeg yoksa bulut çıkarır) -s 2 ile out\clips\<k>\ — bölüm 6'daki araç. Bulut bunları doğrudan kullanır.
 - Her adımın süresini out\times.txt'ye yaz (platform ölçümü).
 
 ## 4. Gönderim (medya workspace'e girmez!)
