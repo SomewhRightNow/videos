@@ -1,0 +1,2 @@
+﻿img	4,1s
+clips	17,7s
