@@ -113,3 +113,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 01.12 GPU İŞİ HAZIR: gpu-msy_long (32,7 dk: 30 img 17,5 dk + 9 mot 15,2 dk; RX 9070 XT Vulkan, sd.cpp master-1167, Z-Image Q8_0 + Wan2.2 TI2V Q8_0 + wan2.2_vae, ayrıntı msy_long/out/times.txt)
 - Not: s01 (genç Messi) tarif 'clean-shaven' ama sakallı çıktı -> kurguda kontrol et, gerekirse seed değiştirip yeniden üret.
 - Yerel ek iş (kullanıcı 01.12): Ronaldo-Messi YouTube banner + profil foto (arkadan, Real 7 / Barça 10, ŞL yıldız kemeri) -> kullanıcının PC'sinde C:\Filmler\banner\ (repo'ya girmedi).
+
+## 01.12 18:50 GPU UPSCALE BEKLİYOR: msy_long (girdi dalı gpu-in-msy_long; talimat GPU_WORKER.md bölüm 6)
