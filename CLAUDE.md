@@ -13,7 +13,7 @@ Tüm hesaplar tek hafızadan ilerler: kalıcı her bilgi SADECE bu klasöre yaz�
 3. Yapay zekâ görsel araçları (yüz değiştirme, SD-Turbo, YOLO, SAM) ve beceriler (cinematic-film harita/pano motoru, cinecode) gerekiyorsa: `bash /home/user/Filmler/setup_ml.sh` (~3 GB, bir kez).
 4. Animasyon (Football Stories) gerekiyorsa: `bash /home/user/Filmler/setup_anim.sh` (~12 GB bulutta, 15-25 dk, bir kez; idempotent). Ağır üretim için kullanıcının PC GPU işçisi: GPU_WORKER.md.
 5. Seslendirme (Chatterbox EN+TR) gerekiyorsa: `bash /home/user/Filmler/setup_tts.sh` (~5 dk, 6.3 GB model, bir kez; idempotent).
-5. Çalışma klasörü: /home/user/Filmler/<proje>/ ; motor: /home/user/Filmler/_engine/engine.py
+6. Çalışma klasörü: /home/user/Filmler/<proje>/ ; motor: /home/user/Filmler/_engine/engine.py
 
 ## Kurallar
 - Bir görüntü/klip/fotoğraf yalnızca BİR KEZ kullanılır (aynı klibin başka saniyesi/kırpması da tekrar sayılır); eski videolarda kullanılanlar kullanılmaz (OPERASYON.md'deki listeye bak, kullandığını oraya yaz).
