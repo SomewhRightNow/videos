@@ -47,7 +47,10 @@ def caption(d, words, t):
     x = (W - tw) / 2; y = 1780
     for p, col in parts:
         d.text((x, y), p, font=f, fill=col, stroke_width=12, stroke_fill=(0, 0, 0)); x += d.textlength(p + ' ', font=f)
+EP = int(os.environ.get('EP', '1'))
 def chrome(d):
+    fb = fO(34); lab = f'FOOTBALL STORIES  #{EP}'; bw = d.textlength(lab, font=fb) + 44
+    d.rounded_rectangle([60, 128, 60 + bw, 188], 14, fill=YEL); d.text((82, 136), lab, font=fb, fill=(10, 10, 14))
     sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 150
     d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE); d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED)
     d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE); d.text((tx0 + 56, ty0 + 6), sg, font=fs, fill=(225, 226, 232))

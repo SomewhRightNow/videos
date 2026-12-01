@@ -1,0 +1,4 @@
+[I] Detected model family: Z-Image (zimage-Q4_K.gguf) --- generation.cpp:126
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 3685.21 MiB --- model_runtime.cpp:485
