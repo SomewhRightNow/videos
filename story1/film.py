@@ -17,7 +17,7 @@ IMG, CLIP = {}, {}
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 def still(k):
     if k not in IMG:
-        p = f'img/{k}.png' if os.path.exists(f'img/{k}.png') else 'img/s1_test.png'
+        p = f'img/{k}.png' if os.path.exists(f'img/{k}.png') else 'img/s1.png'
         im = Image.open(p).convert('RGB').resize((int(W * 1.2), int(H * 1.2)), Image.LANCZOS)
         IMG[k] = im.filter(ImageFilter.UnsharpMask(1.6, 50, 2))
     return IMG[k]
