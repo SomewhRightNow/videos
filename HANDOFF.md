@@ -110,3 +110,6 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Medya senkron edilmez: 20 dk'da bir `bash _sync/media_push.sh msy_long` -> dal media-msy_long. YENİ HESAPTA DEVAM: `bash setup_anim.sh && bash setup_tts.sh && bash _sync/media_pull.sh msy_long`, sonra
   `cd msy_long && nohup ./run_img.sh <eksik sahneler> & nohup ./all.sh &` (run_img/gen.py var olanı atlar; motion.sh var olan .avi'yi atlar; vo.py var olan wav'ı atlar).
 - Teslim: out/'Messi Yamal - The Baby Messi Bathed.mp4' + .TR.m4a + künye (Playlist: FOOTBALL STORIES; müzik 'Inspired' Kevin MacLeod CC BY). Klip QC: mot/<k>_sheet.jpg, bozuksa clips/<k> sil (Ken Burns kalır).
+## 01.12 GPU İŞİ HAZIR: gpu-msy_long (32,7 dk: 30 img 17,5 dk + 9 mot 15,2 dk; RX 9070 XT Vulkan, sd.cpp master-1167, Z-Image Q8_0 + Wan2.2 TI2V Q8_0 + wan2.2_vae, ayrıntı msy_long/out/times.txt)
+- Not: s01 (genç Messi) tarif 'clean-shaven' ama sakallı çıktı -> kurguda kontrol et, gerekirse seed değiştirip yeniden üret.
+- Yerel ek iş (kullanıcı 01.12): Ronaldo-Messi YouTube banner + profil foto (arkadan, Real 7 / Barça 10, ŞL yıldız kemeri) -> kullanıcının PC'sinde C:\Filmler\banner\ (repo'ya girmedi).
