@@ -100,3 +100,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
   Title: Beşiktaş vs Galatasaray: The Derby Starts Like THIS 🦅🔥
   Description: Black and white flags everywhere as the Istanbul derby kicks off at Vodafone Park, Beşiktaş vs Galatasaray, filmed from the stands. Best derby atmosphere in Europe? 👇 Subscribe and never miss a moment! #besiktas #galatasaray #derby #istanbul #superlig #football #shorts
   Tags: besiktas, galatasaray, besiktas vs galatasaray, istanbul derby, vodafone park, derby atmosphere, turkish football, super lig, from the stands, football shorts. Playlist FANS.
+
+## 01.12 GPU İŞİ BEKLİYOR: msy_long (Messi-Yamal uzun versiyon, 30 sahne + 9 klip; kullanıcının PC: GPU_WORKER.md)

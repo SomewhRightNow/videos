@@ -6,6 +6,7 @@
 !*.sh
 !*.txt
 !*.tsv
+!job.json
 !KUNYE*
 !.gitignore
 !.gitattributes

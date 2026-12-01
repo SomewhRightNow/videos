@@ -1,0 +1,33 @@
+# GPU İŞÇİSİ (kullanıcının Windows bilgisayarı, AMD RX 9070 XT 16 GB, Vulkan) — 01.12
+Bu dosyayı okuyan YEREL Claude Code oturumu (Windows, klasör C:\Filmler) tek iş yapar: bulut oturumunun hazırladığı
+animasyon işinin GÖRSELLERİNİ ve HAREKETLİ KLİPLERİNİ ekran kartıyla üretip GitHub'a göndermek. Kurgu/ses/kontrol bulutta.
+Kullanıcı Türkçe konuşur; kısa Türkçe durum ver. Ücretli servis yok, hesap/şifre isteme.
+
+## 1. Kurulum (bir kez, ~20 GB)
+- Depo: `git clone -b workspace --single-branch https://github.com/SomewhRightNow/videos C:\Filmler\ws` (varsa `git -C C:\Filmler\ws pull`).
+- stable-diffusion.cpp Windows **Vulkan** sürümü: github.com/leejet/stable-diffusion.cpp/releases -> en yeni `sd-*-bin-win-vulkan-x64.zip` -> C:\Filmler\sdcpp\ (içinde sd.exe / sd-cli.exe olabilir; adını not et).
+  AMD sürücüsü güncel olmalı (Adrenalin). Test: `sd-cli --help` ve küçük bir txt2img.
+- Modeller -> C:\Filmler\models\ (curl.exe -L ile; HF 429 verirse 2 dk bekle tekrar dene):
+  - zimg\zimage-Q8_0.gguf  : https://huggingface.co/leejet/Z-Image-Turbo-GGUF  (16 GB kartta Q8_0 seç; yoksa z_image_turbo-Q4_K.gguf)
+  - zimg\qwen3-4b-Q4_K_M.gguf : https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf
+  - flux\ae.safetensors (FLUX.1 VAE; Comfy-Org Z-Image/Lumina repackaged repolarında split_files/vae/ae.safetensors)
+  - wan\ti2v5b-Q8_0.gguf : https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF (Q8_0; yoksa Q5_K_M)
+  - wan\umt5-Q8_0.gguf   : https://huggingface.co/city96/umt5-xxl-encoder-gguf (Q8_0)
+  - wan\taew2_2.safetensors : https://raw.githubusercontent.com/madebyollin/taehv/main/safetensors/taew2_2.safetensors
+  - wan\lora\turbo.safetensors : https://huggingface.co/hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF/resolve/main/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors
+  - wan\wan2.2_vae.safetensors (GPU'da tam VAE daha kaliteli): https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors
+
+## 2. İş (job) formatı
+Bulut, `ws\<iş>\` klasörüne şunları koyar: `scenes.py` (S = {sahne: prompt}, M = {sahne: hareket prompt'u}), `style.txt`, `job.json`
+(`{"w":1280,"h":736,"steps":8,"seed":11,"vid_w":832,"vid_h":480,"frames":49}`; yoksa bu varsayılanlar). Sıradaki iş: HANDOFF.md'de 'GPU İŞİ BEKLİYOR: <iş>'.
+Python yoksa: python.org Windows sürümü (sadece prompt okumak için; `python -c "from scenes import S,M; ..."`).
+
+## 3. Üretim
+- Görsel (her S anahtarı): `sd-cli --diffusion-model zimg\zimage-*.gguf --vae flux\ae.safetensors --llm zimg\qwen3-4b-Q4_K_M.gguf -p "<S[k]>. <style.txt>" -W <w> -H <h> --steps <steps> --cfg-scale 1.0 --seed <seed> -o out\img\<k>.png`
+- Hareket (her M anahtarı, başlangıç karesi = out\img\<k>.png): `sd-cli -M vid_gen --diffusion-model wan\ti2v5b-*.gguf --vae wan\wan2.2_vae.safetensors --t5xxl wan\umt5-*.gguf --lora-model-dir wan\lora -i out\img\<k>.png -p "2D cartoon animation, <M[k]>, smooth consistent motion, same characters, same art style<lora:turbo:1>" --cfg-scale 1.0 --sampling-method euler --flow-shift 5.0 --steps 4 -W <vid_w> -H <vid_h> --video-frames <frames> --seed 9 -o out\mot\<k>.avi`
+  (Görsel 1280x736 ise hareket için önce 832x480'e küçült: ffmpeg yoksa sd-cli'nin kendi -W/-H'si başlangıç karesini ölçekler.)
+- Her adımın süresini out\times.txt'ye yaz (platform ölçümü).
+
+## 4. Gönderim (medya workspace'e girmez!)
+`ws` içinde: `git checkout --orphan gpu-<iş>` -> sadece out\img, out\mot, out\times.txt ekle -> commit -> `git push -f origin gpu-<iş>` -> `git checkout workspace`.
+Sonra HANDOFF.md'ye 'GPU İŞİ HAZIR: gpu-<iş> (<süre>)' satırı ekle, workspace'e push. Kullanıcıya 'bitti' de. Bulut oturumu dalı çekip kurguyu yapar.
