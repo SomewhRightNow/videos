@@ -23,3 +23,9 @@ Z-Image sahne ~5 dk (sunucu) | Wan 3 sn klip ~8 dk | ESRGAN ~10 sn/kare (CPU, su
 - Senaryo formülü (20/20 viral video + @fuckscales 8M kanal): 1) kanca = paradoks, ilk cümle, kurulum yok; 2) 1-2 satır ortam (yıl, yer, sayı); 3) 3-6 tırmanış + kısa karakter replikleri ('Kill him now!' / 'He didn't.'); 4) gizem sorusu; 5) 'You see,' -> asıl neden; 6) ironik kapanış, video son kelimede biter; İSMİ SONA SAKLA ('His name was ...'). 3.7 kelime/sn, duraksız. Süre 45-70 sn.
 - Kamera: zamanın çoğu yavaş itme, hareketler ease-out patlama (8-10 kare), sert kesme az; nesne takip geçişi, 6-8 kare çapraz geçiş.
 - @fuckscales görünüm notu: AŞIRI yüz ifadeleri, yakın plan yüz / geniş plan dönüşümlü, doygun renk + dramatik ışık, küçük sarı altyazı.
+
+## 02.12 kullanıcı 'içine göm' — AutoClip + Upsampler
+- AutoClip (github.com/zhouxiaoka/autoclip, MIT): açık kaynak OpusClip muadili — uzun videodan otomatik an seçme, dikey kadraj, altyazı, kapak, 'ilk 3 saniye' kancası, CapCut/Premiere'e proje çıkışı, Claude Code MCP. Klon: _skills/autoclip (196 MB, senkron DIŞI; yeni makinede `git clone --depth 1 https://github.com/zhouxiaoka/autoclip _skills/autoclip`).
+  - Engel: analiz için LLM sağlayıcı ister (DashScope/OpenAI/Gemini anahtarı = ücretli -> YOK) ya da yerel Ollama (bulut CPU'da çok yavaş; kullanıcının PC GPU'sunda olabilir).
+  - Hemen işe yarayan: templates-catalog/ (36 HTML/CSS altyazı-başlık şablonu: red_list_hook, impact_red, kinetic_slam_pro, dynamic_word_shout, split_headline_pop, stats_kpi...) -> kendi overlay'lerimiz için tasarım kaynağı; skills/autoclip/SKILL.md 'ilk 3 sn kanca' kuralları.
+- Upsampler (upsampler.com/free-video-generator-no-signup): ücretsiz WEB servisi, açık kaynak değil, API yok -> otomatik hattımıza girmez (bot koruması aşma yok). Kullanıcı elle deneyebilir; çıktısı bize gönderilirse kurguda kullanılır (lisans/telif kontrolüyle).
