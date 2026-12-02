@@ -50,7 +50,9 @@ def caption(d, words, t):
     i = len(cur) - 1; c0 = (i // 3) * 3; chunk = words[c0:c0 + 3]
     if t > chunk[-1]['e'] + 0.5 and i == len(words) - 1: return
     f = fB(140); parts = [(w['w'].upper(), YEL if j == i - c0 else WHITE) for j, w in enumerate(chunk) if w['s'] <= t + 0.05]
-    tw = sum(d.textlength(p + ' ', font=f) for p, _ in parts); x = (W - tw) / 2; y = 1800
+    tw = sum(d.textlength(p + ' ', font=f) for p, _ in parts)
+    while tw > W - 120 and f.size > 70: f = fB(f.size - 6); tw = sum(d.textlength(p + ' ', font=f) for p, _ in parts)
+    x = (W - tw) / 2; y = 1800
     for p, col in parts:
         d.text((x, y), p, font=f, fill=col, stroke_width=12, stroke_fill=(0, 0, 0)); x += d.textlength(p + ' ', font=f)
 def chrome(d, t, alt):
@@ -81,7 +83,6 @@ def frame(t):
     if alt: im = Image.blend(im, Image.new('RGB', (W, H), (90, 40, 170)), 0.22)
     d = ImageDraw.Draw(im)
     caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t); chrome(d, t, alt)
-    if t < 0.4: im = Image.eval(im, lambda v, q=t / 0.4: int(v * q))
     if t > TOTAL - 1.0: im = Image.eval(im, lambda v, q=(TOTAL - t) / 1.0: int(v * max(0, q)))
     return im
 def mix(files, starts, out, fit=None):

@@ -24,3 +24,7 @@ Kullanıcı 01.12: her video numaralı (#1, #2, #3...) ve seri sürekli gelişec
 - QC: GPU 2007 Messi'yi sakallı çizdi (s01/s05/s09 bulut sakalsız versiyonla değişti), s11 Amerikan futbolu topu (değişti), s18 Messi'nin elinde DK kupası (Copa olmalı -> sadece Yamal yarısı kırpıldı), klip s07 zarf bozulması (çıkarıldı), s25 top ikiye bölünüyor (ilk 26 kare). Ders: yaş/dönem için prompt'a 'clean-shaven, no beard' + kupa adını açık yaz; GPU'da 2 seed üret, iyisini seç.
 - Çıktı: msy_long/out/'Messi Yamal - The Baby Messi Bathed.mp4' (check PASS, -14.3 LUFS) + .TR.m4a.
 - 01.12 18:55 HD sürüm: kullanıcı 'başlar bulanık' -> Real-ESRGAN animevideov3: sahneler x4 (bulut 20 sn/sahne), klip kareleri x2 PC GPU'da (ncnn-vulkan, saniyeler) -> minterpolate -> render BICUBIC. Fark çok büyük. KURAL: her bölümde büyütme zorunlu (GPU_WORKER.md).
+
+## 02.12 WHAT IF #1 — Kolo Muani 123' (dikey Short, ~50 sn) — bulutta (PC yok)
+- 13 sahne Z-Image 480x832 (~4.5 dk/sahne) + 7 Wan klip (~6 dk) + ESRGAN; konteyner 4 kez uyudu -> tracked background task (run_in_background) ile uyumadan bitti. QC: s06 ürkütücü el/figür + s10 yanlış anlaşılabilir el hareketi yeniden çizildi; s03 klip yüz değişimi (13 kare), s05 kupa kadraj dışı (12 kare) kırpıldı; VO 'He shoots...' sessiz + 'lifts' 'licked' -> yeniden. Uzun altyazı taşması -> küçültme döngüsü. İlk kare kararma kaldırıldı (IG kapak).
+- Çıktı: wif1/out/'What If Kolo Muani Scored.mp4'. Müzik Five Armies (Kevin MacLeod). Ayrıca msy_long/out/'Messi Yamal - Reels TikTok 60s.mp4' (IG/TikTok dikey kesit, short.py).

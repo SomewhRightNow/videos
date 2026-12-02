@@ -119,4 +119,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Not: girdide s07 ve s11 klip klasörleri yoktu (7 klip büyütüldü: s02 s03 s13 s17 s22 s25 s27); s25 26 kare.
 - Banner güncel (kullanıcı 01.12): Ronaldo (Portekiz 7) + Messi (Arjantin 10) gün batımında tepede oturuyor, 2D animasyon; C:\Filmler\banner\youtube_banner_2560x1440.png + youtube_avatar_800.png (kullanıcının PC'si).
 
-## 02.12 wif1 BULUTTA ÜRETİLİYOR (kullanıcı dışarıda, PC yok) — GPU işçisi bunu YAPMASIN; devam: cd wif1 && nohup ./all.sh & (konteyner uyursa yeniden çalıştır; kaldığı yerden)
+## 02.12 wif1 What If #1 HAZIR (wif1/out). msy_long 60 sn dikey kesit HAZIR. Yüklenmedi.
