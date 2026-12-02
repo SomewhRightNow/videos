@@ -30,11 +30,11 @@ def still(k):
         IMG[k] = big(Image.open(p).convert('RGB'))
     return IMG[k]
 def clip_frame(k, lt):  # Wan clip played at 30 fps from the scene start, then holds its last frame
-    d = f'clips/{k}'
+    d = f'gpuhd/clips/{k}'   # raw 16 fps ESRGAN frames, NO motion interpolation (minterpolate warped faces)
     if not os.path.isdir(d): return None
     fs = CLIP.setdefault(k, sorted(os.listdir(d)))
     if not fs: return None
-    return big(Image.open(f'{d}/{fs[min(len(fs) - 1, int(lt * FPS))]}').convert('RGB')).filter(ImageFilter.UnsharpMask(2, 60, 2))
+    return big(Image.open(f'{d}/{fs[min(len(fs) - 1, int(lt * 16))]}').convert('RGB')).filter(ImageFilter.UnsharpMask(2, 60, 2))
 def scene_img(k, lt, dur):
     src = clip_frame(k, lt) or still(k); z0, z1, dx, dy = CAM.get(k, (1, 1.08, 0, 0)); e = ease(lt / dur)
     z = z0 + (z1 - z0) * e; cw, ch = W * Z / z / Z * 1.0, H * Z / z / Z
@@ -98,7 +98,7 @@ if __name__ == '__main__':
         [s.paste(frame(x).resize((180, 320)), ((i % 7) * 180, (i // 7) * 320)) for i, x in enumerate(ts[:14])]; s.save('logs/stills.jpg'); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'part':   # parallel render: part i n -> logs/part_i.mp4
         i, n = int(sys.argv[2]), int(sys.argv[3]); N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
-        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'logs/part_{i}.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '10', '-minrate', '24M', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'logs/part_{i}.mp4'], stdin=subprocess.PIPE)
         for k in range(a, b): p.stdin.write(frame(k / FPS).tobytes())
         p.stdin.close(); p.wait(); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'concat':
