@@ -650,3 +650,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 vini76 Vinícius 76' (asist Arda Güler; Real Sociedad 0-4 RM; X @pitchreplay 2128213884888850514, TRİBÜN 1080x1920, ~40 Mbps) KULLANILDI. live/vini76. Yüklenmedi.
 
 ## 02.12 haaland40 Haaland 40' (Man City 2-0 Leeds, PL; X @pitchreplay 2128223873741328438, TRİBÜN 1080x1920; kaynak yazısı HAALAND x3 kendi plakamızla örtüldü: hizli.py --plate-y 330, opak) KULLANILDI.
+
+## 02.12 yamal50 Lamine Yamal 50' (asist Dani Olmo; Barça 2-1 Atlético FT; X @pitchreplay 2128250334149832887; kaynak üst yarı TRİBÜN videosu + alt yarı sabit FOTO (ajans görüntüsü olabilir) -> SADECE üst tribün kısmı kırpıldı 1080x876) KULLANILDI. live/yamal50.
