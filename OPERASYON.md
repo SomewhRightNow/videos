@@ -636,3 +636,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - hizli.py etiket 'VIRAL': 'RONALDO vs CRISTIANO JR' + 'AL NASSR TRAINING · DOUBLE SIUUU'. Antrenman (kulüp) görüntüsü, telif DÜŞÜK. Kaynak 576x768 (düşük çöz.). Hazır, yüklenmedi.
 
 ## 02.12 RAKİP ANALİZİ: research/RAKIP_ANALIZI_2026-12-02.md (patlayan kanallar: Mischief Time, HappyHM, GOD ARES AI ort 7M, WHAT WAS THAT; öneri: animasyon haber + parodi + Football Stories)
+
+## 02.12 kimmich12 Kimmich 12' köşeden direkt gol (Bayern 6-1 Hertha, DFB-Pokal son 16; X @pitchreplay 2128037544843690283, TRİBÜN çekimi) KULLANILDI. live/kimmich12/kimmich12.mp4, hizli.py, check PASS. Yüklenmedi.
