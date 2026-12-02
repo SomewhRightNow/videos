@@ -648,3 +648,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 arda71 Arda Güler frikik 71' (Real Sociedad 0-3 RM; X @pitchreplay 2128211780757586207, TRİBÜN 720x1280) KULLANILDI. live/arda71. hizli.py kalite: hqdn3d+unsharp+eq, crf 12, minrate 20M, preset slow (~31 Mbps).
 
 ## 02.12 vini76 Vinícius 76' (asist Arda Güler; Real Sociedad 0-4 RM; X @pitchreplay 2128213884888850514, TRİBÜN 1080x1920, ~40 Mbps) KULLANILDI. live/vini76. Yüklenmedi.
+
+## 02.12 haaland40 Haaland 40' (Man City 2-0 Leeds, PL; X @pitchreplay 2128223873741328438, TRİBÜN 1080x1920; kaynak yazısı HAALAND x3 kendi plakamızla örtüldü: hizli.py --plate-y 330, opak) KULLANILDI.

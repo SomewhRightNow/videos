@@ -4,7 +4,7 @@
 import sys, os, re, json, subprocess, argparse
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name'); ap.add_argument('top'); ap.add_argument('bottom')
-ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None)
+ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0)  # shift the title plate down to cover a source caption (own design over third-party text)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
 if not os.path.exists(src):
@@ -19,15 +19,16 @@ vh = H if vertical else round(W * h0 / w0 / 2) * 2; VY = 0 if vertical else max(
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (12, 13, 18)
 im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
-d.rounded_rectangle([24, 150, W - 24, 520], 34, fill=PLATE + (235 if vertical else 255,))
-d.text((W / 2, 205), A.label, font=fO(40), fill=(190, 192, 200), anchor='mm')
+PY = A.plate_y
+d.rounded_rectangle([24, 150 + PY, W - 24, 520 + PY], 34, fill=PLATE + (255 if (not vertical or PY) else 235,))
+d.text((W / 2, 205 + PY), A.label, font=fO(40), fill=(190, 192, 200), anchor='mm')
 f = fB(160)
 while d.textlength(A.top, font=f) > W - 120: f = fB(f.size - 4)
-d.text((W / 2, 335), A.top, font=f, fill=WHITE, anchor='mm')
+d.text((W / 2, 335 + PY), A.top, font=f, fill=WHITE, anchor='mm')
 f2 = fB(96)
 while d.textlength(A.bottom, font=f2) > W - 120: f2 = fB(f2.size - 4)
-d.text((W / 2, 455), A.bottom, font=f2, fill=WHITE, anchor='mm')
-sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 if vertical else VY + vh + 40
+d.text((W / 2, 455 + PY), A.bottom, font=f2, fill=WHITE, anchor='mm')
+sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 + PY if vertical else VY + vh + 40
 d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE + (230,))
 d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
 d.text((tx0 + 56, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
