@@ -638,3 +638,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 RAKİP ANALİZİ: research/RAKIP_ANALIZI_2026-12-02.md (patlayan kanallar: Mischief Time, HappyHM, GOD ARES AI ort 7M, WHAT WAS THAT; öneri: animasyon haber + parodi + Football Stories)
 
 ## 02.12 kimmich12 Kimmich 12' köşeden direkt gol (Bayern 6-1 Hertha, DFB-Pokal son 16; X @pitchreplay 2128037544843690283, TRİBÜN çekimi) KULLANILDI. live/kimmich12/kimmich12.mp4, hizli.py, check PASS. Yüklenmedi.
+
+## 02.12 bca1 Barça-Atlético maç önü haber Short (20 sn, kendi grafik + kendi çizim, Heroic Age). Flickr/Wikimedia/Openverse 429/403 -> foto yok. Yüklenmedi.
