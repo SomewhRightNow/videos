@@ -18,5 +18,5 @@ from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 torch.set_num_threads(4); m = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
 for i, s in enumerate(TR):
     if os.path.exists(f'vo_tr/{i}.wav'): continue
-    torch.manual_seed(400 + i); w = m.generate(s, language_id='tr', exaggeration=0.5, cfg_weight=0.5, temperature=0.7).squeeze(0).numpy()
+    torch.manual_seed(420 + i); w = m.generate(s, language_id='tr', exaggeration=0.5, cfg_weight=0.5, temperature=0.7).squeeze(0).numpy()
     sf.write(f'vo_tr/{i}.wav', w, m.sr); print(i, round(len(w) / m.sr, 1), flush=True)
