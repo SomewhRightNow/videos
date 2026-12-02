@@ -136,3 +136,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 02.12 GPU İŞİ HAZIR: gpu-wif1h (out/img 13x 1280x736, out/up x4 5120x2944, out/mot s06+s11 turbo'suz 49 kare, out/clips x2 1664x960 ham 16 fps, QC.md)
 - 5 sahne yeniden çizildi (QC.md): s12'de tanınan çizgi film karakteri çıkmıştı (telif) -> temizlendi; s06 eller -> boş kale; s02/s04 Martínez şişman -> atletik (s04 seed 33); s05 takım arkadaşları Arjantin formalı. scenes.py güncellendi.
 - Süre: görseller ~10 dk (yeniden çizimler dahil), 2 klip ~7 dk, büyütme ~10 sn.
+- 02.12 KULLANICI: 'dikeyi geç' -> wif1 dikey Short ATLANDI (gpu-hd-wif1 kullanılmayacak); sadece wif1h YATAY video kurgulanacak (gpu-wif1h).
