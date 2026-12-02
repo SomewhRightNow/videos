@@ -131,3 +131,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 
 ## 02.12 wif1 GPU sürümü HAZIR (wif1/out). Yüklenmedi.
 ## 02.12 GPU UPSCALE HAZIR: gpu-hd-wif1 (16 sn: 13 img x4 -> 2944x5120 jpg 2 sn + 6 klip/264 kare x2 -> 960x1664 jpg 14 sn; Real-ESRGAN ncnn-vulkan, realesr-animevideov3; out/img, out/clips/<k>/f_*.jpg, out/times.txt)
+
+## 02.12 GPU İŞİ BEKLİYOR: wif1h (What If #1 YATAY 16:9: 13 sahne 1280x736 + 2 klip s06/s11 TURBO YOK 20 adım cfg 5 negatif prompt; ardından büyütme: sahneler -s 4, klip kareleri -s 2; tek dal gpu-wif1h: out/img, out/up, out/mot, out/clips, QC.md)
