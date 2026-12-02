@@ -642,3 +642,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 bca1 Barça-Atlético maç önü haber Short (20 sn, kendi grafik + kendi çizim, Heroic Age). Flickr/Wikimedia/Openverse 429/403 -> foto yok. Yüklenmedi.
 
 ## 02.12 arda_warmup Arda Güler ısınma (Real Sociedad-Real Madrid, X @nash8130 2128191379377721681, TRİBÜN, kaynak 576x768) KULLANILDI. live/arda_warmup. Yüklenmedi.
+
+## 02.12 rudiger65 Rüdiger 65' (Real Sociedad 0-2 RM, X @nash8130 2128211115767398450, TRİBÜN, 576x768) KULLANILDI. live/rudiger65. Yüklenmedi.
