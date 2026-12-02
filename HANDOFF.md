@@ -128,3 +128,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - scenes.py güncellendi (EMI yetişkin+sakallı, KOLO tarifi, s12, s01/s04/s07 hareket tarifleri).
 - YAPILACAK (bulut): gpu-wif1'i çek -> img/ + mot/ değiştir -> ESRGAN + minterpolate -> film.py render (VO aynı) -> render sonrası her klip sahnesinde 3 kare 360px+ QC -> kullanıcıya teslim.
 - KURAL ÖNERİSİ: hareketli klipler turbo'suz üretilsin (GPU_WORKER mot_hq ayarı: --steps 20 --cfg-scale 5.0, LoRA yok, negatif prompt). Klip ~195 sn.
+
+## 02.12 GPU UPSCALE BEKLİYOR: wif1 (girdi dalı gpu-in-wif1: 13 img 736x1280 -> -s 4; 6 klip kareleri -> -s 2; GPU_WORKER.md bölüm 6; çıktı dalı gpu-hd-wif1)
