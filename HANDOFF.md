@@ -118,3 +118,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 01.12 GPU UPSCALE HAZIR: gpu-hd-msy_long (22 sn: 30 img x4 -> 5120x2944 jpg 4 sn + 7 klip/320 kare x2 -> 1664x960 jpg 18 sn; Real-ESRGAN ncnn-vulkan 20220424, realesr-animevideov3; out/img, out/clips/<k>/f_*.jpg, out/times.txt)
 - Not: girdide s07 ve s11 klip klasörleri yoktu (7 klip büyütüldü: s02 s03 s13 s17 s22 s25 s27); s25 26 kare.
 - Banner güncel (kullanıcı 01.12): Ronaldo (Portekiz 7) + Messi (Arjantin 10) gün batımında tepede oturuyor, 2D animasyon; C:\Filmler\banner\youtube_banner_2560x1440.png + youtube_avatar_800.png (kullanıcının PC'si).
+
+## 02.12 GPU İŞİ BEKLİYOR: wif1 (WHAT IF #1 Kolo Muani, DİKEY 736x1280, 13 sahne + 7 klip; GPU_WORKER.md bölüm 3 + büyütme)

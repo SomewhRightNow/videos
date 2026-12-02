@@ -1,0 +1,33 @@
+# WHAT IF #1 — Kolo Muani 123' (World Cup 2022 final). Vertical Short 1440x2560.
+# Facts (2+ sources: SI, Yahoo/AOL, Goal, TNT): 18.12.2022 Lusail, 3-3 AET, 123' Kolo Muani 1v1 saved by Emiliano Martínez's trailing leg,
+# Argentina won 4-2 on pens; Messi's 5th World Cup, age 35; Mbappé 23 (born 20.12.1998); last back-to-back champions Brazil 1958/1962;
+# Messi played WC 2026 at 39, Argentina lost the final 1-0 to Spain AET (ESPN, NPR, FIFA).
+KOLO = "a caricature of Randal Kolo Muani, tall French striker with dark skin, short black hair and a thin beard, in a dark navy blue France kit with the number 12"
+EMI = "a caricature of Emiliano Martinez, Argentine goalkeeper with short dark hair and a short beard, in a bright green goalkeeper kit and gloves"
+MESSI = "a caricature of Lionel Messi at age 35, Argentinian football star with a brown beard and short brown hair, in a light blue and white vertical striped Argentina shirt with the number 10"
+MESSI39 = "a caricature of Lionel Messi at age 39 with a greying brown beard, in a light blue and white vertical striped Argentina shirt with the number 10"
+MBAPPE = "a caricature of Kylian Mbappe, French forward with a shaved head, dark skin and a wide confident smile, in a dark navy blue France kit with the number 10"
+S = {
+ 's01': f"{KOLO} sprinting alone towards the goal with the ball at his feet, full body, side view, empty green pitch ahead of him, huge stadium at night with bright floodlights",
+ 's02': f"{EMI} crouching in the goal ready to save, arms wide, tense face, goal net behind him, night stadium lights, low angle",
+ 's03': f"{KOLO} striking the ball hard with his right foot, side view, full body, the ball flying forward, night stadium",
+ 's04': f"{EMI} stretching out his left leg to the side, the football hitting his boot and bouncing away, dramatic moment, sparks of light, night stadium",
+ 's05': f"{MESSI} lifting the golden World Cup trophy above his head with both hands, golden confetti falling, teammates cheering behind him",
+ 's06': "A football rolling slowly into the back of a goal net in a dreamy purple and violet light, magical sparkles, mysterious alternate universe mood, night stadium",
+ 's07': "Football players in dark navy blue France kits jumping and celebrating with the golden World Cup trophy, blue white and red confetti falling, night stadium",
+ 's08': f"{MBAPPE} holding two golden World Cup trophies, one in each arm, grinning proudly, blue confetti",
+ 's09': f"{MESSI} sitting alone on the grass of an empty stadium at night with his head down, arms on his knees, sad quiet mood, single spotlight",
+ 's10': "Football fans in a crowded bar arguing loudly, one wearing a light blue and white striped shirt and one wearing a dark navy shirt, pointing at each other, TV glowing behind them",
+ 's11': f"{MESSI39} walking out of a stadium tunnel onto the pitch, determined face, full body, crowd lights ahead of him",
+ 's12': f"Extreme close-up of a goalkeeper's green boot touching a football, frozen moment, golden light rays, dust particles in the air",
+ 's13': f"{MESSI} kissing the golden World Cup trophy, eyes closed, happy tears, golden confetti, warm light",
+}
+M = {
+ 's01': "the player runs fast forward dribbling the ball, the camera tracks with him",
+ 's03': "the player kicks the ball which flies fast forward",
+ 's04': "the goalkeeper stretches his leg and the ball bounces off his boot",
+ 's05': "the player raises the trophy higher, golden confetti falls, teammates jump",
+ 's06': "the ball rolls slowly into the net which ripples, sparkles float",
+ 's07': "the players jump up and down celebrating, confetti falls",
+ 's11': "the player walks forward onto the pitch",
+}
