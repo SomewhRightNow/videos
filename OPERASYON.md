@@ -634,3 +634,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 
 ## 01.12 ronaldo_jr Ronaldo vs Cristiano Jr Al Nassr antrenmanı (X @WinnaFC 2127664940408606740, 576x768) — KULLANILDI (TAMAMI)
 - hizli.py etiket 'VIRAL': 'RONALDO vs CRISTIANO JR' + 'AL NASSR TRAINING · DOUBLE SIUUU'. Antrenman (kulüp) görüntüsü, telif DÜŞÜK. Kaynak 576x768 (düşük çöz.). Hazır, yüklenmedi.
+
+## 02.12 RAKİP ANALİZİ: research/RAKIP_ANALIZI_2026-12-02.md (patlayan kanallar: Mischief Time, HappyHM, GOD ARES AI ort 7M, WHAT WAS THAT; öneri: animasyon haber + parodi + Football Stories)
