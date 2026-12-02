@@ -27,3 +27,7 @@
 - Kural: gerçek bir 'kıl payı' anına dayan (gerçek kısım 2 kaynakla), sonra kurgu açıkça 'WHAT IF' rozetiyle. Yanlış iddia yok.
 - Konu havuzu: Kolo Muani 123' golü (Messi DK'sız) | Ronaldo 2003'te Arsenal'e | Messi hormon tedavisi olmasaydı | Messi+Ronaldo aynı takım |
   Mbappé 2017'de Real'e | Yamal 2009 Barça'sında | ofsayt kuralı olmasaydı | kale 2 kat büyük olsaydı | yıldızlar adada mahsur | Haaland 1970'lerde.
+
+## KONU HAVUZU (kullanıcı 'konu olarak kalsın')
+- 02.12 Tévez veda maçı, 20 Aralık 2026 La Bombonera (planlı, resmi değil): Messi'nin katılacağı bildirildi (DAZN X 2128101894153478575 + WorldSoccerTalk 'Tévez confirms Messi will play'), Ronaldo belirsiz (Al-Nassr takvimi). Messi+Ronaldo İLK KEZ aynı takımda olabilir.
+  Video fikirleri: (a) WHAT IF #2 'What if Messi and Ronaldo played on the same team?' -> haberle bağla ('…and on December 20, it might actually happen'); (b) Ronaldo kararı netleşince BREAKING animasyon; (c) 20 Aralık maç günü/sonrası Football Story. Kesinleşmeden 'confirmed' deme; 'reportedly'.
