@@ -640,3 +640,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 kimmich12 Kimmich 12' köşeden direkt gol (Bayern 6-1 Hertha, DFB-Pokal son 16; X @pitchreplay 2128037544843690283, TRİBÜN çekimi) KULLANILDI. live/kimmich12/kimmich12.mp4, hizli.py, check PASS. Yüklenmedi.
 
 ## 02.12 bca1 Barça-Atlético maç önü haber Short (20 sn, kendi grafik + kendi çizim, Heroic Age). Flickr/Wikimedia/Openverse 429/403 -> foto yok. Yüklenmedi.
+
+## 02.12 arda_warmup Arda Güler ısınma (Real Sociedad-Real Madrid, X @nash8130 2128191379377721681, TRİBÜN, kaynak 576x768) KULLANILDI. live/arda_warmup. Yüklenmedi.
