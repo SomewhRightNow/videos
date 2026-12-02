@@ -130,3 +130,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - KURAL ÖNERİSİ: hareketli klipler turbo'suz üretilsin (GPU_WORKER mot_hq ayarı: --steps 20 --cfg-scale 5.0, LoRA yok, negatif prompt). Klip ~195 sn.
 
 ## 02.12 GPU UPSCALE BEKLİYOR: wif1 (girdi dalı gpu-in-wif1: 13 img 736x1280 -> -s 4; 6 klip kareleri -> -s 2; GPU_WORKER.md bölüm 6; çıktı dalı gpu-hd-wif1)
+## 02.12 GPU UPSCALE HAZIR: gpu-hd-wif1 (16 sn: 13 img x4 -> 2944x5120 jpg 2 sn + 6 klip/264 kare x2 -> 960x1664 jpg 14 sn; Real-ESRGAN ncnn-vulkan, realesr-animevideov3; out/img, out/clips/<k>/f_*.jpg, out/times.txt)
