@@ -1,0 +1,25 @@
+﻿img s01	43,8s
+img s02	15,4s
+img s03	38,5s
+img s04	15,2s
+img s05	41,5s
+img s06	40,8s
+img s07	40,6s
+img s08	38,8s
+img s09	14,0s
+img s10	39,0s
+img s11	15,2s
+img s12	41,2s
+img s13	38,0s
+IMG TOTAL	422,1s
+mot_hq s06	205,9s
+mot_hq s11	198,0s
+img s02	43,5s
+img s04	15,2s
+img s05	38,5s
+img s06	39,0s
+img s12	37,8s
+IMG TOTAL	174,0s
+mot_hq s06	222,9s
+up img x4	1,7s
+up clips x2	6,7s
