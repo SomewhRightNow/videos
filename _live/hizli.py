@@ -42,11 +42,11 @@ trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
 lj = subprocess.run(['ffmpeg', '-hide_banner', *trim, '-i', src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
-vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
+vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:5:5:0.0,eq=contrast=1.04:saturation=1.08[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
       f'color=c=0x0b0c10:s={W}x{H}:r=30[bg];[0:v]scale={W}:{vh}:flags=lanczos,unsharp=5:5:0.5[v];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]')
 out = f'{D}/{A.name}.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *trim, '-i', src, '-i', f'{D}/ov.png', '-filter_complex', vf, '-map', '[o]', '-map', '0:a', '-af', ln, '-ar', '48000',
-                '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-minrate', '20M', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                 '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out], check=True)
 chk = subprocess.run(['python3', f'{R}/_refs/ffmpeg-skill/scripts/check.py', out, '--platform', 'youtube-shorts'], capture_output=True, text=True).stdout
 print('\n'.join(l for l in chk.splitlines() if 'FAIL' in l or 'checks' in l or 'loudness' in l))
