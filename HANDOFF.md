@@ -120,3 +120,11 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Banner güncel (kullanıcı 01.12): Ronaldo (Portekiz 7) + Messi (Arjantin 10) gün batımında tepede oturuyor, 2D animasyon; C:\Filmler\banner\youtube_banner_2560x1440.png + youtube_avatar_800.png (kullanıcının PC'si).
 
 ## 02.12 wif1 What If #1 HAZIR (wif1/out). msy_long 60 sn dikey kesit HAZIR. Yüklenmedi.
+
+## 02.12 GPU İŞİ HAZIR: gpu-wif1 — Kolo Muani What If YENİDEN KURGU (kullanıcı: 'video bozuklukları var, düzelt')
+- Kök neden: yüz kayması 4 adımlık turbo LoRA'dan (PC'de turbo ile de oldu). PC'de turbo'suz 20 adım cfg 5 ile yeniden üretildi -> yüzler sabit.
+- Dal: wif1/out/img (13 sahne, HEPSİ yeni; bulut görselleriyle karıştırma), wif1/out/mot (6 klip, kesimler uygulanmış), wif1/out/QC.md (klip klip karar).
+- s04 (Martínez kurtarış) hareketi YOK -> Ken Burns. s05 28 kare, s01 40 kare.
+- scenes.py güncellendi (EMI yetişkin+sakallı, KOLO tarifi, s12, s01/s04/s07 hareket tarifleri).
+- YAPILACAK (bulut): gpu-wif1'i çek -> img/ + mot/ değiştir -> ESRGAN + minterpolate -> film.py render (VO aynı) -> render sonrası her klip sahnesinde 3 kare 360px+ QC -> kullanıcıya teslim.
+- KURAL ÖNERİSİ: hareketli klipler turbo'suz üretilsin (GPU_WORKER mot_hq ayarı: --steps 20 --cfg-scale 5.0, LoRA yok, negatif prompt). Klip ~195 sn.
