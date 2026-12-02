@@ -4,7 +4,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = [
  ('s01', "December twenty twenty-two. The World Cup final. Three-three. The hundred and twenty-third minute."),
  ('s02', "Kolo Muani is clean through. Only the goalkeeper to beat."),
- ('s03', "He shoots..."),
+ ("s03", "He shoots."),
  ('s04', "...and Emi Martinez throws out one leg. Saved."),
  ('s05', "Argentina win on penalties. Messi finally lifts the World Cup."),
  ('s06', "But what if that shot had gone in?"),
@@ -24,7 +24,7 @@ if __name__ == '__main__' and sys.argv[1] == 'en':
     for i, (k, s) in enumerate(SCRIPT):
         if os.path.exists(f'vo/{i}.wav'): continue
         for a, b in EN.items(): s = s.replace(a, b)
-        torch.manual_seed(120 + i); w = m.generate(s, exaggeration=0.6, cfg_weight=0.45, temperature=0.7).squeeze(0).numpy()
+        torch.manual_seed(140 + i); w = m.generate(s, exaggeration=0.6, cfg_weight=0.45, temperature=0.7).squeeze(0).numpy()
         sf.write(f'vo/{i}.wav', w, m.sr); print(i, round(len(w) / m.sr, 2), flush=True)
 elif __name__ == '__main__' and sys.argv[1] == 'words':
     import numpy as np, soundfile as sf
