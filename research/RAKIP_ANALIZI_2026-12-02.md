@@ -19,3 +19,11 @@
 3. Hat C: Football Stories (mevcut) — merak başlıklı gerçek hikâyeler, haftada 2-3.
 - Görünüm: rakiplerin hepsi 3D Pixar tarzı -> Z-Image '3D animated movie still' + Wan (3D'de daha az bozulma) testi.
 - YouTube 'değiştirilmiş/sentetik içerik' beyanı: gerçek kişinin karikatürü, açıkça animasyon; yine de 'Evet' işaretlemek güvenli.
+
+## WHAT IF konuları (kullanıcı 02.12: 'what if gibi ilgi çekici konular lazım') — kanıt
+- 'What If Ronaldo, Messi, Neymar & Mbappé Were Trapped on an Island?' 5.2M (8 ay), 'What If Kolo Muani Scored this in the WC 2022 Final' 4.4M (FDOR),
+  'What if Messi, CR7 and Neymar had STARTED TODAY?' 4.1M, 'What if Ronaldo, Messi, Mbappe and Neymar played in the same team' 3.4M,
+  'What if Messi and Ronaldo Never Played Football?' 0.9M, 'If Footballers Went Back to the Past' 0.8M.
+- Kural: gerçek bir 'kıl payı' anına dayan (gerçek kısım 2 kaynakla), sonra kurgu açıkça 'WHAT IF' rozetiyle. Yanlış iddia yok.
+- Konu havuzu: Kolo Muani 123' golü (Messi DK'sız) | Ronaldo 2003'te Arsenal'e | Messi hormon tedavisi olmasaydı | Messi+Ronaldo aynı takım |
+  Mbappé 2017'de Real'e | Yamal 2009 Barça'sında | ofsayt kuralı olmasaydı | kale 2 kat büyük olsaydı | yıldızlar adada mahsur | Haaland 1970'lerde.
