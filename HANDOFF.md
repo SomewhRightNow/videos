@@ -138,7 +138,10 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Süre: görseller ~10 dk (yeniden çizimler dahil), 2 klip ~7 dk, büyütme ~10 sn.
 - 02.12 KULLANICI: 'dikeyi geç' -> wif1 dikey Short ATLANDI (gpu-hd-wif1 kullanılmayacak); sadece wif1h YATAY video kurgulanacak (gpu-wif1h).
 
-## 03.12 GPU İŞİ BEKLİYOR: wif2 (WHAT IF #2 'Messi ve Ronaldo aynı takımda olsaydı?', YATAY 16:9)
+## 03.12 wif2 TESLİM EDİLDİ (3D bulut sürümü; aşağıdaki GPU işi artık sadece İSTEĞE BAĞLI s05 hareketli klip yenilemesi için)
+## (eski) 03.12 GPU İŞİ: wif2 (WHAT IF #2 'Messi ve Ronaldo aynı takımda olsaydı?', YATAY 16:9)
 - wif2/scenes.py (S 16 sahne, M 4 hareket: s05 s07 s12 s15), style.txt, job.json (1280x736; hareket 832x480 49 kare).
 - HAREKET: turbo LoRA YOK, --steps 20 --cfg-scale 5.0, tam wan2.2_vae, negatif prompt (wif1h ile aynı). Sonra ESRGAN: img x4 -> out/up, klip kareleri x2 -> out/clips/<k>. QC.md yaz (yüz bozulması olan klibi kes/çıkar).
 - Gönder: dal gpu-wif2. Bulut: VO (EN+TR) HAZIR (wif2/vo, vo_tr, lines.json 58,6 sn, whisper OK), kurgu wif1h/film.py'den uyarlanacak (ALT = s04-s11 mor WHAT IF tonu).
+
+- 03.12 18:30 wif2 WHAT IF #2 TESLİM: out/'What If Messi and Ronaldo Same Team - 16x9.mp4' (2560x1440, 67,7 sn) + .TR.m4a + 'Reels TikTok 60s.mp4' (1440x2560) + kapak. 3D sinematik (img3d/, style_3d.txt), pro VO v2 (vo_pro2.py+vo_pick.py: cümle başına 2 deneme whisper seçimi, rubberband pes + yayın zinciri), müzik sidechain ducking, haber tipi veri kartları. Hareket: s07 (1-29. kare, sonrası top ikileniyor), s12, s15 bulut taesd (yüzsüz); s05 sabit -> istenirse PC GPU. YÜKLE BEKLİYOR (kullanıcı 'yükle' derse).
