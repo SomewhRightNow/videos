@@ -663,3 +663,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - Kanal YPP'de DEĞİL (~360+ abone, ~700K toplam izlenme 01.12). Şart: 1.000 abone + (12 ayda 4.000 saat uzun video izlenmesi VEYA 90 günde 10M Shorts izlenmesi); her başvuru insan incelemesinden geçer, kanal BÜTÜN olarak değerlendirilir.
 - 'YouTube para kazanmayı kapatıyor' söylentisi: genel kapatma YOK. Gerçek olan: 'inauthentic content' (seri üretim/şablon AI, tekrar eden içerik) gelir dışı. 1 Şubat 2027 '8.000 saat / 20M Shorts' iddiası çelişkili, resmi sayfada doğrulanmadı.
 - Kanal için risk: 'reused content' (başkasının tribün klibi + sadece isim plakası, yayın/TikTok derlemeleri) izinli olsa bile gelire uygun değil ve başvuruyu reddettirebilir. Gelir getirecek olan: kendi senaryo+VO+kurgu içeriği (animasyon hikâye/What If, VO'lu haber). Başvurudan önce reused klipleri gizlemeyi değerlendir (kullanıcı kararı). UEFA telif ihtarı 24.02.2027'ye kadar aktif.
+
+## 03.12 ogk1 'Outfield Players In Goal' TOP 5 (RANK LADDER v2, tek opak merdiven paneli) — TikTok @magicaleight_8 7646406454143945992 (720x1280, 59 s) TAMAMI KULLANILDI
+- Sıra (karıştırıldı): #5 Tapsoba 22.3-34.13, #4 Ferdinand 0-10.73, #3 Kane 34.17-46.6 (UEL), #2 Walker 10.77-22.27 (UCL), #1 Giroud 46.63-58.9. Kaynak sesi (müzik) yerine Impact Moderato (Kevin MacLeod) KULLANILDI.
+- Bilgi 2 kaynak: Bundesliga.com+Bayer04, Sky+Irish Times, Sky+UEFA.com, ESPN+Sky, ESPN+FourFourTwo. 🔴 UEFA (Kane/Walker) + PL/BBC/Bundesliga/Serie A yayın -> önerilen TikTok/IG.
