@@ -7,7 +7,7 @@ SCRIPT = [
  ('s02', "They met more than thirty times. Clasico after Clasico. Always on opposite sides.",
          "Otuzdan fazla kez karşılaştılar. El Clasico üstüne El Clasico. Hep karşı taraflarda."),
  ('s03', "Between them? Thirteen Ballon d'Ors.",
-         "Toplam? On üç Altın Top."),
+         "İkisinin toplamı? Tam on üç Altın Top."),
  ('s04', "But what if, one day, they wore the same shirt?",
          "Peki ya bir gün aynı formayı giyselerdi?"),
  ('s05', "Same tunnel. Same team. Same dressing room.",
@@ -48,7 +48,7 @@ if __name__ == '__main__' and sys.argv[1] in ('en', 'tr'):
         if os.path.exists(f'{d}/{i}.wav'): continue
         s = trs if tr else en
         for a, b in (TRF if tr else EN).items(): s = s.replace(a, b)
-        torch.manual_seed(240 + i + (77 if tr and i in (5, 13) else 0))
+        torch.manual_seed(240 + i + (77 if tr and i in (5, 13) else 0) + (31 if tr and i == 2 else 0))
         kw = dict(exaggeration=0.45, cfg_weight=0.5, temperature=0.65)
         w = (m.generate(s, language_id='tr', **kw) if tr else m.generate(s, **kw)).squeeze(0).numpy()
         sf.write(f'{d}/{i}.wav', w, m.sr); print(d, i, round(len(w) / m.sr, 2), flush=True)
