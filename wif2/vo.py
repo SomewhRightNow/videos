@@ -29,7 +29,7 @@ SCRIPT = [
  ('s13', "On December the twentieth, Carlos Tevez says goodbye at La Bombonera. And Messi has reportedly said yes.",
          "Yirmi Aralık'ta Carlos Tevez, La Bombonera'da futbola veda ediyor. Ve Messi'nin davete evet dediği bildiriliyor."),
  ('s14', "Ronaldo? He told Tevez he'll try to be there, if Al-Nassr give him permission.",
-         "Ya Ronaldo? Tevez'e, Al-Nassr izin verirse orada olmaya çalışacağını söyledi."),
+         "Peki Ronaldo? Tevez'e, Al-Nassr izin verirse orada olmaya çalışacağını söyledi."),
  ('s15', "Twenty years of rivalry. Maybe one afternoon together.",
          "Yirmi yıllık rekabet. Belki de birlikte geçecek tek bir öğleden sonra."),
  ('s16', "So tell me. If they finally share a pitch, who takes the first free kick?",
@@ -48,7 +48,7 @@ if __name__ == '__main__' and sys.argv[1] in ('en', 'tr'):
         if os.path.exists(f'{d}/{i}.wav'): continue
         s = trs if tr else en
         for a, b in (TRF if tr else EN).items(): s = s.replace(a, b)
-        torch.manual_seed(240 + i)
+        torch.manual_seed(240 + i + (77 if tr and i in (5, 13) else 0))
         kw = dict(exaggeration=0.45, cfg_weight=0.5, temperature=0.65)
         w = (m.generate(s, language_id='tr', **kw) if tr else m.generate(s, **kw)).squeeze(0).numpy()
         sf.write(f'{d}/{i}.wav', w, m.sr); print(d, i, round(len(w) / m.sr, 2), flush=True)

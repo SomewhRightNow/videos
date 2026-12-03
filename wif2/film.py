@@ -45,6 +45,7 @@ def scene_img(k, lt, dur):
     cx = max(0, min(src.width - cw, cx)); cy = max(0, min(src.height - ch, cy))
     return src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))).resize((W, H), Image.BICUBIC if z > 1.0001 else Image.NEAREST)
 def caption(d, words, t):
+    if t < 1.8: return   # cover text owns the lower third
     cur = [w for w in words if w['s'] <= t + 0.05]
     if not cur: return
     i = len(cur) - 1; c0 = (i // 3) * 3; chunk = words[c0:c0 + 3]
@@ -98,8 +99,8 @@ def draw_hits(d, t):
 def cover(d, t):
     if t > 1.8: return
     f1 = fB(210); f2 = fB(150)
-    d.text((W / 2, H * 0.30), 'MESSI + RONALDO', font=f1, fill=WHITE, anchor='mm', stroke_width=14, stroke_fill=(0, 0, 0))
-    d.text((W / 2, H * 0.30 + 190), 'SAME TEAM?', font=f2, fill=YEL, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
+    d.text((W / 2, H * 0.62), 'MESSI + RONALDO', font=f1, fill=WHITE, anchor='mm', stroke_width=14, stroke_fill=(0, 0, 0))
+    d.text((W / 2, H * 0.62 + 190), 'SAME TEAM?', font=f2, fill=YEL, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
 def idx(t):
     j = 0
     for k, l in enumerate(LINES):
