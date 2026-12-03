@@ -43,7 +43,8 @@ def scene_img(k, lt, dur):
     cw, ch = cw * 1.0, ch * 1.0
     cx = (src.width - cw) / 2 + dx * W * e; cy = (src.height - ch) / 2 + dy * H * e
     cx = max(0, min(src.width - cw, cx)); cy = max(0, min(src.height - ch, cy))
-    return src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))).resize((W, H), Image.BICUBIC if z > 1.0001 else Image.NEAREST)
+    # sub-pixel affine sample (integer crops made slow pushes judder)
+    return src.transform((W, H), Image.AFFINE, (cw / W, 0, cx, 0, ch / H, cy), Image.BICUBIC)
 GREY = (200, 203, 212); ACC = (255, 196, 0)
 def caption(d, words, t):  # documentary subtitle: sentence case, phrase chunks, translucent band
     if t < 1.8: return
