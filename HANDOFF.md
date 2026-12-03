@@ -145,3 +145,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Gönder: dal gpu-wif2. Bulut: VO (EN+TR) HAZIR (wif2/vo, vo_tr, lines.json 58,6 sn, whisper OK), kurgu wif1h/film.py'den uyarlanacak (ALT = s04-s11 mor WHAT IF tonu).
 
 - 03.12 18:30 wif2 WHAT IF #2 TESLİM: out/'What If Messi and Ronaldo Same Team - 16x9.mp4' (2560x1440, 67,7 sn) + .TR.m4a + 'Reels TikTok 60s.mp4' (1440x2560) + kapak. 3D sinematik (img3d/, style_3d.txt), pro VO v2 (vo_pro2.py+vo_pick.py: cümle başına 2 deneme whisper seçimi, rubberband pes + yayın zinciri), müzik sidechain ducking, haber tipi veri kartları. Hareket: s07 (1-29. kare, sonrası top ikileniyor), s12, s15 bulut taesd (yüzsüz); s05 sabit -> istenirse PC GPU. YÜKLE BEKLİYOR (kullanıcı 'yükle' derse).
+
+## 03.12 GPU İŞİ BEKLİYOR: wif2 3D HQ (kullanıcı: 'kaymalar var, sürekli aynı şeyler tekrarlanmış, kaliteyi artıracağım, GPU'da devam') -> wif2/GPU_JOB.md (29 görsel + 14 hareket, turbo YOK, tam VAE). Bulut: film.py B-çekim desteği hazır.

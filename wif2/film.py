@@ -114,9 +114,14 @@ def idx(t):
     for k, l in enumerate(LINES):
         if l['start'] <= t: j = k
     return j
-def base(j, t):
-    l = LINES[j]; dur = (LINES[j + 1]['start'] if j + 1 < len(LINES) else TOTAL) - l['start']
-    return scene_img(l['scene'], max(0, t - l['start']), dur + XF / FPS)
+def base(j, t):  # lines > 3 s cut to their B shot halfway (shot variety), short crossfade
+    l = LINES[j]; dur = (LINES[j + 1]['start'] if j + 1 < len(LINES) else TOTAL) - l['start']; k = l['scene']; lt = max(0, t - l['start'])
+    if dur > 3.0 and os.path.exists(f'hd/up/{k}b.jpg'):
+        h = dur / 2
+        if lt < h: return scene_img(k, lt, h + XF / FPS)
+        b = scene_img(k + 'b', lt - h, dur - h + XF / FPS)
+        return Image.blend(scene_img(k, lt, h + XF / FPS), b, ease((lt - h) * FPS / XF)) if lt - h < XF / FPS else b
+    return scene_img(k, lt, dur + XF / FPS)
 def frame(t):
     j = idx(t); ln = LINES[j]; lt = t - ln['start']; im = base(j, t)
     if j > 0 and lt < XF / FPS and ln['scene'] not in FLASH: im = Image.blend(base(j - 1, t), im, ease(lt * FPS / XF))
