@@ -4,7 +4,7 @@
 import sys, os, re, json, subprocess, argparse
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name'); ap.add_argument('top'); ap.add_argument('bottom')
-ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0)  # shift the title plate down to cover a source caption (own design over third-party text)
+ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0); ap.add_argument('--music', default=None); ap.add_argument('--music-ss', default='0')  # --music: Kevin MacLeod track (CC BY) when the source is silent / user asks to change the sound  # shift the title plate down to cover a source caption (own design over third-party text)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
 if not os.path.exists(src):
@@ -39,14 +39,20 @@ d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by +
 d.text((bx + 80, sy + 6), t1, font=f1, fill=WHITE); d.text((sx + (pw - d.textlength(t2, font=f3)) / 2, sy + 96), t2, font=f3, fill=WHITE)
 im.save(f'{D}/ov.png')
 trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
-# loudness pass 1
-lj = subprocess.run(['ffmpeg', '-hide_banner', *trim, '-i', src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+# loudness pass 1 (source audio, or a Kevin MacLeod track when --music is given; a silent source needs --music)
+dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
+ain = [*trim, '-i', src] if not A.music else ['-ss', A.music_ss, '-t', str(dur), '-i', A.music]
+pre = '' if not A.music else f'afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,'
+lj = subprocess.run(['ffmpeg', '-hide_banner', *ain, '-af', pre + 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
-ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
+if mj['input_i'] == '-inf': sys.exit('SOURCE IS SILENT -> rerun with --music "/home/user/Filmler/_music/<Kevin MacLeod>.mp3" (rotation, credit in description)')
+ln = pre + f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
 vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:5:5:0.0,eq=contrast=1.04:saturation=1.08[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
       f'color=c=0x0b0c10:s={W}x{H}:r=30[bg];[0:v]scale={W}:{vh}:flags=lanczos,unsharp=5:5:0.5[v];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]')
 out = f'{D}/{A.name}.mp4'
-subprocess.run(['ffmpeg', '-y', '-v', 'error', *trim, '-i', src, '-i', f'{D}/ov.png', '-filter_complex', vf, '-map', '[o]', '-map', '0:a', '-af', ln, '-ar', '48000',
+mus = ['-ss', A.music_ss, '-i', A.music] if A.music else []
+amap = ['-map', '2:a'] if A.music else ['-map', '0:a']
+subprocess.run(['ffmpeg', '-y', '-v', 'error', *trim, '-i', src, '-i', f'{D}/ov.png', *mus, '-filter_complex', vf, '-map', '[o]', *amap, '-af', ln, '-t', str(dur), '-ar', '48000',
                 '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-minrate', '20M', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                 '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out], check=True)
 chk = subprocess.run(['python3', f'{R}/_refs/ffmpeg-skill/scripts/check.py', out, '--platform', 'youtube-shorts'], capture_output=True, text=True).stdout
