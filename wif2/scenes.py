@@ -16,7 +16,7 @@ S = {
  's04': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} standing side by side in a stadium tunnel, looking at each other with surprised faces, dreamy purple violet light, alternate universe mood",
  's05': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} walking side by side out of a tunnel onto the pitch, full bodies, determined faces, bright stadium lights ahead",
  's06': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} both standing over one football placed on the grass for a free kick, looking at each other with awkward smiles, wall of defenders in red in the distance, night stadium",
- 's07': f"WIDE CINEMATIC 16:9 SHOT. close view of a professional football goal at night, a football flying into the top corner of the net, a glowing violet curved trail behind the ball, net bulging, big stadium floodlights, NO people, no players, no goalkeeper",
+ 's07': f"WIDE CINEMATIC 16:9 SHOT. close view of a professional football goal at night, view from in front of the goal, the football is already INSIDE the goal hitting the back of the net in the top right corner, the net bulging backwards around the ball, a glowing violet curved trail leading into the goal, big stadium floodlights, NO people, no players, no goalkeeper",
  's08': f"{W} {CR7} {DREAM} jumping very high in the air heading a football, full body, crowd behind, floodlights, powerful moment",
  's09': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} celebrating together with arms around each other's shoulders, big smiles, confetti, night stadium",
  's10': f"WIDE CINEMATIC 16:9 SHOT. a huge glittering room overflowing with golden football trophies and cups piled high, a black and gold football shirt hanging in the middle, violet glow, no people, no text",
