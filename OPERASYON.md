@@ -652,3 +652,8 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 02.12 haaland40 Haaland 40' (Man City 2-0 Leeds, PL; X @pitchreplay 2128223873741328438, TRİBÜN 1080x1920; kaynak yazısı HAALAND x3 kendi plakamızla örtüldü: hizli.py --plate-y 330, opak) KULLANILDI.
 
 ## 02.12 yamal50 Lamine Yamal 50' (asist Dani Olmo; Barça 2-1 Atlético FT; X @pitchreplay 2128250334149832887; kaynak üst yarı TRİBÜN videosu + alt yarı sabit FOTO (ajans görüntüsü olabilir) -> SADECE üst tribün kısmı kırpıldı 1080x876) KULLANILDI. live/yamal50.
+
+## YOUTUBE TANITIM (ücretli promosyon) VERİSİ
+- 03.12 06:58 TR: Kolo Muani What If (yatay) tanıtımı, hedef 'Kitle büyütme', bütçe ₺150 (10.12'ye kadar), konum DE/US/UK/En..., tüm yaş/cinsiyet/ilgi/dil.
+  İlk veri: 797 gösterim, 45 görüntüleme (%5,6), ₺9,02 harcama (~₺0,20/görüntüleme), 0 abone. Açıklama YouTube'da bozuk görünüyor: 'World Cup finalrd minute' (olması gereken 'World Cup final 2022. 123rd minute.').
+  Karar ölçütü: ~₺50 / 250+ görüntülemede abone hâlâ 0 ise ilgi alanını Spor/Futbol'a daralt; ayarları 48 saatten sık değiştirme (öğrenme sıfırlanır).
