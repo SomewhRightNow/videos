@@ -657,6 +657,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## YOUTUBE TANITIM (ücretli promosyon) VERİSİ
 - 03.12 06:58 TR: Kolo Muani What If (yatay) tanıtımı, hedef 'Kitle büyütme', bütçe ₺150 (10.12'ye kadar), konum DE/US/UK/En..., tüm yaş/cinsiyet/ilgi/dil.
   İlk veri: 797 gösterim, 45 görüntüleme (%5,6), ₺9,02 harcama (~₺0,20/görüntüleme), 0 abone. Açıklama YouTube'da bozuk görünüyor: 'World Cup finalrd minute' (olması gereken 'World Cup final 2022. 123rd minute.').
+  Önerilen ülkeler (03.12): İngiltere, ABD, Almanya, Türkiye, Kanada, Avustralya, Nijerya (İngilizce futbol izleyicisi + düşük maliyet); ilgi alanı 'tümü' (kullanıcı). Oyuncuya özel videoda oyuncunun ülkesi/kulübünün ülkesi eklenir (ör. Martinelli: Brezilya + Suudi Arabistan).
   Karar ölçütü: ~₺50 / 250+ görüntülemede abone hâlâ 0 ise ilgi alanını Spor/Futbol'a daralt; ayarları 48 saatten sık değiştirme (öğrenme sıfırlanır).
 
 ## PARA KAZANMA (YPP) DURUMU — 03.12
