@@ -2,7 +2,7 @@ import sys, json, base64, time, urllib.request, os
 from scenes import S
 STYLE = open(os.environ.get('STY', 'style.txt')).read().strip()
 # object/empty scenes: drop the character cues (they made the model add faces/hands)
-STYLE_OBJ = STYLE.replace('expressive caricature proportions with large hands and exaggerated facial features, ', '').replace('very expressive faces, ', '') + ', still life, empty scene without any people'
+STYLE_OBJ = STYLE.replace('expressive caricature proportions with large hands and exaggerated facial features, ', '').replace('very expressive faces, ', '').replace('soft subsurface skin, big expressive eyes, stylised but recognisable caricature proportions, detailed fabric of the football kits, ', '') + ', still life, empty scene without any people'
 ONLY = os.environ.get('ONLY', '').split()
 for k in sorted(S):
     if ONLY and k not in ONLY: continue
