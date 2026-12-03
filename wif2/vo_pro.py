@@ -3,7 +3,7 @@ import os, sys, torch, soundfile as sf, subprocess
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from vo import SCRIPT, EN
 from chatterbox.tts import ChatterboxTTS
-torch.set_num_threads(4); m = ChatterboxTTS.from_pretrained(device='cpu')
+torch.set_num_threads(2); m = ChatterboxTTS.from_pretrained(device='cpu')
 idx = [int(x) for x in sys.argv[1:]] or range(len(SCRIPT))
 for i in idx:
     s = SCRIPT[i][1]

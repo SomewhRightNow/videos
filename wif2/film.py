@@ -44,29 +44,32 @@ def scene_img(k, lt, dur):
     cx = (src.width - cw) / 2 + dx * W * e; cy = (src.height - ch) / 2 + dy * H * e
     cx = max(0, min(src.width - cw, cx)); cy = max(0, min(src.height - ch, cy))
     return src.crop((int(cx), int(cy), int(cx + cw), int(cy + ch))).resize((W, H), Image.BICUBIC if z > 1.0001 else Image.NEAREST)
-def caption(d, words, t):
-    if t < 1.8: return   # cover text owns the lower third
+GREY = (200, 203, 212); ACC = (255, 196, 0)
+def caption(d, words, t):  # documentary subtitle: sentence case, phrase chunks, translucent band
+    if t < 1.8: return
     cur = [w for w in words if w['s'] <= t + 0.05]
     if not cur: return
-    i = len(cur) - 1; c0 = (i // 3) * 3; chunk = words[c0:c0 + 3]
-    if t > chunk[-1]['e'] + 0.5 and i == len(words) - 1: return
-    f = fB(104); parts = [(w['w'].upper(), YEL if j == i - c0 else WHITE) for j, w in enumerate(chunk) if w['s'] <= t + 0.05]
-    tw = sum(d.textlength(p + ' ', font=f) for p, _ in parts)
-    while tw > W - 120 and f.size > 70: f = fB(f.size - 6); tw = sum(d.textlength(p + ' ', font=f) for p, _ in parts)
-    x = (W - tw) / 2; y = 1170
-    for p, col in parts:
-        d.text((x, y), p, font=f, fill=col, stroke_width=12, stroke_fill=(0, 0, 0)); x += d.textlength(p + ' ', font=f)
+    i = len(cur) - 1; c0 = (i // 7) * 7; chunk = words[c0:c0 + 7]
+    if t > chunk[-1]['e'] + 0.6 and i == len(words) - 1: return
+    txt = ' '.join(w['w'] for w in chunk); f = fO(62)
+    while d.textlength(txt, font=f) > W - 700 and f.size > 44: f = fO(f.size - 2)
+    tw = d.textlength(txt, font=f); y = H - 230
+    d.rounded_rectangle([(W - tw) / 2 - 34, y - 52, (W + tw) / 2 + 34, y + 52], 14, fill=(8, 9, 12, 170))
+    d.text((W / 2, y), txt, font=f, fill=WHITE, anchor='mm')
 def chrome(d, t, alt):
-    fb = fO(40); lab = 'WHAT IF?  #2'; bw = d.textlength(lab, font=fb) + 48
-    d.rounded_rectangle([70, 64, 70 + bw, 132], 16, fill=YEL); d.text((94, 72), lab, font=fb, fill=(10, 10, 14))
+    f1 = fB(46); f2 = fO(34); a = 'WHAT IF?'; b = 'EPISODE 2'
+    aw = d.textlength(a, font=f1) + 44; bw = d.textlength(b, font=f2) + 44; x, y = 70, 66
+    d.rectangle([x, y, x + aw, y + 66], fill=ACC); d.text((x + aw / 2, y + 33), a, font=f1, fill=(10, 10, 14), anchor='mm')
+    d.rectangle([x + aw, y, x + aw + bw, y + 66], fill=(10, 11, 15, 215)); d.text((x + aw + bw / 2, y + 34), b, font=f2, fill=WHITE, anchor='mm')
+    if alt:  # alternate-timeline marker, slim, under the tag
+        g = fO(30); s2 = 'ALTERNATE TIMELINE'; sw = d.textlength(s2, font=g)
+        d.rectangle([x, y + 78, x + sw + 70, y + 124], fill=(10, 11, 15, 200)); d.ellipse([x + 20, y + 92, x + 38, y + 110], fill=(170, 110, 255))
+        d.text((x + 52, y + 101), s2, font=g, fill=(215, 200, 255), anchor='lm')
     sg = '@somewhrightnow'; fs = fO(32); sw = d.textlength(sg, font=fs); tx1 = W - 70; tx0 = tx1 - sw - 84; ty0 = 76
-    d.rounded_rectangle([tx0, ty0 - 12, tx1, ty0 + 56], 22, fill=PLATE); d.rounded_rectangle([tx0 + 18, ty0 + 10, tx0 + 54, ty0 + 36], 8, fill=RED)
+    d.rounded_rectangle([tx0, ty0 - 12, tx1, ty0 + 56], 10, fill=(10, 11, 15, 215)); d.rounded_rectangle([tx0 + 18, ty0 + 10, tx0 + 54, ty0 + 36], 8, fill=RED)
     d.polygon([(tx0 + 31, ty0 + 15), (tx0 + 31, ty0 + 31), (tx0 + 43, ty0 + 23)], fill=WHITE); d.text((tx0 + 66, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
-    if alt:
-        f = fB(110); txt = 'WHAT IF...?'; tw = d.textlength(txt, font=f)
-        d.rounded_rectangle([(W - tw) / 2 - 40, 60, (W + tw) / 2 + 40, 196], 30, fill=(110, 40, 190)); d.text((W / 2, 130), txt, font=f, fill=WHITE, anchor='mm')
     w, h = 470, 96; sx = W - 70 - w; sy = H - 64 - h
-    d.rounded_rectangle([sx, sy, sx + w, sy + h], 48, fill=RED, outline=WHITE, width=3)
+    d.rounded_rectangle([sx, sy, sx + w, sy + h], 48, fill=RED)
     d.text((sx + w / 2, sy + 34), 'SUBSCRIBE', font=fB(54), fill=WHITE, anchor='mm'); d.text((sx + w / 2, sy + 74), 'A NEW WHAT IF EVERY WEEK', font=fB(30), fill=YEL, anchor='mm')
 
 # --- word-timed hits (cinematic-film rule: every number/stamp lands on the spoken word) + cover frame (STORY_CRAFT)
@@ -78,29 +81,33 @@ def wt(scene, word):
             return l['start']
     return 0
 HITS = [  # (kind, t, big, small, colour)
-    ('num', wt('s02', 'thirty'), '30+', 'MEETINGS · NEVER TEAMMATES', WHITE),
-    ('num', wt('s03', 'thirteen'), '13', "BALLON D'ORS · MESSI 8 + RONALDO 5", YEL),
-    ('stamp', wt('s13', 'twentieth'), 'DEC 20', 'LA BOMBONERA · TEVEZ FAREWELL', YEL),
-    ('stamp', wt('s13', 'reportedly'), 'MESSI: YES', '(REPORTEDLY)', (90, 220, 120)),
-    ('stamp', wt('s14', 'ronaldo'), 'RONALDO: ?', 'WAITING FOR AL-NASSR PERMISSION', (255, 120, 60)),
+    ('num', wt('s02', 'thirty'), '30+', 'MEETINGS AS RIVALS · NEVER TEAMMATES', ACC),
+    ('num', wt('s03', 'thirteen'), '13', "BALLON D'ORS COMBINED · MESSI 8, RONALDO 5", ACC),
+    ('stamp', wt('s13', 'twentieth'), 'DEC 20', 'TEVEZ FAREWELL MATCH · LA BOMBONERA', ACC),
+    ('stamp', wt('s13', 'reportedly'), 'MESSI: IN', 'REPORTEDLY ACCEPTED THE INVITE', (90, 220, 120)),
+    ('stamp', wt('s14', 'ronaldo'), 'RONALDO: ?', 'NEEDS AL-NASSR PERMISSION', (255, 120, 60)),
 ]
-def draw_hits(d, t):
+def draw_hits(d, t):  # broadcast data cards: slide in from the right edge, accent bar, number + label
+    slot = 0
     for kind, t0, big, small, col in HITS:
-        lt = t - t0; end = [l['start'] + l['dur'] for l in LINES if l['start'] <= t0][-1]; hold = min(3.2, end - t0)
+        lt = t - t0; end = [l['start'] + l['dur'] for l in LINES if l['start'] <= t0][-1]; hold = min(3.4, end - t0 + 0.3)
         if lt < 0 or lt > hold: continue
-        sc = 1.0 + 0.35 * max(0.0, 1 - lt / 0.12)  # slam in, hold, fade
-        fb = fB(int((300 if kind == 'num' else 190) * sc)); fs = fO(54)
-        cx, cy = (W * 0.73, H * 0.52) if kind == 'num' else ((W * 0.27, H * 0.30) if big.startswith('RONALDO') else (W * 0.72, H * 0.36 + (150 if big.startswith('MESSI') else 0)))
-        if kind == 'stamp':
-            bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs)) + 90; bh = fb.size + 120
-            d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], 26, fill=PLATE, outline=col, width=8)
-        d.text((cx, cy - 30), big, font=fb, fill=col, anchor='mm', stroke_width=0 if kind == 'stamp' else 12, stroke_fill=(0, 0, 0))
-        d.text((cx, cy + fb.size * 0.5 + (10 if kind == 'stamp' else 30)), small, font=fs, fill=WHITE, anchor='mm', stroke_width=0 if kind == 'stamp' else 6, stroke_fill=(0, 0, 0))
-def cover(d, t):
+        e = ease(lt / 0.28) * (1 - ease((lt - hold + 0.25) / 0.25))
+        fb = fB(150 if kind == 'num' else 104); fs = fO(38)
+        bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs)) + 110; bh = fb.size + 120
+        x1 = W - 70 + (1 - e) * (bw + 80); x0 = x1 - bw; y0 = 300 + slot * (bh + 24); slot += 1
+        d.rectangle([x0, y0, x1, y0 + bh], fill=(10, 11, 15, 225)); d.rectangle([x0, y0, x0 + 12, y0 + bh], fill=col)
+        d.text((x0 + 56, y0 + 24), big, font=fb, fill=col if kind == 'stamp' else WHITE)
+        d.line([(x0 + 56, y0 + fb.size + 46), (x1 - 40, y0 + fb.size + 46)], fill=(70, 72, 82), width=2)
+        d.text((x0 + 56, y0 + fb.size + 62), small, font=fs, fill=GREY)
+def cover(d, t):  # cold-open title card (also the thumbnail frame)
     if t > 1.8: return
-    f1 = fB(210); f2 = fB(150)
-    d.text((W / 2, H * 0.62), 'MESSI + RONALDO', font=f1, fill=WHITE, anchor='mm', stroke_width=14, stroke_fill=(0, 0, 0))
-    d.text((W / 2, H * 0.62 + 190), 'SAME TEAM?', font=f2, fill=YEL, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
+    a = 1.0 if t < 1.4 else max(0, (1.8 - t) / 0.4); A = int(255 * a)
+    f1 = fB(190); f2 = fO(64); y = H * 0.70
+    d.rectangle([0, y - 150, W, y + 170], fill=(8, 9, 12, int(150 * a)))
+    d.text((W / 2, y - 20), 'MESSI + RONALDO', font=f1, fill=WHITE + (A,), anchor='mm')
+    d.line([(W / 2 - 680, y + 95), (W / 2 - 420, y + 95)], fill=ACC + (A,), width=4); d.line([(W / 2 + 420, y + 95), (W / 2 + 680, y + 95)], fill=ACC + (A,), width=4)
+    d.text((W / 2, y + 95), 'ON THE SAME TEAM?', font=f2, fill=ACC + (A,), anchor='mm')
 def idx(t):
     j = 0
     for k, l in enumerate(LINES):
@@ -114,9 +121,10 @@ def frame(t):
     if j > 0 and lt < XF / FPS and ln['scene'] not in FLASH: im = Image.blend(base(j - 1, t), im, ease(lt * FPS / XF))
     if ln['scene'] in FLASH and lt < 0.15: im = Image.blend(im, Image.new('RGB', (W, H), WHITE), 0.7 * (1 - lt / 0.15))
     alt = ln['scene'] in ALT
-    if alt: im = Image.blend(im, Image.new('RGB', (W, H), (90, 40, 170)), 0.22)
-    d = ImageDraw.Draw(im)
+    if alt: im = Image.blend(im, Image.new('RGB', (W, H), (60, 30, 120)), 0.10)
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t); chrome(d, t, alt); draw_hits(d, t); cover(d, t)
+    im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
     if t > TOTAL - 1.0: im = Image.eval(im, lambda v, q=(TOTAL - t) / 1.0: int(v * max(0, q)))
     return im
 
