@@ -13,7 +13,7 @@ if __name__ == '__main__':
     for i in idx:
         for j, s in enumerate(sents(SCRIPT[i][1])):
             for a_, b_ in EN.items(): s = s.replace(a_, b_)
-            for take in range(3):
+            for take in range(2):
                 f = f'vo_pro2/takes/{i}_{j}_{take}.wav'
                 if os.path.exists(f): continue
                 torch.manual_seed(500 + i * 31 + j * 7 + take)
