@@ -1,14 +1,14 @@
 #!/bin/bash
-# Cloud motion (user 03.12 'hareketli klip olmalı'): Wan2.2 TI2V turbo, FULL wan2.2 VAE (taesd slid faces), 49 frames @16fps, NO minterpolate.
+# Cloud motion: faceless scenes only (s07 s12 s15) with taesd decode (full VAE OOM-tiled = 3h/clip on CPU); s05 (faces) stays still -> PC GPU later.
 # start frame = 3D still; frames -> ESRGAN 2560x1472 -> hd/clips/<k>/ (film.py plays them raw at 16 fps, holds last frame)
 cd /home/user/Filmler/wif2; W=/home/user/models/wan; mkdir -p mot hd/clips; L=logs/motion.log
 until grep -q READY logs/run3d.log; do sleep 30; done
-for k in $(python3 -c "from scenes import M; print(' '.join(M))"); do
+for k in s07 s12 s15; do
   [ -d hd/clips/$k ] && [ $(ls hd/clips/$k | wc -l) -gt 10 ] && continue
   P=$(python3 -c "from scenes import M; print(M['$k'])")
   ffmpeg -v error -y -i img3d/$k.png -vf scale=832:480 mot/${k}_in.png
   T0=$(date +%s)
-  /home/user/sdcpp/build/bin/sd-cli -M vid_gen --diffusion-model $W/ti2v5b-Q5_K_M.gguf --vae $W/wan2.2_vae.safetensors --t5xxl $W/umt5-Q3_K_S.gguf --lora-model-dir $W/lora \
+  /home/user/sdcpp/build/bin/sd-cli -M vid_gen --diffusion-model $W/ti2v5b-Q5_K_M.gguf --taesd $W/taew2_2.safetensors --t5xxl $W/umt5-Q3_K_S.gguf --lora-model-dir $W/lora \
     -i mot/${k}_in.png -p "cinematic 3D animated film, $P, slow smooth consistent motion, same characters, same faces, stable camera<lora:turbo:1>" \
     --cfg-scale 1.0 --sampling-method euler --flow-shift 5.0 --steps 4 -W 832 -H 480 --video-frames 49 -t 4 --seed 9 -o mot/$k.avi > mot/$k.log 2>&1 || { echo "FAIL $k" >> $L; continue; }
   T=/tmp/claude-0/w2m_$k; rm -rf $T ${T}_o; mkdir -p $T
