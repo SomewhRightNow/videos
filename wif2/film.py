@@ -169,12 +169,18 @@ if __name__ == '__main__':
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'logs/video.mp4', '-i', 'logs/en.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], check=True)
     if not TR: print('en done', round(TOTAL, 2)); sys.exit()
     import soundfile as sf
-    trf, fit = [], []
+    trf, dur = [], []
     for i, l in enumerate(LINES):
         f = f'vo_tr/{i}t.wav'
         if not os.path.exists(f):
             import numpy as np; a, sr = sf.read(f'vo_tr/{i}.wav', dtype='float32'); nz = np.where(np.abs(a) > 0.01)[0]; sf.write(f, a[max(0, nz[0] - 400): nz[-1] + 1200], sr)
-        slot = ((LINES[i + 1]['start'] if i + 1 < len(LINES) else TOTAL - 0.5) - l['start']) - 0.12
-        d = sf.info(f).duration; trf.append(f); fit.append(min(1.3, max(1.0, d / slot)))
-    mix(trf, [l['start'] for l in LINES], OUT.replace('.mp4', '.TR.m4a'), fit)
+        d = sf.info(f).duration; trf.append(f); dur.append(d)
+    # sequential fit: a line may start after its EN slot (prev end + 0.08); the tempo is spread over the remaining lines (cap 1.22)
+    st, fit, cur = [], [], 0.0; ends = [LINES[i + 1]['start'] for i in range(len(LINES) - 1)] + [TOTAL - 0.6]
+    for i, l in enumerate(LINES):
+        s0 = max(l['start'], cur + 0.08); rest = sum(dur[i:]); room = ends[-1] - s0 - 0.08 * (len(LINES) - i - 1)
+        tp = min(1.22, max(1.0, dur[i] / max(0.1, ends[i] - s0 - 0.08), rest / room))
+        st.append(s0); fit.append(tp); cur = s0 + dur[i] / tp
+    print('tr end', round(cur, 2), 'of', round(TOTAL, 2), 'max tempo', round(max(fit), 2))
+    mix(trf, st, OUT.replace('.mp4', '.TR.m4a'), fit)
     print('done', round(TOTAL, 2))
