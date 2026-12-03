@@ -657,3 +657,8 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - 03.12 06:58 TR: Kolo Muani What If (yatay) tanıtımı, hedef 'Kitle büyütme', bütçe ₺150 (10.12'ye kadar), konum DE/US/UK/En..., tüm yaş/cinsiyet/ilgi/dil.
   İlk veri: 797 gösterim, 45 görüntüleme (%5,6), ₺9,02 harcama (~₺0,20/görüntüleme), 0 abone. Açıklama YouTube'da bozuk görünüyor: 'World Cup finalrd minute' (olması gereken 'World Cup final 2022. 123rd minute.').
   Karar ölçütü: ~₺50 / 250+ görüntülemede abone hâlâ 0 ise ilgi alanını Spor/Futbol'a daralt; ayarları 48 saatten sık değiştirme (öğrenme sıfırlanır).
+
+## PARA KAZANMA (YPP) DURUMU — 03.12
+- Kanal YPP'de DEĞİL (~360+ abone, ~700K toplam izlenme 01.12). Şart: 1.000 abone + (12 ayda 4.000 saat uzun video izlenmesi VEYA 90 günde 10M Shorts izlenmesi); her başvuru insan incelemesinden geçer, kanal BÜTÜN olarak değerlendirilir.
+- 'YouTube para kazanmayı kapatıyor' söylentisi: genel kapatma YOK. Gerçek olan: 'inauthentic content' (seri üretim/şablon AI, tekrar eden içerik) gelir dışı. 1 Şubat 2027 '8.000 saat / 20M Shorts' iddiası çelişkili, resmi sayfada doğrulanmadı.
+- Kanal için risk: 'reused content' (başkasının tribün klibi + sadece isim plakası, yayın/TikTok derlemeleri) izinli olsa bile gelire uygun değil ve başvuruyu reddettirebilir. Gelir getirecek olan: kendi senaryo+VO+kurgu içeriği (animasyon hikâye/What If, VO'lu haber). Başvurudan önce reused klipleri gizlemeyi değerlendir (kullanıcı kararı). UEFA telif ihtarı 24.02.2027'ye kadar aktif.
