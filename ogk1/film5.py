@@ -2,17 +2,20 @@
 # 5-ITEM version (user: 'bir sürü var, 3 değil') incl. UEFA clips Walker (UCL) + Kane (UEL) -> 🔴 second UEFA strike risk. Walker: ESPN + Sky (Atalanta 1-1 Man City 06.11.2019, Bravo red); Kane: Sky + UEFA.com (Spurs 5-1 Asteras 23.10.2014, Lloris red).
 # Order shuffled (user 'karıştır'): #3 Tapsoba, #2 Ferdinand, #1 Giroud. Facts (2+ sources): Bundesliga.com + Bayer04.de (Dortmund 1-0 Leverkusen 06.08.2022, Hradecky red);
 # Sky + Irish Times (Man Utd 0-1 Portsmouth FA Cup QF 2008, Kuszczak red, Muntari pen); ESPN + FourFourTwo (Genoa 0-1 Milan 07.10.2023, Maignan red, Giroud save).
-# Audio: source has no commentary (music) -> replaced with 'Impact Moderato' Kevin MacLeod (incompetech.com) CC BY 4.0.
+# Audio: source has no commentary (music) -> replaced with 'Investigations' Kevin MacLeod (user: 'daha merak uyandıran') (incompetech.com) CC BY 4.0.
 import os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1440, 2560, 30
 F = '/home/user/Filmler/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); YEL = (253, 215, 0); INK = (8, 8, 12); RED = (215, 25, 35); PLATE = (12, 13, 18, 255); GREY = (150, 152, 165)
-MUSIC = '/home/user/Filmler/_music/Impact Moderato.mp3'
+MUSIC = '/home/user/Filmler/_music/Investigations.mp3'
 SEG = [('TAPSOBA', 22.3, 34.13, 'DORTMUND 1-0 LEVERKUSEN · 2022'), ('RIO FERDINAND', 0.0, 10.73, 'MAN UTD vs PORTSMOUTH · FA CUP 2008'), ('HARRY KANE', 34.17, 46.6, 'TOTTENHAM 5-1 ASTERAS · 2014'),
        ('KYLE WALKER', 10.77, 22.27, 'ATALANTA 1-1 MAN CITY · 2019'), ('GIROUD', 46.63, 58.9, 'GENOA 0-1 MILAN · 2023')]
 NS = len(SEG)
+ROWY = {1: 1362, 2: 1444, 3: 1534, 4: 1618, 5: 1702, 6: 1788}            # source row centres x2
+SRCR = {1: 172, 2: 382, 3: 510, 4: 438, 5: 526, 6: 570}                 # source text right edge x2 + margin
+SRC_ON = {5: 10.77, 4: 22.3, 3: 34.17, 2: 46.63}                         # source time each source row gets its name
 PL = []; t = 0.0
 for i, (nm, a, b, ctx) in enumerate(SEG): PL.append((t, t + b - a, NS - i, nm, i, ctx)); t += b - a
 TOTAL = t
@@ -38,16 +41,19 @@ def frame(t):
     if lt > 0.35:
         v = ease((lt - 0.35) / 0.3); fc = fO(34); cw = d.textlength(ctx, font=fc) + 50; cx = (W - cw) / 2
         d.rounded_rectangle([cx, py1 + 14, cx + cw, py1 + 74], 30, fill=(253, 215, 0, int(235 * v))); d.text((cx + 25, py1 + 24), ctx, font=fc, fill=INK + (int(255 * v),))
-    # rank ladder: one opaque panel over the source list (src x0-290, y660-915 -> out 0-580, 1320-1830)
-    lx0, ly0, lx1, ly1 = 12, 1300, 640, 1300 + 22 + NS * 118
-    d.rounded_rectangle([lx0, ly0, lx1, ly1], 34, fill=PLATE)
-    for j, row in enumerate(range(NS, 0, -1)):
-        y0 = ly0 + 22 + j * 118; y1 = y0 + 100; cur = row == rk; shown = row >= rk
-        d.rounded_rectangle([lx0 + 20, y0, lx1 - 20, y1], 28, fill=(253, 215, 0, 255) if cur else (28, 30, 38, 255))
-        d.text((lx0 + 48, y0 + 6), str(row), font=fB(86), fill=INK if cur else (YEL if shown else GREY))
-        lab = SEG[NS - row][0] if shown else '? ? ?'; fl = fB(68)
-        while d.textlength(lab, font=fl) > lx1 - lx0 - 190: fl = fB(fl.size - 4)
-        d.text((lx0 + 130, y0 + 16), lab, font=fl, fill=INK if cur else (WHITE if shown else (90, 92, 105)))
+    # rank ladder v3 (user 03.12 'tablo ekranı kaplıyor'): slim pills exactly on the source rows; pill only where the source has text or our rank is open, tiny chip otherwise
+    st = SEG[si][1] + lt
+    for row in range(1, 7):
+        y = ROWY[row]; rk_row = row - 1; ours = rk_row >= 1 and rk_row >= rk; cur = rk_row == rk
+        has = row == 6 or (row in SRC_ON and st >= SRC_ON[row])
+        if ours:
+            lab = SEG[NS - rk_row][0]; fl = fB(54); w = max(SRCR[row], 104 + d.textlength(lab, font=fl) + 34)
+            d.rounded_rectangle([10, y - 39, 10 + w, y + 39], 26, fill=(253, 215, 0, 255) if cur else PLATE)
+            d.text((34, y - 33), str(rk_row), font=fB(60), fill=INK if cur else YEL); d.text((96, y - 29), lab, font=fl, fill=INK if cur else WHITE)
+        elif has:
+            d.rounded_rectangle([10, y - 39, SRCR[row], y + 39], 26, fill=PLATE); d.text((34, y - 33), str(rk_row) if rk_row else '', font=fB(60), fill=GREY); d.text((96, y - 29), '? ? ?', font=fB(54), fill=(90, 92, 105))
+        else:
+            d.rounded_rectangle([10, y - 39, 172, y + 39], 26, fill=PLATE); d.text((34, y - 33), str(rk_row) if rk_row else '', font=fB(60), fill=GREY)
     # subscribe pill (covers MAGICAL EIGHT watermark, out y~2250-2300)
     w, h = 760, 150; sx = (W - w) // 2; sy = 2200
     d.rounded_rectangle([sx, sy, sx + w, sy + h], 75, fill=RED + (245,), outline=WHITE + (255,), width=4)
