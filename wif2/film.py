@@ -81,15 +81,15 @@ HITS = [  # (kind, t, big, small, colour)
     ('num', wt('s03', 'thirteen'), '13', "BALLON D'ORS · MESSI 8 + RONALDO 5", YEL),
     ('stamp', wt('s13', 'twentieth'), 'DEC 20', 'LA BOMBONERA · TEVEZ FAREWELL', YEL),
     ('stamp', wt('s13', 'reportedly'), 'MESSI: YES', '(REPORTEDLY)', (90, 220, 120)),
-    ('stamp', wt('s14', 'permission'), 'RONALDO: ?', 'WAITING FOR AL-NASSR PERMISSION', (255, 120, 60)),
+    ('stamp', wt('s14', 'ronaldo'), 'RONALDO: ?', 'WAITING FOR AL-NASSR PERMISSION', (255, 120, 60)),
 ]
 def draw_hits(d, t):
     for kind, t0, big, small, col in HITS:
-        lt = t - t0
-        if lt < 0 or lt > 3.2: continue
-        a = min(1.0, (3.2 - lt) / 0.3); sc = 1.0 + 0.35 * max(0.0, 1 - lt / 0.12)  # slam in, hold, fade
+        lt = t - t0; end = [l['start'] + l['dur'] for l in LINES if l['start'] <= t0][-1]; hold = min(3.2, end - t0)
+        if lt < 0 or lt > hold: continue
+        sc = 1.0 + 0.35 * max(0.0, 1 - lt / 0.12)  # slam in, hold, fade
         fb = fB(int((300 if kind == 'num' else 190) * sc)); fs = fO(54)
-        cx, cy = (W * 0.73, H * 0.40) if kind == 'num' else (W * 0.72, H * 0.36 + (150 if big.startswith('MESSI') or big.startswith('RONALDO') else 0))
+        cx, cy = (W * 0.73, H * 0.52) if kind == 'num' else ((W * 0.27, H * 0.30) if big.startswith('RONALDO') else (W * 0.72, H * 0.36 + (150 if big.startswith('MESSI') else 0)))
         if kind == 'stamp':
             bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs)) + 90; bh = fb.size + 120
             d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], 26, fill=PLATE, outline=col, width=8)
