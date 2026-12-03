@@ -21,7 +21,7 @@ S = {
  's09': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} celebrating together with arms around each other's shoulders, big smiles, confetti, night stadium",
  's10': f"{W} a huge glittering room overflowing with golden football trophies and cups piled high, a black and gold football shirt hanging in the middle, violet glow, no people, no text",
  's11': f"{W} two friendly football fans in a cosy sports bar with nothing left to argue about, shrugging and laughing, one in a blue and dark red striped shirt, one in a white shirt, a TV glowing behind them",
- 's12': f"{W} La Bombonera football stadium in Buenos Aires at golden sunset, steep blue and yellow stands rising high, empty pitch, flags waving, no text",
+ 's12': f"{W} La Bombonera football stadium in Buenos Aires at golden sunset, steep blue and yellow stands rising high, empty pitch, flags waving, NO people in the foreground, no characters, no text",
  's13': f"{W} {TEVEZ} standing alone in the centre circle of a blue and yellow stadium, waving goodbye to the crowd, emotional smile, sunset light",
  's14': f"{W} {CR7} in a yellow and blue training top, looking at a calendar on a wall with one day circled in red, thoughtful face, modern office, no readable text",
  's15': f"{W} two football shirts hanging side by side in an empty dressing room, a light blue and white striped number 10 shirt and a red and green number 7 shirt, warm spotlight, no people, no text other than the numbers",
