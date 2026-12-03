@@ -141,4 +141,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 03.12 GPU İŞİ BEKLİYOR: wif2 (WHAT IF #2 'Messi ve Ronaldo aynı takımda olsaydı?', YATAY 16:9)
 - wif2/scenes.py (S 16 sahne, M 4 hareket: s05 s07 s12 s15), style.txt, job.json (1280x736; hareket 832x480 49 kare).
 - HAREKET: turbo LoRA YOK, --steps 20 --cfg-scale 5.0, tam wan2.2_vae, negatif prompt (wif1h ile aynı). Sonra ESRGAN: img x4 -> out/up, klip kareleri x2 -> out/clips/<k>. QC.md yaz (yüz bozulması olan klibi kes/çıkar).
-- Gönder: dal gpu-wif2. Bulut: VO (EN+TR) hazırlanıyor, kurgu wif1h/film.py'den uyarlanacak (ALT = s04-s11 mor WHAT IF tonu).
+- Gönder: dal gpu-wif2. Bulut: VO (EN+TR) HAZIR (wif2/vo, vo_tr, lines.json 58,6 sn, whisper OK), kurgu wif1h/film.py'den uyarlanacak (ALT = s04-s11 mor WHAT IF tonu).
