@@ -3,11 +3,11 @@ import os, sys, json
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = [
  ('s01', "For almost twenty years, football had two kings. And they never once played on the same team.",
-         "Neredeyse yirmi yıl boyunca futbolun iki kralı vardı. Ve bir kez bile aynı takımda oynamadılar."),
+         "Yirmi yıl boyunca futbolun iki kralı vardı. Ve hiç aynı takımda oynamadılar."),
  ('s02', "They met more than thirty times. Clasico after Clasico. Always on opposite sides.",
          "Otuzdan fazla kez karşılaştılar. El Clasico üstüne El Clasico. Hep karşı taraflarda."),
  ('s03', "Between them? Thirteen Ballon d'Ors.",
-         "İkisinin toplamı? On üç Altın Top."),
+         "Toplam? On üç Altın Top."),
  ('s04', "But what if, one day, they wore the same shirt?",
          "Peki ya bir gün aynı formayı giyselerdi?"),
  ('s05', "Same tunnel. Same team. Same dressing room.",
@@ -27,11 +27,11 @@ SCRIPT = [
  ('s12', "But here's the thing. It might actually happen.",
          "Ama işin ilginç yanı şu. Bu gerçekten olabilir."),
  ('s13', "On December the twentieth, Carlos Tevez says goodbye at La Bombonera. And Messi has reportedly said yes.",
-         "Yirmi Aralık'ta Carlos Tevez, La Bombonera'da futbola veda ediyor. Ve Messi'nin davete evet dediği bildiriliyor."),
+         "Yirmi Aralık'ta Tevez, Bombonera'da veda ediyor. Messi'nin evet dediği bildiriliyor."),
  ('s14', "Ronaldo? He told Tevez he'll try to be there, if Al-Nassr give him permission.",
          "Peki Ronaldo? Tevez'e, Al-Nassr izin verirse orada olmaya çalışacağını söyledi."),
  ('s15', "Twenty years of rivalry. Maybe one afternoon together.",
-         "Yirmi yıllık rekabet. Belki de birlikte geçecek tek bir öğleden sonra."),
+         "Yirmi yıllık rekabet. Belki de tek bir ortak maç."),
  ('s16', "So tell me. If they finally share a pitch, who takes the first free kick?",
          "Söyle bakalım. Sonunda aynı sahaya çıkarlarsa, ilk serbest vuruşu kim kullanır?"),
 ]
