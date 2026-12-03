@@ -67,6 +67,39 @@ def chrome(d, t, alt):
     w, h = 470, 96; sx = W - 70 - w; sy = H - 64 - h
     d.rounded_rectangle([sx, sy, sx + w, sy + h], 48, fill=RED, outline=WHITE, width=3)
     d.text((sx + w / 2, sy + 34), 'SUBSCRIBE', font=fB(54), fill=WHITE, anchor='mm'); d.text((sx + w / 2, sy + 74), 'A NEW WHAT IF EVERY WEEK', font=fB(30), fill=YEL, anchor='mm')
+
+# --- word-timed hits (cinematic-film rule: every number/stamp lands on the spoken word) + cover frame (STORY_CRAFT)
+def wt(scene, word):
+    for l in LINES:
+        if l['scene'] == scene:
+            for w in l['words']:
+                if w['w'].lower().strip('.,?!').startswith(word.lower()): return l['start'] + w['s']
+            return l['start']
+    return 0
+HITS = [  # (kind, t, big, small, colour)
+    ('num', wt('s02', 'thirty'), '30+', 'MEETINGS · NEVER TEAMMATES', WHITE),
+    ('num', wt('s03', 'thirteen'), '13', "BALLON D'ORS · MESSI 8 + RONALDO 5", YEL),
+    ('stamp', wt('s13', 'twentieth'), 'DEC 20', 'LA BOMBONERA · TEVEZ FAREWELL', YEL),
+    ('stamp', wt('s13', 'reportedly'), 'MESSI: YES', '(REPORTEDLY)', (90, 220, 120)),
+    ('stamp', wt('s14', 'permission'), 'RONALDO: ?', 'WAITING FOR AL-NASSR PERMISSION', (255, 120, 60)),
+]
+def draw_hits(d, t):
+    for kind, t0, big, small, col in HITS:
+        lt = t - t0
+        if lt < 0 or lt > 3.2: continue
+        a = min(1.0, (3.2 - lt) / 0.3); sc = 1.0 + 0.35 * max(0.0, 1 - lt / 0.12)  # slam in, hold, fade
+        fb = fB(int((300 if kind == 'num' else 190) * sc)); fs = fO(54)
+        cx, cy = (W * 0.73, H * 0.40) if kind == 'num' else (W * 0.72, H * 0.36 + (150 if big.startswith('MESSI') or big.startswith('RONALDO') else 0))
+        if kind == 'stamp':
+            bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs)) + 90; bh = fb.size + 120
+            d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], 26, fill=PLATE, outline=col, width=8)
+        d.text((cx, cy - 30), big, font=fb, fill=col, anchor='mm', stroke_width=0 if kind == 'stamp' else 12, stroke_fill=(0, 0, 0))
+        d.text((cx, cy + fb.size * 0.5 + (10 if kind == 'stamp' else 30)), small, font=fs, fill=WHITE, anchor='mm', stroke_width=0 if kind == 'stamp' else 6, stroke_fill=(0, 0, 0))
+def cover(d, t):
+    if t > 1.8: return
+    f1 = fB(210); f2 = fB(150)
+    d.text((W / 2, H * 0.30), 'MESSI + RONALDO', font=f1, fill=WHITE, anchor='mm', stroke_width=14, stroke_fill=(0, 0, 0))
+    d.text((W / 2, H * 0.30 + 190), 'SAME TEAM?', font=f2, fill=YEL, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
 def idx(t):
     j = 0
     for k, l in enumerate(LINES):
@@ -82,14 +115,25 @@ def frame(t):
     alt = ln['scene'] in ALT
     if alt: im = Image.blend(im, Image.new('RGB', (W, H), (90, 40, 170)), 0.22)
     d = ImageDraw.Draw(im)
-    caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t); chrome(d, t, alt)
+    caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t); chrome(d, t, alt); draw_hits(d, t); cover(d, t)
     if t > TOTAL - 1.0: im = Image.eval(im, lambda v, q=(TOTAL - t) / 1.0: int(v * max(0, q)))
     return im
+
+def build_sfx():
+    cues = []
+    for i, l in enumerate(LINES[1:], 1): cues.append({'type': 'whoosh', 't': l['start'] - 0.12, 'gain': 0.45})
+    for kind, t0, *_ in HITS: cues.append({'type': 'impact' if kind == 'num' else 'stamp', 't': t0, 'gain': 0.9})
+    for k in ('s04', 's12'):
+        t0 = [l['start'] for l in LINES if l['scene'] == k][0]; cues += [{'type': 'riser', 't': t0 - 1.6, 'dur': 1.6, 'gain': 0.6}, {'type': 'boom', 't': t0, 'gain': 0.8}]
+    cues.append({'type': 'ticks', 't': wt('s03', 'thirteen') - 0.5, 'gain': 0.5})
+    cues.append({'type': 'shimmer', 't': [l['start'] for l in LINES if l['scene'] == 's09'][0], 'gain': 0.5})
+    json.dump({'duration': TOTAL, 'cues': cues}, open('sfx_cues.json', 'w'))
+    subprocess.run(['python3', '/home/user/Filmler/_skills/cinematic-film/scripts/build_sfx.py', '--project', '.'], check=True)
 def mix(files, starts, out, fit=None):
-    ins = ['-i', MUSIC] + sum([['-i', f] for f in files], []); fc = f'[0:a]atrim=0:{TOTAL},volume=0.13,afade=t=in:d=1,afade=t=out:st={TOTAL - 2.5}:d=2.5[m];'
+    ins = ['-i', MUSIC, '-i', 'audio/sfx.wav'] + sum([['-i', f] for f in files], []); fc = f'[0:a]atrim=0:{TOTAL},volume=0.13,afade=t=in:d=1,afade=t=out:st={TOTAL - 2.5}:d=2.5[m0];[1:a]volume=0.55[fx];[m0][fx]amix=inputs=2:normalize=0[m];'
     for i, (f, s) in enumerate(zip(files, starts)):
         tempo = fit[i] if fit else 1.0
-        fc += f'[{i + 1}:a]' + (f'atempo={tempo:.3f},' if tempo > 1.001 else '') + f'adelay={int(s * 1000)}:all=1[v{i}];'
+        fc += f'[{i + 2}:a]' + (f'atempo={tempo:.3f},' if tempo > 1.001 else '') + f'adelay={int(s * 1000)}:all=1[v{i}];'
     fc += '[m]' + ''.join(f'[v{i}]' for i in range(len(files))) + f'amix=inputs={len(files) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', fc, '-map', '[a]', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', str(TOTAL), out], check=True)
 if __name__ == '__main__':
@@ -111,6 +155,7 @@ if __name__ == '__main__':
         for n in range(int(TOTAL * FPS)): p.stdin.write(frame(n / FPS).tobytes())
         p.stdin.close(); p.wait()
     # EN mix -> final mp4 ; TR dub -> separate m4a (same timeline, lines tempo-fitted to their slot)
+    os.makedirs('audio', exist_ok=True); build_sfx()
     mix([l['file'] for l in LINES], [l['start'] for l in LINES], 'logs/en.m4a')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'logs/video.mp4', '-i', 'logs/en.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], check=True)
     if not TR: print('en done', round(TOTAL, 2)); sys.exit()
