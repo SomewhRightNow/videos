@@ -139,12 +139,15 @@ def build_sfx():
     cues.append({'type': 'shimmer', 't': [l['start'] for l in LINES if l['scene'] == 's09'][0], 'gain': 0.5})
     json.dump({'duration': TOTAL, 'cues': cues}, open('sfx_cues.json', 'w'))
     subprocess.run(['python3', '/home/user/Filmler/_skills/cinematic-film/scripts/build_sfx.py', '--project', '.'], check=True)
-def mix(files, starts, out, fit=None):
-    ins = ['-i', MUSIC, '-i', 'audio/sfx.wav'] + sum([['-i', f] for f in files], []); fc = f'[0:a]atrim=0:{TOTAL},volume=0.13,afade=t=in:d=1,afade=t=out:st={TOTAL - 2.5}:d=2.5[m0];[1:a]volume=0.55[fx];[m0][fx]amix=inputs=2:normalize=0[m];'
+def mix(files, starts, out, fit=None):  # music ducks under the narration (sidechain), sfx on top
+    ins = ['-i', MUSIC, '-i', 'audio/sfx.wav'] + sum([['-i', f] for f in files], [])
+    fc = f'[0:a]atrim=0:{TOTAL},volume=0.24,afade=t=in:d=1,afade=t=out:st={TOTAL - 2.5}:d=2.5[m0];[1:a]volume=0.55[fx];'
     for i, (f, s) in enumerate(zip(files, starts)):
         tempo = fit[i] if fit else 1.0
         fc += f'[{i + 2}:a]' + (f'atempo={tempo:.3f},' if tempo > 1.001 else '') + f'adelay={int(s * 1000)}:all=1[v{i}];'
-    fc += '[m]' + ''.join(f'[v{i}]' for i in range(len(files))) + f'amix=inputs={len(files) + 1}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
+    fc += ''.join(f'[v{i}]' for i in range(len(files))) + f'amix=inputs={len(files)}:normalize=0,asplit=2[vo][sc];'
+    fc += '[m0][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450:makeup=1[md];'
+    fc += '[md][fx][vo]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', fc, '-map', '[a]', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-t', str(TOTAL), out], check=True)
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'stills':

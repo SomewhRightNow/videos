@@ -14,7 +14,7 @@ for i in idx:
     ss = sents(SCRIPT[i][1]); parts = []
     for j, s in enumerate(ss):
         best = None
-        for take in range(3):
+        for take in range(2):
             f = f'vo_pro2/takes/{i}_{j}_{take}.wav'
             if not os.path.exists(f): continue
             w, sr = sf.read(f, dtype='float32')
