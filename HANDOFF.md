@@ -137,3 +137,8 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 5 sahne yeniden çizildi (QC.md): s12'de tanınan çizgi film karakteri çıkmıştı (telif) -> temizlendi; s06 eller -> boş kale; s02/s04 Martínez şişman -> atletik (s04 seed 33); s05 takım arkadaşları Arjantin formalı. scenes.py güncellendi.
 - Süre: görseller ~10 dk (yeniden çizimler dahil), 2 klip ~7 dk, büyütme ~10 sn.
 - 02.12 KULLANICI: 'dikeyi geç' -> wif1 dikey Short ATLANDI (gpu-hd-wif1 kullanılmayacak); sadece wif1h YATAY video kurgulanacak (gpu-wif1h).
+
+## 03.12 GPU İŞİ BEKLİYOR: wif2 (WHAT IF #2 'Messi ve Ronaldo aynı takımda olsaydı?', YATAY 16:9)
+- wif2/scenes.py (S 16 sahne, M 4 hareket: s05 s07 s12 s15), style.txt, job.json (1280x736; hareket 832x480 49 kare).
+- HAREKET: turbo LoRA YOK, --steps 20 --cfg-scale 5.0, tam wan2.2_vae, negatif prompt (wif1h ile aynı). Sonra ESRGAN: img x4 -> out/up, klip kareleri x2 -> out/clips/<k>. QC.md yaz (yüz bozulması olan klibi kes/çıkar).
+- Gönder: dal gpu-wif2. Bulut: VO (EN+TR) hazırlanıyor, kurgu wif1h/film.py'den uyarlanacak (ALT = s04-s11 mor WHAT IF tonu).
