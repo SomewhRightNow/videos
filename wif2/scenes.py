@@ -2,17 +2,17 @@
 # Facts (2+ sources): never teammates; met 30+ times (mostly El Clasico 2009-2018); Ballon d'Or Messi 8 + Ronaldo 5 = 13 (2026 winner Kane: theScore, Heavy);
 # Tevez farewell La Bombonera Sun 20.12.2026: Messi reportedly confirmed (Archyde, Particle, DAZN X); Ronaldo awaiting Al-Nassr permission (Bolavip, Khelnow, Outlook India).
 # Alternate-universe scenes s04-s11 get the violet WHAT IF tint. Fictional team kit = black and gold (no real club).
-MESSI = "a caricature of Lionel Messi, short Argentinian football star with a neat brown beard and short brown hair, kind calm eyes"
+MESSI = "a caricature of Lionel Messi, short football star with a neat brown beard and short brown hair, kind calm eyes"
 CR7 = "a caricature of Cristiano Ronaldo, tall muscular Portuguese football star with short slicked black hair, clean-shaven face, strong jaw and a confident grin"
 TEVEZ = "a caricature of Carlos Tevez, stocky Argentinian striker with short black hair and a scar on his neck, in a blue and yellow Boca Juniors shirt"
 BARCA = "in a blue and dark red vertical striped shirt"
 REAL = "in an all-white shirt"
-DREAM = "in a black and gold football kit"
+DREAM = "wearing the SAME plain black football shirt with thin gold trim as his teammate (identical black and gold team kit, NOT blue, NOT striped, NOT white)"
 W = "WIDE CINEMATIC 16:9 SHOT, characters placed in the centre with stadium/background space on both sides."
 S = {
  's01': f"{W} {MESSI} {BARCA} and {CR7} {REAL} standing back to back like rivals, arms crossed, serious faces, half of the background warm red-blue and half cool white-gold, night stadium",
  's02': f"{W} {MESSI} {BARCA} dribbling the ball past {CR7} {REAL} who chases him, full bodies, side view, packed stadium at night, floodlights",
- 's03': f"{W} a glowing shelf with thirteen identical golden football trophy balls in a row in a dark trophy room, warm spotlights, no people, no text",
+ 's03': f"{W} a long glowing museum shelf holding thirteen identical small golden football-shaped trophies standing in one straight row, dark empty trophy room, warm spotlights, completely empty room with NO people, NO characters, NO hands, no text",
  's04': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} standing side by side in a stadium tunnel, looking at each other with surprised faces, dreamy purple violet light, alternate universe mood",
  's05': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} walking side by side out of a tunnel onto the pitch, full bodies, determined faces, bright stadium lights ahead",
  's06': f"{W} {MESSI} {DREAM} and {CR7} {DREAM} both standing over one football placed on the grass for a free kick, looking at each other with awkward smiles, wall of defenders in red in the distance, night stadium",
