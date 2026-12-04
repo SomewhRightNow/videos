@@ -5,6 +5,8 @@ import sys, os, re, json, subprocess, argparse
 from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name'); ap.add_argument('top'); ap.add_argument('bottom')
 ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0); ap.add_argument('--music', default=None); ap.add_argument('--music-ss', default='0')  # --music: Kevin MacLeod track (CC BY) when the source is silent / user asks to change the sound  # shift the title plate down to cover a source caption (own design over third-party text)
+ap.add_argument('--cover-text', default=None); ap.add_argument('--cover-y', type=float, default=0.89); ap.add_argument('--cover-x', type=float, default=0.5)  # own pill over a source watermark (horizontal source), centre as fraction of the source
+ap.add_argument('--blur-tr', action='store_true')  # broadcast source: small blur over the source's top-right corner (broadcaster logo rule)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
 if not os.path.exists(src):
@@ -37,6 +39,10 @@ d.rounded_rectangle([sx, sy, sx + pw, sy + ph], 80, fill=RED, outline=WHITE, wid
 f1 = fB(76); f3 = fB(48); t1, t2 = 'SUBSCRIBE', 'NEVER MISS A GOAL'; t1w = d.textlength(t1, font=f1); bx = sx + (pw - t1w - 80) / 2; by = sy + 24
 d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by + 31, bx + 45, by + 54], fill=WHITE); d.rectangle([bx - 5, by + 50, bx + 53, by + 58], fill=WHITE); d.ellipse([bx + 17, by + 56, bx + 31, by + 68], fill=WHITE)
 d.text((bx + 80, sy + 6), t1, font=f1, fill=WHITE); d.text((sx + (pw - d.textlength(t2, font=f3)) / 2, sy + 96), t2, font=f3, fill=WHITE)
+if A.cover_text and not vertical:
+    fc = fO(34); cw = d.textlength(A.cover_text, font=fc) + 70; cx = W * A.cover_x; cy = VY + vh * A.cover_y
+    d.rounded_rectangle([cx - cw / 2, cy - 34, cx + cw / 2, cy + 34], 34, fill=PLATE + (255,), outline=RED, width=3)
+    d.text((cx, cy), A.cover_text, font=fc, fill=WHITE, anchor='mm')
 im.save(f'{D}/ov.png')
 trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
 # loudness pass 1 (source audio, or a Kevin MacLeod track when --music is given; a silent source needs --music)
@@ -48,7 +54,7 @@ mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 if mj['input_i'] == '-inf': sys.exit('SOURCE IS SILENT -> rerun with --music "/home/user/Filmler/_music/<Kevin MacLeod>.mp3" (rotation, credit in description)')
 ln = pre + f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
 vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1,hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.8:5:5:0.0,eq=contrast=1.04:saturation=1.08[v];[v][1:v]overlay=0:0,format=yuv420p[o]' if vertical else
-      f'color=c=0x0b0c10:s={W}x{H}:r=30[bg];[0:v]scale={W}:{vh}:flags=lanczos,unsharp=5:5:0.5[v];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]')
+      f'color=c=0x0b0c10:s={W}x{H}:r=30[bg];' + ('[0:v]split[s0][s1];[s1]crop=iw*0.08:ih*0.11:iw*0.92:0,gblur=sigma=18[bl];[s0][bl]overlay=main_w*0.92:0[src];[src]' if A.blur_tr else '[0:v]') + f'scale={W}:{vh}:flags=lanczos,unsharp=5:5:0.5[v];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]')
 out = f'{D}/{A.name}.mp4'
 mus = ['-ss', A.music_ss, '-i', A.music] if A.music else []
 amap = ['-map', '2:a'] if A.music else ['-map', '0:a']
