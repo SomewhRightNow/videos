@@ -49,11 +49,26 @@ def chrome(d):
     sg = '@somewhrightnow'; fs = fO(30); sw = d.textlength(sg, font=fs); tx1 = W - 60; tx0 = tx1 - sw - 80; ty0 = 166
     d.rounded_rectangle([tx0, ty0 - 16, tx1, ty0 + 52], 10, fill=(10, 11, 15, 215)); d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 50, ty0 + 36], 7, fill=RED)
     d.polygon([(tx0 + 28, ty0 + 15), (tx0 + 28, ty0 + 31), (tx0 + 40, ty0 + 23)], fill=WHITE); d.text((tx0 + 62, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
+SPLIT = 2.65   # = s01 -> s01b switch; first frame is the IG/TikTok cover (never black)
+def panel(im, fx, fy, cwf, t, ph):  # face crop for one half of the split, slow push-in
+    w, h = im.size; z = 1 + 0.05 * ease(t / SPLIT); cw = w * cwf / z; ch = cw * ph / W
+    x0 = min(max(0, fx * w - cw / 2), w - cw); y0 = min(max(0, fy * h - ch * 0.42), h - ch)
+    return im.transform((W, ph), Image.AFFINE, (cw / W, 0, x0, 0, ch / ph, y0), Image.BICUBIC)
+def split(t):
+    im = src('s01', t); c = Image.new('RGB', (W, H))
+    c.paste(panel(im, *SPL['top'], t, 1280), (0, 0)); c.paste(panel(im, *SPL['bot'], t, 1280), (0, 1280))
+    return c
+SPL = {'top': (0.60, 0.16, 0.36), 'bot': (0.41, 0.31, 0.36)}   # Ronaldo (head near the top edge) / Messi
 def cover(d, t):
-    if t > 1.8: return
-    A = int(255 * (1.0 if t < 1.4 else max(0, (1.8 - t) / 0.4))); y = 1500
-    d.rectangle([0, y - 200, W, y + 190], fill=(8, 9, 12, int(150 * A / 255)))
-    d.text((W / 2, y - 80), 'MESSI + RONALDO', font=fB(170), fill=WHITE + (A,), anchor='mm'); d.text((W / 2, y + 90), 'ON THE SAME TEAM?', font=fO(76), fill=ACC + (A,), anchor='mm')
+    if t > SPLIT: return
+    A = int(255 * (1.0 if t < SPLIT - 0.35 else max(0, (SPLIT - t) / 0.35))); y = 1280
+    d.rectangle([0, y - 190, W, y + 190], fill=(8, 9, 12, int(200 * A / 255)))
+    d.line([(0, y - 190), (W, y - 190)], fill=ACC + (A,), width=6); d.line([(0, y + 190), (W, y + 190)], fill=ACC + (A,), width=6)
+    d.text((W / 2, y - 122), 'MESSI & RONALDO', font=fO(64), fill=WHITE + (A,), anchor='mm')
+    f = fB(200)
+    while d.textlength('NEVER TEAMMATES.', font=f) > W - 140: f = fB(f.size - 4)
+    d.text((W / 2, y + 2), 'NEVER TEAMMATES.', font=f, fill=WHITE + (A,), anchor='mm')
+    d.text((W / 2, y + 128), 'THAT COULD CHANGE ON DEC 20', font=fO(60), fill=ACC + (A,), anchor='mm')
 def frame(t):
     if t >= TOTAL - END:
         im = scene('s16', 3, 3).filter(ImageFilter.GaussianBlur(10)); im = Image.eval(im, lambda v: int(v * 0.35))
@@ -70,9 +85,10 @@ def frame(t):
             im = scene(k + 'b', lt - h, dur - h)
             if lt - h < 0.27: im = Image.blend(scene(k, lt, h), im, ease((lt - h) / 0.27))
     else: im = scene(k, lt, dur)
+    if t < SPLIT: im = split(t)
     if j > 0 and lt < 0.15 and ln['scene'] in ('s04', 's07', 's13'): im = Image.blend(im, Image.new('RGB', (W, H), WHITE), 0.7 * (1 - lt / 0.15))
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    if t >= 1.8: caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t)
+    if t >= SPLIT: caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t)
     chrome(d); cover(d, t)
     return Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
 if __name__ == '__main__':

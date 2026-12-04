@@ -53,8 +53,9 @@ def scene_img(k, lt, dur):
     # sub-pixel affine sample (integer crops made slow pushes judder)
     return src.transform((W, H), Image.AFFINE, (cw / W, 0, cx, 0, ch / H, cy), Image.BICUBIC)
 GREY = (200, 203, 212); ACC = (255, 196, 0)
+HOOK = 2.4
 def caption(d, words, t):  # documentary subtitle: sentence case, phrase chunks, translucent band
-    if t < 1.8: return
+    if t < HOOK: return
     cur = [w for w in words if w['s'] <= t + 0.05]
     if not cur: return
     i = len(cur) - 1; c0 = (i // 7) * 7; chunk = words[c0:c0 + 7]
@@ -108,14 +109,15 @@ def draw_hits(d, t):  # broadcast data cards: slide in from the right edge, acce
         d.text((x0 + 56, y0 + 24), big, font=fb, fill=col if kind == 'stamp' else WHITE)
         d.line([(x0 + 56, y0 + fb.size + 46), (x1 - 40, y0 + fb.size + 46)], fill=(70, 72, 82), width=2)
         d.text((x0 + 56, y0 + fb.size + 62), small, font=fs, fill=GREY)
-def cover(d, t):  # cold-open title card (also the thumbnail frame)
-    if t > 1.8: return
-    a = 1.0 if t < 1.4 else max(0, (1.8 - t) / 0.4); A = int(255 * a)
-    f1 = fB(190); f2 = fO(64); y = H * 0.70
-    d.rectangle([0, y - 150, W, y + 170], fill=(8, 9, 12, int(150 * a)))
-    d.text((W / 2, y - 20), 'MESSI + RONALDO', font=f1, fill=WHITE + (A,), anchor='mm')
-    d.line([(W / 2 - 680, y + 95), (W / 2 - 420, y + 95)], fill=ACC + (A,), width=4); d.line([(W / 2 + 420, y + 95), (W / 2 + 680, y + 95)], fill=ACC + (A,), width=4)
-    d.text((W / 2, y + 95), 'ON THE SAME TEAM?', font=f2, fill=ACC + (A,), anchor='mm')
+def cover(d, t):  # cold-open hook (user 04.12: grab people from the first second)
+    if t > HOOK: return
+    a = 1.0 if t < HOOK - 0.4 else max(0, (HOOK - t) / 0.4); A = int(255 * a)
+    y = H * 0.70; f0 = fO(60); f1 = fB(200); f2 = fO(62)
+    d.rectangle([0, y - 190, W, y + 185], fill=(8, 9, 12, int(165 * a)))
+    d.line([(0, y - 190), (W, y - 190)], fill=ACC + (A,), width=5)
+    d.text((W / 2, y - 125), 'MESSI & RONALDO', font=f0, fill=WHITE + (A,), anchor='mm')
+    d.text((W / 2, y), 'NEVER TEAMMATES.', font=f1, fill=WHITE + (A,), anchor='mm')
+    d.text((W / 2, y + 128), 'THAT COULD CHANGE ON DEC 20', font=f2, fill=ACC + (A,), anchor='mm')
 def idx(t):
     j = 0
     for k, l in enumerate(LINES):
