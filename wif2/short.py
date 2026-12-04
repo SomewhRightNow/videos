@@ -7,18 +7,23 @@ W, H, FPS = 1440, 2560, 30
 F = '/home/user/Filmler/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 YEL = (255, 214, 10); ACC = (255, 196, 0); WHITE = (255, 255, 255); RED = (215, 25, 35); GREY = (200, 203, 212)
 ALL = json.load(open('lines.json'))
-PICK = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15]
+MODE = os.environ.get('MODE', '')
+S30 = MODE == 's30'   # user 04.12: 30 s summary Short, 'the rest is on the channel'
+PICK = [0, 3, 4, 11, 12, 13, 15] if S30 else [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15]
+TRIM = {11: 1.26, 15: 1.28} if S30 else {}   # drop 'But here's the thing.' / 'So tell me.' lead-ins
 FOC = {'s01': (0.40, 0.62), 's02': (0.42, 0.66), 's03': (0.45, 0.55), 's04': (0.38, 0.64), 's05': (0.38, 0.64), 's06': (0.36, 0.66),
        's07': (0.72, 0.72), 's08': (0.5, 0.5), 's09': (0.44, 0.52), 's12': (0.45, 0.6), 's13': (0.52, 0.52), 's14': (0.62, 0.52),
        's15': (0.3, 0.7), 's16': (0.35, 0.67), 's01b': (0.36, 0.64), 's05b': (0.33, 0.36), 's06b': (0.36, 0.64), 's10b': (0.42, 0.6),
        's11b': (0.45, 0.55), 's16b': (0.4, 0.6), 's14b': (0.45, 0.5), 's07b': (0.5, 0.5)}
 LINES, t = [], 0.0
 for i in PICK:
-    l = dict(ALL[i]); l['start'] = round(t, 3); LINES.append(l); t += l['dur']
-END = 2.6; TOTAL = t + END
-SHORTS = os.environ.get('MODE') == 'shorts'   # YouTube Shorts copy: fixed SUBSCRIBE pill + 'ON OUR CHANNEL' end card (Reels copy says 'ON YOUTUBE')
-OUT = 'out/What If Messi and Ronaldo - YouTube Shorts.mp4' if SHORTS else 'out/What If Messi and Ronaldo - Reels TikTok 60s.mp4'
-TMP = '/dev/shm/w2/' + ('ys' if SHORTS else 'sp')
+    l = dict(ALL[i]); off = TRIM.get(i, 0.0); l['off'] = off
+    if off: l['dur'] -= off; l['words'] = [dict(w, s=w['s'] - off, e=w['e'] - off) for w in l['words'] if w['s'] >= off]
+    l['start'] = round(t, 3); LINES.append(l); t += l['dur']
+END = 2.3 if S30 else 2.6; TOTAL = t + END
+SHORTS = MODE in ('shorts', 's30')   # YouTube Shorts copy: fixed SUBSCRIBE pill + 'ON OUR CHANNEL' end card (Reels copy says 'ON YOUTUBE')
+OUT = 'out/What If Messi and Ronaldo - Shorts 30s.mp4' if S30 else 'out/What If Messi and Ronaldo - YouTube Shorts.mp4' if SHORTS else 'out/What If Messi and Ronaldo - Reels TikTok 60s.mp4'
+TMP = '/dev/shm/w2/' + ('s30' if S30 else 'ys' if SHORTS else 'sp')
 CACHE = {}
 WHIP = {'s02', 's04', 's06'}
 VTOP = {'s04', 's05', 's05b', 's02', 's09'}   # heads near the top edge: no push-in, top-anchored
@@ -105,7 +110,7 @@ def frame(t):
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':
         ts = [0.5] + [l['start'] + l['dur'] * 0.6 for l in LINES] + [TOTAL - 1]; s = Image.new('RGB', (180 * 8, 320 * 2))
-        [s.paste(frame(x).resize((180, 320)), ((i % 8) * 180, (i // 8) * 320)) for i, x in enumerate(ts[:16])]; s.save('logs/shorts_stills.jpg' if SHORTS else 'logs/short_stills.jpg'); print(round(TOTAL, 1)); sys.exit()
+        [s.paste(frame(x).resize((180, 320)), ((i % 8) * 180, (i // 8) * 320)) for i, x in enumerate(ts[:16])]; s.save(f'logs/short{MODE}_stills.jpg'); print(round(TOTAL, 1)); sys.exit()
     if sys.argv[1] == 'part':
         i, n = int(sys.argv[2]), int(sys.argv[3]); N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '14', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'{TMP}_{i}.mp4'], stdin=subprocess.PIPE)
@@ -114,7 +119,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'mux':
         n = int(sys.argv[2]); open(TMP + '.txt', 'w').write(''.join(f"file '{TMP}_{i}.mp4'\n" for i in range(n)))
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', TMP + '.txt', '-c', 'copy', TMP + 'v.mp4'], check=True)
-        ins = ['-i', TMP + 'v.mp4', '-i', '/home/user/Filmler/_music/Hero Theme.mp3'] + sum([['-i', l['file']] for l in LINES], [])
+        ins = ['-i', TMP + 'v.mp4', '-i', '/home/user/Filmler/_music/Hero Theme.mp3'] + sum([['-ss', str(l['off']), '-i', l['file']] for l in LINES], [])
         fc = f'[1:a]atrim=0:{TOTAL},volume=0.24,afade=t=out:st={TOTAL - 2}:d=2[m0];' + ''.join(f'[{i + 2}:a]adelay={int(l["start"] * 1000)}:all=1[v{i}];' for i, l in enumerate(LINES))
         fc += ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,asplit=2[vo][sc];[m0][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450[md];'
         fc += '[md][vo]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
