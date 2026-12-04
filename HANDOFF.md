@@ -147,3 +147,7 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 03.12 18:30 wif2 WHAT IF #2 TESLİM: out/'What If Messi and Ronaldo Same Team - 16x9.mp4' (2560x1440, 67,7 sn) + .TR.m4a + 'Reels TikTok 60s.mp4' (1440x2560) + kapak. 3D sinematik (img3d/, style_3d.txt), pro VO v2 (vo_pro2.py+vo_pick.py: cümle başına 2 deneme whisper seçimi, rubberband pes + yayın zinciri), müzik sidechain ducking, haber tipi veri kartları. Hareket: s07 (1-29. kare, sonrası top ikileniyor), s12, s15 bulut taesd (yüzsüz); s05 sabit -> istenirse PC GPU. YÜKLE BEKLİYOR (kullanıcı 'yükle' derse).
 
 ## 03.12 GPU İŞİ BEKLİYOR: wif2 3D HQ (kullanıcı: 'kaymalar var, sürekli aynı şeyler tekrarlanmış, kaliteyi artıracağım, GPU'da devam') -> wif2/GPU_JOB.md (29 görsel + 14 hareket, turbo YOK, tam VAE). Bulut: film.py B-çekim desteği hazır.
+## 04.12 GPU İŞİ HAZIR: gpu-wif2 (~165 dk GPU; out/up 29x 5120x2944, out/clips 14 klip ham 16 fps: 11 HD 1280x704 x2 -> 2560x1408 + s05/s12/s15 832x480 x4 -> 3328x1920; out/QC.md, clipmap.txt, times.txt)
+- BULGU: 832x480'de kişili kliplerde yüz kayıyor; 1280x704 + --vae-tiling ile sabit (GPU_WORKER.md 3. bölüme eklendi). Bulut: kliplerin yeni çözünürlüğüne dikkat.
+- Kesilen klipler: s02 1-29. kare (sonra Messi kadrajdan çıkıyor), s09 1-36. kare. Seed değişen: s02/s08b/s09 seed 9, s08 seed 11 (sakin tarif). SKIP yok.
+- s13 Tevez 4 turda da tıknaz çıktı -> orijinal kaldı (QC.md). s01b belden yukarı 3D karikatür (yakın çekim fotoğraf gibiydi). Bazı formalarda küçük arma/marka var (QC.md).
