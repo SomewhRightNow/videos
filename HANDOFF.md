@@ -158,3 +158,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 04.12 30 SN ÖZET SHORTS (kullanıcı 'daha kısa halini yap 30sn özet olarak fazlası kanalda gibi'): out/'What If Messi and Ronaldo - Shorts 30s.mp4' (30,05 sn): VO satırları 0,3,4,11(kırpık),12,13,15(kırpık) = kanca -> what if -> aynı tünel -> 'It might actually happen' -> 20 Aralık Tevez/Messi -> Ronaldo -> soru; son kart 'FULL STORY ON OUR CHANNEL' + SUBSCRIBE pill. `MODE=s30 python3 short.py part i 4` + `mux 4`.
 
 ## 04.12 16:00 rjr1 TESLİM (YÜKLE BEKLİYOR): Ronaldo Jr golü (Al Nassr U17 2-2 Al Fateh, 70'), live/rjr1/rjr1.mp4. Golcü tek kaynak (TekkerzFoot), tarih doğrulanmadı -> kullanıcıya belirtildi. Telif ORTA. Playlist GOAL OF THE DAY.
+
+## 04.12 20:00 r988 TESLİM (YÜKLE BEKLİYOR, HIZ KRİTİK): Ronaldo 988 tribün klibi live/r988/r988.mp4. Title 'RONALDO 988 FROM THE STANDS 🐐 Only 12 Away From 1000'. Playlist GOAL OF THE DAY. Telif DÜŞÜK. Sıradaki Ronaldo golü 989.
