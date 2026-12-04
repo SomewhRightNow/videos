@@ -10,7 +10,7 @@ ALL = json.load(open('lines.json'))
 PICK = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15]
 FOC = {'s01': (0.40, 0.62), 's02': (0.42, 0.66), 's03': (0.45, 0.55), 's04': (0.38, 0.64), 's05': (0.38, 0.64), 's06': (0.36, 0.66),
        's07': (0.72, 0.72), 's08': (0.5, 0.5), 's09': (0.44, 0.52), 's12': (0.45, 0.6), 's13': (0.52, 0.52), 's14': (0.62, 0.52),
-       's15': (0.3, 0.7), 's16': (0.35, 0.67), 's01b': (0.36, 0.64), 's05b': (0.38, 0.62), 's06b': (0.36, 0.64), 's10b': (0.42, 0.6),
+       's15': (0.3, 0.7), 's16': (0.35, 0.67), 's01b': (0.36, 0.64), 's05b': (0.33, 0.36), 's06b': (0.36, 0.64), 's10b': (0.42, 0.6),
        's11b': (0.45, 0.55), 's16b': (0.4, 0.6), 's14b': (0.45, 0.5), 's07b': (0.5, 0.5)}
 LINES, t = [], 0.0
 for i in PICK:
@@ -18,6 +18,7 @@ for i in PICK:
 END = 2.6; TOTAL = t + END
 OUT = 'out/What If Messi and Ronaldo - Reels TikTok 60s.mp4'
 CACHE = {}
+WHIP = {'s02', 's04', 's06'}
 VTOP = {'s04', 's05', 's05b', 's02', 's09'}   # heads near the top edge: no push-in, top-anchored
 def src(k, lt):
     d = f'hd/clips/{k}'
@@ -28,6 +29,7 @@ def src(k, lt):
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 def scene(k, lt, dur):
     im = src(k, lt); e = ease(lt / dur); fx0, fx1 = FOC.get(k, (0.5, 0.5)); fx = fx0 + (fx1 - fx0) * e
+    if k in WHIP: fx = fx0 + (fx1 - fx0) * ease((lt - dur / 2) / 0.35 + 0.5)   # two players far apart: hold on one, quick whip to the other (no slow drift over empty grass)
     z = 1.0 + (0.0 if k in VTOP else 0.06) * e; ch = im.height / z; cw = ch * W / H
     cx = min(max(0, fx * im.width - cw / 2), im.width - cw); cy = 0 if k in VTOP else (im.height - ch) / 2
     return im.transform((W, H), Image.AFFINE, (cw / W, 0, cx, 0, ch / H, cy), Image.BICUBIC)

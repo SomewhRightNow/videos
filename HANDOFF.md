@@ -151,3 +151,6 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - BULGU: 832x480'de kişili kliplerde yüz kayıyor; 1280x704 + --vae-tiling ile sabit (GPU_WORKER.md 3. bölüme eklendi). Bulut: kliplerin yeni çözünürlüğüne dikkat.
 - Kesilen klipler: s02 1-29. kare (sonra Messi kadrajdan çıkıyor), s09 1-36. kare. Seed değişen: s02/s08b/s09 seed 9, s08 seed 11 (sakin tarif). SKIP yok.
 - s13 Tevez 4 turda da tıknaz çıktı -> orijinal kaldı (QC.md). s01b belden yukarı 3D karikatür (yakın çekim fotoğraf gibiydi). Bazı formalarda küçük arma/marka var (QC.md).
+## 04.12 02:45 wif2 GPU SÜRÜMÜ TESLİM EDİLDİ (yatay 2560x1440 67,7 sn + .TR.m4a + dikey 60,9 sn 1440x2560 + kapak; wif2/out). YÜKLE BEKLİYOR (sadece kullanıcı 'yükle' derse).
+- gpu-wif2 varlıkları: hd/up 29 sahne, hd/clips 12 klip kullanıldı. Değişiklikler: s13 GPU Tevez şişman -> bulut görseli (klipsiz); s05 klibi Ronaldo yüzü kaydığı için atıldı (HD foto); kırpmalar s02 22, s05b 9, s08 20, s09 20, s10b 26 kare (atılan kareler /dev/shm, kalıcı değil). film.py: fit169, CAM tam kare s02/s05/s05b/s09/s08b, 30+ kartı y=820. short.py: VTOP (üste hizalı, zoom yok), WHIP (uzak iki oyuncu: hızlı geçiş), ara dosyalar /dev/shm/w2.
+- Künye: Title 'What If Messi and Ronaldo Played on the SAME Team? 🐐🐐', Playlist WHAT IF?, müzik Hero Theme (Kevin MacLeod CC BY 4.0).
