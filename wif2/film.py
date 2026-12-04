@@ -21,9 +21,16 @@ import itertools
 for i, l in enumerate(LINES):
     CAM[l['scene']] = [(1.00, 1.10, 0, 0), (1.10, 1.00, 0.02, 0), (1.00, 1.12, -0.02, 0.01), (1.04, 1.14, 0.02, -0.01)][i % 4]
 CAM.update({'s03': (1.0, 1.15, 0, 0), 's12': (1.12, 1.0, 0, 0), 's15': (1.0, 1.12, 0, 0), 's16': (1.0, 1.18, 0, 0)})
+# GPU clips where players run/walk towards camera: show the whole frame (z = 1/Z) so heads are never cut at the top
+CAM.update({'s02': (1 / Z, 0.9, 0, 0), 's05': (1 / Z, 0.9, 0, 0), 's05b': (1 / Z, 0.92, 0, 0), 's09': (1 / Z, 0.92, 0, 0), 's08b': (1 / Z, 0.92, 0, 0)})
 IMG, CLIP = {}, {}
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
-def big(im): return im.resize((int(W * Z), int(H * Z)), Image.LANCZOS)
+def fit169(im):  # GPU stills are 1280x736-based (1.74) and HD clips 1280x704 (1.82): centre-crop to 16:9 instead of squashing
+    w, h = im.size; r = 16 / 9
+    if w / h > r + 0.005: cw = int(round(h * r)); x = (w - cw) // 2; return im.crop((x, 0, x + cw, h))
+    if w / h < r - 0.005: ch = int(round(w / r)); y = (h - ch) // 2; return im.crop((0, y, w, y + ch))
+    return im
+def big(im): return fit169(im).resize((int(W * Z), int(H * Z)), Image.LANCZOS)
 def still(k):
     if k not in IMG:
         p = f'hd/up/{k}.jpg'
@@ -82,7 +89,7 @@ def wt(scene, word):
             return l['start']
     return 0
 HITS = [  # (kind, t, big, small, colour)
-    ('num', wt('s02', 'thirty'), '30+', 'MEETINGS AS RIVALS · NEVER TEAMMATES', ACC),
+    ('num', wt('s02', 'thirty'), '30+', 'MEETINGS AS RIVALS · NEVER TEAMMATES', ACC, 820),   # lower: keeps Ronaldo's face clear in s02
     ('num', wt('s03', 'thirteen'), '13', "BALLON D'ORS COMBINED · MESSI 8, RONALDO 5", ACC),
     ('stamp', wt('s13', 'twentieth'), 'DEC 20', 'TEVEZ FAREWELL MATCH · LA BOMBONERA', ACC),
     ('stamp', wt('s13', 'reportedly'), 'MESSI: IN', 'REPORTEDLY ACCEPTED THE INVITE', (90, 220, 120)),
@@ -90,13 +97,13 @@ HITS = [  # (kind, t, big, small, colour)
 ]
 def draw_hits(d, t):  # broadcast data cards: slide in from the right edge, accent bar, number + label
     slot = 0
-    for kind, t0, big, small, col in HITS:
+    for kind, t0, big, small, col, *yo in HITS:
         lt = t - t0; end = [l['start'] + l['dur'] for l in LINES if l['start'] <= t0][-1]; hold = min(3.4, end - t0 + 0.3)
         if lt < 0 or lt > hold: continue
         e = ease(lt / 0.28) * (1 - ease((lt - hold + 0.25) / 0.25))
         fb = fB(150 if kind == 'num' else 104); fs = fO(38)
         bw = max(d.textlength(big, font=fb), d.textlength(small, font=fs)) + 110; bh = fb.size + 120
-        x1 = W - 70 + (1 - e) * (bw + 80); x0 = x1 - bw; y0 = 300 + slot * (bh + 24); slot += 1
+        x1 = W - 70 + (1 - e) * (bw + 80); x0 = x1 - bw; y0 = (yo[0] if yo else 300) + slot * (bh + 24); slot += 1
         d.rectangle([x0, y0, x1, y0 + bh], fill=(10, 11, 15, 225)); d.rectangle([x0, y0, x0 + 12, y0 + bh], fill=col)
         d.text((x0 + 56, y0 + 24), big, font=fb, fill=col if kind == 'stamp' else WHITE)
         d.line([(x0 + 56, y0 + fb.size + 46), (x1 - 40, y0 + fb.size + 46)], fill=(70, 72, 82), width=2)
@@ -116,7 +123,7 @@ def idx(t):
     return j
 def base(j, t):  # lines > 3 s cut to their B shot halfway (shot variety), short crossfade
     l = LINES[j]; dur = (LINES[j + 1]['start'] if j + 1 < len(LINES) else TOTAL) - l['start']; k = l['scene']; lt = max(0, t - l['start'])
-    if dur > 3.0 and os.path.exists(f'hd/up/{k}b.jpg'):
+    if dur > 2.9 and os.path.exists(f'hd/up/{k}b.jpg'):
         h = dur / 2
         if lt < h: return scene_img(k, lt, h + XF / FPS)
         b = scene_img(k + 'b', lt - h, dur - h + XF / FPS)
@@ -161,21 +168,21 @@ if __name__ == '__main__':
         s = Image.new('RGB', (384 * 4, 216 * 4)); [s.paste(frame(x).resize((384, 216)), ((i % 4) * 384, (i // 4) * 216)) for i, x in enumerate(ts[:16])]; s.save('logs/stills.jpg'); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'part':   # parallel render: part i n -> logs/part_i.mp4
         i, n = int(sys.argv[2]), int(sys.argv[3]); N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
-        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '10', '-minrate', '24M', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'logs/part_{i}.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '10', '-minrate', '24M', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'/dev/shm/w2/part_{i}.mp4'], stdin=subprocess.PIPE)
         for k in range(a, b): p.stdin.write(frame(k / FPS).tobytes())
         p.stdin.close(); p.wait(); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'concat':
-        n = int(sys.argv[2]); open('logs/parts.txt', 'w').write(''.join(f"file 'part_{i}.mp4'\n" for i in range(n)))
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'logs/parts.txt', '-c', 'copy', 'logs/video.mp4'], check=True)
+        n = int(sys.argv[2]); open('/dev/shm/w2/parts.txt', 'w').write(''.join(f"file 'part_{i}.mp4'\n" for i in range(n)))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', '/dev/shm/w2/parts.txt', '-c', 'copy', '/dev/shm/w2/video.mp4'], check=True)
     TR = not (len(sys.argv) > 1 and sys.argv[-1] == 'en')
     if len(sys.argv) == 1 or sys.argv[1] == 'video':
-        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', 'logs/video.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', '/dev/shm/w2/video.mp4'], stdin=subprocess.PIPE)
         for n in range(int(TOTAL * FPS)): p.stdin.write(frame(n / FPS).tobytes())
         p.stdin.close(); p.wait()
     # EN mix -> final mp4 ; TR dub -> separate m4a (same timeline, lines tempo-fitted to their slot)
     os.makedirs('audio', exist_ok=True); build_sfx()
     mix([l['file'] for l in LINES], [l['start'] for l in LINES], 'logs/en.m4a')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'logs/video.mp4', '-i', 'logs/en.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', '/dev/shm/w2/video.mp4', '-i', 'logs/en.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], check=True)
     if not TR: print('en done', round(TOTAL, 2)); sys.exit()
     import soundfile as sf
     trf, dur = [], []

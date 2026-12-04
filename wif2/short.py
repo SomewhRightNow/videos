@@ -10,7 +10,8 @@ ALL = json.load(open('lines.json'))
 PICK = [0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15]
 FOC = {'s01': (0.40, 0.62), 's02': (0.42, 0.66), 's03': (0.45, 0.55), 's04': (0.38, 0.64), 's05': (0.38, 0.64), 's06': (0.36, 0.66),
        's07': (0.72, 0.72), 's08': (0.5, 0.5), 's09': (0.36, 0.62), 's12': (0.45, 0.6), 's13': (0.52, 0.52), 's14': (0.62, 0.52),
-       's15': (0.3, 0.7), 's16': (0.35, 0.67)}
+       's15': (0.3, 0.7), 's16': (0.35, 0.67), 's01b': (0.36, 0.64), 's05b': (0.38, 0.62), 's06b': (0.36, 0.64), 's10b': (0.42, 0.6),
+       's11b': (0.45, 0.55), 's16b': (0.4, 0.6), 's14b': (0.45, 0.5), 's07b': (0.5, 0.5)}
 LINES, t = [], 0.0
 for i in PICK:
     l = dict(ALL[i]); l['start'] = round(t, 3); LINES.append(l); t += l['dur']
@@ -58,7 +59,14 @@ def frame(t):
         d.text((W / 2, 1450), '@somewhrightnow', font=fO(64), fill=WHITE, anchor='mm'); chrome(d)
         return Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
     j = max(k for k, l in enumerate(LINES) if l['start'] <= t); ln = LINES[j]; lt = t - ln['start']
-    im = scene(ln['scene'], lt, ln['dur'])
+    k = ln['scene']; dur = ln['dur']
+    if dur > 2.9 and os.path.exists(f'hd/up/{k}b.jpg'):   # B shot halfway (same rule as film.py)
+        h = dur / 2
+        if lt < h: im = scene(k, lt, h)
+        else:
+            im = scene(k + 'b', lt - h, dur - h)
+            if lt - h < 0.27: im = Image.blend(scene(k, lt, h), im, ease((lt - h) / 0.27))
+    else: im = scene(k, lt, dur)
     if j > 0 and lt < 0.15 and ln['scene'] in ('s04', 's07', 's13'): im = Image.blend(im, Image.new('RGB', (W, H), WHITE), 0.7 * (1 - lt / 0.15))
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     if t >= 1.8: caption(d, [dict(w, s=w['s'] + ln['start'], e=w['e'] + ln['start']) for w in ln['words']], t)

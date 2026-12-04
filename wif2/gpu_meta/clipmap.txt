@@ -1,0 +1,14 @@
+s01 s01_hd.avi
+s02 s02_hd9.avi 1-29
+s04 s04_hd.avi
+s05 s05.avi
+s05b s05b_hd.avi
+s06 s06_hd.avi
+s08 s08_hd11.avi
+s08b s08b_hd9.avi
+s09 s09_hd9.avi 1-36
+s10b s10b_hd.avi
+s13 s13_hd.avi
+s07 s07_hd.avi
+s12 s12.avi
+s15 s15.avi
