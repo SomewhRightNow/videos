@@ -16,7 +16,9 @@ LINES, t = [], 0.0
 for i in PICK:
     l = dict(ALL[i]); l['start'] = round(t, 3); LINES.append(l); t += l['dur']
 END = 2.6; TOTAL = t + END
-OUT = 'out/What If Messi and Ronaldo - Reels TikTok 60s.mp4'
+SHORTS = os.environ.get('MODE') == 'shorts'   # YouTube Shorts copy: fixed SUBSCRIBE pill + 'ON OUR CHANNEL' end card (Reels copy says 'ON YOUTUBE')
+OUT = 'out/What If Messi and Ronaldo - YouTube Shorts.mp4' if SHORTS else 'out/What If Messi and Ronaldo - Reels TikTok 60s.mp4'
+TMP = '/dev/shm/w2/' + ('ys' if SHORTS else 'sp')
 CACHE = {}
 WHIP = {'s02', 's04', 's06'}
 VTOP = {'s04', 's05', 's05b', 's02', 's09'}   # heads near the top edge: no push-in, top-anchored
@@ -42,7 +44,16 @@ def caption(d, words, t):
     while d.textlength(txt, font=f) > W - 200 and f.size > 50: f = fO(f.size - 2)
     tw = d.textlength(txt, font=f); y = 1880
     d.rounded_rectangle([(W - tw) / 2 - 36, y - 62, (W + tw) / 2 + 36, y + 62], 16, fill=(8, 9, 12, 175)); d.text((W / 2, y), txt, font=f, fill=WHITE, anchor='mm')
+def subpill(d):   # user 23.11/24.11: fixed red SUBSCRIBE pill all video long, bell + yellow promise line
+    w, h = 820, 150; sx = (W - w) / 2; sy = 2330
+    d.rounded_rectangle([sx, sy, sx + w, sy + h], 75, fill=RED + (255,), outline=WHITE, width=5)
+    bx, by = sx + 92, sy + h / 2 - 4
+    d.pieslice([bx - 30, by - 36, bx + 30, by + 24], 180, 360, fill=WHITE); d.rectangle([bx - 30, by - 6, bx + 30, by + 18], fill=WHITE)
+    d.polygon([(bx - 30, by + 14), (bx - 42, by + 26), (bx + 42, by + 26), (bx + 30, by + 14)], fill=WHITE); d.ellipse([bx - 9, by + 26, bx + 9, by + 42], fill=WHITE)
+    cx = sx + 150 + (w - 190) / 2
+    d.text((cx, sy + 52), 'SUBSCRIBE', font=fB(78), fill=WHITE, anchor='mm'); d.text((cx, sy + 112), 'A NEW WHAT IF EVERY WEEK', font=fB(44), fill=YEL, anchor='mm')
 def chrome(d):
+    if SHORTS: subpill(d)
     f1 = fB(52); f2 = fO(38); a, b = 'WHAT IF?', 'EPISODE 2'; aw = d.textlength(a, font=f1) + 44; bw = d.textlength(b, font=f2) + 44; x, y = 60, 150
     d.rectangle([x, y, x + aw, y + 74], fill=ACC); d.text((x + aw / 2, y + 37), a, font=f1, fill=(10, 10, 14), anchor='mm')
     d.rectangle([x + aw, y, x + aw + bw, y + 74], fill=(10, 11, 15, 215)); d.text((x + aw + bw / 2, y + 38), b, font=f2, fill=WHITE, anchor='mm')
@@ -73,7 +84,7 @@ def frame(t):
     if t >= TOTAL - END:
         im = scene('s16', 3, 3).filter(ImageFilter.GaussianBlur(10)); im = Image.eval(im, lambda v: int(v * 0.35))
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-        d.text((W / 2, 1050), 'FULL STORY', font=fB(190), fill=WHITE, anchor='mm'); d.text((W / 2, 1250), 'ON YOUTUBE', font=fB(190), fill=ACC, anchor='mm')
+        d.text((W / 2, 1050), 'FULL STORY', font=fB(190), fill=WHITE, anchor='mm'); d.text((W / 2, 1250), 'ON OUR CHANNEL' if SHORTS else 'ON YOUTUBE', font=fB(170 if SHORTS else 190), fill=ACC, anchor='mm')
         d.text((W / 2, 1450), '@somewhrightnow', font=fO(64), fill=WHITE, anchor='mm'); chrome(d)
         return Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
     j = max(k for k, l in enumerate(LINES) if l['start'] <= t); ln = LINES[j]; lt = t - ln['start']
@@ -94,16 +105,16 @@ def frame(t):
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':
         ts = [0.5] + [l['start'] + l['dur'] * 0.6 for l in LINES] + [TOTAL - 1]; s = Image.new('RGB', (180 * 8, 320 * 2))
-        [s.paste(frame(x).resize((180, 320)), ((i % 8) * 180, (i // 8) * 320)) for i, x in enumerate(ts[:16])]; s.save('logs/short_stills.jpg'); print(round(TOTAL, 1)); sys.exit()
+        [s.paste(frame(x).resize((180, 320)), ((i % 8) * 180, (i // 8) * 320)) for i, x in enumerate(ts[:16])]; s.save('logs/shorts_stills.jpg' if SHORTS else 'logs/short_stills.jpg'); print(round(TOTAL, 1)); sys.exit()
     if sys.argv[1] == 'part':
         i, n = int(sys.argv[2]), int(sys.argv[3]); N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
-        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '14', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'/dev/shm/w2/sp_{i}.mp4'], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '14', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', f'{TMP}_{i}.mp4'], stdin=subprocess.PIPE)
         for k in range(a, b): p.stdin.write(frame(k / FPS).tobytes())
         p.stdin.close(); p.wait(); sys.exit()
     if sys.argv[1] == 'mux':
-        n = int(sys.argv[2]); open('/dev/shm/w2/sp.txt', 'w').write(''.join(f"file 'sp_{i}.mp4'\n" for i in range(n)))
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', '/dev/shm/w2/sp.txt', '-c', 'copy', '/dev/shm/w2/sv.mp4'], check=True)
-        ins = ['-i', '/dev/shm/w2/sv.mp4', '-i', '/home/user/Filmler/_music/Hero Theme.mp3'] + sum([['-i', l['file']] for l in LINES], [])
+        n = int(sys.argv[2]); open(TMP + '.txt', 'w').write(''.join(f"file '{TMP}_{i}.mp4'\n" for i in range(n)))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', TMP + '.txt', '-c', 'copy', TMP + 'v.mp4'], check=True)
+        ins = ['-i', TMP + 'v.mp4', '-i', '/home/user/Filmler/_music/Hero Theme.mp3'] + sum([['-i', l['file']] for l in LINES], [])
         fc = f'[1:a]atrim=0:{TOTAL},volume=0.24,afade=t=out:st={TOTAL - 2}:d=2[m0];' + ''.join(f'[{i + 2}:a]adelay={int(l["start"] * 1000)}:all=1[v{i}];' for i, l in enumerate(LINES))
         fc += ''.join(f'[v{i}]' for i in range(len(LINES))) + f'amix=inputs={len(LINES)}:normalize=0,asplit=2[vo][sc];[m0][sc]sidechaincompress=threshold=0.02:ratio=5:attack=30:release=450[md];'
         fc += '[md][vo]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]'
