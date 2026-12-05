@@ -24,3 +24,12 @@ M = {
  'e_win': "golden light floods through the cracks, sparks rise, the boy jumps with joy, slow camera tilt up",
  'e_loss': "rain falls, the red glow in the cracks slowly fades, the boy lowers his head, slow pull-back",
 }
+# v2 (05.12, SENARYO_v2.md): phone scenes with a plain GREEN screen -> cloud composites the REAL ESPN table / result notifications.
+GS = "the phone screen faces the camera and is completely flat solid bright pure green (#00FF00 chroma key green screen), no interface, no text, no icons"
+S.update({
+ 'p01': f"{V} over-the-shoulder close-up of {KID}'s small hands holding a smartphone upright in front of him, {GS}, the screen fills the centre of the frame, his thumb resting at the bottom edge of the phone, blurred empty red stadium seats and floodlights behind, night",
+ 'p02': f"{V} {KID} sitting on stone steps at night holding a smartphone towards the camera, {GS}, he flinches with a worried face, behind him a huge old red-brick stadium wall with one thin glowing red crack",
+ 'p03': f"{V} {KID} standing in front of a cracked glowing red-brick stadium wall at dusk, holding a smartphone in both hands at chest height towards the camera, {GS}, anxious hopeful face, biting his lip",
+})
+M['p02'] = "the boy flinches as the phone vibrates, behind him a glowing red crack slowly spreads across the brick wall, the green phone screen stays still and flat, slow push-in"
+M['e_win'] = "the boy keeps both arms raised and smiles warmly, standing still on the ground, warm golden light slowly flows through the cracks in the wall behind him, a few golden sparks drift gently upward, no jumping, very slow camera push-in"
