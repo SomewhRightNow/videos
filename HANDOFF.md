@@ -180,3 +180,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 05.12 GPU İŞİ HAZIR: gpu-mu5r (REVİZYON 1 Ronaldo sahneleri; out/QC.md): out/v + out/h -> r01 (stadyumdan ayrılış, çatlak) + r02 (röportaj, karikatür) görseller x4 + klipler x2. Bulut: mu5/REVIZYON.md'yi uygula (armalar, Ronaldo söylentisi, tekrar yazı yok, gömülü araçlar), dikey + yatay yeniden render.
 - 05.12 14:30 emegha82 HAZIR (up-emegha82). Yüklenmedi.
 - 05.12 14:45 estevao87 HAZIR (up-estevao87). Yüklenmedi. mu5 v2 render'ları disk dolunca durdu: dikey yeniden başlatılacak, yatay Blender tablosu yarım (tbl_h).
+- 05.12 17:40 bruno30 HAZIR (up-bruno30). Yüklenmedi. mu5 gv/gh/gr kaynak kareleri disk için silindi (GPU dallarında duruyor).
