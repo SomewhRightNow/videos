@@ -1,0 +1,25 @@
+﻿img s01 seed 11	18.4s
+img s02 seed 11	37.7s
+img s03 seed 11	40.1s
+img s04 seed 11	37.2s
+img s05 seed 11	37.9s
+img s06 seed 11	15.1s
+img e_win seed 11	38.3s
+img e_loss seed 11	15.1s
+img s01 seed 12	15.1s
+img s02 seed 12	36.9s
+img s03 seed 12	37.6s
+img s04 seed 12	13.6s
+img s05 seed 12	37.6s
+img s06 seed 12	38.3s
+img e_win seed 12	15.2s
+img e_loss seed 12	15.2s
+mot s01 seed 10 704x1280 <- out\img\s01.png	309.8s
+mot s03 seed 10 704x1280 <- out\img\s03.png	300.6s
+mot s04 seed 10 704x1280 <- out\img\s04_b.png	300s
+mot s06 seed 10 704x1280 <- out\img\s06.png	299.8s
+mot e_win seed 10 704x1280 <- out\img\e_win.png	299.8s
+mot e_loss seed 10 704x1280 <- out\img\e_loss_b.png	299.8s
+mot e_win seed 10 704x1280 <- out\img\e_win.png	302.8s
+up img x4 (animevideov3)	2.1s
+up clips x2 (animevideov3)	37.8s

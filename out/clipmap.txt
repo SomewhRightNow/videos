@@ -1,0 +1,6 @@
+s01 s01.avi
+s03 s03.avi
+s04 s04.avi
+s06 s06.avi
+e_loss e_loss.avi
+e_win e_win.avi
