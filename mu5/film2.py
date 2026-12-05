@@ -40,7 +40,9 @@ NOTES = [(0.0, 'Liverpool 4–0 Man Utd', 'Premier League · 22 Nov', 'Liverpool
          (1.8, 'Newcastle 2–1 Man Utd', 'Premier League · 2 Dec', 'Newcastle', 'Man Utd')]
 NOTE_T = [n[0] / 1.6 for n in NOTES]  # notif() runs at lt*1.6
 rng = np.random.default_rng(7)
-GRAIN = [rng.normal(0, 5.5, (H // 2, W // 2)).astype(np.float32) for _ in range(4)]
+GRAIN = [cv2.resize(rng.normal(0, 2.2, (H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)[..., None] for _ in range(4)]
+_x = np.linspace(0, 1, W, dtype=np.float32)[None, :]; _y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+LEAK = (np.exp(-((_x - 0.85) ** 2 + (_y - 0.15) ** 2) / 0.08)[..., None] * np.array([255, 150, 70], np.float32)).astype(np.float32)
 EMB = [dict(x=rng.uniform(0, 1), y=rng.uniform(0, 1), v=rng.uniform(0.04, 0.12), r=rng.uniform(0.002, 0.006), ph=rng.uniform(0, 6.3)) for _ in range(70)]
 CACHE = {}
 def canvas(p):
@@ -48,7 +50,7 @@ def canvas(p):
         im = Image.open(p).convert('RGB'); w, h = im.size; r = W / H
         if w / h > r: cw = int(h * r); im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
         else: ch = int(w / r); im = im.crop((0, (h - ch) // 2, w, (h - ch) // 2 + ch))
-        CACHE[p] = im.resize((int(W * Z), int(H * Z)), Image.LANCZOS)
+        CACHE[p] = im.resize((int(W * Z), int(H * Z)), Image.LANCZOS if '/up/' in p else Image.BILINEAR)
         if len(CACHE) > 40: CACHE.pop(next(iter(CACHE)))
     return CACHE[p]
 SCR = {}
@@ -61,15 +63,17 @@ def phone(k, img, lt, dur):
     else: ui = notif(NOTES, lt * 1.6, s.w, s.h, clock='16:58')
     return Image.fromarray(cv2.cvtColor(s.put(bgr, ui), cv2.COLOR_BGR2RGB))
 # ---------- hook: cracked Man United crest ----------
-CREST = Image.open('crests/360.png').convert('RGBA')
+CREST = Image.open('crests/360.png').convert('RGBA'); HOOKBG = None
 CRK = [(0.52, 0.0), (0.47, 0.18), (0.56, 0.33), (0.45, 0.5), (0.55, 0.66), (0.48, 0.82), (0.53, 1.0)]
 def hook(lt):
     bg = Image.new('RGB', (W, H), (18, 4, 6)); d = ImageDraw.Draw(bg)
     for i in range(0, max(W, H), 6):  # radial-ish vignette
         pass
-    g = np.zeros((H, W), np.float32); cv2.circle(g, (W // 2, int(H * 0.47)), int(U * 0.55), 1.0, -1); g = cv2.GaussianBlur(g, (0, 0), U * 0.2)
-    arr = np.asarray(bg).astype(np.float32) + g[..., None] * np.array([120, 18, 20], np.float32)
-    bg = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    global HOOKBG
+    if HOOKBG is None:
+        g = np.zeros((H // 8, W // 8), np.float32); cv2.circle(g, (W // 16, int(H * 0.47 / 8)), int(U * 0.55 / 8), 1.0, -1); g = cv2.resize(cv2.GaussianBlur(g, (0, 0), U * 0.2 / 8), (W, H))
+        HOOKBG = Image.fromarray(np.clip(np.asarray(bg).astype(np.float32) + g[..., None] * np.array([120, 18, 20], np.float32), 0, 255).astype(np.uint8))
+    bg = HOOKBG.copy()
     cs = int(U * 0.62); cr = CREST.resize((cs, cs), Image.LANCZOS); cx, cy = (W - cs) // 2, int(H * 0.47) - cs // 2
     sc = 1.0 + 0.03 * ease(lt / 2.5)
     cr = cr.resize((int(cs * sc), int(cs * sc)), Image.LANCZOS); cx, cy = (W - cr.width) // 2, int(H * 0.47) - cr.height // 2
@@ -84,7 +88,8 @@ def hook(lt):
         n = max(2, int(len(pts) * prog + 1)); seg = [(cx + x, cy + y) for x, y in pts[:n]]
         gl = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(gl)
         gd.line(seg, fill=(255, 60, 30, 255), width=int(U * 0.012)); g2 = gl.filter_blur = None
-        glow = cv2.GaussianBlur(np.asarray(gl).astype(np.float32), (0, 0), U * 0.02) * (1.6 + 0.4 * math.sin(lt * 9))
+        sm = cv2.resize(np.asarray(gl).astype(np.float32), (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+        glow = cv2.resize(cv2.GaussianBlur(sm, (0, 0), U * 0.005), (W, H)) * (1.6 + 0.4 * math.sin(lt * 9))
         bg = Image.fromarray(np.clip(np.asarray(bg).astype(np.float32) + glow, 0, 255).astype(np.uint8)); bg.alpha_composite(gl)
         ImageDraw.Draw(bg).line(seg, fill=(255, 235, 200, 255), width=max(2, int(U * 0.004)))
     return bg.convert('RGB')
@@ -106,7 +111,8 @@ def frame_of(k, lt, dur):
     im = src.transform((W, H), Image.AFFINE, (cw / W, 0, (src.width - cw) / 2, 0, ch / H, (src.height - ch) / 2), Image.BICUBIC)
     if k in CRACK:  # crack glow pulse: brighten saturated red pixels in rhythm
         a = np.asarray(im).astype(np.float32); r, g, b = a[..., 0], a[..., 1], a[..., 2]
-        m = np.clip((r - np.maximum(g, b) * 1.6 - 40) / 80, 0, 1); m = cv2.GaussianBlur(m, (0, 0), U * 0.006)
+        sm = cv2.resize(a, (W // 3, H // 3), interpolation=cv2.INTER_AREA); m = np.clip((sm[..., 0] - np.maximum(sm[..., 1], sm[..., 2]) * 1.6 - 40) / 80, 0, 1)
+        m = cv2.resize(cv2.GaussianBlur(m, (0, 0), U * 0.002), (W, H))
         pulse = 0.35 + 0.35 * math.sin(lt * 5.5); a += m[..., None] * pulse * np.array([140, 40, 20], np.float32)
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     return im
@@ -187,9 +193,8 @@ def frame(t):
                 a = np.roll(np.roll(a, ox, 1), oy, 0); a = a * (1 - 0.3 * f) + np.array([230, 20, 30], np.float32) * 0.3 * f
     # light leak at scene starts (warm, screen-like add)
     if lt < 0.6 and k not in ('hook',):
-        f = math.sin(math.pi * lt / 0.6) * 0.35; x = np.linspace(0, 1, W)[None, :]; y = np.linspace(0, 1, H)[:, None]
-        a += (np.exp(-((x - 0.85) ** 2 + (y - 0.15) ** 2) / 0.08) * f)[..., None] * np.array([255, 150, 70], np.float32)
-    g = cv2.resize(GRAIN[int(t * FPS) % 4], (W, H), interpolation=cv2.INTER_NEAREST); a += g[..., None]
+        a += LEAK * (math.sin(math.pi * lt / 0.6) * 0.35)
+    a += GRAIN[int(t * FPS) % 4]
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
     ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov); embers(d, t, k); texts(d, k, lt, t1 - t0)
     if k != 'hook': caption(d, t)
@@ -222,7 +227,7 @@ if __name__ == '__main__':
         s.save(f'logs/stills2_{ORI}.jpg'); print('TOTAL', TOTAL); sys.exit()
     audio()
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'logs/audio2.wav', '-map', '0:v', '-map', '1:a',
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-tune', 'film', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-tune', 'film', '-maxrate', '24M', '-bufsize', '48M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                           '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)): p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait(); print('TOTAL', TOTAL, OUT)
