@@ -5,6 +5,15 @@ from PIL import Image, ImageDraw, ImageFont
 F = '/home/user/Filmler/fonts/'
 def fO(s): return ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 def fB(s): return ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s)
+import os
+_CM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'crests/map.json')))
+_CC = {}
+def crest(team, size):
+    k = (team, size)
+    if k not in _CC:
+        tid = _CM.get(team, {}).get('id'); p = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'crests/{tid}.png')
+        _CC[k] = Image.open(p).convert('RGBA').resize((size, size), Image.LANCZOS) if tid and os.path.exists(p) else None
+    return _CC[k]
 BG = (10, 12, 20); ROW = (22, 25, 38); TXT = (232, 234, 240); DIM = (140, 145, 160); RED = (214, 30, 40); ZONE = (90, 22, 30)
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 
@@ -22,13 +31,16 @@ def table(rows, scroll, w=640, h=1320, hi='Man Utd', head='LEAGUE TABLE · MATCH
         d.rectangle([0, y + 2, w, y + rh - 2], fill=RED if me else (ZONE if zone else ROW))
         c = (255, 255, 255) if me else TXT
         d.text((int(w * 0.07), y + rh / 2), str(r['r']), font=fr, fill=c, anchor='mm')
-        d.text((int(w * 0.14), y + rh / 2), r['team'].upper(), font=fr, fill=c, anchor='lm')
-        d.text((int(w * (0.70 if land else 0.66)), y + rh / 2), r['gp'], font=fr, fill=c if me else DIM, anchor='mm')
+        cs = int(rh * 0.62); cr = crest(r['team'], cs)
+        if cr: im.paste(cr, (int(w * 0.13), int(y + (rh - cs) / 2)), cr)
+        d.text((int(w * 0.13) + cs + int(rh * 0.2), y + rh / 2), r['team'].upper(), font=fr, fill=c, anchor='lm')
+        if land: d.text((int(w * 0.70), y + rh / 2), r['gp'], font=fr, fill=c if me else DIM, anchor='mm')
         d.text((int(w * 0.90), y + rh / 2), r['pts'], font=fr, fill=c, anchor='mm')
         if r['r'] == 17: d.line([0, y + rh - 1, w, y + rh - 1], fill=RED, width=max(2, rh // 18))
     d.rectangle([0, 0, w, hh], fill=(16, 18, 30))
     d.text((int(w * 0.07), hh * 0.45), head, font=fs, fill=TXT, anchor='lm')
-    d.text((int(w * (0.70 if land else 0.66)), hh * 0.82), 'P', font=fs, fill=DIM, anchor='mm'); d.text((int(w * 0.90), hh * 0.82), 'PTS', font=fs, fill=DIM, anchor='mm')
+    if land: d.text((int(w * 0.70), hh * 0.82), 'P', font=fs, fill=DIM, anchor='mm')
+    d.text((int(w * 0.90), hh * 0.82), 'PTS', font=fs, fill=DIM, anchor='mm')
     return im
 
 def notif(items, t, w=1320, h=640, clock='16:58'):
@@ -40,7 +52,8 @@ def notif(items, t, w=1320, h=640, clock='16:58'):
     d.text((w / 2, u * 0.16), clock, font=fO(int(u * 0.17)), fill=(240, 242, 248), anchor='mm')
     shown = [it for it in items if t >= it[0]]
     ch = int(u * 0.2); cw = int(w * 0.86); x0 = (w - cw) // 2; y = int(u * 0.33)
-    for k, (t0, a, b) in enumerate(reversed(shown)):
+    for k, it in enumerate(reversed(shown)):
+        t0, a, b = it[:3]; hm, aw = (it[3], it[4]) if len(it) > 4 else (None, None)
         e = ease((t - t0) / 0.35) if k == 0 else 1.0
         yy = y + k * (ch + int(u * 0.03)) - int((1 - e) * ch * 0.6)
         if yy > h: break
@@ -48,6 +61,10 @@ def notif(items, t, w=1320, h=640, clock='16:58'):
         cd.rounded_rectangle([0, 0, cw, ch], int(ch * 0.22), fill=(245, 245, 250, int(235 * e)))
         r = int(ch * 0.28); cd.ellipse([int(ch * 0.2), ch / 2 - r, int(ch * 0.2) + 2 * r, ch / 2 + r], fill=(RED[0], RED[1], RED[2], int(255 * e)))
         cd.text((int(ch * 0.2) + r, ch / 2), 'FT', font=fO(int(r * 0.8)), fill=(255, 255, 255, int(255 * e)), anchor='mm')
+        cs = int(ch * 0.5)
+        for j, tm in enumerate([hm, aw]):
+            cr = crest(tm, cs) if tm else None
+            if cr: cr2 = cr.copy(); cr2.putalpha(Image.eval(cr.getchannel('A'), lambda v: int(v * e))); card.paste(cr2, (cw - int(ch * 0.2) - (2 - j) * cs - (1 - j) * int(ch * 0.08), int((ch - cs) / 2)), cr2)
         cd.text((int(ch * 0.2) + 2 * r + int(ch * 0.2), ch * 0.36), a, font=fO(int(ch * 0.26)), fill=(20, 20, 28, int(255 * e)), anchor='lm')
         cd.text((int(ch * 0.2) + 2 * r + int(ch * 0.2), ch * 0.7), b, font=fO(int(ch * 0.2)), fill=(90, 92, 105, int(255 * e)), anchor='lm')
         im.paste(card, (x0, yy), card)

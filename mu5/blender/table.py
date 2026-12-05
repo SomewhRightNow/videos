@@ -3,12 +3,15 @@
 # usage: blender -b -P table.py -- out_dir W H frames samples
 import bpy, sys, math
 a = sys.argv[sys.argv.index('--') + 1:]; OUT = a[0]; W, H, NF, SPP = int(a[1]), int(a[2]), int(a[3]), int(a[4])
-T = [('ARSENAL', 30), ('MAN CITY', 26), ('LIVERPOOL', 25), ('BRIGHTON', 23), ('BOURNEMOUTH', 22), ('BRENTFORD', 21), ('LEEDS', 20),
+import json
+CM = json.load(open('/home/user/Filmler/mu5/crests/map.json')); PRE = json.load(open('/home/user/Filmler/mu5/table_pre.json'))
+T = [(r['team'].upper(), int(r['pts']), CM[r['team']]['id']) for r in PRE]
+_T_OLD = [('ARSENAL', 30), ('MAN CITY', 26), ('LIVERPOOL', 25), ('BRIGHTON', 23), ('BOURNEMOUTH', 22), ('BRENTFORD', 21), ('LEEDS', 20),
      ('SPURS', 19), ('CHELSEA', 19), ('NEWCASTLE', 19), ('HULL', 18), ('ASTON VILLA', 18), ('EVERTON', 17), ('COVENTRY', 15),
      ('NOTTM FOREST', 13), ('FULHAM', 12), ('IPSWICH', 12), ('SUNDERLAND', 9), ('MAN UTD', 8), ('CRYSTAL PALACE', 7)]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.use_adaptive_sampling = True
-sc.render.resolution_x, sc.render.resolution_y = W, H; sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = 24
+sc.render.resolution_x, sc.render.resolution_y = W, H; sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = 24; import os; sc.frame_step = int(os.environ.get('FSTEP', 1))
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 def mat(name, col, em=0.0, rough=0.35, metal=0.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
@@ -25,13 +28,19 @@ def text(body, x, y, z, size, m, parent, align='LEFT'):
     bpy.ops.object.text_add(location=(x, y, z)); t = bpy.context.object; t.data.body = body; t.data.size = size
     t.data.extrude = 0.02; t.data.align_x = align; t.data.materials.append(m); t.parent = parent; return t
 rows = {}
-for i, (n, p) in enumerate(T):
+def crest_mat(tid):
+    m = bpy.data.materials.new('c' + tid); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(f'/home/user/Filmler/mu5/crests/{tid}.png')
+    nt.links.new(tx.outputs['Color'], b.inputs['Base Color']); nt.links.new(tx.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 0.8
+    nt.links.new(tx.outputs['Alpha'], b.inputs['Alpha']); return m
+for i, (n, p, tid) in enumerate(T):
     r = i + 1; red = n == 'MAN UTD'
     bpy.ops.object.empty_add(location=(0, y_of(r), 0)); e = bpy.context.object; rows[n] = e
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); b = bpy.context.object; b.scale = (7.4, 0.52, 0.12); b.parent = e
     bpy.ops.object.modifier_add(type='BEVEL'); b.modifiers[0].width = 0.04; b.modifiers[0].segments = 3
     b.data.materials.append(M_RED if red else M_ROW)
-    text(n, -2.9, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e)
+    bpy.ops.mesh.primitive_plane_add(size=0.46, location=(-2.75, 0, 0.13)); cp = bpy.context.object; cp.parent = e; cp.data.materials.append(crest_mat(tid))
+    text(n, -2.35, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e)
     text(f'{p} PTS', 3.4, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e, 'RIGHT')
 # static slot numbers (positions don't move, rows do)
 bpy.ops.object.empty_add(location=(0,0,0)); SL = bpy.context.object
