@@ -165,3 +165,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Kullanıcı 05.12: konu güncel olsun, Ronaldo/Messi olmasın -> Man Utd 19. (ESPN: 13 maç 8 puan). Referans tarz: X @Zarnab_with_Ai, @ZaraIrahh (Seedance 2.5 ücretli -> kendi hattımızla taklit: tek görsel metafor = stadyum duvarında kızıl ÇATLAKLAR).
 - Blender sahnesi BULUTTA render ediliyor: mu5/blender/table.py -> mu5/out/table/f_*.jpg (1080x1920, 140 kare, Cycles CPU). United havadan inip gerçek sırası 19.'ya oturur, diğer takımlar gerçek yerlerinde.
 - Son sahne maç sonucuna göre (Man Utd–Coventry 15:00 UTC): e_win / e_loss. VO taslağı mu5/vo_lines.txt; VO maçtan sonra.
+## 05.12 GPU İŞİ HAZIR: gpu-mu5 (~43 dk GPU; out/up 16 görsel 2944x5120 [8 sahne x 2 seed; öneri out/QC.md: s01 s02_b s03 s04_b s05_b s06 e_win e_loss_b], out/clips 6 klip x2 ham 16 fps 1408x2560 [s01 s03 s04 s06 e_win e_loss], out/mot avi 704x1280)
+- e_win zıplamasız yeniden üretildi (1. deneme yüz bozdu). e_loss görselleri çocuğu önden gösteriyor (from behind tutmadı). Blender tablosu PC'de render edilmedi (bulutta).
