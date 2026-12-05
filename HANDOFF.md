@@ -182,3 +182,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 05.12 14:45 estevao87 HAZIR (up-estevao87). Yüklenmedi. mu5 v2 render'ları disk dolunca durdu: dikey yeniden başlatılacak, yatay Blender tablosu yarım (tbl_h).
 - 05.12 17:40 bruno30 HAZIR (up-bruno30). Yüklenmedi. mu5 gv/gh/gr kaynak kareleri disk için silindi (GPU dallarında duruyor).
 - 05.12 21:00 gavi42 HAZIR (up-gavi42). Yüklenmedi.
+- 05.12 21:50 raphinha68 HAZIR (up-raphinha68). Yüklenmedi.

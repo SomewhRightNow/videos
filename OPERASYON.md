@@ -699,3 +699,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 05.12 bruno30 Bruno Fernandes 30' Man Utd 3-0 Coventry (X @TekkerzFoot 2129267138821234854, tribün 720x1280, 0-26 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi. NOT: mu5 (Man Utd 19th) tablo/metin Coventry ÖNCESİ (13 maç); maç sonrası durum değişecek.
 
 ## 05.12 gavi42 Gavi 42' Barcelona 1-0 Celta (X @pitchreplay 2129319034424598965, tribün 1080x1920, 21 sn; kaynağın Arapça yazısı plaka aşağı alınarak örtüldü --plate-y 175) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
+
+## 05.12 raphinha68 Raphinha 68' Barcelona 3-0 Celta (X @pitchreplay 2129331496561570252, tribün 1080x1920, 17,6 sn; Arapça yazı plaka ile örtüldü). Tweet 21:46 UTC = 81' golünden önce -> 68' golü kabul edildi. Telif DÜŞÜK. Yüklenmedi.
