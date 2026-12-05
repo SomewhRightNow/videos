@@ -170,7 +170,7 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 05.12 mu5 SENARYO v2 (kullanıcı: çocuk telefonda puan durumunu görsün): mu5/SENARYO_v2.md. Yeni sahneler p01-p03 (YEŞİL telefon ekranı -> gerçek ESPN tablosu/bildirim composite) GPU'da üretiliyor, yatay sürüm de (gpu-mu5h).
 ## 05.12 GPU İŞİ HAZIR: gpu-mu5h (YATAY 16:9 + dikey telefon ekleri; QC: out/QC.md). Yatay: 11 sahne x2 seed (img 1280x736, up 5120x2944), 7 klip 1280x704 -> clips x2 2560x1408 [s01 s03 s04 s06 e_win e_loss p02]. Dikey ekler out/v: p01-p03 görselleri + p02 klibi (1408x2560). Telefon ekranları DÜZ YEŞİL -> gerçek ESPN tablosu/bildirimler composite (SENARYO_v2.md). Dikey ana set gpu-mu5'te.
 
-## 05.12 mu5 TESLİM EDİLDİ (maç beklenmedi, kullanıcı isteği). Yüklenmedi.
+## 05.12 mu5 v2 TESLİM EDİLDİ (dikey+yatay, mu5/out). Yüklenmedi.
 - GPU dalları çekildi: mu5/gv (dikey gpu-mu5), mu5/gh (yatay gpu-mu5h + out/v dikey telefon ekleri). Yeşil ekran -> mu5/ui.py (gerçek ESPN tablo table_pre.json + markasız bildirim kartları, chroma key, parmaklar önde).
 - VO: mu5/vo/l01-l12 (Chatterbox sakin yayıncı, whisper kontrollü). Müzik 'Heartbreaking' Kevin MacLeod (CC BY) _music/.
 - BİTİRME: maç bitince (1) lines.json l11 = '<skor>. ...' (kazanma: 'And for one afternoon, the cracks filled with light. Is this where it turns?'; değilse 'How far can United fall?') -> `/home/user/.ttsvenv/bin/python vo.py l11` (2) ESPN standings -> table_post.json (3) `RESULT='Man Utd X–Y Coventry' WIN=1/0 /home/user/.ttsvenv/bin/python film.py v` ve `... h` (4) check.py, teslim.

@@ -693,3 +693,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 05.12 emegha82 Emegha 82' (asist Palmer) Chelsea 2-0 Liverpool (X @TekkerzFoot 2129218992690876754, tribün, 29 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
 
 ## 05.12 estevao87 Estêvão 87' Chelsea 3-0 Liverpool (X @pitchreplay 2129222105594290206, tribün 720x1280, 0-6 sn; sondaki taraftar selfie'si kesildi) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
+
+## 05.12 mu5 v2 (REVIZYON 1) TESLİM: out/'Man United 19th v2 - Shorts 9x16.mp4' + '16x9.mp4' (52,7 sn, ~162 MB -> yüklemede LFS). film2.py: arma kancası, Ronaldo 'betrayed' (Piers Morgan Kas 2022; Sky/NBC/PA) + 'THE RONALDO CURSE?' söylenti, ESPN armaları, Blender 3D tablo (tbl_v/tbl_h), whip/luma/dive geçiş, sarsıntı+flaş, çatlak parlaması, kor, gren, beat kesme. Yüklenmedi.
