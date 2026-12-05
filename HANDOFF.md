@@ -177,3 +177,4 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - Brentford: ESPN'e göre Man Utd EVDE 0-4 (28.11) -> bildirim 'Man Utd 0–4 Brentford'. Liverpool 4-0 (22.11, Liverpool evi), Newcastle 2-1 (02.12, Newcastle evi).
 ## 05.12 mu5 REVİZYON 1 BEKLİYOR (kullanıcı: armalar, Ronaldo 'ihanet' söylentisi, telefondaki skorlar tekrar yazılmasın, gömülü araçları kullan, 'çok düz'): mu5/REVIZYON.md. GPU: Ronaldo sahneleri r01/r02 (dikey+yatay, hareketli) -> dal gpu-mu5r (üretiliyor).
 - 05.12 13:10 UTC caicedo17 HAZIR (tribün, @Rufus_45, 576x1024): live/caicedo17, raw up-caicedo17. Yüklenmedi.
+## 05.12 GPU İŞİ HAZIR: gpu-mu5r (REVİZYON 1 Ronaldo sahneleri; out/QC.md): out/v + out/h -> r01 (stadyumdan ayrılış, çatlak) + r02 (röportaj, karikatür) görseller x4 + klipler x2. Bulut: mu5/REVIZYON.md'yi uygula (armalar, Ronaldo söylentisi, tekrar yazı yok, gömülü araçlar), dikey + yatay yeniden render.
