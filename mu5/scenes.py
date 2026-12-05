@@ -33,3 +33,11 @@ S.update({
 })
 M['p02'] = "the boy flinches as the phone vibrates, behind him a glowing red crack slowly spreads across the brick wall, the green phone screen stays still and flat, slow push-in"
 M['e_win'] = "the boy keeps both arms raised and smiles warmly, standing still on the ground, warm golden light slowly flows through the cracks in the wall behind him, a few golden sparks drift gently upward, no jumping, very slow camera push-in"
+# REVIZYON 1 (05.12): Ronaldo rumour scenes. Caricature (clearly drawn), 2022 look.
+CR = "a caricature of Cristiano Ronaldo, Portuguese football star aged 37, athletic and lean (not fat), short dark hair styled up, sharp jawline, clean-shaven, tanned skin, intense dark eyes, wearing a plain dark hooded jacket with no logos"
+S.update({
+ 'r01': f"{V} {CR} walking away from the open gate of a huge old red-brick football stadium at night, half-turned looking back over his shoulder with a cold serious face, one thin glowing red crack opening in the brick wall behind him, wet ground reflecting floodlights, mist",
+ 'r02': f"{V} close-up of {CR} sitting in a dark television interview studio, one warm key light on his face, serious hurt expression, eyes looking slightly off camera, blurred studio lights behind",
+})
+M['r01'] = "the man slowly walks away from the stadium gate and looks back over his shoulder, behind him the glowing red crack slowly spreads across the brick wall, he stays the same person, very slow camera push-in"
+M['r02'] = "the man sits still and slowly lowers his eyes, a subtle tightening of his jaw, the studio lights glow softly, very slow camera push-in"
