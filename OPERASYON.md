@@ -689,3 +689,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 - out/'Man United 19th - Shorts 9x16.mp4' (1440x2560, 40,9 sn) + '16x9.mp4' (2560x1440). Kullanıcı: Coventry maçını bekleme -> son sahne e_loss (yağmur) + 'How far can United fall?'. Telefon ekranları chroma key + ESPN tablo (05.12 öncesi, 13 maç 8 puan) + bildirimler (Liverpool 4-0 22.11, Man Utd 0-4 Brentford 28.11 EV, Newcastle 2-1 02.12). Müzik 'Heartbreaking' Kevin MacLeod CC BY. Telif DÜŞÜK. Yüklenmedi.
 
 ## 05.12 caicedo17 Caicedo 17' kafa golü Chelsea 1-0 Liverpool (X @Rufus_45 2129197660850843998, tribün, 16,5 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
+
+## 05.12 emegha82 Emegha 82' (asist Palmer) Chelsea 2-0 Liverpool (X @TekkerzFoot 2129218992690876754, tribün, 29 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
