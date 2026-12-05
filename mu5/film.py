@@ -9,7 +9,7 @@ from ui import table, notif, Screen, fO, fB, ease
 ORI = sys.argv[1]; V = ORI == 'v'
 W, H = (1440, 2560) if V else (2560, 1440); FPS = 30; Z = 1.12
 RESULT = os.environ.get('RESULT', 'Man Utd ?–? Coventry'); WIN = os.environ.get('WIN', '0') == '1'
-PRE = json.load(open('table_pre.json')); POST = json.load(open('table_post.json')) if os.path.exists('table_post.json') else PRE
+PRE = json.load(open('table_pre.json')); POST = PRE
 R = 'gv/out' if V else 'gh/out'; PH = 'gh/out/v' if V else 'gh/out'
 SRC = {  # scene key -> (still, clip dir or None)
  'p01': (f'{PH}/up/p01_b.jpg', None), 's02': (f'{R}/up/s02_b.jpg', None), 's01': (f'{R}/up/s01.jpg', f'{R}/clips/s01'),
@@ -19,7 +19,7 @@ SRC = {  # scene key -> (still, clip dir or None)
  'p01b': (f'{PH}/up/p01.jpg', None)}
 # (scene, vo line, extra hold s)
 PLAN = [('p01', 'l01', 1.3), ('s02', 'l02', 0.2), ('s01', 'l03', 0.2), ('s05', 'l04', 0.3), ('p02', 'l05', 0.3), ('s03', 'l06', 0.3),
-        ('s04', 'l07', 0.3), ('s03w', 'l08', 0.3), ('s06', 'l09', 0.3), ('p03', 'l10', 0.6), ('end', 'l11', 0.6), ('p01b', 'l12', 1.6)]
+        ('s04', 'l07', 0.3), ('s03w', 'l08', 0.3), ('s06', 'l09', 0.3), ('end', 'l11', 0.8), ('p01b', 'l12', 1.6)]
 LINES = json.load(open('lines.json')); DUR = {k: sf.info(f'vo/{k}.wav').duration for k in LINES}
 T = []; t = 0.35
 for k, l, hold in PLAN: T.append((t, t + DUR[l] + hold, k, l)); t += DUR[l] + hold
@@ -45,7 +45,7 @@ def phone(k, img, lt, dur):
     if key not in SCR or k == 'p02': SCR[key] = Screen(bgr)
     s = SCR[key]
     if k == 'p01': ui = table(PRE, min(1, lt / max(0.1, dur - 1.6)), s.w, s.h)
-    elif k == 'p01b': ui = table(POST, min(1, lt / 1.2), s.w, s.h, head='LEAGUE TABLE · FULL TIME')
+    elif k == 'p01b': ui = table(POST, min(1, lt / 1.2), s.w, s.h, head='LEAGUE TABLE · MATCHDAY 13')
     elif k == 'p02': ui = notif(NOTES, lt * 1.6, s.w, s.h, clock='16:58')
     else: ui = notif(NOTES + [(0.6, RESULT, 'Premier League · Full time')], lt, s.w, s.h, clock='16:56')
     return Image.fromarray(cv2.cvtColor(s.put(bgr, ui), cv2.COLOR_BGR2RGB))
@@ -105,8 +105,7 @@ def overlay(d, t, k, lt):
         for i, (s, txt) in enumerate([(0.3, 'LIVERPOOL 4–0 UNITED'), (1.6, 'UNITED 0–4 BRENTFORD'), (3.4, 'NEWCASTLE 2–1 UNITED')]):
             if lt > s: d.text((W / 2, yl + i * U * 0.1), txt, font=fB(int(U * 0.085)), fill=(255, 255, 255), anchor='mm', stroke_width=int(U * 0.007), stroke_fill=(0, 0, 0))
     if k == 's04' and lt > 2.2: label(d, 'WORST START IN ~100 YEARS', yl)
-    if k == 's06' and lt > 0.3: label(d, 'TODAY · COVENTRY', yl)
-    if k == 'end' and lt > 0.2: label(d, RESULT.upper().replace('MAN UTD', 'UNITED'), yl, 'FULL TIME', (255, 214, 10) if WIN else (255, 255, 255))
+    if k == 'end' and lt > 0.2: label(d, 'HOW FAR CAN UNITED FALL?', yl)
 def frame(t):
     i = max(j for j in range(len(T)) if T[j][0] <= t or j == 0); t0, t1, k, l = T[i]; lt = max(0, t - t0)
     im = frame_of(k, lt, t1 - t0)
