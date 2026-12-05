@@ -7,7 +7,7 @@ T = [('ARSENAL', 30), ('MAN CITY', 26), ('LIVERPOOL', 25), ('BRIGHTON', 23), ('B
      ('SPURS', 19), ('CHELSEA', 19), ('NEWCASTLE', 19), ('HULL', 18), ('ASTON VILLA', 18), ('EVERTON', 17), ('COVENTRY', 15),
      ('NOTTM FOREST', 13), ('FULHAM', 12), ('IPSWICH', 12), ('SUNDERLAND', 9), ('MAN UTD', 8), ('CRYSTAL PALACE', 7)]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.use_adaptive_sampling = True
 sc.render.resolution_x, sc.render.resolution_y = W, H; sc.frame_start, sc.frame_end = 1, NF; sc.render.fps = 24
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 def mat(name, col, em=0.0, rough=0.35, metal=0.0):
@@ -31,22 +31,18 @@ for i, (n, p) in enumerate(T):
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0)); b = bpy.context.object; b.scale = (7.4, 0.52, 0.12); b.parent = e
     bpy.ops.object.modifier_add(type='BEVEL'); b.modifiers[0].width = 0.04; b.modifiers[0].segments = 3
     b.data.materials.append(M_RED if red else M_ROW)
-    text(str(r), -3.4, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e, 'CENTER')
     text(n, -2.9, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e)
     text(f'{p} PTS', 3.4, -0.15, 0.07, 0.34, M_REDT if red else M_TXT, e, 'RIGHT')
+# static slot numbers (positions don't move, rows do)
+bpy.ops.object.empty_add(location=(0,0,0)); SL = bpy.context.object
+for r in range(1, 21): text(str(r), -4.25, y_of(r) - 0.15, 0.07, 0.34, M_ZONE if r >= 18 else M_TXT, SL, 'CENTER')
 # relegation line under 17th
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, (y_of(17) + y_of(18)) / 2, 0.02)); z = bpy.context.object; z.scale = (7.8, 0.03, 0.03); z.data.materials.append(M_ZONE)
-# Man Utd starts at 10th (where they were before the run) and sinks to 19th; rows 11-19 rise one slot each, staggered (offset rule)
+# Man Utd floats above the table, then drops into its REAL slot (19th); all other rows stay at their real positions.
+# (was: starts at 10th (where they were before the run) and sinks to 19th; rows 11-19 rise one slot each, staggered (offset rule)
 u = rows['MAN UTD']; S, E = 30, 120
-u.location.y = y_of(10); u.keyframe_insert('location', frame=S); u.location.z = 0.45; u.keyframe_insert('location', frame=S + 12)
-u.location = (0, y_of(19), 0.45); u.keyframe_insert('location', frame=E - 10); u.location.z = 0; u.keyframe_insert('location', frame=E)
-for i, (n, p) in enumerate(T[9:18]):
-    e = rows[n]; r = 10 + i; f = S + 14 + i * 7
-    e.location.y = y_of(r + 1); e.keyframe_insert('location', frame=f); e.location.y = y_of(r); e.keyframe_insert('location', frame=f + 10)
-for ob in bpy.data.objects:
-    if ob.animation_data:
-        for fc in ob.animation_data.action.fcurves:
-            for k in fc.keyframe_points: k.interpolation = 'BEZIER'; k.easing = 'EASE_IN_OUT'
+u.location = (0, y_of(8), 3.2); u.keyframe_insert('location', frame=1); u.keyframe_insert('location', frame=S)
+u.location = (0, y_of(19), 0.6); u.keyframe_insert('location', frame=E - 8); u.location.z = 0; u.keyframe_insert('location', frame=E)
 # lights: warm key + cold rim (style_3d rule)
 bpy.ops.object.light_add(type='AREA', location=(-6, 4, 9)); k = bpy.context.object; k.data.energy = 1800; k.data.color = (1, 0.82, 0.62); k.data.size = 6
 bpy.ops.object.light_add(type='AREA', location=(7, -14, 4)); rl = bpy.context.object; rl.data.energy = 900; rl.data.color = (0.45, 0.6, 1); rl.data.size = 5
@@ -56,10 +52,10 @@ for l in (k, rl):
 bpy.ops.object.empty_add(location=(0, y_of(10), 0)); aim = bpy.context.object
 aim.keyframe_insert('location', frame=1); aim.location.y = y_of(10); aim.keyframe_insert('location', frame=S + 4)
 aim.location.y = y_of(18.4); aim.keyframe_insert('location', frame=E - 4)
-bpy.ops.object.camera_add(location=(2.5, y_of(6) - 0, 10)); cam = bpy.context.object; sc.camera = cam
-cam.data.sensor_width = 36; cam.data.lens = 40; cam.data.dof.use_dof = True; cam.data.dof.focus_object = aim; cam.data.dof.aperture_fstop = 2.2
-tc = cam.constraints.new('TRACK_TO'); tc.target = aim
-cam.keyframe_insert('location', frame=1); cam.location = (1.6, y_of(12), 7.0); cam.keyframe_insert('location', frame=S + 10)
-cam.location = (1.0, y_of(23.5), 4.6); cam.keyframe_insert('location', frame=E + 6)
+bpy.ops.object.camera_add(location=(0.8, y_of(14), 11)); cam = bpy.context.object; sc.camera = cam
+cam.data.sensor_width = 36; cam.data.lens = 32; cam.data.dof.use_dof = True; cam.data.dof.focus_object = aim; cam.data.dof.aperture_fstop = 2.2
+tc = cam.constraints.new('TRACK_TO'); tc.target = aim; tc.track_axis = 'TRACK_NEGATIVE_Z'; tc.up_axis = 'UP_Y'
+cam.keyframe_insert('location', frame=1); cam.location = (0.6, y_of(17), 9.0); cam.keyframe_insert('location', frame=S + 10)
+cam.location = (0.4, y_of(25), 5.2); cam.keyframe_insert('location', frame=E + 6)
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95; sc.render.filepath = OUT + '/f_'
 bpy.ops.render.render(animation=True)

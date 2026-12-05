@@ -1,0 +1,10 @@
+# EN VO (Chatterbox, pro broadcaster: exaggeration 0.45 cfg 0.5 temp 0.65), ~45 s. Ending chosen after Man Utd v Coventry (05.12 15:00 UTC).
+s01: Manchester United. Twenty Premier League titles. The Theatre of Dreams.
+s02: And right now... nineteenth.
+table: Thirteen games. Eight points. One place above the bottom.
+s04: Mauricio Pochettino came in to fix it. Liverpool, four-nil. Brentford, four-nil. Newcastle, two-one.
+s03: The worst start of any United manager in about a century.
+s05: The trophies are still here. The fear is new.
+s06: Today, they face Coventry at Old Trafford.
+e_win: And for one afternoon... the light came back. Is this where it turns?
+e_loss: [result line]. How far can United fall?

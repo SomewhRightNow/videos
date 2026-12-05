@@ -160,3 +160,8 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 04.12 16:00 rjr1 TESLİM (YÜKLE BEKLİYOR): Ronaldo Jr golü (Al Nassr U17 2-2 Al Fateh, 70'), live/rjr1/rjr1.mp4. Golcü tek kaynak (TekkerzFoot), tarih doğrulanmadı -> kullanıcıya belirtildi. Telif ORTA. Playlist GOAL OF THE DAY.
 
 ## 04.12 20:00 r988 TESLİM (YÜKLE BEKLİYOR, HIZ KRİTİK): Ronaldo 988 tribün klibi live/r988/r988.mp4. Title 'RONALDO 988 FROM THE STANDS 🐐 Only 12 Away From 1000'. Playlist GOAL OF THE DAY. Telif DÜŞÜK. Sıradaki Ronaldo golü 989.
+
+## 05.12 10:30 UTC GPU İŞİ BEKLİYOR: mu5 (Man United dibe vurdu, DİKEY 9:16 Pixar tarzı duygusal 3D; mu5/GPU_JOB.md)
+- Kullanıcı 05.12: konu güncel olsun, Ronaldo/Messi olmasın -> Man Utd 19. (ESPN: 13 maç 8 puan). Referans tarz: X @Zarnab_with_Ai, @ZaraIrahh (Seedance 2.5 ücretli -> kendi hattımızla taklit: tek görsel metafor = stadyum duvarında kızıl ÇATLAKLAR).
+- Blender sahnesi BULUTTA render ediliyor: mu5/blender/table.py -> mu5/out/table/f_*.jpg (1080x1920, 140 kare, Cycles CPU). United havadan inip gerçek sırası 19.'ya oturur, diğer takımlar gerçek yerlerinde.
+- Son sahne maç sonucuna göre (Man Utd–Coventry 15:00 UTC): e_win / e_loss. VO taslağı mu5/vo_lines.txt; VO maçtan sonra.

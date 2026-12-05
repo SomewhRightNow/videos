@@ -1,0 +1,1 @@
+{"w":736,"h":1280,"steps":8,"seed":11,"vid_w":704,"vid_h":1280,"frames":49,"turbo":false,"motion_steps":20,"upscale":true,"vae_tiling":true,"note":"VERTICAL. motion at 704x1280 (portrait of Wan 1280x704) + --vae-tiling (face stability, GPU_WORKER 3). Ending clips: render BOTH e_win and e_loss."}
