@@ -163,9 +163,9 @@ def chrome(d):
 def texts(d, k, lt, dur):
     yl = H * (0.17 if V else 0.2)
     if k == 'hook':
-        kinetic(d, 'MAN UNITED.', W / 2, H * (0.14 if V else 0.13), int(U * 0.13), 0.1, lt, (255, 255, 255))
-        kinetic(d, '19TH.', W / 2 - U * 0.16, H * (0.82 if V else 0.86), int(U * 0.17), 0.95, lt, (255, 60, 60))
-        kinetic(d, 'HOW?', W / 2 + U * 0.17, H * (0.82 if V else 0.86), int(U * 0.17), 1.5, lt, (255, 214, 10))
+        kinetic(d, 'MAN UNITED.', W / 2, H * (0.14 if V else 0.13), int(U * 0.13), -0.2, lt, (255, 255, 255))
+        kinetic(d, '19TH.', W / 2 - U * 0.21, H * (0.82 if V else 0.86), int(U * 0.17), 0.95, lt, (255, 60, 60))
+        kinetic(d, 'HOW?', W / 2 + U * 0.21, H * (0.82 if V else 0.86), int(U * 0.17), 1.5, lt, (255, 214, 10))
     if k == 'r01' and lt > dur - 2.2: kinetic(d, '"I FEEL BETRAYED."', W / 2, yl, int(U * 0.105), dur - 2.2, lt, (255, 255, 255)); kinetic(d, '— CRISTIANO RONALDO, 2022', W / 2, yl + U * 0.1, int(U * 0.045), dur - 2.0, lt, (255, 214, 10))
     if k == 'r02' and lt > 1.0: kinetic(d, 'THE RONALDO CURSE?', W / 2, yl, int(U * 0.11), 1.0, lt, (255, 60, 60))
     if k == 's04' and lt > 2.2: kinetic(d, 'WORST START IN ~100 YEARS', W / 2, yl, int(U * (0.085 if V else 0.1)), 2.2, lt, (255, 214, 10))
