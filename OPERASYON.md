@@ -691,3 +691,5 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 05.12 caicedo17 Caicedo 17' kafa golü Chelsea 1-0 Liverpool (X @Rufus_45 2129197660850843998, tribün, 16,5 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
 
 ## 05.12 emegha82 Emegha 82' (asist Palmer) Chelsea 2-0 Liverpool (X @TekkerzFoot 2129218992690876754, tribün, 29 sn) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
+
+## 05.12 estevao87 Estêvão 87' Chelsea 3-0 Liverpool (X @pitchreplay 2129222105594290206, tribün 720x1280, 0-6 sn; sondaki taraftar selfie'si kesildi) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
