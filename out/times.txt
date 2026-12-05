@@ -1,0 +1,50 @@
+﻿img s01 seed 11	43.9s
+img s02 seed 11	39.7s
+img s03 seed 11	39.3s
+img s04 seed 11	40s
+img s05 seed 11	41.6s
+img s06 seed 11	15.4s
+img e_win seed 11	15.5s
+img e_loss seed 11	15.5s
+img s01 seed 12	40.3s
+img s02 seed 12	39s
+img s03 seed 12	15.4s
+img s04 seed 12	38.5s
+img s05 seed 12	41s
+img s06 seed 12	15.7s
+img e_win seed 12	40.5s
+img e_loss seed 12	39.9s
+img p01 seed 12	39.8s
+img p02 seed 12	39.5s
+img p03 seed 12	39.5s
+img p01 p02 p03 seed 11	0.1s
+img p01 p02 p03 seed 12	0s
+img p01 p02 p03 seed 11	0s
+img p01 p02 p03 seed 12	0s
+img p01 seed 11	39.2s
+img p02 seed 11	39.1s
+img p03 seed 11	14.4s
+img p01 seed 11	38.9s
+img p02 seed 11	38s
+img p03 seed 11	14.3s
+mot s01 seed 10 1280x704 <- out\img\s01.png	19s
+img p01 seed 12	41.8s
+img p02 seed 12	60.8s
+img p03 seed 12	6.3s
+mot s03 seed 10 1280x704 <- out\img\s03.png	331.5s
+mot s04 seed 10 1280x704 <- out\img\s04.png	312.4s
+mot s06 seed 10 1280x704 <- out\img\s06.png	302.8s
+mot e_loss seed 10 1280x704 <- out\img\e_loss_b.png	303.2s
+mot p02 seed 10 1280x704 <- out\img\p02_b.png	303.5s
+mot e_win seed 10 1280x704 <- out\img\e_win_b.png	309.2s
+mot s04 seed 21 1280x704 <- out\img\s04.png	302.9s
+mot s06 seed 21 1280x704 <- out\img\s06.png	309.4s
+mot s03 seed 21 1280x704 <- out\img\s03.png	302.1s
+mot s01 seed 21 1280x704 <- out\img\s01.png	300.5s
+mot s01 seed 22 1280x704 <- out\img\s01.png	299.7s
+mot p02 seed 21 704x1280 <- out\img\..\imgv\p02_b.png	306.1s
+mot e_loss seed 21 1280x704 <- out\img\e_loss_b.png	306s
+mot p02 seed 21 1280x704 <- out\img\p02_b.png	299.5s
+mot p02 seed 22 1280x704 <- out\img\p02_b.png	299.7s
+up img x4 (animevideov3)	2.4s
+up clips x2 (animevideov3)	40.5s

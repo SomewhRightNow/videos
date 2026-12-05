@@ -1,0 +1,7 @@
+s01 s01_r22.avi
+s03 s03_r21.avi
+s04 s04_r21.avi
+s06 s06_r21.avi
+e_win e_win.avi
+e_loss e_loss_r21.avi
+p02 p02_r21.avi
