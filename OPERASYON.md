@@ -713,3 +713,9 @@ Adaylar: Haaland vs Mbappé What If; 149-0 maçı (1 Kasım 2002 Madagaskar); Ch
 - 06.12 salah FROM THE STANDS 'MOHAMED SALAH · 10'' (Trabzonspor 1-0 Çorum FK, Süper Lig, ESPN: Salah 10', Habeşoğlu 24'): X @TekkerzFoot 2129615091163410435 TAMAMI 11.6 sn. up-salah. KULLANILDI.
 - 06.12 tchouameni FROM THE STANDS kırmızı kart 33' (Athletic 0-0 Real, ESPN): X @pitchreplay 2129611607085138342 SADECE alt tribün yarısı (crop 1080x1120 y800; üstteki LaLiga yayın tekrarı ATILDI) 22.6 sn + 2129616634839257247 saha kenarı 14.8 sn. up-tchouameni. KULLANILDI.
 - 06.12 kudus FROM THE STANDS 'MOHAMMED KUDUS · 37'' (Tottenham 1-0 Arsenal, ESPN; maç 78' 1-1 Gabriel 74'): X @SleeperFooty 2129625524750434328 TAMAMI 26.5 sn (4K telefon). live/kudus, up- dalı yok (154 MB, LFS). KULLANILDI.
+
+## 06.12 İKİNCİ KANAL NİŞ ARAŞTIRMASI (yt ytsearch20 arz ölçümü, scratchpad gap.sh)
+- 1. Kriket 'What If' animasyonu (overcutfc formülü krikette): talep 'cricket story explained documentary' medyan 540K / 15 kanal >100K; arz 'cricket what if scenario' medyan 1.4K, 3D animasyonlu yok. Yayın görüntüsü yok -> ICC Content ID riski yok.
+- 2. Ünlü spor anlarının 3D yeniden kurgusu: futbolda en iyi 1.9K; aynı format F1/Senna'da 1.7-3.4M.
+- 3. Kural/hakem kararı açıklayıcı: top 278K, medyan 8K, 3 kanal.
+- 4. Afrika futbol tarihi hikâyeleri: Zambiya 1993 medyan 1.5K, Kamerun 1990 medyan 256 (ama Ahmed's Goal kanalı var, 1.8M).
