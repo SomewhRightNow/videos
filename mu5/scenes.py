@@ -37,7 +37,7 @@ M['e_win'] = "the boy keeps both arms raised and smiles warmly, standing still o
 CR = "a caricature of Cristiano Ronaldo, Portuguese football star aged 37, athletic and lean (not fat), short dark hair styled up, sharp jawline, clean-shaven, tanned skin, intense dark eyes, wearing a plain dark hooded jacket with no logos"
 S.update({
  'r01': f"{V} {CR} walking away from the open gate of a huge old red-brick football stadium at night, half-turned looking back over his shoulder with a cold serious face, one thin glowing red crack opening in the brick wall behind him, wet ground reflecting floodlights, mist",
- 'r02': f"{V} close-up of {CR} sitting in a dark television interview studio, one warm key light on his face, serious hurt expression, eyes looking slightly off camera, blurred studio lights behind",
+ 'r02': f"{V} close-up of a Pixar-style 3D cartoon caricature version of {CR}, with an oversized head, big glossy cartoon eyes and exaggerated stylised features, clearly an animated character and not a photo, sitting in a dark television interview studio, one warm key light on his face, sad hurt expression with eyebrows raised in the middle and lips pressed together, eyes looking down and slightly off camera, blurred studio lights behind",
 })
 M['r01'] = "the man slowly walks away from the stadium gate and looks back over his shoulder, behind him the glowing red crack slowly spreads across the brick wall, he stays the same person, very slow camera push-in"
 M['r02'] = "the man sits still and slowly lowers his eyes, a subtle tightening of his jaw, the studio lights glow softly, very slow camera push-in"
