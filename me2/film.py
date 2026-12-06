@@ -29,7 +29,7 @@ def frame(t):
     u = ease(lt / 0.3)
     px0, py0, px1, py1 = 24, 236, 1416, 566
     d.rounded_rectangle([px0 + 6, py0 + 10, px1 + 6, py1 + 10], 34, fill=(0, 0, 0, 90)); d.rounded_rectangle([px0, py0, px1, py1], 34, fill=PLATE); d.rectangle([px0 + 40, py1 - 6, px1 - 40, py1], fill=YEL + (255,))
-    parts = [('INSANE ', WHITE), ('STRIKER ASSISTS', YEL), (' IN FOOTBALL', WHITE)]; f = fB(92)
+    parts = [('WHEN STRIKERS ', WHITE), ("DON'T SHOOT", YEL)]; f = fB(92)
     while sum(d.textlength(a, font=f) for a, _ in parts) > px1 - px0 - 70: f = fB(f.size - 2)
     tw = sum(d.textlength(a, font=f) for a, _ in parts); x = (W - tw) / 2
     for a, c in parts: d.text((x, py0 + 14), a, font=f, fill=c + (255,)); x += d.textlength(a, font=f)
@@ -81,6 +81,6 @@ if __name__ == '__main__':
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'src/tt.mp4', '-filter_complex', fc, '-map', '[aout]', '-ar', '48000', 'logs/audio.wav'], check=True)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', 'logs/audio.wav', '-map', '0:v', '-map', '1:a',
                           '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                          '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', 'out/Insane Striker Assists.mp4'], stdin=subprocess.PIPE)
+                          '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', 'out/When Strikers Dont Shoot.mp4'], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)): p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); p.wait(); print('TOTAL', TOTAL)
