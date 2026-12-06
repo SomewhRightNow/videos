@@ -702,3 +702,7 @@ Bizim uygulama: kesmeler müzik vuruşlarına (FSM phonk, onset tespiti) hizalan
 ## 05.12 gavi42 Gavi 42' Barcelona 1-0 Celta (X @pitchreplay 2129319034424598965, tribün 1080x1920, 21 sn; kaynağın Arapça yazısı plaka aşağı alınarak örtüldü --plate-y 175) — KULLANILDI. Telif DÜŞÜK. Yüklenmedi.
 
 ## 05.12 raphinha68 Raphinha 68' Barcelona 3-0 Celta (X @pitchreplay 2129331496561570252, tribün 1080x1920, 17,6 sn; Arapça yazı plaka ile örtüldü). Tweet 21:46 UTC = 81' golünden önce -> 68' golü kabul edildi. Telif DÜŞÜK. Yüklenmedi.
+
+## 06.12 ANİMASYON KONU HAVUZU (araştırma: YouTube trend verisi + kanal analitiği; her konu üretimden önce 2 kaynakla doğrulanacak)
+Kanıtlanmış formatlar: (1) yükseliş-çöküş / unutulan harika çocuk, (2) What If, (3) inanılmaz gerçek olay ('bunu biliyor muydun'), (4) rekabet/GOAT tartışması (yorum), (5) güncel kriz hikâyesi (Man Utd 19th). Kendi verimiz: Ronaldo 987 4,1 abone/1K, Félix 206K, Open Goal %61,7 ilk saniye.
+Adaylar: Haaland vs Mbappé What If; 149-0 maçı (1 Kasım 2002 Madagaskar); Christmas Truce 1914 (25 Ara); Freddy Adu unutulan harika çocuk; Leicester 5000/1; Ronaldo 1000 yolu; Endrick 16 yaşında 'yeni Pelé' -> kulübe; Pochettino United kurtarır mı; Yamal 'Messi'yi yıkayan bebek' devamı; Tevez veda 20 Ara (Messi geliyor mu).
