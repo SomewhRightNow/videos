@@ -17,6 +17,8 @@ S = {
  # the clash
  'c01': f"{W} {HAAL} {CITY} smashing a powerful shot, ball distorting, grass spray, night stadium, motion energy. {NEG}",
  'c02': f"{W} {MBAP} {PSG} sprinting at full speed past a defender, wind lines, crowd blur, night stadium. {NEG}",
+ 'c04': f"{W} {HAAL} as an 18-year-old {NOR} celebrating with nine fingers raised, a stadium scoreboard behind him glowing with a huge number, youth tournament atmosphere. {NEG}",
+ 'c05': f"{W} {MBAP} {FRA} kneeling on the grass in a World Cup final at night, staring at a golden trophy in the distance that is not his, rain of blue and white confetti, heartbreak. {NEG}",
  'c03': f"{W} a golden football resting on a pedestal under a single spotlight in a dark museum hall, dust in the light beam, NO people. {NEG}",
  # the plan
  'p01': f"{W} {PEREZ} in a luxurious wood-panelled office at night, holding two football shirts side by side, a big window with a lit stadium outside. {NEG}",
@@ -41,7 +43,9 @@ S = {
  'r02': f"{W} {PEREZ} standing alone at a window at night looking at a lit stadium, holding a phone, faint smile, rain on the glass. {NEG}",
  'e01': f"{W} {HAAL} {WHITE} and {MBAP} {WHITE} standing side by side seen from behind, looking at a huge empty stadium at golden sunset, epic mood. {NEG}",
 }
-M = {  # slow single motions only (GPU: no turbo, 20 steps, 1280x704 + --vae-tiling for faces)
+M = {  # slow
+ 'c05': "confetti falls slowly, the player lowers his head, slow push-in",
+# single motions only (GPU: no turbo, 20 steps, 1280x704 + --vae-tiling for faces)
  'h01': "confetti falls, both players slowly turn their heads toward each other and smile, slow push-in",
  'c01': "the striker follows through his shot, grass spray flies, slow camera push",
  'c02': "the forward sprints past the defender, camera tracks sideways",

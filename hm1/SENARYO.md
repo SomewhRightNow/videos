@@ -7,6 +7,8 @@ Kullanıcı 06.12: 'başta izleyiciyi çekip sonuna kadar izletecek yapı + göm
 - Doğum: Haaland 21.07.2000 (Leeds doğumlu, Norveç), Mbappé 20.12.1998 (Paris/Bondy) — genel bilgi, Wikipedia + UEFA profilleri.
 - Florentino Pérez 2021'den beri ikisini birlikte istedi (Mundo Deportivo via FootballTransfers 2021, Goal, SI); 2022 Mbappé PSG'de uzattı; 2024 Mbappé Real'e geldi; Haaland City'de uzun sözleşme.
 - 2026: Pérez Haaland seçeneğini 'hâlâ canlı tutuyor' (Cadena SER via SI, El Gol Digital) -> 'reportedly'.
+- Haaland 18 yaşında U20 Dünya Kupası 2019'da Honduras'a 9 gol (Norveç 12-0): FIFA, ESPN, CBS, SI.
+- Mbappé 2022 DK finalinde hat-trick yaptı ve kaybetti (3-3, penaltılar 4-2); Hurst 1966'dan sonra finalde hat-trick yapan 2. oyuncu: TSN, NBC, theScore, Goal.
 - KULLANILMAYAN (tek kaynak/eskimiş): güncel gol sayıları, maaşlar, bonservis rakamları.
 
 ## TUTMA YAPISI (retention)
@@ -20,3 +22,8 @@ Kullanıcı 06.12: 'başta izleyiciyi çekip sonuna kadar izletecek yapı + göm
 8. KAPANIŞ = açılış karesine dönüş + soru: 'Who would score more?' (evet/hayır değil). Döngü: son kare = ilk kare.
 Ritim: sahne 3-6 sn, durgun 7+ sn yok; her 20-30 sn yeni görsel olay (geçiş, kart, flaş). Kesmeler beat'e (beats.py).
 Gömülü araçlar: XQ_LESSONS prompt yapısı (kimlik bloğu + kamera + ışık + negatif), text_behind.py kapak, film2.py efektleri (whip/luma/dive, gren, ışık sızması, kinetik Anton), STORY_CRAFT kontrol listesi, ESPN armaları, animation-direction kamera kuralları.
+
+## REVİZYON (kullanıcı 06.12 'patlama yapacak, ortalama izlenme yüksek, içerik olmalı')
+- Cümleler kısa (≤12 kelime), her 10-15 sn'de yeni 'bilgi bombası' (9 gol tek maçta / finalde hat-trick ama kaybetti / 49 vs 79).
+- Açık döngüler: 'Remember those numbers' (ödeme x04), 'the strangest part?' (ödeme r03), açılış resmi (ödeme e01).
+- Ayrıca 30 sn Shorts kesiti: a01 a04 a06-a07 a09 b02 w04 r03 e02 (döngü: son kare = ilk kare).
