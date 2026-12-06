@@ -183,3 +183,5 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 - 05.12 17:40 bruno30 HAZIR (up-bruno30). Yüklenmedi. mu5 gv/gh/gr kaynak kareleri disk için silindi (GPU dallarında duruyor).
 - 05.12 21:00 gavi42 HAZIR (up-gavi42). Yüklenmedi.
 - 05.12 21:50 raphinha68 HAZIR (up-raphinha68). Yüklenmedi.
+
+## 06.12 GPU İŞİ BEKLİYOR: hm1 (WHAT IF #3 Haaland & Mbappé, YATAY; hm1/GPU_JOB.md, SENARYO.md)

@@ -1,0 +1,1 @@
+{"w":1280,"h":736,"steps":8,"seed":11,"vid_w":1280,"vid_h":704,"frames":49,"turbo":false,"motion_steps":20,"upscale":true,"vae_tiling":true,"seeds":[11,12],"note":"YATAY. Her sahne 2 seed. Hareket 1280x704 + --vae-tiling (kişili kliplerde yüz sabit). Negatif: phone, extra person, face change, text, logo."}
