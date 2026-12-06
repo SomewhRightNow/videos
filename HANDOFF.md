@@ -1,5 +1,6 @@
 # HANDOFF — son durum (21.11.2026, 04:00 UTC civarı)
 ## 06.12 hm1 YATAY TESLİM EDİLDİ (hm1/out/What If Haaland and Mbappe - 16x9.mp4). Yüklenmedi. Sırada: 30 sn dikey Shorts kesiti (SENARYO.md listesi) kullanıcı onayıyla.
+## 06.12 hm1 Shorts + TR dublaj da HAZIR (hm1/out). Yüklenmedi.
 Kanal: 139 abone, 127k izlenme, 69 video. HEDEF: hafta sonu (22.11) bitene kadar 200 abone.
 Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 
