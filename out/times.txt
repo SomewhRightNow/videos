@@ -1,0 +1,84 @@
+﻿img c05 seed 11	41.9s
+img h01 seed 11	38.2s
+img c01 seed 11	39.2s
+img c02 seed 11	39.2s
+img p01 seed 11	39.4s
+img p04 seed 11	15.8s
+img w01 seed 11	39.6s
+img w03 seed 11	37.9s
+img w04 seed 11	39.3s
+img r01 seed 11	39.7s
+img e01 seed 11	16.1s
+img c05 seed 12	14.6s
+img h01 seed 12	14.8s
+img c01 seed 12	39.4s
+img c02 seed 12	40.3s
+img p01 seed 12	16s
+img p04 seed 12	40.9s
+img w01 seed 12	16.5s
+img w03 seed 12	14.9s
+img w04 seed 12	40.6s
+img r01 seed 12	42.6s
+img e01 seed 12	16.5s
+img h02 seed 11	40.1s
+img c04 seed 11	39.9s
+img c03 seed 11	15.9s
+img p02 seed 11	40.1s
+img p03 seed 11	16.1s
+img p05 seed 11	16.1s
+img p06 seed 11	39.2s
+img p07 seed 11	39s
+img w02 seed 11	39.4s
+img w05 seed 11	37.7s
+img w06 seed 11	15.8s
+img x01 seed 11	14.4s
+img x02 seed 11	16.1s
+img r02 seed 11	39.2s
+img h02 seed 12	37.7s
+img c04 seed 12	37.8s
+img c03 seed 12	38.9s
+img p02 seed 12	37.5s
+img p03 seed 12	40.9s
+img p05 seed 12	16.3s
+img p06 seed 12	16.3s
+img p07 seed 12	16.3s
+img w02 seed 12	41.2s
+img w05 seed 12	40.6s
+img w06 seed 12	16.4s
+img x01 seed 12	14.6s
+img x02 seed 12	16.2s
+img r02 seed 12	16s
+img p01 seed 13	14.8s
+img w03 seed 13	14.7s
+img c05 seed 13	38.2s
+img p01 seed 14	14.7s
+img w03 seed 14	37.7s
+img c05 seed 14	37.5s
+mot h01 seed 21 1280x704 <- out\img\h01_b.png	311.3s
+mot c01 seed 21 1280x704 <- out\img\c01.png	301.5s
+mot c02 seed 21 1280x704 <- out\img\c02.png	301.6s
+mot p04 seed 21 1280x704 <- out\img\p04.png	302s
+mot w01 seed 21 1280x704 <- out\img\w01_b.png	301.8s
+mot w04 seed 21 1280x704 <- out\img\w04.png	308.5s
+mot r01 seed 21 1280x704 <- out\img\r01.png	308.3s
+mot e01 seed 21 1280x704 <- out\img\e01_b.png	301.7s
+img h02 seed 13	44.6s
+img c04 seed 13	37.9s
+img h02 seed 14	16.2s
+img c04 seed 14	38s
+mot c05 seed 21 1280x704 <- out\img\c05_c.png	311.6s
+mot p01 seed 21 1280x704 <- out\img\p01_c.png	301.7s
+mot w03 seed 21 1280x704 <- out\img\w03_d.png	308.4s
+mot c01 seed 22 1280x704 <- out\img\c01.png	302.2s
+mot p04 seed 22 1280x704 <- out\img\p04.png	310.5s
+img h02a seed 11	44s
+img h02b seed 11	16.4s
+img h02a seed 12	42s
+img h02b seed 12	16.3s
+mot w03 seed 22 1280x704 <- out\img\w03_d.png	317.2s
+img w05 seed 13	17.2s
+img w06 seed 13	42.1s
+img w05 seed 14	40.1s
+img w06 seed 14	39.7s
+up img x4 (animevideov3)	3.3s
+up clips x2 (animevideov3)	68.1s

@@ -1,0 +1,11 @@
+h01 h01.avi
+c01 c01_r.avi
+c02 c02.avi
+c05 c05.avi
+p01 p01.avi
+p04 p04_r.avi
+w01 w01.avi
+w03 w03_r.avi
+w04 w04.avi
+r01 r01.avi
+e01 e01.avi
