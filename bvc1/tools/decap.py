@@ -2,20 +2,16 @@
 import cv2, numpy as np
 BOX = {'m2': (240, 860, 840, 1060), 'm3': (230, 650, 850, 790), 'm1': (130, 255, 446, 320)}  # x0,y0,x1,y1 in source px
 def decap(img, src):
-    x0, y0, x1, y1 = BOX[src]; roi = img[y0:y1, x0:x1].astype(np.int16)
-    mx = roi.max(2); mn = roi.min(2)
-    if src == 'm3': m = (mx > 200) & (roi[..., 2] > 170) & (roi[..., 1] > 150)   # gold/white text
-    else: m = (mn > 195)                                                          # white text
-    # keep only glyph-like components (thin), drop big bright areas (shirts, sky)
-    m = m.astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
-    keep = np.zeros_like(m)
-    for k in range(1, n):
-        w, h, a = st[k, 2], st[k, 3], st[k, 4]
-        if a < 4000 and h < (y1 - y0) * 0.9: keep[lab == k] = 1
-    keep = cv2.dilate(keep, np.ones((7, 7), np.uint8), 2)
+    x0, y0, x1, y1 = BOX[src]; roi = img[y0:y1, x0:x1]
+    g = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY)
+    k = 21 if src == 'm2' else 13
+    th = cv2.morphologyEx(g, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    sat = roi.max(2).astype(np.int16) - roi.min(2)
+    m = ((th > 45) & (g > 140) & (sat < 60)).astype(np.uint8)
+    if src == 'm3': m = ((th > 40) & (g > 140)).astype(np.uint8)
+    keep = cv2.dilate(m, np.ones((5, 5), np.uint8), 2 if src == 'm1' else 3)
     full = np.zeros(img.shape[:2], np.uint8); full[y0:y1, x0:x1] = keep * 255
-    return cv2.inpaint(img, full, 6, cv2.INPAINT_TELEA), full
+    return cv2.inpaint(img, full, 9, cv2.INPAINT_TELEA), full
 if __name__ == '__main__':
     import sys, glob, os
     for p in sorted(glob.glob('logs/cap_*.png')):

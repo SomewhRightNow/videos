@@ -18,8 +18,8 @@ P1 = [('m2', 1.40, C2, 0.45),   # Raphinha
       ('m1', 6.80, C1, 0.50),   # Yamal, hands on head (spans 2 cuts)
       None,
       ('m2', 5.00, C2, 0.50),   # Barça
-      ('m3', 15.0, C3, 0.50),   # Barça attack
-      ('m3', 19.45, C3, 0.50),  # Barça attack 2
+      ('m1', 9.20, C1, 0.50),   # Raphinha (dark)
+      ('m1', 11.60, C1, 0.50),  # Barça close-up
       ('m2', 8.00, C2, 0.50)]   # Barça tunnel
 Q = 0.82  # beat after the drop
 P2 = [('m2', 10.80, C2, 0.50, Q),   # trophy lift  <- DROP
@@ -59,14 +59,20 @@ def sr(im):
     return Image.fromarray((y * 255 + 0.5).astype(np.uint8)).resize((W, H), Image.LANCZOS)
 
 def extract():
+    import cv2, tempfile, glob as _g
+    sys.path.insert(0, 'tools'); from decap import decap
     os.makedirs('f2', exist_ok=True)
-    for i, s in enumerate(SEG):
-        t0, t1, src, a, box, fx = s[:6]; d = t1 - t0 + (HOLD if i == len(SEG) - 1 else 0) + 0.1
+    for i, s_ in enumerate(SEG):
+        t0, t1, src, a, box, fx = s_[:6]; d = t1 - t0 + (HOLD if i == len(SEG) - 1 else 0) + 0.1
         w, h = box[2] - box[0], box[3] - box[1]; cw = h * 9 / 16
-        if cw > w: ch = int(w * 16 / 9); crop = f'crop={w}:{ch}:{box[0]}:{box[1] + (h - ch) // 2}'
-        else: x0 = int(max(0, min(w - cw, fx * w - cw / 2))); crop = f'crop={int(cw)}:{h}:{box[0] + x0}:{box[1]}'
-        od = f'f2/{i:02d}'; os.makedirs(od, exist_ok=True)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', f'src/{src}.mp4', '-map', '0:v:0', '-t', f'{d:.3f}', '-vf', f'fps={FPS},{crop},scale=405:720:flags=lanczos', '-q:v', '1', f'{od}/f_%03d.jpg'], check=True)
+        x0 = int(max(0, min(w - cw, fx * w - cw / 2))); cx0, cx1 = box[0] + x0, box[0] + x0 + int(cw)
+        od = f'f2/{i:02d}'; os.makedirs(od, exist_ok=True); tmp = tempfile.mkdtemp(dir='logs')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', f'src/{src}.mp4', '-map', '0:v:0', '-t', f'{d:.3f}', '-vf', f'fps={FPS}', '-q:v', '1', f'{tmp}/f_%03d.jpg'], check=True)
+        for fp in sorted(_g.glob(f'{tmp}/*.jpg')):
+            im, _ = decap(cv2.imread(fp), src)
+            im = cv2.resize(im[box[1]:box[3], cx0:cx1], (405, 720), interpolation=cv2.INTER_LANCZOS4)
+            cv2.imwrite(f'{od}/{os.path.basename(fp)}', im, [cv2.IMWRITE_JPEG_QUALITY, 97]); os.remove(fp)
+        os.rmdir(tmp)
     for k_, id_ in (('barca', 83), ('city', 382)):
         if not os.path.exists(f'logs/{k_}.png'):
             Image.open(io.BytesIO(urllib.request.urlopen(f'https://a.espncdn.com/i/teamlogos/soccer/500/{id_}.png').read())).convert('RGBA').save(f'logs/{k_}.png')
@@ -133,19 +139,11 @@ def frame(t):
     elif lt < 0.1 and i > 0 and not frz:
         im = zoomed(im, 1 + 0.03 * (1 - lt / 0.1), 8 * np.sin(t * 90), 6 * np.cos(t * 70))
     im = im.convert('RGBA'); ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov)
-    # frosted-glass band (covers the sources' centre captions, ~y 0.50)
+    # no centre caption (user 07.12). Small top-left chip; end card at the freeze.
     if not (last and t >= ENDT + 0.05):
-        x0, y0, x1, y1 = BAND
-        patch = im.crop(BAND).filter(ImageFilter.GaussianBlur(26)); patch = ImageEnhance.Brightness(patch).enhance(0.42)
-        m = Image.new('L', patch.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, patch.size[0] - 1, patch.size[1] - 1], 46, fill=255)
-        im.paste(patch, (x0, y0), m)
-        d.rounded_rectangle(BAND, 46, outline=(255, 255, 255, 70), width=2)
-        if not p2:
-            s = '8 DECEMBER'; f = fA(120); sp = 14; vis = s
-            tw = text_w(s, f, sp); glow_text(ov, ((W - tw) / 2, y0 + 12), vis, f, WHITE, BRED, sp)
-        else:
-            s = 'NO PROBLEM.'; f = fA(120); sp = 10; u = ease((t - DROP) / 0.18)
-            tw = text_w(s, f, sp); glow_text(ov, ((W - tw) / 2, y0 + 12 + int((1 - u) * 30)), s, f, WHITE, SKY, sp)
+        f = fO(34); s_ = 'UCL  ·  8 DEC'; tw = d.textlength(s_, font=f); cx0, cy0 = 40, 150
+        d.rounded_rectangle([cx0, cy0, cx0 + tw + 56, cy0 + 62], 20, fill=(12, 13, 18, 210)); d.rectangle([cx0 + 14, cy0, cx0 + tw + 42, cy0 + 5], fill=(SKY if p2 else BRED) + (255,))
+        d.text((cx0 + 28, cy0 + 11), s_, font=f, fill=(235, 236, 240, 255))
     else:
         u = ease((t - ENDT - 0.05) / 0.45); sl = int((1 - u) * 260)
         for k_, cx in (('barca', W / 2 - 300 - sl), ('city', W / 2 + 300 + sl)):
