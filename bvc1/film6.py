@@ -7,7 +7,6 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageChops
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1440, 2560, 30
-CH, CY = 1920, 400  # v6 content box (3:4) inside the 9:16 frame
 FD = '/home/user/Filmler/fonts/'
 fA = lambda s: ImageFont.truetype(FD + 'Anton-Regular.ttf', s); fB = lambda s: ImageFont.truetype(FD + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(FD + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); YEL = (253, 215, 0); RED = (215, 25, 35); SKY = (120, 190, 240); BRED = (205, 18, 45)
@@ -18,16 +17,17 @@ DROP = 6 * Q   # Barça -> City switch
 B1 = [0, Q, 2 * Q, 3 * Q, 4 * Q, DROP]
 C2 = (0, 240, 1080, 1680); C3 = (0, 0, 1080, 1440)
 # v5: only frames with Laplacian sharpness >= ~180 (m3 after 5.2 s and m2 10.2-13.6 are soft in the source)
+# v6: every shot from the sharpest source window (contact sheets logs/sheet_m*.jpg, Laplacian @540w); Foden dropped (soft in all 3 sources)
 P1 = [('m2', 0.50, C2, 0.50),   # Yamal
-      ('m2', 1.40, C2, 0.45),   # Raphinha
-      ('m2', 3.50, C2, 0.50),   # Pedri
-      ('m2', 5.20, C2, 0.50),   # Barça
-      ('m2', 8.00, C2, 0.50),   # Barça tunnel (2Q)
+      ('m2', 1.60, C2, 0.45),   # Raphinha
+      ('m2', 3.60, C2, 0.50),   # Pedri
+      ('m2', 5.50, C2, 0.50),   # Barça
+      ('m2', 8.10, C2, 0.50),   # Barça tunnel (2Q)
       None]
 P2 = [('m3', 0.30, C3, 0.50, 2 * Q),  # City tunnel (crest stamp) <- switch
       ('m3', 3.10, C3, 0.50, 2 * Q),  # Haaland wave
-      ('m2', 15.70, C2, 0.50, Q),     # Foden medal
-      ('m2', 18.95, C2, 0.50, 2 * Q)] # tunnel walk -> freeze end card
+      ('m3', 6.00, C3, 0.50, Q),      # Cherki #10
+      ('m2', 19.40, C2, 0.50, 2 * Q)] # tunnel walk -> freeze end card
 SEG = []
 k = 0
 while k < len(P1):
@@ -40,12 +40,12 @@ HOLD = 1.5; TOTAL = t + HOLD; ENDT = SEG[-1][0] + 0.55
 
 def extract():
     import cv2, tempfile, glob as _g
-    sys.path.insert(0, 'tools'); from decap import decap; from stamp import stamp
+    sys.path.insert(0, 'tools'); from decap2 import decap2; from stamp import stamp
     os.makedirs('f6', exist_ok=True)
     for i, s_ in enumerate(SEG):
         t0, t1, src, a, box, fx = s_[:6]; d = t1 - t0 + (HOLD if i == len(SEG) - 1 else 0) + 0.1
         if src == 'm2' and a < 13.7 < a + d: d = 13.66 - a
-        w, h = box[2] - box[0], box[3] - box[1]; cw = w  # v6: full 3:4 frame, no 9:16 crop (no 1.33x enlargement)
+        w, h = box[2] - box[0], box[3] - box[1]; cw = h * 9 / 16
         x0 = int(max(0, min(w - cw, fx * w - cw / 2))); cx0, cx1 = box[0] + x0, box[0] + x0 + int(cw)
         od = f'f6/{i:02d}'
         if os.path.isdir(od) and os.listdir(od): continue
@@ -53,7 +53,7 @@ def extract():
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', f'src/{src}.mp4', '-map', '0:v:0', '-t', f'{d:.3f}', '-vf', f'fps={FPS}', '-q:v', '1', f'{tmp}/f_%03d.jpg'], check=True)
         for fp in sorted(_g.glob(f'{tmp}/*.jpg')):
             im = cv2.imread(fp)
-            im = stamp(im) if (src == 'm3' and a < 10.4) else decap(im, src)[0]
+            im = stamp(im) if (src == 'm3' and a < 10.4) else decap2(im, src)
             im = im[box[1]:box[3], cx0:cx1]
             cv2.imwrite(f'{od}/{os.path.basename(fp)}', im, [cv2.IMWRITE_JPEG_QUALITY, 97]); os.remove(fp)
         os.rmdir(tmp)
@@ -66,7 +66,7 @@ def src_frame(i, lt):
     fs = sorted(os.listdir(f'f6/{i:02d}')); k = min(len(fs) - 1, int(lt * FPS)); key = (i, k)
     if key not in CACHE:
         if len(CACHE) > 6: CACHE.clear()
-        cv = Image.new('RGB', (W, H), (10, 11, 15)); cv.paste(Image.open(f'f6/{i:02d}/{fs[k]}').convert('RGB').resize((W, CH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)), (0, CY)); CACHE[key] = cv
+        CACHE[key] = Image.open(f'f6/{i:02d}/{fs[k]}').convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 80, 2))
     return CACHE[key]
 
 yy, xx = np.ogrid[:H, :W]; RR = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
@@ -123,7 +123,7 @@ def frame(t):
     im = im.convert('RGBA'); ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov)
     # no centre caption (user 07.12). Small top-left chip; end card at the freeze.
     if not (last and t >= ENDT + 0.05):
-        f = fO(34); s_ = 'UCL  ·  8 DEC'; tw = d.textlength(s_, font=f); cx0, cy0 = 40, -400
+        f = fO(34); s_ = 'UCL  ·  8 DEC'; tw = d.textlength(s_, font=f); cx0, cy0 = 40, 150
         d.rounded_rectangle([cx0, cy0, cx0 + tw + 56, cy0 + 62], 20, fill=(12, 13, 18, 210)); d.rectangle([cx0 + 14, cy0, cx0 + tw + 42, cy0 + 5], fill=(SKY if p2 else BRED) + (255,))
         d.text((cx0 + 28, cy0 + 11), s_, font=f, fill=(235, 236, 240, 255))
     else:
@@ -134,18 +134,13 @@ def frame(t):
         f = fA(150); s = 'BARÇA vs CITY'; glow_text(ov, ((W - text_w(s, f, 6)) / 2, H * 0.5 - 60), s, f, WHITE, (90, 140, 220), 6)
         f = fO(50); s = 'CHAMPIONS LEAGUE  ·  8 DEC  ·  21:00 CET'; d.text(((W - d.textlength(s, font=f)) / 2, H * 0.5 + 150), s, font=f, fill=YEL + (int(255 * u),))
         f = fA(110); s = 'WHO WINS?'; glow_text(ov, ((W - text_w(s, f, 8)) / 2, H * 0.5 + 250), s, f, WHITE, BRED, 8)
-    if not (last and t >= ENDT + 0.05):
-        for k_, cx in (('barca', W / 2 - 330), ('city', W / 2 + 330)):
-            c = crest(k_, 120); ov.alpha_composite(c, (int(cx - c.width / 2), 250 - c.height // 2 + 20))
-        f = fA(92); s = 'BARÇA vs CITY'; d.text(((W - d.textlength(s, font=f)) / 2, 222), s, font=f, fill=WHITE + (255,))
-        f = fO(46); s = 'CHAMPIONS LEAGUE  ·  TONIGHT 21:00 CET'; d.text(((W - d.textlength(s, font=f)) / 2, CY + CH + 70), s, font=f, fill=YEL + (255,))
     # subscribe pill (covers the sources' bottom watermark ~y 0.90)
-    w, h = 860, 168; sx = (W - w) / 2; sy = int(CY + 0.9 * CH) - h // 2
+    w, h = 860, 168; sx = (W - w) / 2; sy = int(H * 0.9) - h // 2
     d.rounded_rectangle([sx, sy, sx + w, sy + h], 84, fill=RED + (255,), outline=WHITE + (255,), width=4)
     f1 = fB(78); f2 = fB(46); s1 = 'SUBSCRIBE'; s2 = 'NEVER MISS A BIG GAME'; t1w = d.textlength(s1, font=f1); bx = sx + (w - t1w - 80) / 2; by = sy + 24
     d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by + 32, bx + 45, by + 54], fill=WHITE); d.rectangle([bx - 5, by + 50, bx + 53, by + 58], fill=WHITE); d.ellipse([bx + 17, by + 56, bx + 31, by + 68], fill=WHITE)
     d.text((bx + 80, sy + 8), s1, font=f1, fill=WHITE); d.text((sx + (w - d.textlength(s2, font=f2)) / 2, sy + 102), s2, font=f2, fill=YEL)
-    sg = '@somewhrightnow'; fs = fO(28); sw = d.textlength(sg, font=fs); tx1 = W - 40; tx0 = tx1 - sw - 76; ty0 = 70
+    sg = '@somewhrightnow'; fs = fO(28); sw = d.textlength(sg, font=fs); tx1 = W - 40; tx0 = tx1 - sw - 76; ty0 = 150
     d.rounded_rectangle([tx0, ty0, tx1, ty0 + 62], 20, fill=(12, 13, 18, 210)); d.rectangle([tx0 + 14, ty0, tx1 - 14, ty0 + 5], fill=YEL + (255,))
     d.rounded_rectangle([tx0 + 16, ty0 + 18, tx0 + 48, ty0 + 42], 7, fill=RED + (255,)); d.polygon([(tx0 + 28, ty0 + 23), (tx0 + 28, ty0 + 37), (tx0 + 39, ty0 + 30)], fill=WHITE + (255,))
     d.text((tx0 + 58, ty0 + 14), sg, font=fs, fill=(225, 226, 232, 255))
