@@ -4,12 +4,12 @@ import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 R = '/home/user/Filmler'; D = f'{R}/live/gotn'; os.makedirs(f'{D}/seg', exist_ok=True); os.makedirs(f'{D}/out', exist_ok=True)
 S = f'{D}/src/'
-G = [  # kullanıcının gönderdiği sıra: dosya, ss, to, crest, üst, alt
-    (S + '2130418699513512091.mp4', 2, 20, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY'),
-    (S + '2130407759988633943.mp4', 3, 11.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),
-    (S + '2130405136333971877.mp4', 0, 14, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),
-    (S + '2130403725802086536.mp4', 0, 15, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),
-    (S + '2130424608847458537.mp4', 6, 24, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),  # 0-5.5 sn UCL yayını -> kesildi
+G = [  # frikik başta (kullanıcı), sonra gönderim sırası; golden sonra en fazla ~2 sn: dosya, ss, to, crest, üst, alt
+    (S + '2130407759988633943.mp4', 1, 7.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),   # vuruş ~4.8
+    (S + '2130418699513512091.mp4', 6, 13.2, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY'),         # gol ~12.5
+    (S + '2130405136333971877.mp4', 0, 7.5, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),       # gol ~5.3
+    (S + '2130403725802086536.mp4', 2, 11.5, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),      # gol ~9.2
+    (S + '2130424608847458537.mp4', 6, 12, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),        # 0-5.5 UCL yayını kesildi
 ]
 N = len(G); W, H = 1440, 2560
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
@@ -17,7 +17,7 @@ WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (12, 13, 18); GREY = (190,
 
 def overlay(k, crest, top, bot, vertical, VY, vh):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
-    P = 150 if k == 4 else 0  # Goretzka: kaynak yazısı ~500-650px -> plaka aşağı, tam örter
+    P = 150 if 'Goretzka'.upper() in top else 0  # Goretzka: kaynak yazısı ~500-650px -> plaka aşağı, tam örter
     d.rounded_rectangle([24, 150 + P, W - 24, 520 + P], 34, fill=PLATE + (255,))
     # crest of the scoring team on a light disc
     cx, cy, r = 190, 335 + P, 140
