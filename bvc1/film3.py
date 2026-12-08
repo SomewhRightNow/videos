@@ -21,13 +21,13 @@ P1 = [('m2', 1.40, C2, 0.45),   # Raphinha
 Q = 0.82  # beat after the drop
 P2 = [('m2', 10.80, C2, 0.50, Q),   # trophy lift  <- DROP
       ('m3', 0.30, C3, 0.50, Q),    # City tunnel (crest stamp)
-      ('m3', 3.10, C3, 0.50, Q),    # Haaland wave
-      ('m2', 12.05, C2, 0.50, Q),   # Haaland
+      ('m3', 3.10, C3, 0.50, 1.5 * Q),    # Haaland wave
+      ('m2', 13.22, C2, 0.50, Q / 2),   # Haaland (sharp part only; source cuts to Guardiola at ~13.7)
       ('m3', 5.20, C3, 0.50, Q),    # Cherki #10
       ('m3', 7.40, C3, 0.50, Q),    # O'Reilly & Haaland
       ('m2', 15.55, C2, 0.50, Q),   # Foden medal
       ('m3', 8.60, C3, 0.50, Q),    # Foden
-      ('m2', 17.05, C2, 0.50, Q),   # Cherki celebration
+      ('m2', 17.25, C2, 0.55, Q),   # Marmoush run (sharp)
       ('m2', 19.00, C2, 0.50, 2 * Q)]  # tunnel walk -> freeze end card
 SEG = []
 k = 0
@@ -45,9 +45,12 @@ def extract():
     os.makedirs('f3', exist_ok=True)
     for i, s_ in enumerate(SEG):
         t0, t1, src, a, box, fx = s_[:6]; d = t1 - t0 + (HOLD if i == len(SEG) - 1 else 0) + 0.1
+        if src == 'm2' and a < 13.7 < a + d: d = 13.66 - a
         w, h = box[2] - box[0], box[3] - box[1]; cw = h * 9 / 16
         x0 = int(max(0, min(w - cw, fx * w - cw / 2))); cx0, cx1 = box[0] + x0, box[0] + x0 + int(cw)
-        od = f'f3/{i:02d}'; os.makedirs(od, exist_ok=True); tmp = tempfile.mkdtemp(dir='logs')
+        od = f'f3/{i:02d}'
+        if os.path.isdir(od) and os.listdir(od): continue
+        os.makedirs(od, exist_ok=True); tmp = tempfile.mkdtemp(dir='logs')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', f'src/{src}.mp4', '-map', '0:v:0', '-t', f'{d:.3f}', '-vf', f'fps={FPS}', '-q:v', '1', f'{tmp}/f_%03d.jpg'], check=True)
         for fp in sorted(_g.glob(f'{tmp}/*.jpg')):
             im = cv2.imread(fp)
