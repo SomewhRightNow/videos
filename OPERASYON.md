@@ -731,3 +731,5 @@ Adaylar: Haaland vs Mbappé What If; 149-0 maçı (1 Kasım 2002 Madagaskar); Ch
 - m3 City çekimlerinde kaynağın yarı saydam 'MAN CITY' logosu -> yazı inpaint + gerçek ESPN City arması (tools/stamp.py). m2 'No problem' yazısı top-hat+inpaint (tools/decap.py).
 - Kullanılan anlar: m2 1.40/3.15/0.50/5.00/8.00/10.80/13.22/15.55/17.25/19.00; m3 0.30/3.10/5.20/7.40/8.60. Müzik Industrial Cinematic (M0 160.79, drop 5.87 sn).
 - Ders: sıkıştırılmış TikTok kaynağında ESRGAN = plastik yüz; düşük çözünürlüklü kaynağı hiç kullanma.
+- 08.12 bvc1 v4 (kullanıcı 'bulanıklık var, şarkı kötü'): film4.py. Müzik Volatile Reaction (Kevin MacLeod, 155 bpm, drop 97.38; M0 91.575). Bizim zoom-blur/sarsıntı/RGB kayması/bloom/punch-zoom efektleri KALDIRILDI; unsharp 1.6/80. Kaynağın kendisi hareket bulanık çekimler (m2 kupa 10.8, Haaland 13.2, Marmoush 17.25) çıkarıldı — Laplacian varyansı <110 olan çekim kullanma. 14.3 sn. Industrial Cinematic kullanıcı beğenmedi.
+- KURAL ADAYI: hype edit'te geçiş efekti olarak blur/zoom-blur/RGB split KULLANMA (kullanıcı bulanıklık olarak algılıyor); sadece sert kesme + kısa beyaz flaş.
