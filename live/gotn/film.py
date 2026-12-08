@@ -4,14 +4,15 @@ import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 R = '/home/user/Filmler'; D = f'{R}/live/gotn'; os.makedirs(f'{D}/seg', exist_ok=True); os.makedirs(f'{D}/out', exist_ok=True)
 S = f'{D}/src/'
-G = [  # frikik başta (kullanıcı), sonra gönderim sırası; golden sonra en fazla ~2 sn: dosya, ss, to, crest, üst, alt
-    (S + '2130407759988633943.mp4', 1, 7.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),   # vuruş ~4.8
-    (S + '2130418699513512091.mp4', 6, 13.2, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY'),         # gol ~12.5
-    (S + '2130405136333971877.mp4', 0, 7.5, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),       # gol ~5.3
-    (S + '2130403725802086536.mp4', 1.5, 9.5, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),      # gol ~9.2
-    (S + '2130424608847458537.mp4', 0, 10, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),        # 0-5.5 UCL yayını kesildi
+G = [  # frikik başta, sonra gönderim sırası; golden sonra en fazla ~2 sn: dosya, ss, to, crest, üst, alt, gol no, flaş
+    (S + '2130407759988633943.mp4', 1, 7.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH', 1, 0),   # vuruş ~4.8
+    (S + '2130418699513512091.mp4', 6, 13.2, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY', 2, 1),         # gol ~12.5
+    (S + '2130405136333971877.mp4', 0, 7.5, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY', 3, 1),       # gol ~5.3
+    (S + '2130403725802086536.mp4', 0, 4.2, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG', 4, 1),       # atak + gol ~2.6
+    (S + '2130403725802086536.mp4', 10.3, 12.5, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG', 4, 0),   # sevinç (arası kesik)
+    (S + '2130424608847458537.mp4', 0, 10, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG', 5, 1),        # 0-5.5 UCL YAYINI (gol) + taraftar
 ]
-N = len(G); W, H = 1440, 2560
+N = 5; W, H = 1440, 2560
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (12, 13, 18); GREY = (190, 192, 200)
 
@@ -45,19 +46,19 @@ def overlay(k, crest, top, bot, vertical, VY, vh):
     p = f'{D}/seg/ov{k}.png'; im.save(p); return p
 
 def seg(k):
-    src, ss, to, crest, top, bot = G[k]
+    src, ss, to, crest, top, bot, num, fla = G[k]
     pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
     w0, h0 = pr['width'], pr['height']; vertical = h0 / w0 > 1.5
     if vertical: VW, vh, VX, VY = W, H, 0, 0
     else:
         vh = round(W * h0 / w0 / 2) * 2; VW, VX = W, 0; VY = max(600, (H - vh) // 2 - 60)
         if vh > 1640: vh = 1640; VW = round(vh * w0 / h0 / 2) * 2; VX = (W - VW) // 2; VY = 570
-    ov = overlay(k, crest, top, bot, vertical, VY, vh); dur = to - ss
+    ov = overlay(num - 1, crest, top, bot, vertical, VY, vh); dur = to - ss
     tr = ['-ss', str(ss), '-t', str(dur)]
     lj = subprocess.run(['ffmpeg', '-hide_banner', *tr, '-i', src, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     m = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
     ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000,aformat=channel_layouts=stereo"
-    fl = 'fade=t=in:st=0:d=0.12:color=white,' if k else ''
+    fl = 'fade=t=in:st=0:d=0.12:color=white,' if fla else ''
     if vertical:
         vf = f'[0:v]fps=30,scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v];[v][1:v]overlay=0:0,{fl}format=yuv420p[o]'
     else:
@@ -71,7 +72,7 @@ def seg(k):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['seg']: seg(int(sys.argv[2])); sys.exit()
     if sys.argv[1:2] == ['join']:
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else len(G); out = f'{D}/out/' + ('gotn.mp4' if n == len(G) else 'gotn_safe.mp4')
         with open(f'{D}/seg/list.txt', 'w') as fh: fh.writelines(f"file 's{k}.mp4'\n" for k in range(n))
-        n = int(sys.argv[2]) if len(sys.argv) > 2 else N; out = f'{D}/out/' + ('gotn.mp4' if n == N else 'gotn_safe.mp4')
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{D}/seg/list.txt', '-c', 'copy', '-movflags', '+faststart', out], check=True)
         print(out)
