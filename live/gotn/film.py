@@ -4,12 +4,12 @@ import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 R = '/home/user/Filmler'; D = f'{R}/live/gotn'; os.makedirs(f'{D}/seg', exist_ok=True); os.makedirs(f'{D}/out', exist_ok=True)
 S = f'{D}/src/'
-G = [  # dosya, ss, to, crest, üst, alt
-    (S + '2130403725802086536.mp4', 0, 15, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),
-    (S + '2130405136333971877.mp4', 0, 14, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),
-    (S + '2130407759988633943.mp4', 3, 11.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),
-    (f'{R}/live/xg2/2130423797295841555.mp4', 0, 13.2, 382, "ERLING HAALAND · 73'", 'BARCELONA 1-1 MAN CITY'),
+G = [  # kullanıcının gönderdiği sıra: dosya, ss, to, crest, üst, alt
     (S + '2130418699513512091.mp4', 2, 20, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY'),
+    (S + '2130407759988633943.mp4', 3, 11.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),
+    (S + '2130405136333971877.mp4', 0, 14, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),
+    (S + '2130403725802086536.mp4', 0, 15, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),
+    (S + '2130424608847458537.mp4', 6, 24, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),  # 0-5.5 sn UCL yayını -> kesildi
 ]
 N = len(G); W, H = 1440, 2560
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
@@ -17,22 +17,23 @@ WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (12, 13, 18); GREY = (190,
 
 def overlay(k, crest, top, bot, vertical, VY, vh):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([24, 150, W - 24, 520], 34, fill=PLATE + (255,))
+    P = 150 if k == 4 else 0  # Goretzka: kaynak yazısı ~500-650px -> plaka aşağı, tam örter
+    d.rounded_rectangle([24, 150 + P, W - 24, 520 + P], 34, fill=PLATE + (255,))
     # crest of the scoring team on a light disc
-    cx, cy, r = 190, 335, 140
+    cx, cy, r = 190, 335 + P, 140
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(245, 246, 250))
     c = Image.open(f'{D}/crest/{crest}.png').convert('RGBA'); c.thumbnail((200, 200), Image.LANCZOS)
     im.alpha_composite(c, (cx - c.width // 2, cy - c.height // 2))
     tx = (360 + W - 60) / 2; mw = W - 60 - 360 - 30
     lab = f'GOALS OF THE NIGHT  ·  {k + 1}/{N}'
-    d.text((tx, 205), lab, font=fO(40), fill=GREY, anchor='mm')
+    d.text((tx, 205 + P), lab, font=fO(40), fill=GREY, anchor='mm')
     f = fB(140)
     while d.textlength(top, font=f) > mw: f = fB(f.size - 4)
-    d.text((tx, 330), top, font=f, fill=WHITE, anchor='mm')
+    d.text((tx, 330 + P), top, font=f, fill=WHITE, anchor='mm')
     f2 = fB(92)
     while d.textlength(bot, font=f2) > mw: f2 = fB(f2.size - 4)
-    d.text((tx, 450), bot, font=f2, fill=WHITE, anchor='mm')
-    sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 if vertical else VY + vh + 40
+    d.text((tx, 450 + P), bot, font=f2, fill=WHITE, anchor='mm')
+    sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 + P if vertical else VY + vh + 40
     d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE + (230,))
     d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
     d.text((tx0 + 56, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
