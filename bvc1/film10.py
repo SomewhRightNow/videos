@@ -22,9 +22,9 @@ SHOTS = [('m2', 0.45, 1),   # Yamal
          ('m3', 0.20, 7),   # City tunnel
          ('m2', 1.55, 3),   # Raphinha
          ('m3', 3.10, 5),   # Haaland wave
-         ('m2', 3.33, 4),   # Pedri
+         ('m2', 3.33, 3),   # Pedri
          ('m3', 5.35, 5),   # Cherki #10
-         ('m2', 5.35, 4),   # Barça
+         ('m2', 5.35, 3),   # Barça
          ('m3', 7.55, 2),   # O'Reilly & Haaland
          ('m2', 7.35, 1),   # Barça player
          ('m3', 8.75, 5),   # Foden
