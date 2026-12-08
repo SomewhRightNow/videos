@@ -8,8 +8,8 @@ G = [  # frikik başta (kullanıcı), sonra gönderim sırası; golden sonra en 
     (S + '2130407759988633943.mp4', 1, 7.5, 369, "WILL LANKSHEAR · 41'", 'WEST HAM 0-1 MIDDLESBROUGH'),   # vuruş ~4.8
     (S + '2130418699513512091.mp4', 6, 13.2, 83, "RAPHINHA · 78'", 'BARCELONA 2-1 MAN CITY'),         # gol ~12.5
     (S + '2130405136333971877.mp4', 0, 7.5, 83, "FERMÍN LÓPEZ · 34'", 'BARCELONA 1-0 MAN CITY'),       # gol ~5.3
-    (S + '2130403725802086536.mp4', 2, 11.5, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),      # gol ~9.2
-    (S + '2130424608847458537.mp4', 6, 12, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),        # 0-5.5 UCL yayını kesildi
+    (S + '2130403725802086536.mp4', 1.5, 9.5, 360, "MASON MOUNT · 33'", 'MAN UNITED 1-0 LEIPZIG'),      # gol ~9.2
+    (S + '2130424608847458537.mp4', 0, 10, 362, "LEON GORETZKA · 35'", 'ASTON VILLA 1-0 PSG'),        # 0-5.5 UCL yayını kesildi
 ]
 N = len(G); W, H = 1440, 2560
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
@@ -71,7 +71,7 @@ def seg(k):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['seg']: seg(int(sys.argv[2])); sys.exit()
     if sys.argv[1:2] == ['join']:
-        with open(f'{D}/seg/list.txt', 'w') as fh: fh.writelines(f"file 's{k}.mp4'\n" for k in range(N))
-        out = f'{D}/out/gotn.mp4'
+        with open(f'{D}/seg/list.txt', 'w') as fh: fh.writelines(f"file 's{k}.mp4'\n" for k in range(n))
+        n = int(sys.argv[2]) if len(sys.argv) > 2 else N; out = f'{D}/out/' + ('gotn.mp4' if n == N else 'gotn_safe.mp4')
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{D}/seg/list.txt', '-c', 'copy', '-movflags', '+faststart', out], check=True)
         print(out)
