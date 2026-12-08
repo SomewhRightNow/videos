@@ -12,7 +12,7 @@ def _rect(img, box):
     m = np.zeros(img.shape[:2], np.uint8); x0, y0, x1, y1 = box; m[y0:y1, x0:x1] = 255; return m
 def clean(img, src, a):
     if src == 'm2':
-        if a >= 10.2: img = lama(img, cap_mask(img, 'm2'))            # 'No problem'
+        img = lama(img, cap_mask(img, 'm2'))            # '8 December' / 'No problem'
         img = lama(img, _rect(img, (465, 1500, 610, 1588)))              # Arpanx
     if src == 'm3':
         img = lama(img, _rect(img, (285, 1266, 795, 1322)))  # AMAN line
