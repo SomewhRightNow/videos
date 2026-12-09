@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name'); ap.add_argument('top'); ap.add_argument('bottom')
 ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0); ap.add_argument('--music', default=None); ap.add_argument('--music-ss', default='0')  # --music: Kevin MacLeod track (CC BY) when the source is silent / user asks to change the sound  # shift the title plate down to cover a source caption (own design over third-party text)
 ap.add_argument('--cover-text', default=None); ap.add_argument('--cover-y', type=float, default=0.89); ap.add_argument('--cover-x', type=float, default=0.5)  # own pill over a source watermark (horizontal source), centre as fraction of the source
-ap.add_argument('--blur-tr', action='store_true')
+ap.add_argument('--blur-tr', action='store_true'); ap.add_argument('--cover-scale', type=float, default=1.0)
 ap.add_argument('--promise', default='NEVER MISS A GOAL')  # yellow 2nd line of the subscribe pill (Ronaldo series: DON'T MISS GOAL <next>)  # broadcast source: small blur over the source's top-right corner (broadcaster logo rule)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
@@ -43,9 +43,10 @@ d.rounded_rectangle([sx, sy, sx + pw, sy + ph], 80, fill=RED, outline=WHITE, wid
 f1 = fB(76); f3 = fB(48); t1, t2 = 'SUBSCRIBE', A.promise; t1w = d.textlength(t1, font=f1); bx = sx + (pw - t1w - 80) / 2; by = sy + 24
 d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by + 31, bx + 45, by + 54], fill=WHITE); d.rectangle([bx - 5, by + 50, bx + 53, by + 58], fill=WHITE); d.ellipse([bx + 17, by + 56, bx + 31, by + 68], fill=WHITE)
 d.text((bx + 80, sy + 6), t1, font=f1, fill=WHITE); d.text((sx + (pw - d.textlength(t2, font=f3)) / 2, sy + 96), t2, font=f3, fill=WHITE)
-if A.cover_text and not vertical:
-    fc = fO(34); cw = d.textlength(A.cover_text, font=fc) + 70; cx = VX + VW * A.cover_x; cy = VY + vh * A.cover_y
-    d.rounded_rectangle([cx - cw / 2, cy - 34, cx + cw / 2, cy + 34], 34, fill=PLATE + (255,), outline=RED, width=3)
+if A.cover_text:
+    k = A.cover_scale; fc = fO(int(34 * k)); cw = d.textlength(A.cover_text, font=fc) + 70 * k
+    cx, cy = (W * A.cover_x, H * A.cover_y) if vertical else (VX + VW * A.cover_x, VY + vh * A.cover_y)
+    d.rounded_rectangle([cx - cw / 2, cy - 34 * k, cx + cw / 2, cy + 34 * k], 34 * k, fill=PLATE + (255,), outline=RED, width=3)
     d.text((cx, cy), A.cover_text, font=fc, fill=WHITE, anchor='mm')
 im.save(f'{D}/ov.png')
 trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
