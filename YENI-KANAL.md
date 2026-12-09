@@ -62,3 +62,5 @@ Ek kontrol 6 (09.12 'kötü' -> kısa/marka isim): DOLU: Capital Story, Coin The
 BOŞ: Cashflow Cinema (önerilen), Vault Stories (yakın: Story Vault), Mint Notes.
 Ek kontrol 7 (09.12 'içinde finans olsun, kullanılmasın'): DOLU/benzeri: Finance Cinema, Finance Reel, Finance Theater (Financial Theater), Finance Frames, Finance Noir, Finance Lantern (Lantern Finance), Finance Harbor, Finance Prism, Finance Monolith (Monolith Finance), Finance Compass, Finance Safari (Safari Finance), Finance Origami (Origami Finance), Finance Detectives, Finance Expedition.
 BOŞ (kısa): Finance Riddle (yakın: The Money Riddler), Finance Mosaic (yakın: Money Mosaic).
+Ek kontrol 8 (09.12 'başka'): DOLU/benzeri: Finance Domino (Financial Domino), Finance Clockwork (Clockwork Financial), Finance Fables, Finance Footprints, Finance Keyhole (Keyhole Economics, The Money Keyhole), Finance Undercurrent, Finance Hourglass (Hourglass Finance), Finance Tapestry (Tapestry Financial), Finance Echo (Echo Finance). Finance Ripple boş ama XRP/kripto çağrışımı -> kullanma.
+BOŞ: Finance Iceberg (EN İYİ ADAY: buzdağı = görünen gelir üstte, asıl para altta; benzeri yok).
