@@ -58,3 +58,5 @@ Ek kontrol 4 (09.12, 'finansla alakalı belli olmalı'): DOLU/benzeri var: Finan
 BOŞ: Finance Behind Everything, Finance In Disguise, The Finance Of Everyday Things (yakın: 'The Math of Everyday Things').
 Ek kontrol 5 (09.12 'başka'): DOLU: Finance Field Notes (Finance Fieldnotes 2014), The Finance Trail, Hidden Finance Files, Finance After Dark, The Finance Room, Finance In The Wild (The Wild Finance).
 BOŞ: Finance Underneath, Finance Explained Backwards, Finance You Walk Past, Finance Hiding Everywhere.
+Ek kontrol 6 (09.12 'kötü' -> kısa/marka isim): DOLU: Capital Story, Coin Theory, Fiscal Tales, Gold Ledger, Money Anatomy, Capital Lore, Cashtory, Fiscora, Monetrix, Capitello, Profitology, Moneyscope, Ledger Lane, Dollar Diaries, Balance Sheet Stories.
+BOŞ: Cashflow Cinema (önerilen), Vault Stories (yakın: Story Vault), Mint Notes.
