@@ -20,3 +20,9 @@ Karar bekliyor (kullanıcı).
 - Örnek: 'A Day In History' ~813K (Tem 2025), 'This Date in History' ~282K (May 2025) — vidIQ. Büyüme istikrarlı, viral değil. Tarih RPM tahmini $4-9.
 - Yedek: hayvan gerçekleri (8M+ tür, Commons/iNaturalist CC BY foto + Pexels video; RPM tahmini $3-6, ölçek yüksek).
 - Mevcut belgesel takvimi (Apollo 17, Christmas Truce) zaten 'bugün yıldönümü' mantığında -> yeni kanalın ilk uzun videoları olabilir.
+## Kullanıcı: 'gerçekten izlenecek mi, daha farklı?' -> ÖNERİ: HAYVAN SIRALAMALARI (Rank Ladder + gerçek hayvan görüntüsü)
+- Kanıt: AniRank 2026'da 200K (20.05) -> 500K (27.06) abone, ~895K (vidIQ/socialcounts, tahmini); Pawesome Ranks (2026 başı) ilk günde 174K izlenme; Pets&Animals tipik Short 43,7K izlenme (Trend Report). Bizim kanalda Rank Ladder = en iyi oran %59.
+- Sonsuz: 'en hızlı/en güçlü ısırık/en zehirli/en zeki/en yüksek zıplayan...' x 8M tür.
+- Görüntü: NOAA/USFWS/NPS kamu malı video, Commons CC, Pexels/Pixabay video (müzik değil). Her rakam 2 kaynak (ısırık PSI, hız).
+- Risk: şablon tekrarı -> her video gerçek veri + farklı kategori; Shorts RPM düşük -> sonra 'Top 50' uzun derleme.
+- Önce 1 pilot video, sonra 2 hafta test.
