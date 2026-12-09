@@ -28,11 +28,12 @@ def overlay(top, bottom, scorers, path):
     d.rounded_rectangle([cx0, cy0, cx1, cy1], 30, fill=PLATE + (255,), outline=RED, width=4)
     d.text(((cx0 + cx1) / 2, cy0 + 44), 'REAL MADRID GOALS', font=fO(32), fill=(190, 192, 200), anchor='mm')
     d.line([cx0 + 40, cy0 + 80, cx1 - 40, cy0 + 80], fill=RED, width=3)
+    n3 = len(scorers) > 2; sp, y0, fs_, r_ = (72, 124, 58, 18) if n3 else (96, 140, 74, 22)
     for i, (mn, nm) in enumerate(scorers):
-        y = cy0 + 140 + i * 96
-        d.ellipse([cx0 + 44, y - 22, cx0 + 88, y + 22], fill=WHITE)            # ball dot
-        d.text((cx0 + 116, y), mn, font=fB(74), fill=RED, anchor='lm')
-        d.text((cx0 + 196, y), nm, font=fB(64), fill=WHITE, anchor='lm')
+        y = cy0 + y0 + i * sp
+        d.ellipse([cx0 + 44, y - r_, cx0 + 44 + 2 * r_, y + r_], fill=WHITE)            # ball dot
+        d.text((cx0 + 106, y), mn, font=fB(fs_), fill=RED, anchor='lm')
+        d.text((cx0 + 206, y), nm, font=fB(min(64, fs_)), fill=WHITE, anchor='lm')
     d.text(((cx0 + cx1) / 2, cy1 - 34), 'EMIRATES STADIUM', font=fO(28), fill=(150, 152, 160), anchor='mm')
     pw, ph = 900, 160; sx = (W - pw) / 2; sy = 2370
     d.rounded_rectangle([sx, sy, sx + pw, sy + ph], 80, fill=RED, outline=WHITE, width=4)
