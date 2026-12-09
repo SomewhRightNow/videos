@@ -5,3 +5,5 @@ Branzly (1.11.2026): Kurzgesagt +200K/7 hafta; yüzsüz takip edilenlerin %78-10
 YouTube 'inauthentic content' (Tem 2026): şablon/tekrarlı AI içerik, hassas konuda AI persona (finans/sağlık/hukuk), hayvan kurtarma = para kazanamaz.
 ÖNERİ: 1) 'What Went Wrong' mühendislik/afet belgeselleri (NTSB/CSB/NASA kamu malı belgeler + cinematic-film motoru) 2) az bilinen tarih (Soğuk Savaş vb.) 3) uzay/fizik anlatım (NASA kamu malı + Blender). Long-form 15-25 dk, haftada 1-2 + 45-60 sn dikey kesit. Kaçın: finans, çocuk, AI hikâye/korku, true crime bodycam.
 Karar bekliyor (kullanıcı).
+## Alternatifler (kullanıcı 'başka', 09.12)
+4) 3D boyut/ölçek karşılaştırma (MetaBallStudios tarzı, Blender) 5) harita/veri görselleştirme (nüfus, sınır, savaş haritaları; data-viz RPM iddiası $16, tek kaynak) 6) şirket hikâyesi 'Why X Failed/What Happened To' (Company Man 1,6M; kategori medyanı düşük, uç başarılar var) 7) fizik simülasyonu Shorts (yüksek izlenme, düşük RPM) 8) uyku/ambiyans uzun video (çok uzun izlenme, RPM çelişkili $0,3-7, slop riski).
