@@ -207,3 +207,7 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 - İş tanımındaki x4plus -s 2 BOZUK (x2 ağırlığı yok, karolar parçalanıyor) -> x4 + küçültme yapıldı. Kareler doğru 4:3 en-boyla (640x480 kaynak); usmint filmi indirilmeden archive.org dan okundu.
 
 ## 09.12 FİNANS KANALI ADI: Finance Riddle (kullanıcı banner+logo verdi). kanal2/brand/: banner_youtube_2560x1440.jpg, logo_800x800.png, banner_orijinal.png (kaynak 1983x793 tek görsel ikiye bölündü).
+
+## 09.12 22:10 money GPU CİLALI SÜRÜM HAZIR (2560x1440, 6:41; /dev/shm/m/film/out, RAM diskte — konteyner yeniden başlarsa silinir). YÜKLE BEKLİYOR.
+- gpu-money klipleri (6 x4plus + 8 Lanczos + hafif film greni) + gold3d 2560x1440 GPU. Washington sayacı y -2600 -> -3250 (Capitol etiketine binmiyor, ekrandan taşmıyor); Berlin kartı yeni render'da ortada (kod değişmedi). map.json eklendi (jsdelivr kapalı -> npm registry world-atlas tgz).
+- Ham çıktı 2,5 GB > LFS 2 GB ve SendUserFile 500 MB sınırı -> up-money dalına crf18/maxrate38M yükleme kopyası (~1,9 GB) olarak gönderiliyor (eski sürümün yerine).
