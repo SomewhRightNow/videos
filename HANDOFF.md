@@ -189,3 +189,7 @@ Strateji ve seri/ses planı: OPERASYON.md -> "STRATEJİ" ve "STİL KURALI".
 ## 06.12 GPU İŞİ BEKLİYOR: hm1 (WHAT IF #3 Haaland & Mbappé, YATAY; hm1/GPU_JOB.md, SENARYO.md)
 
 ## 06.12 GPU İŞİ HAZIR: gpu-hm1 (WHAT IF #3 Haaland & Mbappé, YATAY; out/QC.md): out/up/<k>.jpg = 26 seçilmiş görsel x4 (out/picks.txt), out/clips/<k> = 11 klip x2 (out/clipmap.txt, KARE ARALIKLARI QC.md'de: c01 1-24, w03 1-40 donmuş an, w04 1-33, c05/p01 1-30), out/img tüm tohumlar. h02 gerçekçi çıktığı için REDDEDİLDİ -> h02a (Haaland, mavi ışık) + h02b (Mbappé, turuncu ışık) ayrı; bulut bölünmüş ekranı kurar. c04 skorbordu boş -> gerçek skoru bulut yazar. Kullanıcı 06.12 'takım amblemlerini koy': formalar bilerek düz, gerçek armaları ESPN'den köşe rozeti / isim bandı / düello kartı olarak ekle (sahne->arma haritası QC.md 'TAKIM AMBLEMLERİ'). Prompt'lar XQ_LESSONS yapısında (hm1/scenes.py M.update).
+
+## 09.12 kanal2 MONEY videosu HAZIR (kanal2/money/film/out/money_final_1440p.mp4, 2.2 GB, 6:17, check.py temiz). Yüklenmedi.
+- Esri uydu kuş bakışı zoom'lar (logs/sat.py) + Blender altın kasası (blender/gold_vault.py) eklendi. Kapak out/thumb, SRT out/captions_en.srt, kredi out/credits.md.
+- Bekleyen: kanal adı (öneri Finance Riddle / Finance In Disguise), kanal/Zapier kurulumu, 'yükle'. Yüklemede >100MB -> Git LFS.
