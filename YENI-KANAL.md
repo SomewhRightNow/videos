@@ -52,3 +52,5 @@ Ek kontrol 09.12: DOLU: The Quiet Markup, Money Under The Hood, The Price Behind
 BOŞ: Where The Penny Goes, The Ninth Penny, Where Your Dollar Lands, Pennies Explained, Who Gets The Dollar (benzeri 'Who Got Your Dollar?' var).
 Ek kontrol 2 (09.12, 'daha anlamlı'): DOLU: Who Profits, Behind The Price Tag, The Business Of Everything, How It Pays, Why It Costs That, The Money Behind It, Where Profit Hides, Profit In Plain Sight, The Hidden Bill, Paid Twice, The Fine Print Economy, The Side Money, The Real Business.
 BOŞ: The Real Customer (sadece alakasız 'Real Customer Reviews'), The Other Revenue, The Price You Don't See (benzeri 2023 'The Price We Don't See'), Not The Ticket.
+Ek kontrol 3 (09.12, 'kullanılmayan olmalı' = benzeri bile olmayan): HİÇ BENZERİ YOK: The Revenue Twist, The Other Revenue, Not The Ticket, Backdoor Revenue. Benzeri var: Profit Detour (2009 ProfitDetour, The Money Detour), Unseen Revenue (Unseen Revenues), Moneyflip, Real Customer Files (Real Customer Reviews).
+Öneri: The Revenue Twist (@therevenuetwist).
