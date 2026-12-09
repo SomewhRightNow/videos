@@ -202,5 +202,8 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 - Küçük kusurlar (isteğe bağlı düzeltme): Washington sayacı dönerken arkadaki 'U.S. CAPITOL' etiketi kısa üst üste biniyor; Berlin 'GERMANY, AFTER WORLD WAR I' kartı ekranda sola kaymış görünüyor (scene.py dark_card X).
 
 ## 09.12 GPU İŞİ BEKLİYOR: money (finans video 1 CİLALAMA: arşiv klipleri Real-ESRGAN x4plus ile netleştirme + Blender altın kasası GPU 2560x1440 256 örnek) -> kanal2/money/GPU_JOB.md. Bulut: gpu-money gelince assets/prep/clips + gold3d yerine koy, logs/final.sh ile yeniden render (+ HANDOFF küçük kusurlar: Capitol etiketi, Berlin kartı X).
+## 09.12 GPU İŞİ HAZIR: gpu-money (~60 dk; out/clips 14 klip 1920x1440 24 fps f_00001.jpg.., out/gold3d 115 kare 2560x1440 256 örnek HIP, out/QC.md, times.txt)
+- Altın kasası temiz (gürültü yok). Klipler: 6 x4plus (vaultdoor loan papernote nomoney computers goldpour), 8 YUMUŞAK = Lanczos + hafif keskinleştirme, model YOK (treasury bankrun teller ledger dollars cashmachines shred counting): x4plus 1933 ve bulanık kaynaklarda yüzleri lekeye çeviriyor, banknot desenini ve yazıyı uyduruyordu (ledger BALANCE -> BALAMCE). Ayrıntı QC.md.
+- İş tanımındaki x4plus -s 2 BOZUK (x2 ağırlığı yok, karolar parçalanıyor) -> x4 + küçültme yapıldı. Kareler doğru 4:3 en-boyla (640x480 kaynak); usmint filmi indirilmeden archive.org dan okundu.
 
 ## 09.12 FİNANS KANALI ADI: Finance Riddle (kullanıcı banner+logo verdi). kanal2/brand/: banner_youtube_2560x1440.jpg, logo_800x800.png, banner_orijinal.png (kaynak 1983x793 tek görsel ikiye bölündü).
