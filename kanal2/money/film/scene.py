@@ -833,7 +833,7 @@ def build_film(doc):
     # ============ 4  WHO DOES THE WORLD OWE (x = 156000) ============
     X = 164000
     add(Clip("sat_washington", X, -2200, 9800, L(47) - 0.5, t_out=L(48) + 0.4, border=False, push=0.0, dim=0.6, z=4, dim_from=W(47, "forty") - 0.5))
-    add(Counter(X, -3700, 760, 40_000_000_000_000, W(47, "forty"), dur=1.6, prefix="$",
+    add(Counter(X, -3250, 760, 40_000_000_000_000, W(47, "forty"), dur=1.6, prefix="$",
                 caption="US NATIONAL DEBT · PASSED IN AUGUST 2026", rgb=WHITE))
     add(BigText("WHO IS IT OWED TO?", X, -1150, 520, L(48), rgb=GOLD, hit=0.5))
     add(Bars(X - 1800, 1500, 6600, 620, [("CHINA", 0.62, RED, W(49, "china")),
