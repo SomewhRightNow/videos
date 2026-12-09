@@ -7,3 +7,11 @@ YouTube 'inauthentic content' (Tem 2026): şablon/tekrarlı AI içerik, hassas k
 Karar bekliyor (kullanıcı).
 ## Alternatifler (kullanıcı 'başka', 09.12)
 4) 3D boyut/ölçek karşılaştırma (MetaBallStudios tarzı, Blender) 5) harita/veri görselleştirme (nüfus, sınır, savaş haritaları; data-viz RPM iddiası $16, tek kaynak) 6) şirket hikâyesi 'Why X Failed/What Happened To' (Company Man 1,6M; kategori medyanı düşük, uç başarılar var) 7) fizik simülasyonu Shorts (yüksek izlenme, düşük RPM) 8) uyku/ambiyans uzun video (çok uzun izlenme, RPM çelişkili $0,3-7, slop riski).
+## Kullanıcı ölçütü (09.12): 'tükenmeyecek, sürekli üretim bulunacak niş' -> ÖNERİ: HAVACILIK OLAY/KAZA ANALİZİ
+- Arz sonsuz: dünyada her hafta yeni olay (Aviation Herald), NTSB/BEA/AAIB/TSIB nihai raporları sürekli yayımlanıyor + 1920'lerden binlerce arşiv kazası + 'uçaklar neden X yapar' sürekli açıklayıcılar.
+- Malzeme serbest: NTSB personelinin raporları/dosyaları/animasyonları kamu malı (ntsb.gov politika sayfası); 3. taraf fotolar HARİÇ. LiveATC sesi KULLANMA (hak belirsiz).
+- RPM: AIR ölçülmüş 'Ulaşım' medyan $5,69 (7 kanal, yön gösterici), izlenme başına 2,55 reklam (uzun video, mid-roll).
+- Rekabet: Mentour Pilot (sunuculu), Green Dot Aviation ~513K (2 haftada 1 video), Disaster Breakdown ~243K (2025 verisi) -> talep var, üretici az/yavaş.
+- Kurallar: kurban fotoğrafı, grafik görüntü, sansasyonel thumbnail YOK (Eylül 2026 ölüm tasviri reklam kuralı); saygılı ton, 'ne öğrendik' kapanışı.
+- Hat: rapor PDF -> senaryo -> harita/rota (cinematic-film make_map) + Blender 3D uçak/kokpit + rapor grafikleri -> Chatterbox VO; haftada 2 uzun (12-20 dk) + her birinden 2-3 Short.
+- Yedek sonsuz niş: 'Earth/Space This Week' (NASA/ESA kamu malı görüntü, her hafta yeni olay).
