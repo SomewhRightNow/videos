@@ -1,0 +1,16 @@
+clip treasury 1933-03-20_Money_Stream_Flow_From_Treasury.mp4 ss=13.0 d=8: 192 frames 640x480 -> x4plus x4 -> 1920x1440 (192 out, esrgan exit 0)	303.4s
+clip vaultdoor Usingthe1947.mp4 ss=149.5 d=7.5: 180 frames 640x480 -> x4plus x4 -> 1920x1440 (180 out, esrgan exit 0)	282.0s
+clip papernote gov.usmint.money.story.mpeg ss=307.0 d=4: 96 frames 640x480 -> x4plus x4 -> 1920x1440 (96 out, esrgan exit 0)	177.3s
+clip loan Usingthe1947.mp4 ss=222.0 d=10: 240 frames 640x480 -> x4plus x4 -> 1920x1440 (240 out, esrgan exit 0)	383.3s
+clip teller WhatIsMo1947.mp4 ss=528.0 d=8: 192 frames 640x480 -> x4plus x4 -> 1920x1440 (192 out, esrgan exit 0)	320.3s
+clip ledger Usingthe1947.mp4 ss=68.0 d=9: 216 frames 640x480 -> x4plus x4 -> 1920x1440 (216 out, esrgan exit 0)	354.5s
+clip bankrun 1933-03-09_President_Roosevelts_Emergency_Bank_Bill.mp4 ss=56.5 d=6: 144 frames 640x480 -> x4plus x4 -> 1920x1440 (144 out, esrgan exit 0)	237.4s
+clip nomoney 1933-03-09_President_Roosevelts_Emergency_Bank_Bill.mp4 ss=30.0 d=3: 72 frames 640x480 -> x4plus x4 -> 1920x1440 (72 out, esrgan exit 0)	112.7s
+clip dollars gov.frb.stlouis.fr-36-f.mpeg ss=11.0 d=3.6: 86 frames 640x480 -> x4plus x4 -> 1920x1440 (86 out, esrgan exit 0)	138.8s
+clip goldpour gov.frb.stlouis.fr-36-f.mpeg ss=72.6 d=1.3: 31 frames 640x480 -> x4plus x4 -> 1920x1440 (31 out, esrgan exit 0)	59.5s
+clip cashmachines gov.frb.stlouis.fr-36-f.mpeg ss=208.0 d=6.5: 156 frames 640x480 -> x4plus x4 -> 1920x1440 (156 out, esrgan exit 0)	251.3s
+gold3d 2560x1440 256spp 115 frames	2910.6s
+clip computers gov.frb.stlouis.fr-36-f.mpeg ss=352.0 d=6: 144 frames 640x480 -> x4plus x4 -> 1920x1440 (144 out, esrgan exit 0)	155.8s
+clip shred gov.frb.stlouis.fr-36-f.mpeg ss=278.0 d=3.5: 84 frames 640x480 -> x4plus x4 -> 1920x1440 (84 out, esrgan exit 0)	74.2s
+clip counting gov.frb.stlouis.fr-36-f.mpeg ss=282.5 d=4: 96 frames 640x480 -> x4plus x4 -> 1920x1440 (96 out, esrgan exit 0)	84.5s
+soft fallback (Lanczos 1440 + unsharp, no GAN): treasury bankrun teller ledger dollars cashmachines shred counting
