@@ -54,3 +54,5 @@ Ek kontrol 2 (09.12, 'daha anlamlı'): DOLU: Who Profits, Behind The Price Tag, 
 BOŞ: The Real Customer (sadece alakasız 'Real Customer Reviews'), The Other Revenue, The Price You Don't See (benzeri 2023 'The Price We Don't See'), Not The Ticket.
 Ek kontrol 3 (09.12, 'kullanılmayan olmalı' = benzeri bile olmayan): HİÇ BENZERİ YOK: The Revenue Twist, The Other Revenue, Not The Ticket, Backdoor Revenue. Benzeri var: Profit Detour (2009 ProfitDetour, The Money Detour), Unseen Revenue (Unseen Revenues), Moneyflip, Real Customer Files (Real Customer Reviews).
 Öneri: The Revenue Twist (@therevenuetwist).
+Ek kontrol 4 (09.12, 'finansla alakalı belli olmalı'): DOLU/benzeri var: Finance Backstage, Finance X-Ray, Finance Twist, Finance Unwrapped, Finance Detour, Finance Inside Out, Finance Hidden In Plain Sight (Plain Sight Finance).
+BOŞ: Finance Behind Everything, Finance In Disguise, The Finance Of Everyday Things (yakın: 'The Math of Everyday Things').
