@@ -43,3 +43,8 @@ KAZANAN FORMAT 2 — 'Explained Like You're 5' (büyük finans olayları basitç
 Büyük referans: Economics Explained 2,9M abone ('The Economy Gave Up On Young People' 1,15M); Hawk Live Economics (11.2025, 12 video) 'Why Gen Z Refuses To Be Loyal' 1,78M (36 dk).
 SHORTS bu nişte ZAYIF: çoğu 1-50K; istisna The Big Why (Hindistan, sansasyonel haber) 1,78M.
 DERS: uzun video 12-27 dk; günlük hayattan yer/ürün + 'aslında para X'ten değil' twist'i; yeni kanallar 6-40 videoda 1M+ hit alıyor.
+
+## 09.12 Kanal adı kontrolü (YouTube API search type=channel)
+DOLU (çoğu 2026'da açılmış yüzsüz AI kanalları): Hidden Margins (5+), Profit Anatomy (5+), The Money Map, Behind The Till, Penny Mechanics, Tollgate Economics, The Hidden Ledger, Ledgerline, Moneybones, Revenuary, Pricewhy, The Toll Booth, Cashwright, Till & Tally, The Second Receipt, Margin Atlas.
+BOŞ (birebir eşleşme yok): Where The Penny Goes, The Ninth Penny. (Quiet Profits sorgusu zaman aşımı, bilinmiyor.)
+Öneri: Where The Penny Goes (@wherethepennygoes).
