@@ -13,7 +13,7 @@ for t in d['takes']:
         segs.append({"id": l['id'], "scene": t['take'], "caption": l['text'], "vo": l['spoken'], "gap_after": 0.9 if last else 0.38})
         out = f"{P}/audio/lines/seg{l['id']:02d}.wav"
         if (only and l['id'] not in only) or (not only and os.path.exists(f"{P}/vo_raw_turbo/{l['id']:02d}.wav")): continue
-        torch.manual_seed(11 + l['id'] * 7 + (1000 if only else 0))
+        torch.manual_seed(11 + l['id'] * 7 + (int(os.environ.get("SEEDOFF", 1000)) if only else 0))
         w = m.generate(l["spoken"]).squeeze(0).numpy()
         raw = f"{P}/vo_raw_turbo/{l['id']:02d}.wav"; sf.write(raw, w, m.sr)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-ar', '48000', '-ac', '1', out], check=True)
