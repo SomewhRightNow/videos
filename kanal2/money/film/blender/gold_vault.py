@@ -1,3 +1,4 @@
+import os
 # Gold vault: stacks of ingots in a dark vault, slow arc + push-in (animation-direction: arc+push 4.5 s, 50 mm, hold at end).
 # blender -b -P blender/gold_vault.py -- <out_dir> [w h samples]
 import bpy, bmesh, math, sys, random
@@ -13,6 +14,15 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
 sc.cycles.device = 'CPU'
+if os.environ.get('SRN_GPU'):   # PC GPU worker (AMD RX 9070 XT): HIP, else any GPU backend Blender finds
+    pr = bpy.context.preferences.addons['cycles'].preferences
+    for be in ('HIP', 'OPTIX', 'CUDA', 'ONEAPI', 'METAL'):
+        try:
+            pr.compute_device_type = be; pr.get_devices()
+            if any(d.type == be for d in pr.devices): break
+        except TypeError: pass
+    for d in pr.devices: d.use = d.type != 'CPU'
+    sc.cycles.device = 'GPU'; print('GPU backend', pr.compute_device_type, [d.name for d in pr.devices if d.use])
 sc.cycles.samples = SPP
 sc.cycles.use_denoising = True
 sc.render.use_persistent_data = True
