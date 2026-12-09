@@ -20,3 +20,9 @@ Her rakam 2 kaynak (09.12.2026).
    - Federal Reserve Balance Sheet Developments May 2022; St. Louis Fed 2023; CRS IF12147 (Dec 2025).
 9. Aug 15, 1971: Nixon ends dollar convertibility to gold (end of Bretton Woods gold link). — Federal Reserve History "Nixon Ends Convertibility of US Dollars to Gold"; widely documented (US State Dept Office of the Historian).
 KURAL: yatırım tavsiyesi yok; 'reportedly' gereken yer yok, hepsi resmi.
+10. 17th-century London goldsmiths: receipts for stored gold circulated as money (forerunners of banknotes); lent beyond gold held.
+   - Hoare's Bank 'The Birth of Banking'; Wikipedia 'Goldsmith banker'; NatWest heritage (Edward Backwell).
+11. Bank of England founded 27 July 1694 by Royal Charter; lent £1.2 million to the government of William III for war with France.
+   - Bank of England museum 'Why was the Bank of England founded?'; BoE FOI 2020; MoneyWeek.
+12. Weimar: $1 = ~160,000 marks (1 Jul 1923), 242 million (1 Oct), 4.2 trillion (Nov 1923, Britannica: 20 Nov).
+   - Britannica 'Weimar Republic: The Ruhr and inflation'; Bundestag '100 Jahre Weimar: Hyperinflation'; Wikipedia.
