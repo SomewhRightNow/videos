@@ -15,3 +15,8 @@ Karar bekliyor (kullanıcı).
 - Kurallar: kurban fotoğrafı, grafik görüntü, sansasyonel thumbnail YOK (Eylül 2026 ölüm tasviri reklam kuralı); saygılı ton, 'ne öğrendik' kapanışı.
 - Hat: rapor PDF -> senaryo -> harita/rota (cinematic-film make_map) + Blender 3D uçak/kokpit + rapor grafikleri -> Chatterbox VO; haftada 2 uzun (12-20 dk) + her birinden 2-3 Short.
 - Yedek sonsuz niş: 'Earth/Space This Week' (NASA/ESA kamu malı görüntü, her hafta yeni olay).
+## Kullanıcı: 'uçuş zor bulunur, daha sürekli olan' -> ÖNERİ: ON THIS DAY (tarihte bugün) — takvim her gün konu garantiler
+- Konu: Wikipedia 'On this day' + Library of Congress/NARA/Commons kamu malı arşiv; her gün 5-10 olay -> günlük Short + haftalık uzun (en güçlü olay).
+- Örnek: 'A Day In History' ~813K (Tem 2025), 'This Date in History' ~282K (May 2025) — vidIQ. Büyüme istikrarlı, viral değil. Tarih RPM tahmini $4-9.
+- Yedek: hayvan gerçekleri (8M+ tür, Commons/iNaturalist CC BY foto + Pexels video; RPM tahmini $3-6, ölçek yüksek).
+- Mevcut belgesel takvimi (Apollo 17, Christmas Truce) zaten 'bugün yıldönümü' mantığında -> yeni kanalın ilk uzun videoları olabilir.
