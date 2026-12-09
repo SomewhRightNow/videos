@@ -512,9 +512,10 @@ class Clip(Box):
     Plays from t_in for its length (holds the last frame after). Light Ken Burns push while it plays."""
     z = 15
 
-    def __init__(self, key, x, y, w, t_in, t_out=None, rot=0.0, label=None, speed=1.0, push=0.06, border=True, dim=0.0, z=None):
+    def __init__(self, key, x, y, w, t_in, t_out=None, rot=0.0, label=None, speed=1.0, push=0.06, border=True, dim=0.0, z=None, dim_from=None):
         super().__init__(t_in, t_out, z)
         self.dim = dim
+        self.dim_from = dim_from
         self.key, self.x, self.y, self.w, self.rot, self.label, self.speed, self.push = key, x, y, w, rot, label, speed, push
         d = CLIPS / key
         self.files = sorted(d.glob("f_*.jpg"))
@@ -549,7 +550,9 @@ class Clip(Box):
         p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
         c.drawImageRect(img, skia.Rect.MakeXYWH(-W * z / 2, -H * z / 2, W * z, H * z), skia.SamplingOptions(skia.FilterMode.kLinear), p)
         if self.dim:
-            c.drawRect(skia.Rect.MakeXYWH(-W / 2, -H / 2, W, H), paint((6, 8, 14), self.dim * a))
+            dk = self.dim * (ramp(t, self.dim_from, 0.6) if self.dim_from is not None else 1.0)
+            if dk > 0:
+                c.drawRect(skia.Rect.MakeXYWH(-W / 2, -H / 2, W, H), paint((6, 8, 14), dk * a))
         c.restore()
         if self.label:
             la = ramp(t, self.t_in + 0.4, 0.4) * a
@@ -715,7 +718,9 @@ def build_film(doc):
 
     # ============ 1b  GOLDSMITH'S TRICK (x = 54000) ============
     X = 56000
-    add(BigText("LONDON · 1600s", X, -2700, 760, W(16, "london"), rgb=GOLD, rules=True, hit=0.6, t_out=L(19)))
+    LX = 47800
+    add(Clip("sat_london", LX, -800, 4800, L(16) - 0.3, t_out=L(17) + 0.6, border=False, push=0.0))
+    add(BigText("LONDON · 1600s", LX, 120, 380, W(16, "london"), rgb=GOLD, rules=True, hit=0.6, grunge=False, t_out=L(17) + 0.4))
     add(Print("GOLDSMITH", X - 1800, 400, 2300, rot=-2, t_in=L(17) + 0.2, pin=False, label="REMBRANDT · THE GOLDSMITH · 1655"))
     add(Clip("goldpour", X + 1500, -300, 2900, W(17, "gold") - 0.3, t_out=W(18, "vaults") - 0.3, speed=0.4, rot=2))
     add(Clip("vaultdoor", X + 1500, -300, 2900, W(18, "vaults") - 0.4, rot=-1, label="BANK VAULT · 1947 FILM"))
@@ -727,7 +732,8 @@ def build_film(doc):
     add(Route((X + 2500, 1900), (X + 4500, 1300), W(19, "paying"), dur=0.6, rgb=GOLD, width=16))
     add(BigText("THE PAPER BECAME MONEY", X + 2000, -2700, 560, L(20), rgb=WHITE, hit=0.5))
 
-    shot(L(16) - 0.4, X, -1500, 0.36)
+    shot(L(16) - 0.3, LX, -800, 0.80, radius=9000, strength=0.1)
+    shot(E(16), LX, -800, 0.80, radius=9000, strength=0.1)
     shot(L(17) + 0.3, X - 400, 300, 0.42)
     shot(L(18) + 0.5, X + 400, 800, 0.44)
     shot(L(19) + 0.6, X + 2800, 400, 0.40)
@@ -735,10 +741,12 @@ def build_film(doc):
     shot(W(20, "ancestors") - 0.2, X + 2000, 3300, 0.46)
 
     VX = X + 15000
-    add(Vault(VX, 400, L(21), W(22, "receipts"), E(22) - 0.4))
+    add(Clip("gold3d", VX - 6500, 5200, 4800, L(21) - 0.3, t_out=L(22) + 0.6, border=False, push=0.03))
+    add(Vault(VX, 400, L(22) - 0.3, W(22, "receipts"), E(22) - 0.4))
     add(BigText("THE GOLD NEVER MOVED", VX, -3000, 460, W(22, "never"), rgb=GOLD, grunge=False, t_out=L(23)))
     add(BigText("LENDING MORE THAN YOU HOLD", VX, -3000, 540, L(23) + 0.2, rgb=GOLD, hit=0.7))
-    shot(L(21) - 0.4, VX, 400, 0.40)
+    shot(L(21) - 0.3, VX - 6500, 5200, 0.80, radius=9000, strength=0.1)
+    shot(E(21) - 0.2, VX - 6500, 5200, 0.80, radius=9000, strength=0.1)
     shot(L(22) + 0.4, VX, 200, 0.36)
     shot(E(22), VX, -300, 0.33)
     shot(E(23), VX, -500, 0.33)
@@ -824,6 +832,7 @@ def build_film(doc):
 
     # ============ 4  WHO DOES THE WORLD OWE (x = 156000) ============
     X = 164000
+    add(Clip("sat_washington", X, -2200, 9800, L(47) - 0.5, t_out=L(48) + 0.4, border=False, push=0.0, dim=0.6, z=4, dim_from=W(47, "forty") - 0.5))
     add(Counter(X, -2600, 760, 40_000_000_000_000, W(47, "forty"), dur=1.6, prefix="$",
                 caption="US NATIONAL DEBT · PASSED IN AUGUST 2026", rgb=WHITE))
     add(BigText("WHO IS IT OWED TO?", X, -1150, 520, L(48), rgb=GOLD, hit=0.5))
@@ -841,6 +850,7 @@ def build_film(doc):
         cy = 4400 + (i // 3) * 1100
         dark_card(cx, cy, 3500, 900, W(52, word) - 0.1, title, accent=GOLD if word == "federal" else MUTE, ts=230)
     add(BigText("EVERY DEBT IS SOMEONE ELSE'S SAVINGS", X, 6800, 440, L(54), rgb=GOLD, hit=0.6))
+    add(Clip("sat_globe", X, 7300, 10600, L(56) - 0.5, t_out=L(57) + 0.3, border=False, push=0.0, dim=0.3, z=4, dim_from=W(56, "itself") - 0.4))
     add(BigText("IN DEBT TO ITSELF", X, 7900, 680, W(56, "itself"), rgb=WHITE, hit=0.9))
     shot(L(47) - 0.3, X, -2200, 0.44)
     shot(L(48), X, -1600, 0.42)
@@ -882,7 +892,8 @@ def build_film(doc):
     add(BigText("TRUST", X - 7000, 2100, 700, W(63, "trust"), rgb=GOLD, hit=0.6))
     add(NoteRain(X, 2500, 11000, 7000, L(65), E(68) + 0.5, n=60, seed=9, rgb=(150, 120, 90)))
     add(Clip("nomoney", X + 7200, 7000, 4000, L(70) - 0.3, speed=0.7, label="USA, 1933 · UNIVERSAL NEWSREEL"))
-    dark_card(X, -900, 6000, 1200, W(64, "germany") - 0.1, "GERMANY, AFTER WORLD WAR I", ["Huge debts · printing marks to pay its bills"], accent=RED, ts=280, bs=150)
+    add(Clip("sat_berlin", X, -1000, 9800, L(64) - 0.4, t_out=L(65) + 0.4, border=False, push=0.0, dim=0.6, z=4, dim_from=W(64, "owed") - 0.6))
+    dark_card(X, -900, 6000, 1200, W(64, "owed") - 0.2, "GERMANY, AFTER WORLD WAR I", ["Huge debts · printing marks to pay its bills"], accent=RED, ts=280, bs=150)
     add(Stamp("EXPLODED", X + 2600, 300, 260, rot=-8, t_in=W(65, "exploded")))
     add(Counter(X, 1900, 520, 160_000, W(66, "hundred"), dur=1.0, caption="MARKS FOR $1 · JULY 1923", rgb=WHITE))
     add(Counter(X, 3300, 600, 242_000_000, W(67, "two"), dur=1.1, caption="OCTOBER 1923", rgb=WHITE))
