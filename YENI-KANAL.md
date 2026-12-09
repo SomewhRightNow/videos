@@ -26,3 +26,9 @@ Karar bekliyor (kullanıcı).
 - Görüntü: NOAA/USFWS/NPS kamu malı video, Commons CC, Pexels/Pixabay video (müzik değil). Her rakam 2 kaynak (ısırık PSI, hız).
 - Risk: şablon tekrarı -> her video gerçek veri + farklı kategori; Shorts RPM düşük -> sonra 'Top 50' uzun derleme.
 - Önce 1 pilot video, sonra 2 hafta test.
+## Kullanıcı: 'gelir yüksek + süreklilik' -> ÖNERİ: EKONOMİ/PARA AÇIKLAYICI ('Why X costs so much', şirket/ekonomi haberleri)
+- Kanıt: How Money Works ~1,7M abone, yüzsüz, motion graphic denemeleri (Social Blade/SponsorRadar/OutlierKit). Ekonomi CPM tahmini $10-22 (tek kaynak); finans reklamveren CPM en yüksek grup.
+- Süreklilik: her hafta yeni fiyat/şirket/ekonomi haberi + kalıcı 'neden' konuları.
+- Malzeme: FRED, BLS, Dünya Bankası, OECD, IMF açık veri; şirket raporları; kendi grafik/harita/Blender.
+- Kural: yatırım tavsiyesi YOK (YouTube: hassas konuda AI persona = para yok) -> 'neden/nasıl' eğitim anlatımı; uzun video 10-15 dk zorunlu (gelir uzundan).
+- Yedek: Bilim/teknoloji açıklayıcı (AIR ölçülmüş Eğitim&Bilim medyan $10,22).
