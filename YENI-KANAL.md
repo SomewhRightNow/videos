@@ -48,3 +48,5 @@ DERS: uzun video 12-27 dk; günlük hayattan yer/ürün + 'aslında para X'ten d
 DOLU (çoğu 2026'da açılmış yüzsüz AI kanalları): Hidden Margins (5+), Profit Anatomy (5+), The Money Map, Behind The Till, Penny Mechanics, Tollgate Economics, The Hidden Ledger, Ledgerline, Moneybones, Revenuary, Pricewhy, The Toll Booth, Cashwright, Till & Tally, The Second Receipt, Margin Atlas.
 BOŞ (birebir eşleşme yok): Where The Penny Goes, The Ninth Penny. (Quiet Profits sorgusu zaman aşımı, bilinmiyor.)
 Öneri: Where The Penny Goes (@wherethepennygoes).
+Ek kontrol 09.12: DOLU: The Quiet Markup, Money Under The Hood, The Price Behind, Follow The Penny, The Last Penny, Penny Trail, Quiet Profits. (Benzerler var: 'Where The Dollar Goes', 'Who Got Your Dollar?')
+BOŞ: Where The Penny Goes, The Ninth Penny, Where Your Dollar Lands, Pennies Explained, Who Gets The Dollar (benzeri 'Who Got Your Dollar?' var).
