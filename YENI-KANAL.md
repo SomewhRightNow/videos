@@ -60,3 +60,5 @@ Ek kontrol 5 (09.12 'başka'): DOLU: Finance Field Notes (Finance Fieldnotes 201
 BOŞ: Finance Underneath, Finance Explained Backwards, Finance You Walk Past, Finance Hiding Everywhere.
 Ek kontrol 6 (09.12 'kötü' -> kısa/marka isim): DOLU: Capital Story, Coin Theory, Fiscal Tales, Gold Ledger, Money Anatomy, Capital Lore, Cashtory, Fiscora, Monetrix, Capitello, Profitology, Moneyscope, Ledger Lane, Dollar Diaries, Balance Sheet Stories.
 BOŞ: Cashflow Cinema (önerilen), Vault Stories (yakın: Story Vault), Mint Notes.
+Ek kontrol 7 (09.12 'içinde finans olsun, kullanılmasın'): DOLU/benzeri: Finance Cinema, Finance Reel, Finance Theater (Financial Theater), Finance Frames, Finance Noir, Finance Lantern (Lantern Finance), Finance Harbor, Finance Prism, Finance Monolith (Monolith Finance), Finance Compass, Finance Safari (Safari Finance), Finance Origami (Origami Finance), Finance Detectives, Finance Expedition.
+BOŞ (kısa): Finance Riddle (yakın: The Money Riddler), Finance Mosaic (yakın: Money Mosaic).
