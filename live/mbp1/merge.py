@@ -32,7 +32,7 @@ def overlay(top, bottom, scorers, path):
         y = cy0 + 140 + i * 96
         d.ellipse([cx0 + 44, y - 22, cx0 + 88, y + 22], fill=WHITE)            # ball dot
         d.text((cx0 + 116, y), mn, font=fB(74), fill=RED, anchor='lm')
-        d.text((cx0 + 206, y), nm, font=fB(74), fill=WHITE, anchor='lm')
+        d.text((cx0 + 196, y), nm, font=fB(64), fill=WHITE, anchor='lm')
     d.text(((cx0 + cx1) / 2, cy1 - 34), 'EMIRATES STADIUM', font=fO(28), fill=(150, 152, 160), anchor='mm')
     pw, ph = 900, 160; sx = (W - pw) / 2; sy = 2370
     d.rounded_rectangle([sx, sy, sx + pw, sy + ph], 80, fill=RED, outline=WHITE, width=4)
@@ -58,6 +58,6 @@ mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
 out = f'{T}/mbp1.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', vg + f';[am]{ln}[ao]', '-map', '[o]', '-map', '[ao]', '-ar', '48000',
-                '-c:v', 'libx264', '-preset', 'medium', '-crf', '14', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                 '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out], check=True)
 print('total', round(total, 2))
