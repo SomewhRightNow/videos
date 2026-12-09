@@ -210,4 +210,4 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 
 ## 09.12 22:10 money GPU CİLALI SÜRÜM HAZIR (2560x1440, 6:41; /dev/shm/m/film/out, RAM diskte — konteyner yeniden başlarsa silinir). YÜKLE BEKLİYOR.
 - gpu-money klipleri (6 x4plus + 8 Lanczos + hafif film greni) + gold3d 2560x1440 GPU. Washington sayacı y -2600 -> -3250 (Capitol etiketine binmiyor, ekrandan taşmıyor); Berlin kartı yeni render'da ortada (kod değişmedi). map.json eklendi (jsdelivr kapalı -> npm registry world-atlas tgz).
-- Ham çıktı 2,5 GB > LFS 2 GB ve SendUserFile 500 MB sınırı -> up-money dalına crf18/maxrate38M yükleme kopyası (~1,9 GB) olarak gönderiliyor (eski sürümün yerine).
+- up-money dalına PUSH EDİLDİ 09.12 22:30 (where-did-all-the-money-come-from.mp4 1,9 GB crf18/maxrate38M, yeni sürüm; eskisinin yerine).
