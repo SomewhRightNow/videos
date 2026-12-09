@@ -202,3 +202,5 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 - Küçük kusurlar (isteğe bağlı düzeltme): Washington sayacı dönerken arkadaki 'U.S. CAPITOL' etiketi kısa üst üste biniyor; Berlin 'GERMANY, AFTER WORLD WAR I' kartı ekranda sola kaymış görünüyor (scene.py dark_card X).
 
 ## 09.12 GPU İŞİ BEKLİYOR: money (finans video 1 CİLALAMA: arşiv klipleri Real-ESRGAN x4plus ile netleştirme + Blender altın kasası GPU 2560x1440 256 örnek) -> kanal2/money/GPU_JOB.md. Bulut: gpu-money gelince assets/prep/clips + gold3d yerine koy, logs/final.sh ile yeniden render (+ HANDOFF küçük kusurlar: Capitol etiketi, Berlin kartı X).
+
+## 09.12 FİNANS KANALI ADI: Finance Riddle (kullanıcı banner+logo verdi). kanal2/brand/: banner_youtube_2560x1440.jpg, logo_800x800.png, banner_orijinal.png (kaynak 1983x793 tek görsel ikiye bölündü).
