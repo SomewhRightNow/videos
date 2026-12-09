@@ -1,0 +1,3 @@
+for f in 1933-03-20_Money_Stream_Flow_From_Treasury/1933-03-20_Money_Stream_Flow_From_Treasury.mp4 1933-11-06_City_Gold_Rush_Starts/1933-11-06_City_Gold_Rush_Starts.mp4 1933-03-09_President_Roosevelts_Emergency_Bank_Bill/1933-03-09_President_Roosevelts_Emergency_Bank_Bill.mp4 Usingthe1947/Usingthe1947.mp4 WhatIsMo1947/WhatIsMo1947.mp4 gov.usmint.money/gov.usmint.money.story.mpeg gov.frb.stlouis.fr-36-f/gov.frb.stlouis.fr-36-f.mpeg gov.frb.fr62.02/gov.frb.fr62.02.mpeg gov.frb.pa.today/gov.frb.pa.today.01.mpeg; do
+  curl -sL --retry 3 -o "$(basename $f)" "https://archive.org/download/$f" &
+done; wait; ls -la

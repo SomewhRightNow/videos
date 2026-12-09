@@ -121,7 +121,7 @@ class Pie(Box):
             ang += span
         c.drawCircle(self.x, self.y, self.r * 0.5, paint((10, 13, 22), a))
         if self.title:
-            draw_text(c, res, self.title, self.x, self.y + self.r * 1.75, self.r * 0.1, "label", MUTE, a, 0.14, "center")
+            draw_text(c, res, self.title, self.x, self.y + self.r * 2.1, self.r * 0.1, "label", MUTE, a, 0.14, "center")
 
 
 class Bars(Box):
@@ -496,6 +496,124 @@ class Pill(Box):
         c.restore()
 
 
+
+# ---------------------------------------------------------------- moving footage
+import functools, os, pathlib
+CLIPS = pathlib.Path(__file__).resolve().parent / "assets" / "prep" / "clips"
+
+
+@functools.lru_cache(maxsize=48)
+def _frame(path):
+    return skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(str(path)))
+
+
+class Clip(Box):
+    """Archive film playing in a frame: frames pre-extracted to assets/prep/clips/<key>/f_00001.jpg at 24 fps.
+    Plays from t_in for its length (holds the last frame after). Light Ken Burns push while it plays."""
+    z = 15
+
+    def __init__(self, key, x, y, w, t_in, t_out=None, rot=0.0, label=None, speed=1.0, push=0.06, border=True, dim=0.0, z=None):
+        super().__init__(t_in, t_out, z)
+        self.dim = dim
+        self.key, self.x, self.y, self.w, self.rot, self.label, self.speed, self.push = key, x, y, w, rot, label, speed, push
+        d = CLIPS / key
+        self.files = sorted(d.glob("f_*.jpg"))
+        if not self.files:
+            raise SystemExit(f"clip {key} has no frames in {d}")
+        im = _frame(self.files[0])
+        self.aspect = im.width() / im.height()
+        self.h = w / self.aspect
+        self.border = border
+        self.R = w * 0.9
+
+    def cues(self):
+        return [("click", self.t_in, 0.5, {})]
+
+    def draw(self, c, res, t):
+        u = ease_out_cubic(ramp(t, self.t_in, 0.5))
+        a = ramp(t, self.t_in, 0.25) * self.fade(t)
+        if a <= 0:
+            return
+        i = int(max(0.0, t - self.t_in) * 24 * self.speed)
+        img = _frame(self.files[min(i, len(self.files) - 1)])
+        W, H = self.w, self.h
+        s = 0.94 + 0.06 * u
+        c.save(); c.translate(self.x, self.y); c.rotate(self.rot); c.scale(s, s)
+        if self.border:
+            b = W * 0.018
+            c.drawRect(skia.Rect.MakeXYWH(-W / 2 - b + 20, -H / 2 - b + 40, W + 2 * b, H + 2 * b), paint((0, 0, 0), 0.6 * a, blur=60))
+            c.drawRect(skia.Rect.MakeXYWH(-W / 2 - b, -H / 2 - b, W + 2 * b, H + 2 * b), paint((12, 12, 14), a))
+        # slow push inside the frame so even a still shot keeps moving
+        z = 1 + self.push * min(1.0, max(0.0, t - self.t_in) / 8.0)
+        c.save(); c.clipRect(skia.Rect.MakeXYWH(-W / 2, -H / 2, W, H))
+        p = skia.Paint(AntiAlias=True); p.setAlphaf(a)
+        c.drawImageRect(img, skia.Rect.MakeXYWH(-W * z / 2, -H * z / 2, W * z, H * z), skia.SamplingOptions(skia.FilterMode.kLinear), p)
+        if self.dim:
+            c.drawRect(skia.Rect.MakeXYWH(-W / 2, -H / 2, W, H), paint((6, 8, 14), self.dim * a))
+        c.restore()
+        if self.label:
+            la = ramp(t, self.t_in + 0.4, 0.4) * a
+            draw_text(c, res, self.label, -W / 2, H / 2 + W * 0.045, W * 0.026, "label", MUTE, la, 0.12)
+        c.restore()
+
+
+class Dust(Item):
+    """Slow drifting gold specks around a cluster, so the board never sits still."""
+    z = 5
+
+    def __init__(self, x, y, w, h, n=70, seed=3, rgb=GOLD, t_in=0.0, t_out=None):
+        super().__init__(t_in, t_out)
+        import random
+        r = random.Random(seed)
+        self.x, self.y, self.w, self.h, self.rgb = x, y, w, h, rgb
+        self.p = [(r.uniform(-w / 2, w / 2), r.uniform(-h / 2, h / 2), r.uniform(8, 26), r.uniform(40, 140), r.uniform(0, 6.28)) for _ in range(n)]
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - self.w / 2 - 400, self.y - self.h / 2 - 400, self.w + 800, self.h + 800)
+
+    def draw(self, c, res, t):
+        a = ramp(t, self.t_in, 1.0) * self.fade(t)
+        if a <= 0:
+            return
+        for (px, py, r, sp, ph) in self.p:
+            yy = (py - t * sp + self.h / 2) % self.h - self.h / 2
+            xx = px + 120 * math.sin(t * 0.3 + ph)
+            tw = 0.35 + 0.35 * math.sin(t * 1.3 + ph * 3)
+            c.drawCircle(self.x + xx, self.y + yy, r, paint(self.rgb, a * tw * 0.5, blur=r * 0.8))
+
+
+class NoteRain(Item):
+    """Banknote-shaped cards tumbling down through a region between t0 and t1 (generic, no real design)."""
+    z = 40
+
+    def __init__(self, x, y, w, h, t0, t1, n=40, seed=5, rgb=(70, 132, 96)):
+        super().__init__(t0, None)
+        import random
+        r = random.Random(seed)
+        self.x, self.y, self.w, self.h, self.t0, self.t1, self.rgb = x, y, w, h, t0, t1, rgb
+        self.p = [(r.uniform(-w / 2, w / 2), r.uniform(0, t1 - t0 - 1.5), r.uniform(700, 1300), r.uniform(-60, 60), r.uniform(0, 6.28), r.uniform(0.6, 1.1)) for _ in range(n)]
+
+    def bounds(self, res):
+        return skia.Rect.MakeXYWH(self.x - self.w / 2 - 800, self.y - self.h / 2 - 1500, self.w + 1600, self.h + 3000)
+
+    def draw(self, c, res, t):
+        if t < self.t0 or t > self.t1 + 0.5:
+            return
+        a = min(1.0, (self.t1 + 0.5 - t) / 0.6)
+        for (px, delay, vy, spin, ph, sc) in self.p:
+            tt = t - self.t0 - delay
+            if tt < 0:
+                continue
+            yy = self.y - self.h / 2 - 800 + tt * vy
+            if yy > self.y + self.h / 2 + 800:
+                continue
+            xx = self.x + px + 260 * math.sin(tt * 2 + ph)
+            c.save(); c.translate(xx, yy); c.rotate(tt * spin + ph * 30); c.scale(sc * max(0.15, abs(math.cos(tt * 2.5 + ph))), sc)
+            c.drawRRect(rrect(-300, -140, 600, 280, 12), paint(self.rgb, 0.9 * a))
+            c.drawRRect(rrect(-270, -112, 540, 224, 10), paint((210, 232, 214), 0.5 * a, stroke=6))
+            c.drawCircle(0, 0, 70, paint((210, 232, 214), 0.45 * a, stroke=6))
+            c.restore()
+
 # ---------------------------------------------------------------- the film
 def T(v):
     return f"${v:,.1f}T"
@@ -527,7 +645,18 @@ def build_film(doc):
                     caption="WHAT THE WORLD OWES · IIF, 2026", rgb=WHITE))
     for word, dx in (("governments", -3500), ("companies", 0), ("families", 3500)):
         dark_card(X + dx, -1950, 3100, 760, W(2, word) - 0.1, word.upper(), accent=RED, ts=260)
+    add(Clip("dollars", X, -3000, 9400, 0.0, t_out=L(3) - 0.3, dim=0.55, z=4, border=False, push=0.12, speed=0.5))
+    add(NoteRain(X, -3000, 9000, 5000, L(2) - 0.5, L(3) + 0.2, n=26))
     world = doc.map("world")
+    import math as _m
+    for name, rings in world["regions"].items():   # rings crossing the 180th meridian: unwrap so no stripe spans the map
+        fixed = []
+        for r in rings:
+            xs = [q[0] for q in r]
+            if max(xs) - min(xs) > _m.pi:
+                r = [[q[0] + 2 * _m.pi if q[0] < 0 else q[0], q[1]] for q in r]
+            fixed.append(r)
+        world["regions"][name] = fixed
     K = 2600
     gm = add(GeoMap(world, K, origin=(X, 0.227 * K + 2700), look=MAP_NIGHT))
     names = sorted(world["regions"], key=lambda n: gm.region_paths[n].getBounds().centerX())
@@ -563,8 +692,8 @@ def build_film(doc):
 
     # ============ 1  PRINTING PRESS MYTH (x = 36000) ============
     X = 36000
-    add(Press(X - 2000, -300, L(9), W(9, "printing"), E(9) + 0.5, t_out=W(11, "salary") + 0.5))
-    add(PenMark("strike", X - 300, -300, 6200, 0, t_in=W(10, "actually"), dur=0.35, width=40, rgb=RED, t_out=W(11, "salary") + 0.5))
+    add(Clip("treasury", X - 1500, -300, 5200, L(9) - 0.2, t_out=W(11, "salary") + 0.5, label="U.S. TREASURY, 1933 · UNIVERSAL NEWSREEL"))
+    add(PenMark("strike", X - 1500, -300, 6000, 0, t_in=W(10, "actually"), dur=0.35, width=40, rgb=RED, t_out=W(11, "salary") + 0.5))
     add(Phone(X, 3300, 3000, L(11) - 0.2, [(("SALARY", "+$3,200"), GREEN, W(11, "salary")),
                                             (("RENT", "–$1,450"), RED, W(11, "rent")),
                                             (("BALANCE", "$1,750"), WHITE, E(11) - 0.2)]))
@@ -588,7 +717,9 @@ def build_film(doc):
     X = 56000
     add(BigText("LONDON · 1600s", X, -2700, 760, W(16, "london"), rgb=GOLD, rules=True, hit=0.6, t_out=L(19)))
     add(Print("GOLDSMITH", X - 1800, 400, 2300, rot=-2, t_in=L(17) + 0.2, pin=False, label="REMBRANDT · THE GOLDSMITH · 1655"))
-    add(Print("COIN", X + 1500, -300, 1700, rot=3, t_in=W(17, "gold") - 0.2, pin=False))
+    add(Clip("goldpour", X + 1500, -300, 2900, W(17, "gold") - 0.3, t_out=W(18, "vaults") - 0.3, speed=0.4, rot=2))
+    add(Clip("vaultdoor", X + 1500, -300, 2900, W(18, "vaults") - 0.4, rot=-1, label="BANK VAULT · 1947 FILM"))
+    add(Clip("papernote", X + 2000, 3900, 3600, W(20, "ancestors") - 0.4, rot=1, label="PAPER MONEY, 1700s"))
     add(Receipt(X + 1500, 1700, W(18, "receipt") - 0.2, w=1700, rot=-3))
     add(Receipt(X + 5000, -900, W(19, "receipts") - 0.4, w=1200, rot=6, move=(3500, -2600)))
     add(Receipt(X + 5200, 1200, W(19, "receipts"), w=1200, rot=-5, move=(3700, -500)))
@@ -601,7 +732,7 @@ def build_film(doc):
     shot(L(18) + 0.5, X + 400, 800, 0.44)
     shot(L(19) + 0.6, X + 2800, 400, 0.40)
     shot(L(20), X + 2200, -900, 0.38)
-    shot(E(20), X + 2300, -800, 0.37)
+    shot(W(20, "ancestors") - 0.2, X + 2000, 3300, 0.46)
 
     VX = X + 15000
     add(Vault(VX, 400, L(21), W(22, "receipts"), E(22) - 0.4))
@@ -627,6 +758,9 @@ def build_film(doc):
 
     # ============ 2  THE LOAN THAT CREATES MONEY (x = 112000) ============
     X = 116000
+    add(Clip("loan", X - 9000, -800, 4600, L(29) - 0.3, label="ASKING FOR A LOAN · 'USING THE BANK', 1947"))
+    add(Clip("teller", X + 7600, -300, 3600, W(30, "customers") - 0.3, t_out=L(32), label="SAVINGS WINDOW · 1947 FILM"))
+    add(Clip("ledger", X - 6000, 4300, 4000, L(32) - 0.2, label="POSTING AN ACCOUNT · 1947 FILM"))
     dark_card(X - 3000, -1700, 3000, 1000, W(29, "anna") - 0.2, "ANNA", ["Wants to buy a house"], ts=320, bs=150)
     add(Counter(X - 3000, 400, 620, 300_000, W(29, "three"), dur=1.1, prefix="$", caption="LOAN REQUEST", rgb=GOLD))
     dark_card(X + 3200, -1700, 2800, 900, W(30, "customers") - 0.2, "SAVERS", accent=MUTE, ts=300, t_out=L(32))
@@ -638,10 +772,11 @@ def build_film(doc):
                  ("Loan to Anna", "$300,000", W(33, "owes"), RED),
                  ("Anna's deposit", "$300,000", W(34, "account"), GOLD)))
     add(Stamp("NEW MONEY", X + 2300, 5600, 230, rot=-8, t_in=W(36, "created")))
-    shot(L(29) - 0.3, X - 3000, -500, 0.5)
-    shot(L(30) + 0.3, X + 400, -300, 0.38)
+    shot(L(29) - 0.3, X - 9000, -700, 0.5)
+    shot(W(29, "loan") - 0.6, X - 3000, -500, 0.5)
+    shot(W(30, "customers") + 0.2, X + 6400, -400, 0.42)
     shot(L(31) + 0.5, X + 300, -300, 0.40)
-    shot(L(32) + 0.5, X, 4300, 0.46)
+    shot(L(32) + 0.2, X - 6000, 4300, 0.5)
     shot(L(33), X - 700, 4400, 0.48)
     shot(L(34), X + 700, 4400, 0.48)
     shot(L(35) + 0.3, X + 900, 4500, 0.48)
@@ -670,6 +805,7 @@ def build_film(doc):
     add(RollCounter(X + 2300, 900, 560, 300_000, 0, W(41, "twin") + 0.2, tc, dur=1.5, rgb=RED,
                     fmt=lambda v: f"–${v:,.0f}"))
     add(BigText("REPAYING A LOAN DESTROYS MONEY", X, -2700, 500, L(43) + 0.1, rgb=RED, hit=0.8))
+    add(Clip("shred", X + 8200, -300, 4200, L(43) + 0.6, speed=0.8, label="WORN NOTES SHREDDED · FED ST. LOUIS FILM"))
     add(BigText("IF EVERY DEBT WAS PAID TOMORROW…", X, 3000, 420, W(44, "everybody"), rgb=WHITE, grunge=False))
     for word, dx, title, line in (("borrowers", -4200, "BORROWERS", "who can pay back"),
                                   ("rules", 0, "RULES", "on how much banks lend"),
@@ -680,6 +816,7 @@ def build_film(doc):
     shot(L(41) - 0.4, X, 0, 0.44)
     shot(L(42) + 0.3, X, 300, 0.46)
     shot(L(43), X, -1000, 0.40)
+    shot(L(43) + 1.0, X + 7200, -500, 0.44)
     shot(L(44) + 0.3, X, 1800, 0.40)
     shot(L(45) + 0.3, X, 5300, 0.29)
     shot(L(46), X, 7000, 0.42)
@@ -720,25 +857,31 @@ def build_film(doc):
     add(BigText("AUGUST 15, 1971", X, -2600, 680, W(57, "august"), rgb=GOLD, hit=0.7))
     add(GoldLink(X, -800, L(57) + 0.2, W(57, "cut")))
     add(BigText("BACKED BY TRUST", X, 1000, 520, W(58, "trust") - 0.2, rgb=WHITE))
+    add(Clip("cashmachines", X - 6800, 800, 4000, W(58, "institutions") - 0.4, label="FEDERAL RESERVE BANK OF ST. LOUIS · FILM"))
     dark_card(X, 2600, 4800, 1100, W(59, "reserves") - 0.1, "RESERVES", ["Central bank money, held by banks"], ts=300, bs=150)
     CX = X + 8000
     add(LineChart(CX, 300, 6200, 3600, [("EARLY 2020", 4.2), ("2022", 8.9), ("2025", 6.5)], 10.0,
                   W(60, "bought"), E(60) - W(60, "bought"), fmt=T, title="FEDERAL RESERVE BALANCE SHEET"))
+    add(Clip("computers", CX, 5300, 3800, L(61) - 0.3))
     add(Stamp("TYPED, NOT PRINTED", CX, 2700, 220, rot=-6, t_in=W(61, "typed")))
     dark_card(CX + 8000, -700, 5600, 1300, W(62, "rest") - 0.1, "MOST OF THE REST", ["Commercial banks, every time someone borrows"], accent=GOLD, ts=280, bs=140)
     dark_card(CX + 8000, 1000, 5600, 1300, W(62, "base") - 0.1, "THE BASE", ["Central banks: reserves and cash"], accent=MUTE, ts=280, bs=140)
     shot(L(57) - 0.3, X, -1500, 0.40)
     shot(W(57, "cut") + 0.4, X, -1000, 0.42)
     shot(L(58), X, 0, 0.40)
+    shot(W(58, "institutions") - 0.2, X - 6800, 900, 0.5)
     shot(L(59), X, 1800, 0.42)
     shot(L(60) + 0.4, CX, 300, 0.48)
-    shot(L(61), CX, 1000, 0.44)
+    shot(L(61), CX, 4300, 0.44)
     shot(L(62) + 0.3, CX + 8000, 150, 0.48)
     shot(E(62), CX + 8000, 150, 0.46)
 
     # ============ 5b  WHEN THE MACHINE BREAKS (x = 206000) ============
     X = 220000
-    add(BigText("TRUST", X, -2700, 900, W(63, "trust"), rgb=GOLD, hit=0.6))
+    add(Clip("bankrun", X - 7000, -1200, 4600, L(63) - 0.4, label="BANK RUN · USA, 1933 · UNIVERSAL NEWSREEL"))
+    add(BigText("TRUST", X - 7000, 2100, 700, W(63, "trust"), rgb=GOLD, hit=0.6))
+    add(NoteRain(X, 2500, 11000, 7000, L(65), E(68) + 0.5, n=60, seed=9, rgb=(150, 120, 90)))
+    add(Clip("nomoney", X + 7200, 7000, 4000, L(70) - 0.3, speed=0.7, label="USA, 1933 · UNIVERSAL NEWSREEL"))
     dark_card(X, -900, 6000, 1200, W(64, "germany") - 0.1, "GERMANY, AFTER WORLD WAR I", ["Huge debts · printing marks to pay its bills"], accent=RED, ts=280, bs=150)
     add(Stamp("EXPLODED", X + 2600, 300, 260, rot=-8, t_in=W(65, "exploded")))
     add(Counter(X, 1900, 520, 160_000, W(66, "hundred"), dur=1.0, caption="MARKS FOR $1 · JULY 1923", rgb=WHITE))
@@ -747,14 +890,14 @@ def build_film(doc):
     add(BigText("WORTH LESS THAN THE PAPER", X, 6500, 440, W(69, "worth"), rgb=WHITE, grunge=False))
     add(BigText("WHAT DISAPPEARED WAS TRUST", X, 7400, 520, W(70, "disappeared", 1) - 0.2, rgb=RED, hit=0.6))
     add(BigText("MONEY IS A PROMISE", X, 8600, 760, W(71, "promise"), rgb=GOLD, hit=0.9))
-    shot(L(63) - 0.3, X, -2200, 0.46)
+    shot(L(63) - 0.3, X - 7000, -500, 0.46)
     shot(L(64), X, -1000, 0.44)
     shot(L(65), X, 200, 0.46)
     shot(L(66), X, 1900, 0.50)
     shot(L(67), X, 3100, 0.46)
     shot(L(68), X, 4800, 0.44)
     shot(L(69), X, 6100, 0.42)
-    shot(L(70), X, 7000, 0.44)
+    shot(L(70), X + 3600, 7100, 0.33)
     shot(L(71), X, 8300, 0.42)
     shot(E(71), X, 8200, 0.40)
 
@@ -764,6 +907,7 @@ def build_film(doc):
     add(BigText("IT CAME FROM THE DEBT ITSELF", X, -1200, 600, W(73, "debt"), rgb=GOLD, hit=1.0))
     for word, dx, title in (("mortgage", -4200, "EVERY MORTGAGE"), ("business", 0, "EVERY BUSINESS LOAN"), ("government", 4200, "EVERY GOVERNMENT BOND")):
         dark_card(X + dx, 400, 3900, 900, W(74, word) - 0.1, title, accent=GOLD, ts=230)
+    add(Clip("counting", X + 8800, 400, 3800, W(74, "quietly") - 0.4, label="FEDERAL RESERVE FILM"))
     add(BigText("BUILDING SOMETHING…", X, 2300, 520, W(76, "building"), rgb=WHITE, grunge=False))
     add(BigText("…OR JUST BUYING TIME?", X, 3150, 560, W(76, "buying"), rgb=RED, hit=0.6))
     dark_card(X, 4800, 8200, 1300, L(77), "WHICH COUNTRY'S DEBT IS MOST DANGEROUS?", ["Tell us in the comments"], accent=GOLD, ts=320, bs=170)
@@ -772,11 +916,16 @@ def build_film(doc):
     shot(L(72) - 0.3, X, -2400, 0.44)
     shot(L(73), X, -1500, 0.42)
     shot(L(74), X, 0, 0.36)
+    shot(W(74, "quietly") - 0.2, X + 7000, 400, 0.42)
     shot(L(76), X, 2600, 0.42)
     shot(L(77), X, 4600, 0.40)
     shot(L(78) + 0.3, X, 6600, 0.42)
     shot(E(78) + 0.5, X, 3000, 0.24, radius=14000, strength=0.15)
     shot(film.duration, X, 3000, 0.23, radius=14000, strength=0.15)
+
+    for cx, cy in ((0, 0), (20000, 2500), (40000, 1000), (60000, 0), (78000, 0), (100000, 0), (116000, 1500), (142000, 2500),
+                   (164000, 2500), (186000, 1000), (204000, 1000), (220000, 3000), (238000, 2500)):
+        add(Dust(cx, cy, 22000, 14000, n=60, seed=int(cx) % 97))
 
     # camera: each key is an arrival; hold (slow push) then move in the last ~1 s before the next arrival
     keys.sort(key=lambda k: k[0])
