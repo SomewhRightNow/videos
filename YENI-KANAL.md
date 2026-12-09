@@ -32,3 +32,14 @@ Karar bekliyor (kullanıcı).
 - Malzeme: FRED, BLS, Dünya Bankası, OECD, IMF açık veri; şirket raporları; kendi grafik/harita/Blender.
 - Kural: yatırım tavsiyesi YOK (YouTube: hassas konuda AI persona = para yok) -> 'neden/nasıl' eğitim anlatımı; uzun video 10-15 dk zorunlu (gelir uzundan).
 - Yedek: Bilim/teknoloji açıklayıcı (AIR ölçülmüş Eğitim&Bilim medyan $10,22).
+## 09.12 EKONOMİ NİŞİ VİDEO ANALİZİ (YouTube Data API, gerçek sayılar)
+KAZANAN FORMAT 1 — 'Gizli iş modeli' ('How X Actually Makes Money (It's Not Y)', 'Why X Can Sell Y So Cheap'):
+- Marcus Explains (açılış 06.07.2026, 73 video, 35K abone, 6,0M izl.): Resorts 773K, Buffets 758K, Pawn Shops 537K, Money Laundering 526K, Nightclubs 478K, Music Labels 463K, Scrap Yards 285K (hepsi 25-27 dk)
+- Business Decoded (27.12.2025, 39 video, 7,7K abone, 3,4M): 'Why Buffets Don't Care How Much You Eat' 2,04M (17 dk); diğerleri 59-220K (free bread, Chili's, outlet, Olive Garden, Little Caesars, Temu)
+- Economics Decoded (27.07.2026, 36 video, 2,9K abone): 'How All Inclusive Resorts Make Money When It's All Free' 1,87M (13 dk)
+- How They Make Billions (02.09.2026, SADECE 6 video): 'The Real Reason SpaceX Makes Billions (It's Not Rockets)' 1,36M (13 dk)
+KAZANAN FORMAT 2 — 'Explained Like You're 5' (büyük finans olayları basitçe):
+- Crayon Capital (31.03.2025, 37 video, 339K abone, 29,7M): Wolf of Wall Street 4,33M, Great Depression 3,09M, 2008 Crisis 2,40M, NVIDIA 2,53M, Rockefeller 1,84M, Bezos 1,27M, '$63B Company That Sold Nothing' 1,21M (13-20 dk)
+Büyük referans: Economics Explained 2,9M abone ('The Economy Gave Up On Young People' 1,15M); Hawk Live Economics (11.2025, 12 video) 'Why Gen Z Refuses To Be Loyal' 1,78M (36 dk).
+SHORTS bu nişte ZAYIF: çoğu 1-50K; istisna The Big Why (Hindistan, sansasyonel haber) 1,78M.
+DERS: uzun video 12-27 dk; günlük hayattan yer/ürün + 'aslında para X'ten değil' twist'i; yeni kanallar 6-40 videoda 1M+ hit alıyor.
