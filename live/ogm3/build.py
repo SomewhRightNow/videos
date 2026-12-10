@@ -1,0 +1,48 @@
+# OPEN GOALS MISSED countdown (10.12): src = TikTok @cris7lanoo 7675515574843215137 (PL broadcast compilation, square 1080).
+# Our template: dark Shorts canvas, square video centre, top plate with #rank badge + name, signature, SUBSCRIBE pill. Music: Kevin MacLeod (source audio is a song).
+import subprocess
+from PIL import Image, ImageDraw, ImageFont
+T = '/dev/shm/tt'; R = '/home/user/Filmler'
+F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
+W, H = 1440, 2560; WHITE = (255, 255, 255); RED = (215, 25, 35); YEL = (255, 214, 10); PLATE = (12, 13, 18)
+SEG = [(5, 'DE BRUYNE', 36.9, 47.35), (4, 'SPURS AT STOKE', 24.4, 36.9), (3, 'AGÜERO', 0.0, 7.6), (2, 'RONALDO', 16.1, 24.4), (1, 'TORRES', 7.6, 16.1)]
+MUSIC, MSS = f'{R}/_music/Take a Chance.mp3', '0'
+def ov(rank, name, path):
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([24, 150, W - 24, 520], 34, fill=PLATE + (255,))
+    d.text((W / 2, 210), 'OPEN GOALS · MISSED', font=fO(42), fill=(190, 192, 200), anchor='mm')
+    d.rounded_rectangle([70, 270, 290, 490], 28, fill=YEL if rank == 1 else RED)
+    d.text((180, 382), f'#{rank}', font=fB(150), fill=(12, 13, 18) if rank == 1 else WHITE, anchor='mm')
+    f = fB(170)
+    while d.textlength(name, font=f) > W - 420: f = fB(f.size - 4)
+    d.text((330, 382), name, font=f, fill=WHITE, anchor='lm')
+    d.line([330, 470, W - 80, 470], fill=YEL, width=6)
+    sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540
+    d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE + (230,))
+    d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
+    d.text((tx0 + 56, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
+    d.text((W / 2, 2160), 'HOW DID THEY MISS THIS?!', font=fB(96), fill=WHITE, anchor='mm')
+    pw, ph = 900, 160; sx = (W - pw) / 2; sy = 2370
+    d.rounded_rectangle([sx, sy, sx + pw, sy + ph], 80, fill=RED, outline=WHITE, width=4)
+    f1 = fB(76); f3 = fB(48); t1, t2 = 'SUBSCRIBE', 'MORE MISSES DAILY'; t1w = d.textlength(t1, font=f1); bx = sx + (pw - t1w - 80) / 2; by = sy + 24
+    d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by + 31, bx + 45, by + 54], fill=WHITE); d.rectangle([bx - 5, by + 50, bx + 53, by + 58], fill=WHITE); d.ellipse([bx + 17, by + 56, bx + 31, by + 68], fill=WHITE)
+    d.text((bx + 80, sy + 6), t1, font=f1, fill=WHITE); d.text((sx + (pw - d.textlength(t2, font=f3)) / 2, sy + 96), t2, font=f3, fill=YEL)
+    im.save(path)
+ins = []; g = ''; n = len(SEG)
+for i, (r, nm, a, b) in enumerate(SEG):
+    ov(r, nm, f'{T}/ov{i}.png'); ins += ['-ss', str(a), '-t', f'{b - a:.2f}', '-i', f'{T}/tt.mp4']
+for i in range(n): ins += ['-i', f'{T}/ov{i}.png']
+for i, (r, nm, a, b) in enumerate(SEG):
+    g += (f'color=c=0x0b0c10:s={W}x{H}:r=30:d={b - a:.2f}[bg{i}];'
+          f'[{i}:v]fps=30,split[s{i}][t{i}];[t{i}]crop=iw*0.08:ih*0.11:iw*0.92:0,gblur=sigma=18[bl{i}];[s{i}][bl{i}]overlay=main_w*0.92:0,'
+          f'scale=1440:1440:flags=lanczos,unsharp=5:5:0.5,setsar=1[v{i}];[bg{i}][v{i}]overlay=0:620:shortest=1[c{i}];[c{i}][{n + i}:v]overlay=0:0,'
+          f"fade=t=in:st=0:d=0.18:color=white,format=yuv420p,setpts=PTS-STARTPTS[o{i}];")
+g += ''.join(f'[o{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=0[v]'
+tot = sum(b - a for _, _, a, b in SEG)
+lj = subprocess.run(['ffmpeg', '-hide_banner', '-ss', MSS, '-t', f'{tot:.2f}', '-i', MUSIC, '-af', f'afade=t=out:st={tot - 1.5:.2f}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+import json; mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
+ln = f"afade=t=out:st={tot - 1.5:.2f}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
+subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-ss', MSS, '-t', f'{tot:.2f}', '-i', MUSIC, '-filter_complex', g + f';[{2 * n}:a]{ln}[a]', '-map', '[v]', '-map', '[a]', '-ar', '48000',
+                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+                '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{T}/ogm3.mp4'], check=True)
+print('total', round(tot, 2))
