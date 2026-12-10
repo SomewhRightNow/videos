@@ -1,0 +1,98 @@
+img s01 seed 21	45.7s
+img s02 seed 21	14.1s
+img s03 seed 21	40.0s
+img s04 seed 21	42.0s
+img s05 seed 21	40.0s
+img s06 seed 21	40.8s
+img s07 seed 21	15.6s
+img s08 seed 21	14.1s
+img s09 seed 21	39.6s
+img s10 seed 21	37.6s
+img s11 seed 21	40.8s
+img s12 seed 21	39.9s
+img s13 seed 21	39.5s
+img s14 seed 21	42.7s
+img s15 seed 21	41.8s
+img s16 seed 21	42.0s
+img s17 seed 21	16.1s
+img s18 seed 21	38.6s
+img s19 seed 21	15.9s
+img s20 seed 21	39.4s
+img s21 seed 21	14.5s
+img s22 seed 21	41.1s
+img s23 seed 21	14.5s
+img s24 seed 21	41.1s
+img s25 seed 21	42.7s
+img s26 seed 21	41.9s
+img s27 seed 21	16.1s
+img s28 seed 21	40.5s
+img s29 seed 21	40.1s
+img s30 seed 21	38.5s
+img s31 seed 21	14.3s
+img s32 seed 21	40.6s
+img s33 seed 21	15.6s
+img s34 seed 21	40.9s
+img s35 seed 21	15.6s
+img s36 seed 21	39.3s
+img s37 seed 21	38.9s
+img s38 seed 21	39.8s
+img s39 seed 21	39.5s
+img s40 seed 21	15.7s
+img s41 seed 21	39.1s
+img s42 seed 21	15.6s
+img s43 seed 21	15.8s
+img s44 seed 21	39.4s
+img s45 seed 21	15.7s
+img s46 seed 21	15.5s
+img s47 seed 21	14.3s
+img s48 seed 21	14.2s
+img s49 seed 21	15.5s
+img s50 seed 21	39.4s
+img s51 seed 21	39.8s
+img s52 seed 21	15.7s
+img s53 seed 21	38.4s
+img s54 seed 21	38.8s
+img s02 seed 22	40.1s
+img s04 seed 22	38.4s
+img s08 seed 22	14.3s
+img s12 seed 22	16.0s
+img s13 seed 22	38.6s
+img s19 seed 22	38.6s
+img s20 seed 22	39.6s
+img s27 seed 22	39.7s
+img s28 seed 22	38.2s
+img s29 seed 22	14.2s
+img s32 seed 22	15.7s
+img s33 seed 22	14.7s
+img s35 seed 22	14.6s
+img s36 seed 22	14.5s
+img s37 seed 22	40.8s
+img s38 seed 22	14.4s
+img s40 seed 22	40.8s
+img s41 seed 22	42.1s
+img s44 seed 22	46.9s
+img s46 seed 22	14.8s
+img s49 seed 22	41.7s
+img s54 seed 22	16.7s
+mot s07 seed 9 1280x704	305.8s
+mot s12 seed 9 1280x704	301.6s
+mot s13 seed 9 1280x704	301.9s
+mot s15 seed 9 1280x704	302.2s
+mot s25 seed 9 1280x704	302.1s
+mot s30 seed 9 1280x704	302.4s
+mot s01 seed 9 832x480	98.9s
+mot s04 seed 9 832x480	100.6s
+mot s05 seed 9 832x480	98.9s
+mot s28 seed 9 832x480	100.9s
+mot s33 seed 9 832x480	98.9s
+mot s43 seed 9 832x480	98.8s
+mot s54 seed 9 1280x704	302.6s
+mot s41 seed 9 832x480	100.8s
+mot s44 seed 9 832x480	100.8s
+mot s46 seed 9 832x480	100.8s
+mot s49 seed 9 832x480	99.2s
+img s40_23 seed 23	43.8s
+mot s13_10 seed 10 1280x704	305.8s
+mot s15_10 seed 10 1280x704	309.2s
+up img x4 (x4plus)	133,9s
+up clips (animevideov3)	64,1s
