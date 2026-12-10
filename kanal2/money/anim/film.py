@@ -260,6 +260,8 @@ def frame(t, n):
         a = (t - SC[n]['start']) / .3
         fr = cv2.addWeighted(scene_frame(n - 1, t), 1 - a, fr, a, 0)
     # cinematic vignette-ish letterbox gradient at bottom for caption legibility
+    if os.environ.get('CLEAN'):
+        return fr
     draw_card(fr, t)
     for a, b, txt in CAP:
         if a <= t < b:
