@@ -41,8 +41,8 @@ sf.write(f'{OUT}/vo_tr.wav', out, SR)
 for r in rep:
     if r[3] > 1.0 or r[4] > 0: print('fit', r)
 sc = '/dev/shm/m2/audio/score.mp3'
-gph = (f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[1:a]aloop=loop=-1:size=2e9,atrim=0:{TOTAL:.3f},volume=0.16,afade=t=in:d=2,afade=t=out:st={TOTAL - 3:.3f}:d=3[m];"
-       f"[m][v]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=400[md];[v][md]amix=inputs=2:normalize=0[mx]")
+gph = (f"[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[v][v2];[1:a]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{TOTAL:.3f},volume=0.16,afade=t=in:d=2,afade=t=out:st={TOTAL - 3:.3f}:d=3[m];"
+       f"[m][v]sidechaincompress=threshold=0.03:ratio=3:attack=20:release=400[md];[v2][md]amix=inputs=2:normalize=0[mx]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/vo_tr.wav', '-stream_loop', '-1', '-i', sc, '-filter_complex', gph, '-map', '[mx]', '-t', f'{TOTAL:.3f}', f'{OUT}/tr_raw.wav'], check=True)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{OUT}/tr_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
