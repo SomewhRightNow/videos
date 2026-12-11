@@ -11,7 +11,7 @@ MUSIC, MSS = f'{R}/_music/Cut and Run.mp3', '0'
 def ov(rank, name, path):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([24, 150, W - 24, 520], 34, fill=PLATE + (255,))
-    d.text((W / 2, 210), 'BIG BRAIN GOALS', font=fO(42), fill=(190, 192, 200), anchor='mm')
+    d.text((W / 2, 210), 'IQ MOMENTS IN FOOTBALL', font=fO(42), fill=(190, 192, 200), anchor='mm')
     d.rounded_rectangle([70, 270, 290, 490], 28, fill=YEL if rank == 1 else RED)
     d.text((180, 382), f'#{rank}', font=fB(150), fill=(12, 13, 18) if rank == 1 else WHITE, anchor='mm')
     f = fB(170)
@@ -31,7 +31,7 @@ def ov(rank, name, path):
     im.save(path)
 hk = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(hk)
 d.rectangle([0, 1020, W, 1500], fill=(8, 9, 12, 225))
-d.text((W / 2, 1150), 'BIG BRAIN.', font=fB(210), fill=WHITE, anchor='mm'); d.text((W / 2, 1370), 'ZERO WARNING.', font=fB(210), fill=YEL, anchor='mm')
+d.text((W / 2, 1150), '200 IQ', font=fB(210), fill=WHITE, anchor='mm'); d.text((W / 2, 1370), 'MOMENTS.', font=fB(210), fill=YEL, anchor='mm')
 hk.save(f'{T}/hook.png')
 ins = []; g = ''; n = len(SEG)
 for i, (r, nm, a, b) in enumerate(SEG):
@@ -50,5 +50,5 @@ import json; mj = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 ln = f"afade=t=out:st={tot - 1.5:.2f}:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={mj['input_i']}:measured_TP={mj['input_tp']}:measured_LRA={mj['input_lra']}:measured_thresh={mj['input_thresh']}:offset={mj['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-ss', MSS, '-t', f'{tot:.2f}', '-i', MUSIC, '-filter_complex', g + f';[{2 * n + 1}:a]{ln}[a]', '-map', '[v]', '-map', '[a]', '-ar', '48000',
                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-maxrate', '45M', '-bufsize', '90M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{T}/iq1.mp4'], check=True)
+                '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{T}/iq2.mp4'], check=True)
 print('total', round(tot, 2))
