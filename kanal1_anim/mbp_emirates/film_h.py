@@ -101,6 +101,11 @@ def events(TL):
     E['bug'] = (LI(TL, 3)['t'] + 0.4, LI(TL, 16)['t'] + 5.0)
     E['ht'] = LI(TL, 14)['t']; E['ft'] = LI(TL, 16)['t']
     return E
+def put_crest(ov, i, size, cx, cy, v):
+    if v <= 0.02: return
+    im = crest(i, size)
+    if v < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda a: int(a * v)))
+    ov.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 def scorebug(d, ov, t, E):
     a0, a1 = E['bug']
     if not (a0 <= t < a1 + 0.4): return
@@ -119,15 +124,15 @@ def scorebug(d, ov, t, E):
     d.text((x0 + 334, y0 + h / 2), 'RMA', font=fB(46), fill=WH + (int(255 * v),), anchor='lm')
     ov.alpha_composite(crest(86, 54), (x0 + 424, y0 + 10)) if v > 0.5 else None
     d.text((x0 + 560, y0 + h / 2), mins, font=fB(42), fill=YEL + (int(255 * v),), anchor='mm')
-def goalcard(d, t, E):
+def goalcard(ov, d, t, E):
     for g in E['goals']:
         lt = t - g[0] - 0.15
         if 0 <= lt < 3.4:
             v = ease(lt / 0.3) * (1 - ease((lt - 3.0) / 0.4)); col = ARSR if g[4] in ('ØDEGAARD', 'GYÖKERES') else WH
             x = 46 - int((1 - v) * 120); y = 1090; f = fA(78); txt = f"{g[4]} {g[3]}"; tw = d.textlength(txt, font=f)
             d.rectangle([x, y, x + 190, y + 104], fill=YEL + (int(255 * v),)); d.text((x + 95, y + 52), 'GOAL', font=fA(62), fill=INK + (int(255 * v),), anchor='mm')
-            d.rectangle([x + 190, y, x + 230 + tw, y + 104], fill=(12, 13, 18, int(235 * v))); d.rectangle([x + 190, y + 98, x + 230 + tw, y + 104], fill=col + (int(255 * v),))
-            d.text((x + 210, y + 54), txt, font=f, fill=WH + (int(255 * v),), anchor='lm')
+            d.rectangle([x + 190, y, x + 330 + tw, y + 104], fill=(12, 13, 18, int(235 * v))); d.rectangle([x + 190, y + 98, x + 330 + tw, y + 104], fill=col + (int(255 * v),))
+            put_crest(ov, 359 if col == ARSR else 86, 80, x + 255, y + 50, v); d.text((x + 310, y + 54), txt, font=f, fill=WH + (int(255 * v),), anchor='lm')
 def kinetic(d, txt, x, y, size, t0, t, col, t1=None, anchor='mm'):
     lt = t - t0
     if lt < 0 or (t1 is not None and t > t1 + 0.25): return
@@ -178,10 +183,16 @@ class Ctx:
         s.end = L[18]['t'] + 0.2
 def overlay(c, t):
     ov = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ov); L = c.L
-    if t < 2.9: kinetic(d, '6 GOALS.', W / 2, 250, 190, 0.05, t, WH, 2.7); kinetic(d, 'ONE HALF.', W / 2, 440, 190, 0.45, t, YEL, 2.7)
+    if t < 2.9:
+        kinetic(d, '6 GOALS.', W / 2, 250, 190, 0.05, t, WH, 2.7); kinetic(d, 'ONE HALF.', W / 2, 440, 190, 0.45, t, YEL, 2.7)
+        v = ease((t - 0.7) / 0.3) * (1 - ease((t - 2.7) / 0.25)); put_crest(ov, 359, 150, W / 2 - 520, 345, v); put_crest(ov, 86, 150, W / 2 + 520, 345, v)
     chip(d, 'CHAMPIONS LEAGUE · 9 DECEMBER 2026', W / 2, 150, L[3]['t'], t, L[3]['t'] + 4.2, anchor='m', size=44)
     chip(d, 'EMIRATES STADIUM · LONDON', W / 2, 238, L[3]['t'] + 0.5, t, L[3]['t'] + 4.2, col=(12, 13, 18), fg=WH, anchor='m', size=40)
     t21 = L[21]['t']; kinetic(d, "MBAPPÉ'S", W / 2, 260, 170, t21 - 0.05, t, YEL, L[3]['t'] - 0.4); kinetic(d, 'EMIRATES NIGHT', W / 2, 450, 190, t21 + 0.3, t, WH, L[3]['t'] - 0.4)
+    v = ease((t - t21 - 0.7) / 0.35) * (1 - ease((t - L[3]['t'] + 0.4) / 0.25))
+    if v > 0: put_crest(ov, 359, 210, W / 2 - 230, 700, v); put_crest(ov, 86, 210, W / 2 + 230, 700, v); d.text((W / 2, 700), 'VS', font=fA(110), fill=WH + (int(255 * v),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(255 * v)))
+    v = ease((t - L[3]['t'] - 0.2) / 0.35) * (1 - ease((t - L[3]['t'] - 4.2) / 0.3))
+    if v > 0: put_crest(ov, 359, 170, W / 2 - 640, 225, v); put_crest(ov, 86, 170, W / 2 + 640, 225, v)
     kinetic(d, "19'", W / 2, 640, 420, L[10]['t'] + 0.3, t, YEL, c.segst[c.segk.index('h16', 3)] - 0.05)
     kinetic(d, '3 GOALS · 19 MINUTES', W / 2, 250, 150, L[23]['t'] + 0.2, t, YEL, L[12]['t'] - 0.3)
     kinetic(d, 'ONE GOAL AWAY', W / 2, 250, 150, L[24]['t'] + 0.3, t, WH, L[13]['t'] - 0.3)
@@ -191,10 +202,11 @@ def overlay(c, t):
     for i, (cands, lab) in enumerate(((['two', 'bap'], 'MBAPPÉ ×2'), (['dio'], 'DIOMANDE'), (['ode'], 'ØDEGAARD'), (['uga', 'yuh', 'gyo'], 'GYÖKERES'), (['bell'], 'BELLINGHAM'))):
         t0 = wt(c.TL, 25, cands); ars = lab in ('ØDEGAARD', 'GYÖKERES')
         chip(d, lab, 330 + i * 470, 300, t0, t, L[18]['t'] - 0.3, col=(ARSR if ars else WH), fg=(WH if ars else INK), size=48, anchor='m')
+        put_crest(ov, 359 if ars else 86, 110, 330 + i * 470, 220, ease((t - t0) / 0.3) * (1 - ease((t - L[18]['t'] + 0.3) / 0.3)))
     kinetic(d, 'WHICH GOAL WAS THE BEST?', W / 2, 260, 150, L[18]['t'] + 0.1, t, WH)
     for i, (cands, lab) in enumerate(((['falling'], '1 · THE FALLING SHOT'), (['header'], '2 · THE HEADER'), (['volley'], '3 · THE VOLLEY'))):
         t0 = wt(c.TL, 18, cands); chip(d, lab, 560 + i * 720, 400, t0, t, 1e9, size=52, anchor='m')
-    scorebug(d, ov, t, c.E); goalcard(d, t, c.E)
+    scorebug(d, ov, t, c.E); goalcard(ov, d, t, c.E)
     if not (L[18]['t'] <= t) and not (L[21]['t'] - 0.3 <= t < L[3]['t'] - 0.3):
         for a, b, tx in c.CAPS:
             if a <= t < b:
