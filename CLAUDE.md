@@ -55,6 +55,8 @@ Tüm hesaplar tek hafızadan ilerler: kalıcı her bilgi SADECE bu klasöre yaz�
 
 - KISA ÇEKİM YÖNTEMİ (kullanıcı 12.12, ref X @thecreativesys kedi kısası 'bunu nasıl yapamıyorsun'): animasyonda hareketli çekim en fazla ~1.5 sn (yapay zekâ bozulması 2. sn'den sonra başlar), 20-30 sn'de 20-30 kesme; HER çekimde kamera hareketi (takip, hızlı yakınlaşma, alçak açı, tepeden, POV); yüz ifadesi çekim İÇİNDE değişir; zıplama/şut gibi hareket tek klip değil 2-4 çekime bölünür (ilk-son kare). Model: Wan2.2 I2V-A14B + Lightning (PC). Her harekete CC0 ses efekti (_sfx/). Sözsüz tek espri/duygu hikâyeleri. İlk test: kanal1_anim/boots.
 
+- GOL KLİBİ BAŞLIĞI İSTİSNASI (kullanıcı 12.12, 'title direkt isim ve gol olmalı'; BAŞLIK = MERAK kuralından SONRA geldi, canlı gol kliplerinde onu geçersiz kılar): canlı/tribün gol kliplerinde YouTube title = '<İSİM> GOAL! <emoji> <Takım> <skor> <Takım>' (ör. 'NDIAYE GOAL! 😳 Man City 2-1 Chelsea'); Ronaldo serisinde 'RONALDO GOAL 989! 🐐 ...'. Diğer içerik türlerinde (liste, animasyon, haber, finans) merak başlığı kuralı aynen geçerli.
+
 ## Yükleme akışı
 Video -> bu depoya tek-commit dal (`up-<isim>`), raw URL https://raw.githubusercontent.com/SomewhRightNow/videos/up-<isim>/<dosya>.mp4 -> Zapier YouTube `youtube_upload_video` (title, description, video=raw URL, tags, privacy_status public, category_id 17, made_for_kids false, default_language en, localizations tr). Zapier "throttled" derse kota dolu: kullanıcıya elle yüklemeyi öner. Zapier bağlantısı hesaba bağlıdır; yeni hesapta kullanıcı kendi Zapier+YouTube bağlantısını kurmalı.
 
