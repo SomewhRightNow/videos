@@ -1,0 +1,1 @@
+Motion reference only (not shown in video): Mbappé 19' run+shot+slide, Arsenal 2-4 Real Madrid 09.12.2026, from TikTok @ozgurdgr1907 7718143937646464257 (src 31.0-33.35 s), tracked vertical crop 540x960 + DWPose skeleton.
