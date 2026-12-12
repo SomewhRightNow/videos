@@ -233,4 +233,6 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 
 ## 12.12 mbp_emirates YATAY TESLİM EDİLDİ (1:53, 2560x1440, kanal1_anim/mbp_emirates/film_h.py; çıktı /dev/shm/mbf, medya senkron değil). Yüklenmedi.
 
-## 12.12 GPU İŞİ BEKLİYOR: boots (kısa çekim testi 'The Gold Boots', 24 çekim dikey) — kanal1_anim/boots/GPU_JOB.md (önce Wan2.2 I2V-A14B + Lightning LoRA + RIFE kurulumu ~22 GB). Teslim dalı gpu-boots.
+## 12.12 İPTAL (kullanıcı: 'herhangi bir çalışma yapmasın ekran kartı') — GPU İŞİ YOK: boots (kısa çekim testi 'The Gold Boots', 24 çekim dikey) — kanal1_anim/boots/GPU_JOB.md (önce Wan2.2 I2V-A14B + Lightning LoRA + RIFE kurulumu ~22 GB). Teslim dalı gpu-boots.
+
+## 12.12 EKRAN KARTI DURDURULDU (kullanıcı 'herhangi bir çalışma yapmasın ekran kartı'): PC GPU işçisi hiçbir GPU işi ALMAZ/BAŞLATMAZ (bekleyen tüm 'GPU İŞİ BEKLİYOR' satırları geçersiz) — kullanıcı açıkça yeniden isteyene kadar. Bulut kendi CPU'suyla devam eder.
