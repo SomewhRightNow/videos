@@ -232,3 +232,5 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 - 12 görsel + 7 i2v + YENİ Wan2.2-Animate hareket aktarımı (s07: Mbappé 19' koşu/şut/kayma). Girdi medya dalı in-mbp-emirates (drive_slide_vertical.mp4, pose, vo/v01-v10.wav). VO hazır (Chatterbox Turbo, whisper kontrollü). Bulut sonra: kurgu (soğuk açılış s07 + kanca), depth_parallax durağan sahneler, film_finish, QC.
 
 ## 12.12 mbp_emirates YATAY TESLİM EDİLDİ (1:53, 2560x1440, kanal1_anim/mbp_emirates/film_h.py; çıktı /dev/shm/mbf, medya senkron değil). Yüklenmedi.
+
+## 12.12 GPU İŞİ BEKLİYOR: boots (kısa çekim testi 'The Gold Boots', 24 çekim dikey) — kanal1_anim/boots/GPU_JOB.md (önce Wan2.2 I2V-A14B + Lightning LoRA + RIFE kurulumu ~22 GB). Teslim dalı gpu-boots.

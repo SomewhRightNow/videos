@@ -74,3 +74,8 @@ _refs/ altında (bootstrap klonlar):
 - **depth-anything-v2** (Apache-2.0 small): derinlik. Araç: `_engine/tools/depth_parallax.py in.jpg out.mp4 --w 1440 --h 2560 --dur 4 --move dolly|truck|orbit` = 2.5D '3D Ken Burns' (yakın nesne arka plandan çok kayar; düz zoom yerine). Model HF onnx-community/depth-anything-v2-small -> /dev/shm/dav2/model.onnx. Bulut CPU ~1 sn/kare 1440p.
 - **spectral_film_lut** (janlohse): gerçek film stoklarından .cube LUT üretir (GUI; gerekirse). Hızlı yol bizde: `_engine/tools/film_finish.py in.mp4 out.mp4 [--strength 1]` = hafif filmik S-eğri + sıcak ışık/camgöbeği gölge + halation (ışık etrafı kırmızımsı parlama) + ince gren + vinyet. İNCE tut (YouTube sıkıştırması); animasyonda son geçiş.
 - AMD + ComfyUI: resmi ROCm Windows desteği var (ComfyUI Desktop/Portable AMD), RX 9070 XT destekli, `--reserve-vram 3`.
+
+## KISA ÇEKİM + SES EFEKTİ (12.12, kullanıcı 'gerekli bir şey varsa indir'; ref X @thecreativesys kedi kısası)
+- Wan2.2 I2V-A14B GGUF Q4_K_M (QuantStack, high+low noise) + Lightning 4-step LoRA (lightx2v Seko-V1): TI2V-5B'den çok daha iyi fizik/yüz; ilk-son kare modu (WanFirstLastFrameToVideo) ile zıplama/şut gibi hareketler parçalara bölünür. PC ComfyUI. Kurulum: kanal1_anim/boots/GPU_JOB.md.
+- ComfyUI-Frame-Interpolation (Fannovel16, RIFE 4.7): 16 -> 32 fps. minterpolate yasağı geçerli; RIFE önce testten geçmeli (boots QC).
+- _sfx/ (gitignore, CC0): sfx-kit (wyzowl, 320 efekt: whoosh/impact/riser/pop/slam/applause; catalogue.md, sounds.json) + Meta-open-sound (facebookincubator, Oculus audio pack + enstrüman). Eksik: stadyum kalabalığı, düdük, top vuruşu (sfx-kit'te 2 kick var). Kredi gerekmez (CC0).
