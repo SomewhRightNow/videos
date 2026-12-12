@@ -56,3 +56,9 @@ Kullanıcı tümden kaldırmak isterse: C:\Filmler klasörünü silmesi yeter (s
 - DERSLER: Move modu referansın ARKA PLANINI korur -> referansı hedef zeminde (stadyum) çiz. Top için istem 'single football that stays on the grass at his feet' + negatif 'floating ball, two balls'. Sürücü oyuncu sırtı dönükken kafa dönüşünde yüz kafanın arkasına geçebiliyor -> kare kare QC. Uzunluk 4n+1; iskeletin boş karelerini kes.
 - RAM: ComfyUI ~14 GB tutar -> sd.cpp (Z-Image/Wan) ile AYNI ANDA çalıştırma; önce ComfyUI'yi kapat.
 - SeedVR2 AMD'de çalışıyor ama çok yavaş (21 kare VAE kodlama 6.5 dk) -> büyütmede ESRGAN.
+
+## 12.12 mbp_emirates hata analizi (kullanıcı: 'top büzülüyor, taraftar bulanık, Mbappé kafası 2 tane')
+- Bulanık tribün nedeni: istemlerde 'crowd blur' + stil bloğunda 'shallow depth of field with creamy bokeh'. Düzeltme: 'packed stands full of sharply detailed individual fans, crisp crowd' + 'deep focus, no bokeh, no background blur', 1920x1104 doğal üretim (~100 sn/görsel) -> tribün net çıktı (gpu_scripts/mbph_prompts2.json, gen_mbph.py ZW/ZH/ZP env).
+- Top boyu değişmesi + çift kafa: en kötüsü h16 Wan-Animate klibi (top kare kare büyüyüp küçülüyor, bacak toptan geçiyor, 8-12. karelerde kafa bozuk) -> bu tür klip KULLANILMAZ. Wan i2v istemine 'ball keeps exactly the same size, only one ball, each person appears once' + negatif 'two heads, duplicate person, shrinking/growing ball, ball passing through leg' eklendi (mot_mbph.py).
+- Kalabalık kutlama sahnelerinde (h18) oyuncular Mbappé'ye benziyordu -> her oyuncuya farklı saç tarifi.
+- Kullanıcı yeniden üretimi durdurdu (12.12); iş yarım, devam ettirilmedi.
