@@ -12,17 +12,19 @@ YEL = (255, 214, 10); RED = (215, 25, 35); WH = (255, 255, 255); INK = (10, 12, 
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
 TXT = {l['id']: l['text'] for l in json.load(open(f'{P}/vo_lines_h.json'))}
 # line -> [(scene, anchor)] ; anchor None = line start, list = candidate word prefixes (whisper, after previous anchor)
-PLAN = {1: [('h16', None), ('h01', ['scored']), ('h09', ['falling'])], 2: [('h02', None)], 3: [('h03', None)], 4: [('h04', None), ('h05', ['mbap', 'bap', 'em'])],
-        5: [('h06', None)], 6: [('h07', None)], 7: [('h08', None), ('h10', ['one'])], 8: [('h11', None), ('h12', ['the', 'emirates'])],
-        9: [('h13', None), ('h14', ['scored', 'odeg']), ('h15', ['and'])], 10: [('h16f', None), ('h16', ['mbap', 'bap', 'em', 'mapei', 'ran']), ('h01', ['lost'])],
-        11: [('h17', None), ('h18', ['he'])], 12: [('h19', None), ('h20', ['3', 'three'])], 13: [('h21', None), ('h22', ['4', 'four'])], 14: [('h23', None)],
-        15: [('h24', None), ('h25', ['45', 'forty'])], 16: [('h26', None), ('h27', ['mbap', 'bap', 'em', 'walked'])], 17: [('h28', None)], 18: [('h29', None)],
-        21: [('ref_bg', None)], 22: [], 23: [], 24: [], 25: []}
+PLAN = {1: [('h16f', None), ('h09', ['falling'])], 2: [('h02', None)], 3: [('h03', None)], 4: [('h04', None), ('h05', ['mbap', 'bap', 'em'])],
+        5: [('h06', None)], 6: [('h07', None)], 7: [('h08', None), ('h10', ['one'])], 8: [('h11', None), ('h12c', ['the', 'emirates'])],
+        9: [('h13', None), ('h14', ['scored', 'odeg']), ('h15', ['and'])], 10: [('h25', None), ('h01', ['lost'])],
+        11: [('h17', None)], 12: [('h19', None), ('h20', ['3', 'three'])], 13: [('h21', None), ('h22', ['4', 'four'])], 14: [('h23', None)],
+        15: [('h24c', None)], 16: [('h26', None), ('h27', ['mbap', 'bap', 'em', 'walked'])], 17: [('h28', None)], 18: [('h29', None)],
+        21: [('ref_bg', None)], 22: [], 23: [('h18c', None)], 24: [], 25: []}
 ORDER = [1, 2, 21, 3, 4, 5, 6, 7, 8, 22, 9, 10, 11, 23, 12, 24, 13, 14, 15, 16, 17, 25, 18]
 GAPS = {1: 0.5, 2: 0.3, 21: 0.7, 5: 0.3, 6: 0.2, 7: 0.9, 8: 0.3, 22: 0.7, 9: 0.9, 10: 0.15, 11: 0.3, 23: 0.8, 12: 0.3, 24: 0.7, 13: 0.9, 14: 0.7, 15: 0.5, 16: 2.4, 17: 0.4, 25: 0.6}
-CLIPS = {k: f'{G}/clips/{k}.mp4' for k in ('h02', 'h07', 'h08', 'h13', 'h14', 'h16', 'h19', 'h21', 'h26', 'h27')}
+CLIPS = {k: f'{G}/clips/{k}.mp4' for k in ('h02', 'h07', 'h08', 'h13', 'h14', 'h19', 'h21', 'h26', 'h27')}
+CLIPTRIM = {'h13': 22}  # frames kept (ball passes through leg after)
+LOCAL = ('h16f', 'h12c', 'h24c', 'h18c')
 MOVE = {'h03': ('truck', 1.0), 'h15': ('truck', -1.0), 'h23': ('truck', 0.8), 'h05': ('orbit', 1.0), 'h29': ('orbit', 1.0), 'h22': ('orbit', 1.0),
-        'h28': ('dolly', 0.7), 'ref_bg': ('dolly', 0.8), 'h16f': ('dolly', 1.4), 'h01': ('dolly', 1.3), 'h09': ('dolly', 1.4)}
+        'h28': ('dolly', 0.7), 'ref_bg': ('dolly', 0.8), 'h16f': ('dolly', 1.4), 'h01': ('dolly', 1.3), 'h24c': ('dolly', 0.9), 'h12c': ('truck', 0.6), 'h25': ('truck', 0.8), 'h09': ('dolly', 1.4)}
 
 def norm(w): return re.sub(r'[^a-z0-9]', '', w.lower())
 def timeline():
@@ -53,13 +55,14 @@ def build_seg(j):
     fc = lambda src: chain(0.8).replace('[0:v]', src)
     enc = ['-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-frames:v', str(n)]
     if k in CLIPS:
-        nat = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', CLIPS[k]], capture_output=True, text=True).stdout.split(',')[0]) / 16
+        nf = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', CLIPS[k]], capture_output=True, text=True).stdout.split(',')[0])
+        nf = min(nf, CLIPTRIM.get(k, nf)); nat = nf / 16
         need = n / FPS; f = min(1.35, max(1.0, need / nat)); hold = max(0.0, need - nat * f) + 0.1
-        pre = (f"[0:v]setpts=PTS*{f:.4f},fps={FPS},scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,tpad=stop_mode=clone:stop_duration={hold:.2f},"
+        pre = (f"[0:v]trim=end_frame={nf},setpts=PTS-STARTPTS,setpts=PTS*{f:.4f},fps={FPS},scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,tpad=stop_mode=clone:stop_duration={hold:.2f},"
                f"scale=w='2560*(1+0.035*n/{n})':h=-2:eval=frame,crop=2560:1440[c];")
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', CLIPS[k], '-filter_complex', pre + fc('[c]'), '-map', '[v]'] + enc + [out], check=True)
     else:
-        src = f'{R}/h16f.jpg' if k == 'h16f' else f'{G}/up/{k}.jpg'; mv, amt = MOVE.get(k, ('dolly', 1.0)); tmp = f'{R}/seg/{j:02d}_dp.mp4'
+        src = f'{R}/{k}.jpg' if k in LOCAL else f'{G}/up/{k}.jpg'; mv, amt = MOVE.get(k, ('dolly', 1.0)); tmp = f'{R}/seg/{j:02d}_dp.mp4'
         subprocess.run(['python3', '/home/user/Filmler/_engine/tools/depth_parallax.py', src, tmp, '--w', str(W), '--h', str(H), '--dur', f'{(n + 0.5) / FPS:.4f}',
                         '--fps', str(FPS), '--move', mv, '--amt', str(amt)], check=True, capture_output=True)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-filter_complex', fc('[0:v]'), '-map', '[v]'] + enc + [out], check=True); os.remove(tmp)
@@ -193,7 +196,7 @@ def overlay(c, t):
     if v > 0: put_crest(ov, 359, 210, 1720, 640, v); put_crest(ov, 86, 210, 2180, 640, v); d.text((1950, 640), 'VS', font=fA(110), fill=WH + (int(255 * v),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(255 * v)))
     v = ease((t - L[3]['t'] - 0.2) / 0.35) * (1 - ease((t - L[3]['t'] - 4.2) / 0.3))
     if v > 0: put_crest(ov, 359, 170, W / 2 - 640, 225, v); put_crest(ov, 86, 170, W / 2 + 640, 225, v)
-    kinetic(d, "19'", 700, 640, 420, L[10]['t'] + 0.3, t, YEL, c.segst[c.segk.index('h16', 3)] - 0.05)
+    kinetic(d, "19'", 700, 640, 420, L[10]['t'] + 0.3, t, YEL, c.segst[c.segk.index('h01')] - 0.05)
     kinetic(d, '3 GOALS · 19 MINUTES', W / 2, 250, 150, L[23]['t'] + 0.2, t, YEL, L[12]['t'] - 0.3)
     kinetic(d, 'ONE GOAL AWAY', W / 2, 250, 150, L[24]['t'] + 0.3, t, WH, L[13]['t'] - 0.3)
     if L[14]['t'] - 0.1 <= t < L[15]['t'] + 0.3: timeline_strip(d, t, L[14]['t'] - 0.1, L[15]['t'] + 0.2, c.E)
