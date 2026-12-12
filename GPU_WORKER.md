@@ -48,3 +48,11 @@ Kullanıcı tümden kaldırmak isterse: C:\Filmler klasörünü silmesi yeter (s
 - Klip kareleri (her klasör): `realesrgan-ncnn-vulkan.exe -i in\clips\<k> -o out\clips\<k> -n realesr-animevideov3 -s 2 -f jpg`.
 - Gönder: out\ klasörünü orphan dal `gpu-hd-<iş>`'e commit + `git push -f origin gpu-hd-<iş>`; HANDOFF'a 'GPU UPSCALE HAZIR: gpu-hd-<iş>' yaz, workspace push; worktree'yi ve out\'u sil. Kullanıcıya 'bitti' de.
 - YENİ (12.12) HAREKET AKTARIMI + SeedVR2: sd.cpp yanında ComfyUI (AMD ROCm) kurulur; Wan2.2-Animate (GGUF Q4_K_M) ile gerçek maç hareketi karaktere aktarılır, SeedVR2 ile klipler büyütülür. Kurulum/ayar: kanal1_anim/mbp_emirates/GPU_JOB.md bölüm 3-4, araç listesi REFS.md 'SİNEMATİK / ANİMASYON KALİTE ARAÇLARI'.
+
+## ComfyUI + Wan2.2-Animate (hareket aktarımı) — kuruldu 12.12
+- C:\Filmler\comfy\ComfyUI_windows_portable (v0.48 AMD portable, torch 2.9.1+rocm7.2.1). Başlat: `PYTHONIOENCODING=utf-8 PYTHONUTF8=1 python_embeded/python.exe -s ComfyUI/main.py --windows-standalone-build --reserve-vram 3 --listen 127.0.0.1 --port 8188` (UTF-8 bayrakları ŞART: Türkçe Windows konsolunda cp1254 hatasıyla çöküyor).
+- Modeller: unet/Wan2.2-Animate-14B-Q4_K_M.gguf, text_encoders/umt5_xxl_fp8_e4m3fn_scaled, vae/wan_2.1_vae, clip_vision/clip_vision_h, loras/lightx2v_I2V_14B_480p rank64. Node: ComfyUI-GGUF, KJNodes, controlnet_aux, SeedVR2.
+- Betik: C:\Filmler\gpu_scripts\animate.py <ref> <pose.mp4> <prefix> <seed> (API; ANIM_W/ANIM_H/ANIM_P/ANIM_NEGX env). Core WanAnimateToVideo Move modu, 6 adım cfg1 shift8, 33 kare ~11 dk.
+- DERSLER: Move modu referansın ARKA PLANINI korur -> referansı hedef zeminde (stadyum) çiz. Top için istem 'single football that stays on the grass at his feet' + negatif 'floating ball, two balls'. Sürücü oyuncu sırtı dönükken kafa dönüşünde yüz kafanın arkasına geçebiliyor -> kare kare QC. Uzunluk 4n+1; iskeletin boş karelerini kes.
+- RAM: ComfyUI ~14 GB tutar -> sd.cpp (Z-Image/Wan) ile AYNI ANDA çalıştırma; önce ComfyUI'yi kapat.
+- SeedVR2 AMD'de çalışıyor ama çok yavaş (21 kare VAE kodlama 6.5 dk) -> büyütmede ESRGAN.

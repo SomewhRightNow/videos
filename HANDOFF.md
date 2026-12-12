@@ -225,4 +225,8 @@ Video 1: "If Every Country Is in Debt, Where Did All The Money Come From?" — 6
 
 ## 12.12 GPU İŞİ BEKLİYOR: mbp_emirates (Mbappé Emirates gecesi, DİKEY animasyon, kanal1_anim/mbp_emirates/GPU_JOB.md)
 - 12.12 KULLANICI (GPU oturumunda): 'formayı gerçekçi yap BEYAZ', 'sadece kayma bölümünü yapma, o günü senaryolaştır', 'YATAY 2-3 dk'lık video lazım'. -> YENİ PLAN: kanal1_anim/mbp_emirates/scenes_h.py = yatay 16:9 uzun versiyon (30 sahne h01-h29 + ref, 9 Wan klibi, h16 hareket aktarımı), VO metni VO listesinde (18 satır, ~230 kelime, ~2:15; sadece doğrulanmış 6 gol/dk bilgisi). BULUT: bu 18 satırı Chatterbox Turbo ile YENİDEN seslendir (eski 10 satırlık dikey VO bu videoya yetmez), kurgu yatay 2560x1440. Real Madrid formaları beyaz (gerçekte koyu yeşildi, kullanıcı tercihi; anlatımda forma rengi geçmiyor). GPU çıktısı gelince gpu-mbp-emirates dalında.
+## 12.12 GPU İŞİ HAZIR: gpu-mbp-emirates (YATAY uzun versiyon; out/up 30 sahne 2560x1472, out/clips 10 mp4 2560 geniş 16 fps, out/QC.md, out/scenes_h.py)
+- Senaryo/VO metni: kanal1_anim/mbp_emirates/scenes_h.py (18 satır ~2:15) -> BULUT yeniden seslendirsin (eski 10 satır dikey VO geçersiz). Beyaz forma (kullanıcı).
+- h16 = Wan2.2-Animate hareket aktarımı (Mbappé 19' koşu+top sürme, 1.25 sn); ŞUT ANI kullanılamadı (yüz kafanın arkasına geçti) -> h16 -> h01 görseli -> h09 diye kurgula.
+- Klip kesimleri QC.md'de; SeedVR2 AMD'de çok yavaş (klip başı 30+ dk) -> ESRGAN kullanıldı.
 - 12 görsel + 7 i2v + YENİ Wan2.2-Animate hareket aktarımı (s07: Mbappé 19' koşu/şut/kayma). Girdi medya dalı in-mbp-emirates (drive_slide_vertical.mp4, pose, vo/v01-v10.wav). VO hazır (Chatterbox Turbo, whisper kontrollü). Bulut sonra: kurgu (soğuk açılış s07 + kanca), depth_parallax durağan sahneler, film_finish, QC.
