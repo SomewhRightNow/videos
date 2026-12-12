@@ -147,7 +147,7 @@ def chip(d, txt, x, y, t0, t, t1, col=YEL, fg=INK, size=40, anchor='l'):
 def timeline_strip(d, t, t0, t1, E):  # 6 goals on a 0-45' bar
     v = ease((t - t0) / 0.4) * (1 - ease((t - t1) / 0.4))
     if v <= 0: return
-    x0, x1, y = 380, 2180, 980; al = int(255 * v)
+    x0, x1, y = 380, 2180, 880; al = int(255 * v)
     d.rounded_rectangle([x0 - 40, y - 150, x1 + 40, y + 120], 28, fill=(10, 12, 20, int(200 * v)))
     d.line([(x0, y), (x1, y)], fill=WH + (al,), width=8)
     for m in (0, 15, 30, 45): xm = x0 + (x1 - x0) * m / 48; d.line([(xm, y - 16), (xm, y + 16)], fill=WH + (al,), width=4); d.text((xm, y + 50), f"{m}'", font=fB(40), fill=(200, 200, 210, al), anchor='mm')
@@ -160,10 +160,10 @@ def timeline_strip(d, t, t0, t1, E):  # 6 goals on a 0-45' bar
 def ftcard(ov, d, t, t0, t1):
     v = ease((t - t0) / 0.4) * (1 - ease((t - t1) / 0.4))
     if v <= 0: return
-    al = int(255 * v); y = 560; d.rounded_rectangle([660, y, 1900, y + 300], 30, fill=(10, 12, 20, int(215 * v)))
+    al = int(255 * v); y = 840; d.rounded_rectangle([500, y, 2060, y + 300], 30, fill=(10, 12, 20, int(215 * v)))
     d.text((1280, y + 44), 'FULL TIME · CHAMPIONS LEAGUE', font=fO(40), fill=YEL + (al,), anchor='mm')
-    if v > 0.4: ov.alpha_composite(crest(359, 150), (720, y + 100)); ov.alpha_composite(crest(86, 150), (1690, y + 100))
-    d.text((1000, y + 180), 'ARSENAL', font=fA(76), fill=WH + (al,), anchor='mm'); d.text((1560, y + 180), 'REAL MADRID', font=fA(76), fill=WH + (al,), anchor='mm')
+    put_crest(ov, 359, 150, 640, y + 180, v); put_crest(ov, 86, 150, 1920, y + 180, v)
+    d.text((960, y + 180), 'ARSENAL', font=fA(76), fill=WH + (al,), anchor='mm'); d.text((1620, y + 180), 'REAL MADRID', font=fA(76), fill=WH + (al,), anchor='mm')
     d.text((1280, y + 180), '2-4', font=fA(130), fill=YEL + (al,), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, al))
 def chrome(d):
     pw, ph = 500, 112; x0 = W - pw - 46; y0 = H - ph - 40
@@ -188,12 +188,12 @@ def overlay(c, t):
         v = ease((t - 0.7) / 0.3) * (1 - ease((t - 2.7) / 0.25)); put_crest(ov, 359, 150, W / 2 - 520, 345, v); put_crest(ov, 86, 150, W / 2 + 520, 345, v)
     chip(d, 'CHAMPIONS LEAGUE · 9 DECEMBER 2026', W / 2, 150, L[3]['t'], t, L[3]['t'] + 4.2, anchor='m', size=44)
     chip(d, 'EMIRATES STADIUM · LONDON', W / 2, 238, L[3]['t'] + 0.5, t, L[3]['t'] + 4.2, col=(12, 13, 18), fg=WH, anchor='m', size=40)
-    t21 = L[21]['t']; kinetic(d, "MBAPPÉ'S", W / 2, 260, 170, t21 - 0.05, t, YEL, L[3]['t'] - 0.4); kinetic(d, 'EMIRATES NIGHT', W / 2, 450, 190, t21 + 0.3, t, WH, L[3]['t'] - 0.4)
+    t21 = L[21]['t']; kinetic(d, "MBAPPÉ'S", 640, 520, 170, t21 - 0.05, t, YEL, L[3]['t'] - 0.4); kinetic(d, 'EMIRATES', 640, 710, 190, t21 + 0.3, t, WH, L[3]['t'] - 0.4); kinetic(d, 'NIGHT', 640, 900, 190, t21 + 0.45, t, WH, L[3]['t'] - 0.4)
     v = ease((t - t21 - 0.7) / 0.35) * (1 - ease((t - L[3]['t'] + 0.4) / 0.25))
-    if v > 0: put_crest(ov, 359, 210, W / 2 - 230, 700, v); put_crest(ov, 86, 210, W / 2 + 230, 700, v); d.text((W / 2, 700), 'VS', font=fA(110), fill=WH + (int(255 * v),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(255 * v)))
+    if v > 0: put_crest(ov, 359, 210, 1720, 640, v); put_crest(ov, 86, 210, 2180, 640, v); d.text((1950, 640), 'VS', font=fA(110), fill=WH + (int(255 * v),), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, int(255 * v)))
     v = ease((t - L[3]['t'] - 0.2) / 0.35) * (1 - ease((t - L[3]['t'] - 4.2) / 0.3))
     if v > 0: put_crest(ov, 359, 170, W / 2 - 640, 225, v); put_crest(ov, 86, 170, W / 2 + 640, 225, v)
-    kinetic(d, "19'", W / 2, 640, 420, L[10]['t'] + 0.3, t, YEL, c.segst[c.segk.index('h16', 3)] - 0.05)
+    kinetic(d, "19'", 700, 640, 420, L[10]['t'] + 0.3, t, YEL, c.segst[c.segk.index('h16', 3)] - 0.05)
     kinetic(d, '3 GOALS · 19 MINUTES', W / 2, 250, 150, L[23]['t'] + 0.2, t, YEL, L[12]['t'] - 0.3)
     kinetic(d, 'ONE GOAL AWAY', W / 2, 250, 150, L[24]['t'] + 0.3, t, WH, L[13]['t'] - 0.3)
     if L[14]['t'] - 0.1 <= t < L[15]['t'] + 0.3: timeline_strip(d, t, L[14]['t'] - 0.1, L[15]['t'] + 0.2, c.E)
@@ -203,9 +203,9 @@ def overlay(c, t):
         t0 = wt(c.TL, 25, cands); ars = lab in ('ØDEGAARD', 'GYÖKERES')
         chip(d, lab, 330 + i * 470, 300, t0, t, L[18]['t'] - 0.3, col=(ARSR if ars else WH), fg=(WH if ars else INK), size=48, anchor='m')
         put_crest(ov, 359 if ars else 86, 110, 330 + i * 470, 220, ease((t - t0) / 0.3) * (1 - ease((t - L[18]['t'] + 0.3) / 0.3)))
-    kinetic(d, 'WHICH GOAL WAS THE BEST?', W / 2, 260, 150, L[18]['t'] + 0.1, t, WH)
+    kinetic(d, 'WHICH GOAL WAS THE BEST?', W / 2, 190, 150, L[18]['t'] + 0.1, t, WH)
     for i, (cands, lab) in enumerate(((['falling'], '1 · THE FALLING SHOT'), (['header'], '2 · THE HEADER'), (['volley'], '3 · THE VOLLEY'))):
-        t0 = wt(c.TL, 18, cands); chip(d, lab, 560 + i * 720, 400, t0, t, 1e9, size=52, anchor='m')
+        t0 = wt(c.TL, 18, cands); chip(d, lab, 560 + i * 720, 1120, t0, t, 1e9, size=52, anchor='m')
     scorebug(d, ov, t, c.E); goalcard(ov, d, t, c.E)
     if not (L[18]['t'] <= t) and not (L[21]['t'] - 0.3 <= t < L[3]['t'] - 0.3):
         for a, b, tx in c.CAPS:
