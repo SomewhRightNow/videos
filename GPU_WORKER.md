@@ -47,3 +47,4 @@ Kullanıcı tümden kaldırmak isterse: C:\Filmler klasörünü silmesi yeter (s
 - Sahneler: `realesrgan-ncnn-vulkan.exe -i in\img -o out\img -n realesr-animevideov3 -s 4 -f jpg` (çıktı ~5120 genişlik jpg).
 - Klip kareleri (her klasör): `realesrgan-ncnn-vulkan.exe -i in\clips\<k> -o out\clips\<k> -n realesr-animevideov3 -s 2 -f jpg`.
 - Gönder: out\ klasörünü orphan dal `gpu-hd-<iş>`'e commit + `git push -f origin gpu-hd-<iş>`; HANDOFF'a 'GPU UPSCALE HAZIR: gpu-hd-<iş>' yaz, workspace push; worktree'yi ve out\'u sil. Kullanıcıya 'bitti' de.
+- YENİ (12.12) HAREKET AKTARIMI + SeedVR2: sd.cpp yanında ComfyUI (AMD ROCm) kurulur; Wan2.2-Animate (GGUF Q4_K_M) ile gerçek maç hareketi karaktere aktarılır, SeedVR2 ile klipler büyütülür. Kurulum/ayar: kanal1_anim/mbp_emirates/GPU_JOB.md bölüm 3-4, araç listesi REFS.md 'SİNEMATİK / ANİMASYON KALİTE ARAÇLARI'.
