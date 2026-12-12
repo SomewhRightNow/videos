@@ -1,4 +1,4 @@
-> **12.12 DURDURULDU:** kullanıcı 'herhangi bir çalışma yapmasın ekran kartı' dedi. Kullanıcı açıkça yeniden isteyene kadar HİÇBİR GPU işini başlatma, model indirme, ComfyUI/sd.cpp çalıştırma. Bekleyen işler iptal.
+> **12.12 ŞU AN BEKLEMEDE:** kullanıcı 'şu an değil' dedi -> şimdi hiçbir GPU işi başlatma, indirme yapma. BİR SONRAKİ GPU işi verildiğinde (kullanıcı açıkça isteyince) önce kanal1_anim/boots/GPU_JOB.md bölüm 1 kurulumunu da yap (Wan2.2 I2V-A14B Q4_K_M high+low, Lightning 4-step LoRA, ComfyUI-Frame-Interpolation/RIFE; ~22 GB), sonra o işi.
 
 # GPU İŞÇİSİ (kullanıcının Windows bilgisayarı, AMD RX 9070 XT 16 GB, Vulkan) — 01.12
 Bu dosyayı okuyan YEREL Claude Code oturumu (Windows, klasör C:\Filmler) tek iş yapar: bulut oturumunun hazırladığı
