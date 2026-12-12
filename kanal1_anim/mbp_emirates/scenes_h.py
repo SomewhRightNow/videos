@@ -59,7 +59,7 @@ VO = [
  (3, ['h03'], "December the ninth. Champions League. Arsenal against Real Madrid in North London."),
  (4, ['h04', 'h05'], "Real Madrid arrived with Mbappé and Jude Bellingham."),
  (5, ['h06'], "Martin Ødegaard led Arsenal out. Nobody in the stadium was ready for what came next."),
- (6, ['h07'], "The ball had been rolling for barely two minutes."),
+ (6, ['h07'], "Barely two minutes had been played."),
  (7, ['h08', 'h09', 'h10'], "Mbappé. One strike. One-nil Real Madrid."),
  (8, ['h11', 'h12'], "Two minutes later, Diomande made it two-nil. The Emirates went silent."),
  (9, ['h13', 'h14', 'h15'], "But Arsenal hit back. Thirteen minutes in, their captain Ødegaard scored. Two-one, and the noise came back."),
