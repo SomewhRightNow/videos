@@ -73,6 +73,7 @@ _refs/ altında (bootstrap klonlar):
 - **comfyui-seedvr2_videoupscaler** (numz): SeedVR2 video büyütme — kare arası tutarlı, ESRGAN'ın 'çizgi film keskinliği' yok. GPU'da klipler için tercih; AMD'de çalışmazsa ESRGAN.
 - **depth-anything-v2** (Apache-2.0 small): derinlik. Araç: `_engine/tools/depth_parallax.py in.jpg out.mp4 --w 1440 --h 2560 --dur 4 --move dolly|truck|orbit` = 2.5D '3D Ken Burns' (yakın nesne arka plandan çok kayar; düz zoom yerine). Model HF onnx-community/depth-anything-v2-small -> /dev/shm/dav2/model.onnx. Bulut CPU ~1 sn/kare 1440p.
 - **spectral_film_lut** (janlohse): gerçek film stoklarından .cube LUT üretir (GUI; gerekirse). Hızlı yol bizde: `_engine/tools/film_finish.py in.mp4 out.mp4 [--strength 1]` = hafif filmik S-eğri + sıcak ışık/camgöbeği gölge + halation (ışık etrafı kırmızımsı parlama) + ince gren + vinyet. İNCE tut (YouTube sıkıştırması); animasyonda son geçiş.
+- Kurulum (13.12): `bash setup_cine.sh` = Depth Anything V2 Small ONNX + DWPose ONNX + rtmlib (bulutta test edildi: depth_parallax 720x1280 24 kare ~4 sn).
 - AMD + ComfyUI: resmi ROCm Windows desteği var (ComfyUI Desktop/Portable AMD), RX 9070 XT destekli, `--reserve-vram 3`.
 
 ## KISA ÇEKİM + SES EFEKTİ (12.12, kullanıcı 'gerekli bir şey varsa indir'; ref X @thecreativesys kedi kısası)

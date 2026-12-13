@@ -247,3 +247,9 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - Kendi panelini kurmak (erişim yoksa): Artifact quickstart intent 'other' -> Data/Dashboard tipiyle yeni artifact, 7 veri setini yükle, files/index.html = _niche/page/index.html; panel içindeki TRIGGER id'sini kendi görevinle değiştir.
 - Bilinen tuzaklar: YouTube aramaların ~%5'inde izlenme/kanal okunamayan düzen döner (repair() 3 kez tekrarlar; okunamazsa 'başarısız', 0 sayma). Keşif ifadeleri bazen film adı/haber olayıdır; öneri kartına yalnızca yeni doğan türler (yenilik>=0.5, genç kanal>=%40) girer. Gelir sınıfı tahmin (sektör+dil), ölçüm değil.
 - İlk sonuç (13.12): ilk öneriler hikâye anlatımı (intikam, fakirden zengine) ve 'ya olsaydı' farklı dillerde; Türkçe 'ya olsaydı' FIRSAT; keşiften Sheru Bhai (Hintçe AI aslan animasyonu) ve hayatta kalma kısa videoları.
+
+## 13.12 HESAP 2 (bulut) DİĞER HESABIN İŞLERİNİ GÖMDÜ (kullanıcı 'diğer clauddaki şeyleri göm')
+- Niş Radarı paneli (https://claude.ai/artifact/2HpjaBdFVvuQiLFM7xgKNP) bu hesaba HENÜZ PAYLAŞILMADI (Artifact read 404). Kullanıcı panelde Paylaş -> bu hesabın e-postası 'düzenleyebilir' + davet e-postasını tarayıcıda kabul etmeli. Gelince bu hesap read ile okur. Zamanlanmış tarama görevi bu hesapta KURULMADI (hesap 1'de var).
+- Bu hesap taramayı ortak geçmişe dokunmadan scratch kopyada çalıştırdı (_niche history/chan_hist değişmedi) -> yerel veri, panel yüklenmedi.
+- animate becerisi (_skills/animate) ~/.claude/skills'e kuruldu; bootstrap.sh artık her oturumda kurar.
+- setup_cine.sh eklendi: depth_parallax.py + pose_video.py modelleri (/dev/shm) + rtmlib; depth_parallax test OK.

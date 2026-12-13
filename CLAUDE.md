@@ -14,6 +14,7 @@ Tüm hesaplar tek hafızadan ilerler: kalıcı her bilgi SADECE bu klasöre yaz�
 4. Animasyon (Football Stories) gerekiyorsa: `bash /home/user/Filmler/setup_anim.sh` (~12 GB bulutta, 15-25 dk, bir kez; idempotent). Ağır üretim için kullanıcının PC GPU işçisi: GPU_WORKER.md.
 5. Seslendirme (Chatterbox EN+TR) gerekiyorsa: `bash /home/user/Filmler/setup_tts.sh` (~5 dk, 6.3 GB model, bir kez; idempotent).
 6. Çalışma klasörü: /home/user/Filmler/<proje>/ ; motor: /home/user/Filmler/_engine/engine.py
+7. 2.5D derinlik hareketi (_engine/tools/depth_parallax.py) veya iskelet çıkarma (_engine/tools/pose_video.py) gerekiyorsa: `bash /home/user/Filmler/setup_cine.sh` (~450 MB modeller /dev/shm'ye, ~1 dk; konteyner yeniden başlayınca tekrar). Niş Radarı: _niche/ (HANDOFF.md '13.12 NİŞ RADARI PANELİ').
 
 ## Kurallar
 - Bir görüntü/klip/fotoğraf yalnızca BİR KEZ kullanılır (aynı klibin başka saniyesi/kırpması da tekrar sayılır); eski videolarda kullanılanlar kullanılmaz (OPERASYON.md'deki listeye bak, kullandığını oraya yaz).
