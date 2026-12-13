@@ -53,8 +53,10 @@ w0, h0 = pr['width'], pr['height']; W, H = 1440, 2560; vertical = h0 / w0 > 1.5
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (11, 13, 20); INK = (12, 13, 18); GREY = (196, 199, 210)
 X0, X1 = 36, W - 36; Y0 = 110 + A.plate_y; Y1 = Y0 + 500
+if h0 / w0 <= 1.5 and not A.plate_y:   # horizontal/square source: plate + video as one block, centred above the subscribe pill (no big empty band)
+    _vh = min(round(W * h0 / w0 / 2) * 2, 2330 - 680); Y0 = max(110, (2330 - (500 + 90 + _vh)) // 2); Y1 = Y0 + 500
 # video placement (horizontal / square sources sit under the plate on a dark background)
-vh = H if vertical else round(W * h0 / w0 / 2) * 2; VY = 0 if vertical else max(Y1 + 70, (H - vh) // 2)
+vh = H if vertical else round(W * h0 / w0 / 2) * 2; VY = 0 if vertical else Y1 + 90
 VW, VX = W, 0
 if not vertical and VY + vh > 2330:
     vh = 2330 - VY; VW = round(vh * w0 / h0 / 2) * 2; VX = (W - VW) // 2
