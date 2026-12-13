@@ -97,6 +97,7 @@ def niche_row(q, cat, src, v, cache):
     big = [c for c in a_ch if cache.get(c, {}).get('ok') and (cache[c].get('subs') or 0) >= 1000000 and (age(cache[c]) or 0) >= 5 * 365]
     big_share = round(len(big) / max(len(a_ch), 1), 2)
     w_ch = len({e.get('channel_id') for e in W if e.get('channel_id')})
+    week_ok = len(W) >= 10 and w_ch > 0  # haftalık arama güvenilir mi
     w_views = [e.get('view_count') or 0 for e in W]
     w_med = int(statistics.median(w_views)) if w_views else 0
     m_med = int(statistics.median([e.get('view_count') or 0 for e in M])) if M else 0
@@ -105,12 +106,13 @@ def niche_row(q, cat, src, v, cache):
     young_sh = round(len(young_ch) / nh, 2) if nh else 0
     small_sh = round(len(small_ch) / nh, 2) if nh else 0
     demand = min(nh / 10, 1)
-    low_comp = round(1 - min(w_ch / 50, 1), 2)  # bu hafta az farklı kanal yükledi = az rekabet
-    underserved = min(w_med / 20000, 1)          # yeni yüklenen sıradan videolar bile izleniyor mu
+    low_comp = round(1 - min(w_ch / 50, 1), 2) if week_ok else 0.3  # bilinmiyorsa rekabet az sayılmaz
+    underserved = min(w_med / 20000, 1) if week_ok else 0
     score = round(100 * (0.25 * young_sh + 0.20 * newness + 0.20 * (low_comp * 0.6 + (1 - big_share) * 0.4) + 0.20 * demand + 0.15 * underserved))
     coverage = round(len(known) / max(nh, 1), 2) if nh else 1
     conf = 'yüksek' if nh >= 6 and coverage >= 0.9 else 'orta' if nh >= 3 and coverage >= 0.7 else 'düşük'
-    if nh >= 3 and young_sh >= 0.4 and w_ch <= 30 and big_share <= 0.3: label = 'FIRSAT: AZ KANAL, PATLIYOR'
+    if not week_ok: conf = 'düşük'
+    if week_ok and nh >= 3 and young_sh >= 0.35 and w_ch <= 38 and big_share <= 0.3 and top_share <= 0.5: label = 'FIRSAT: AZ KANAL, PATLIYOR'
     elif nh >= 3 and (young_sh >= 0.4 or newness >= 0.4): label = 'YENİ KANALLAR GİRİYOR'
     elif newness < 0.2 and young_sh < 0.25 and (w_ch > 35 or big_share > 0.4): label = 'KALABALIK / ESKİ'
     elif nh < 2: label = 'TALEP ZAYIF'
@@ -119,7 +121,7 @@ def niche_row(q, cat, src, v, cache):
     row = {'niche': q, 'category': cat, 'source': src, 'score': score, 'label': label, 'confidence': conf,
            'hit_videos': len(hits), 'hit_channels': nh, 'young_channels': len(young_ch), 'small_channels': len(small_ch),
            'young_share': young_sh, 'small_share': small_sh, 'top_channel_share': top_share,
-           'newness': newness, 'week_channels': w_ch, 'week_uploads': len(W), 'week_median_views': w_med,
+           'newness': newness, 'week_channels': w_ch if week_ok else None, 'week_uploads': len(W), 'week_median_views': w_med,
            'month_median_views': m_med, 'big_incumbent_share': big_share, 'shorts_share': round(shorts / len(hits), 2) if hits else 0,
            'channel_coverage': coverage, 'example_title': best.get('title') or '',
            'example_url': 'https://www.youtube.com/watch?v=' + best['id'] if best.get('id') else '',
@@ -148,6 +150,15 @@ watch went goes going came come took take gave give man men people hindi english
 story stories explained documentary animation""".split())
 
 def phrases(title):
+    t = re.sub(r'#\S+', ' ', title.lower())
+    t = re.sub(r'[|:\-–—()\[\]!?.,"]', ' | ', t)  # cümle parçalarını ayır; ifadeler sınırı aşmasın
+    out = set()
+    for part in t.split('|'):
+        ws = [w for w in re.findall(r"[a-z][a-z']{2,}", part) if w not in STOP]
+        out |= set(' '.join(p) for p in zip(ws, ws[1:])) | set(' '.join(p) for p in zip(ws, ws[1:], ws[2:]))
+    return out
+
+def _old_phrases(title):
     ws = [w for w in re.findall(r"[a-z][a-z']{2,}", title.lower()) if w not in STOP]
     return set(' '.join(p) for p in zip(ws, ws[1:])) | set(' '.join(p) for p in zip(ws, ws[1:], ws[2:]))
 
@@ -173,13 +184,13 @@ def main():
             if not ((age(c) or 99999) < YOUNG_DAYS or (c.get('subs') or 10**9) < SMALL_SUBS): continue
             for p in phrases(e.get('title') or ''):
                 ph[p][0].add(e['channel_id']); ph[p][1] += e.get('view_count') or 0; ph[p][2][cat_of[q]] += 1
-    cands = sorted(((p, len(chs), vw, cats.most_common(1)[0][0]) for p, (chs, vw, cats) in ph.items()
-                    if len(chs) >= 3 and p not in seedtxt), key=lambda x: (-x[1], -x[2]))
-    disc, seen = [], set()
-    for p, nch, vw, cat in cands:
-        if any(p in s or s in p for s in seen): continue
-        seen.add(p); disc.append((cat, p))
-        if len(disc) >= 40: break
+    raw = sorted(((p, chs, vw, cats.most_common(1)[0][0]) for p, (chs, vw, cats) in ph.items()
+                  if len(chs) >= 3 and p not in seedtxt), key=lambda x: (-len(x[1]), -x[2]))
+    cands, kept = [], []  # aynı kanal grubundan çıkan parça ifadeleri ele (Jaccard >= 0.5 ya da alt dize)
+    for p, chs, vw, cat in raw:
+        if any((p in kp or kp in p) or len(chs & kc) / len(chs | kc) >= 0.5 for kp, kc in kept): continue
+        kept.append((p, chs)); cands.append((p, len(chs), vw, cat))
+    disc = [(cat, p) for p, nch, vw, cat in cands[:40]]
     if disc:
         res2 = run_searches([q for _, q in disc])
         for c, q in disc: cat_of[q] = c; src_of[q] = 'keşif'
