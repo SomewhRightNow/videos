@@ -7,7 +7,7 @@ F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf'
 W, H = 1440, 2560; WHITE = (255, 255, 255); RED = (215, 25, 35); YEL = (255, 214, 10); PLATE = (12, 13, 18)
 SEG = [(5, 'ATLÉTICO', 12.25, 17.15), (4, 'JAGIELKA', 50.05, 57.45), (3, 'WANYAMA', 0.45, 9.05), (2, 'VALVERDE', 32.45, 41.45), (1, 'ROONEY', 23.75, 32.35)]
 LINE = {5: 'THE KEEPER HAD NO CHANCE', 4: 'A DEFENDER DID THIS', 3: 'WHAT A STRIKE', 2: 'PURE POWER', 1: 'THE VOLLEY EVERYONE REMEMBERS'}
-MUSIC, MSS = f'{R}/_music/Volatile Reaction.mp3', '0'
+MUSIC, MSS = f'{R}/_music/cand/Volatile_Reaction.mp3', '0'
 def ov(rank, name, path):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([24, 150, W - 24, 520], 34, fill=PLATE + (255,))
