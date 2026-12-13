@@ -67,7 +67,7 @@ def production(text):
     if has(q, ['news']): return 85, 'Yüzsüz: haber + seslendirme, günlük takip ister'
     return 100, 'Yüzsüz: yapay zekâ görsel + seslendirme'
 
-def risks(text, src, newness):
+def risks(text, src, newness, week_med=None):
     q = text.lower(); out = []; pen = 0
     if has(q, ['recap', 'funny', 'fails', 'caught on camera', 'footage', 'bodycam', 'interview moments', 'tv series', 'movie explained', 'anime', 'compilation', 'try laugh']):
         out.append('Tekrar kullanılan içerik: para kazanma reddi riski'); pen += 15
@@ -79,7 +79,7 @@ def risks(text, src, newness):
         out.append('Finans: "yatırım tavsiyesi değildir" notu ekle')
     if has(q, ['ai']):
         out.append('Gerçekçi yapay zekâ görüntüsü: YouTube etiketi gerekir')
-    if src == 'keşif' and newness >= 0.9:
+    if src == 'keşif' and newness >= 0.9 and (week_med or 0) < 5000:  # yeni yüklenenler izlenmiyorsa olay bitmiş
         out.append('Yeni olay/trend: kalıcılığı belirsiz'); pen += 20
     return out, pen
 
@@ -126,12 +126,29 @@ def chan(cid):
 def age(c):
     return (NOW.date() - datetime.date.fromisoformat(c['joined'])).days if c.get('joined') else None
 
+def unread(E):  # YouTube bazen sonuçları izlenme/kanal bilgisi okunamayan bir düzende verir: bu 0 izlenme DEĞİLDİR
+    return bool(E) and sum(1 for e in E if e.get('view_count') is None or not e.get('channel_id')) / len(E) > 0.5
+
+def repair(res, rounds=3):  # okunamayan aramaları tekrarla; olmazsa None (= başarısız) yap
+    for rnd in range(rounds + 1):
+        bad = [(q, k) for q, v in res.items() for k in SP if unread(v.get(k))]
+        if not bad: return 0
+        if rnd == rounds:
+            for q, k in bad: res[q][k] = None
+            return len(bad)
+        time.sleep(5 * (rnd + 1))
+        with cf.ThreadPoolExecutor(4) as ex:
+            for (q, k), r in zip(bad, ex.map(lambda j: search(j[0], *SP[j[1]]), bad)):
+                if r is not None: res[q][k] = r
+
 def run_searches(queries):
     jobs = [(q, k) for q in queries for k in SP]
     res = collections.defaultdict(dict)
     with cf.ThreadPoolExecutor(8) as ex:
         for (q, k), r in zip(jobs, ex.map(lambda j: search(j[0], *SP[j[1]]), jobs)):
             res[q][k] = r
+    n = repair(res)
+    print(f'okunamayan arama tekrarlandı; kalıcı okunamayan: {n}', file=sys.stderr)
     return res
 
 def fill_channels(res, cache):
@@ -224,7 +241,7 @@ def niche_row(q, cat, src, v, cache, lang='en', concept=None):
     yp = [m['per_week'] for m in models if m['young'] and m['per_week']]
     rev, rev_s = revenue(cat, lang)
     prod_s, prod = production(concept + ' ' + q)
-    rk, pen = risks(concept + ' ' + q, src, newness)
+    rk, pen = risks(concept + ' ' + q, src, newness, w_med)
     if is_news: rk.append('Haber: yenilik ölçüsü yerine genç kanal payı kullanıldı')
     action = max(0, min(100, round(0.7 * score + 0.15 * rev_s + 0.15 * prod_s - pen)))  # veri ağır basar
     row = {'niche': q, 'lang': lang, 'lang_name': LANG_NAME[lang], 'concept': concept, 'lang_match': lang_match,
@@ -306,6 +323,7 @@ def main():
     RES = '/dev/shm/niche_res.json' if os.path.isdir('/dev/shm') else os.path.join(D, 'niche_res.json')
     reuse = '--reuse' in sys.argv and os.path.exists(RES)
     res = collections.defaultdict(dict, json.load(open(RES))['r1']) if reuse else run_searches(list(cat_of))
+    if reuse: print('tekrar: kalıcı okunamayan', repair(res), file=sys.stderr)
     if not reuse: json.dump({'r1': res}, open(RES, 'w'))
     n1, k1 = fill_channels(res, cache)
     print(f'tur1 {len(seeds)} niş, kanal {k1}/{n1}, {round(time.time()-t0)} s', file=sys.stderr)
@@ -330,6 +348,7 @@ def main():
     if disc:
         saved = json.load(open(RES)) if os.path.exists(RES) else {}
         res2 = saved['r2'] if reuse and 'r2' in saved and set(saved['r2']) == {q for _, q in disc} else run_searches([q for _, q in disc])
+        if reuse: repair(res2)
         saved['r2'] = res2; json.dump(saved, open(RES, 'w'))
         for c, q in disc: cat_of[q] = c; src_of[q] = 'keşif'
         res.update(res2)
