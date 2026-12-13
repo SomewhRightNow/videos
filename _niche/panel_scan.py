@@ -84,7 +84,7 @@ def fill_channels(res, cache):
 
 def niche_row(q, cat, src, v, cache):
     M, Y, A, W = (v.get(k) for k in 'MYAW')
-    if M is None or A is None or W is None: return None, []
+    if M is None or A is None or W is None: return None, [], []
     ids_y = {e['id'] for e in (Y or [])}
     hits = [e for e in M if (e.get('view_count') or 0) >= HIT]
     hit_ch = collections.Counter(e.get('channel_id') for e in hits if e.get('channel_id'))
@@ -126,6 +126,16 @@ def niche_row(q, cat, src, v, cache):
            'channel_coverage': coverage, 'example_title': best.get('title') or '',
            'example_url': 'https://www.youtube.com/watch?v=' + best['id'] if best.get('id') else '',
            'scanned': NOW.strftime('%Y-%m-%dT%H:%M:%SZ')}
+    ex = []
+    for i, e in enumerate(sorted(M, key=lambda e: -(e.get('view_count') or 0))[:6]):
+        c = cache.get(e.get('channel_id') or '', {}); dur = e.get('duration') or 0
+        ex.append({'key': q + ' #' + str(i + 1), 'niche': q, 'rank': i + 1, 'title': e.get('title') or '',
+                   'url': 'https://www.youtube.com/watch?v=' + e['id'], 'views': e.get('view_count'),
+                   'channel': e.get('channel') or e.get('uploader') or '',
+                   'channel_url': 'https://www.youtube.com/channel/' + e['channel_id'] if e.get('channel_id') else '',
+                   'subs': c.get('subs') if c.get('ok') else None, 'channel_age_days': age(c) if c.get('ok') else None,
+                   'format': 'Shorts' if dur and dur <= 180 else 'Long'})
+    row['examples_n'] = len(ex)
     vids = []
     for e in M:
         vc = e.get('view_count') or 0
@@ -139,7 +149,7 @@ def niche_row(q, cat, src, v, cache):
                      'channel_videos': c.get('videos'), 'outlier': round(vc / max(subs, 1000), 1) if subs else None,
                      'format': 'Shorts' if dur and dur <= 180 else 'Long', 'minutes': round(dur / 60, 1) if dur else None,
                      'niche': q, 'category': cat})
-    return row, vids
+    return row, vids, ex
 
 STOP = set("""the a an of to in and is for on with you your this that it was are how why what when who i my me we our be at by
 from as or vs not all new no video videos shorts short viral trending full part episode live now hour hours minutes day days
@@ -198,11 +208,11 @@ def main():
         n2, k2 = fill_channels(res2, cache)
         print(f'tur2 keşif {len(disc)} niş, kanal {k2}/{n2}, {round(time.time()-t0)} s', file=sys.stderr)
     json.dump(cache, open(CACHE, 'w'))
-    niches, videos, failed = [], {}, []
+    niches, videos, failed, examples = [], {}, [], []
     for q, v in res.items():
-        row, vids = niche_row(q, cat_of[q], src_of[q], v, cache)
+        row, vids, ex = niche_row(q, cat_of[q], src_of[q], v, cache)
         if row is None: failed.append(q); continue
-        niches.append(row)
+        niches.append(row); examples.extend(ex)
         for vd in vids: videos.setdefault(vd['url'], vd)
     # yeni kanallar: 18 aydan genç, bu ay 100K+ videosu olan kanallar
     chans = collections.defaultdict(lambda: {'hit_videos': 0, 'month_views': 0, 'niches': set()})
@@ -234,7 +244,7 @@ def main():
             {'label': 'Scanned', 'value': NOW.strftime('%Y-%m-%d %H:%M UTC')},
             {'label': 'Failed searches', 'value': ', '.join(failed) or 'none'}]
     for name, rows in (('niches', sorted(niches, key=lambda r: -r['score'])), ('videos', vids), ('keywords', kw),
-                       ('history', hist), ('channels', channels)):
+                       ('history', hist), ('channels', channels), ('examples', examples)):
         json.dump({'rows': rows, 'meta': meta}, open(os.path.join(OUT, name + '.json'), 'w'), ensure_ascii=False)
     print(f'bitti: {len(niches)} niş ({len(failed)} başarısız), {len(vids)} video, {len(channels)} yeni kanal, {round(time.time()-t0)} s', file=sys.stderr)
 
