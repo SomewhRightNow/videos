@@ -1,3 +1,6 @@
+## 13.12 tbf1 'Transfers That Would Break Football' DİKEY TESLİM EDİLDİ (tbf1/out/Transfers That Would Break Football.mp4, 34 sn, yerel PC). Yüklenmedi.
+Fikir X @433 2132072435688275983 galerisi (görselleri KULLANILMADI). #8->#1: Paz->Man Utd, Neymar->Inter Miami, Álvarez->Barça, Olise->PSG, Cubarsí->Liverpool, Haaland->Real, Vini->City, Yamal->PSG. Kullanıcı 'formalar çakma, gerçek formaları entegre et, bazıları benzemiyor' -> YENİ HAT: kitcomp.py (Commons oyuncu fotoğrafı + footyheadlines resmi 25-26 ürün fotoğrafı grabcut ile gövdeye) -> kit_i2i.py 2 geçiş (0.55 gerçekçi CG + 0.50 STYLE2 karikatür) -> logo_fix.py (bozuk sponsor/arma yazısını gerçek ürün fotoğrafından geri yazar). Haaland yarı profil fotoğrafla olmadı (kullanıcı yakaladı) -> önden çekilmiş fotoğraf şart. Fotoğraflar: Bryan Berlin CC BY-SA 4.0 (8 oyuncu, Commons). Playlist WHAT IF?.
+
 # HANDOFF — son durum (21.11.2026, 04:00 UTC civarı)
 ## 06.12 hm1 YATAY TESLİM EDİLDİ (hm1/out/What If Haaland and Mbappe - 16x9.mp4). Yüklenmedi. Sırada: 30 sn dikey Shorts kesiti (SENARYO.md listesi) kullanıcı onayıyla.
 ## 06.12 hm1 Shorts + TR dublaj da HAZIR (hm1/out). Yüklenmedi.
