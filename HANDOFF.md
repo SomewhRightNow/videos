@@ -253,3 +253,4 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - Bu hesap taramayı ortak geçmişe dokunmadan scratch kopyada çalıştırdı (_niche history/chan_hist değişmedi) -> yerel veri, panel yüklenmedi.
 - animate becerisi (_skills/animate) ~/.claude/skills'e kuruldu; bootstrap.sh artık her oturumda kurar.
 - setup_cine.sh eklendi: depth_parallax.py + pose_video.py modelleri (/dev/shm) + rtmlib; depth_parallax test OK.
+- 13.12 11:47 hesap 2 yerel tarama bitti (507 niş, 3 başarısız; çıktı scratchpad, panele yüklenmedi): ilk sıralar hesap 1 ile tutarlı (EN intikam hikâyeleri, HI dharmik animasyon, AR/TR 'ya olsaydı', ES/ID fakirden zengine, keşif: hayatta kalma becerisi Shorts). Futbol: EN 'football what if' KALABALIK, HI 'football story' yeni kanallar giriyor (küçük), TR 'futbol hikayeleri' talep zayıf.
