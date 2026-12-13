@@ -48,7 +48,7 @@ LANG_RPM = {'en': 1, 'de': 1, 'fr': 0.5, 'es': 0, 'pt': 0, 'ar': 0, 'tr': -0.5, 
 
 def revenue(cat, lang):
     t = CAT_RPM.get(cat, 2) + LANG_RPM.get(lang, 0)
-    return ('yüksek', 100) if t >= 3 else ('orta', 60) if t >= 2 else ('düşük', 25)
+    return ('yüksek', 100) if t >= 3.5 else ('orta', 60) if t >= 2.5 else ('düşük', 25)
 
 def has(q, words):  # kelime başından eşleş; 4 harf ve altı kelimeler tam eşleşir (war != award, ai != thai)
     return any(re.search(r'(?<!\w)' + re.escape(w.strip()) + (r'(?!\w)' if len(w.strip()) <= 4 else ''), q) for w in words)
@@ -171,6 +171,7 @@ def niche_row(q, cat, src, v, cache, lang='en', concept=None):
     small_ch = [c for c in known if cache[c].get('subs') is not None and cache[c]['subs'] < SMALL_SUBS]
     top_share = round(max(hit_ch.values()) / len(hits), 2) if hit_ch else 0
     newness = round(sum(1 for e in A if e['id'] in ids_y) / len(A), 2) if A else 0
+    is_news = bool(re.search(r'\bnews\b', concept.lower()))  # haberde 'yeni video' doğal; yenilik ölçüsü anlamsız
     a_ch = {e.get('channel_id') for e in A if e.get('channel_id')}
     big = [c for c in a_ch if cache.get(c, {}).get('ok') and (cache[c].get('subs') or 0) >= 1000000 and (age(cache[c]) or 0) >= 5 * 365]
     big_share = round(len(big) / max(len(a_ch), 1), 2)
@@ -182,18 +183,19 @@ def niche_row(q, cat, src, v, cache, lang='en', concept=None):
     shorts = sum(1 for e in hits if (e.get('duration') or 999) <= 180)
     nh = len(hit_ch)
     young_sh = round(len(young_ch) / nh, 2) if nh else 0
+    nw = young_sh if is_news else newness
     small_sh = round(len(small_ch) / nh, 2) if nh else 0
     demand = min(nh / 10, 1)
     low_comp = round(1 - min(w_ch / 50, 1), 2) if week_ok else 0.3  # bilinmiyorsa rekabet az sayılmaz
     underserved = min(w_med / 20000, 1) if week_ok else 0
-    score = round(100 * (0.25 * young_sh + 0.20 * newness + 0.20 * (low_comp * 0.6 + (1 - big_share) * 0.4) + 0.20 * demand + 0.15 * underserved))
+    score = round(100 * (0.25 * young_sh + 0.20 * nw + 0.20 * (low_comp * 0.6 + (1 - big_share) * 0.4) + 0.20 * demand + 0.15 * underserved))
     coverage = round(len(known) / max(nh, 1), 2) if nh else 1
     conf = 'yüksek' if nh >= 6 and coverage >= 0.9 else 'orta' if nh >= 3 and coverage >= 0.7 else 'düşük'
     if not week_ok: conf = 'düşük'
     if lang != 'en' and lang_match is not None and lang_match < 0.5 and conf == 'yüksek': conf = 'orta'
     if week_ok and nh >= 3 and young_sh >= 0.35 and w_ch <= 38 and big_share <= 0.3 and top_share <= 0.5: label = 'FIRSAT: AZ KANAL, PATLIYOR'
-    elif nh >= 3 and (young_sh >= 0.4 or newness >= 0.4): label = 'YENİ KANALLAR GİRİYOR'
-    elif newness < 0.2 and young_sh < 0.25 and (w_ch > 35 or big_share > 0.4): label = 'KALABALIK / ESKİ'
+    elif nh >= 3 and (young_sh >= 0.4 or nw >= 0.4): label = 'YENİ KANALLAR GİRİYOR'
+    elif nw < 0.2 and young_sh < 0.25 and (w_ch > 35 or big_share > 0.4): label = 'KALABALIK / ESKİ'
     elif nh < 2: label = 'TALEP ZAYIF'
     else: label = 'NORMAL'
     best = max(M, key=lambda e: e.get('view_count') or 0) if M else {}
@@ -223,7 +225,8 @@ def niche_row(q, cat, src, v, cache, lang='en', concept=None):
     rev, rev_s = revenue(cat, lang)
     prod_s, prod = production(concept + ' ' + q)
     rk, pen = risks(concept + ' ' + q, src, newness)
-    action = max(0, min(100, round(0.6 * score + 0.2 * rev_s + 0.2 * prod_s - pen)))
+    if is_news: rk.append('Haber: yenilik ölçüsü yerine genç kanal payı kullanıldı')
+    action = max(0, min(100, round(0.7 * score + 0.15 * rev_s + 0.15 * prod_s - pen)))  # veri ağır basar
     row = {'niche': q, 'lang': lang, 'lang_name': LANG_NAME[lang], 'concept': concept, 'lang_match': lang_match,
            'action_score': action, 'revenue': rev, 'production': prod, 'production_score': prod_s, 'risks': ' · '.join(rk),
            'long_minutes': round(statistics.median(longs), 1) if longs else None, 'title_numbers': sh(lambda t: re.search(r'\d', t)),
