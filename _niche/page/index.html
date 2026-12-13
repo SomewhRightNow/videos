@@ -1,0 +1,702 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.nr{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.nr-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.nr-lede{font-size:var(--cds-font-size-heading);margin:var(--cds-gap-sm) 0 0;max-width:70ch;line-height:1.45}
+.nr-sub,.nr-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0}
+.nr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.nr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.nr-tile-label{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.nr-tile-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.nr-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.nr-chart{position:relative;min-height:320px;width:100%}
+.nr-chart svg{display:block;width:100%;overflow:visible}
+.nr-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.nr-chart .nr-axis line,.nr-chart .nr-axis path{stroke:var(--cds-chart-axis)}
+.nr-chart .nr-grid line{stroke:var(--cds-chart-grid)}
+.nr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);max-width:260px;z-index:2}
+.nr-tip b{display:block;color:var(--color-fg);margin-bottom:2px}
+.nr-tip span{color:var(--cds-text-secondary);display:block}
+.nr-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0}
+.nr-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.nr-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin:var(--cds-gap-sm) 0}
+.nr-tablewrap{overflow-x:auto;width:100%}
+.nr-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.nr-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.nr-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.nr-table td.nr-num,.nr-table th.nr-num{text-align:right;white-space:nowrap}
+.nr-table a{color:inherit}
+.nr-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);white-space:nowrap;border:1px solid var(--color-border-line)}
+.nr-pill.p-new{background:var(--color-ok);color:var(--color-bg);border-color:transparent}
+.nr-pill.p-up{color:var(--color-ok)}
+.nr-pill.p-old{color:var(--color-fg-muted)}
+.nr-pill.p-weak{color:var(--color-fg-muted);border-style:dashed}
+.nr-dim{color:var(--color-fg-muted)}
+.nr-exlinks{display:flex;flex-direction:column;gap:2px;min-width:220px;max-width:320px}
+.nr-exlinks a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr-exlinks a::before{content:'▶ ';color:var(--color-bad)}
+.nr-exmore{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline}
+tr.nr-hl td{background:var(--color-panel);outline:2px solid var(--color-ok);outline-offset:-2px}
+.nr-linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-style:dotted;cursor:pointer;text-align:left}
+.nr-chart circle,.nr-chart rect{cursor:pointer}
+.nr-good{color:var(--color-ok)}.nr-bad{color:var(--color-bad)}
+.nr-refresh p{margin:var(--cds-gap-xs) 0 0}
+.nr-btn{font:inherit;padding:8px 14px;border-radius:var(--cds-radius);border:1px solid var(--color-border-line);background:var(--color-fg);color:var(--color-bg);cursor:pointer;margin-top:var(--cds-gap-sm)}
+.nr-btn[disabled]{opacity:.5;cursor:default}
+.nr-details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.nr-details dl{margin:var(--cds-gap-sm) 0 0}.nr-details dt{font-weight:var(--cds-font-weight-medium);margin-top:var(--cds-gap-sm)}.nr-details dd{margin:2px 0 0;color:var(--color-fg-muted)}
+.nr-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.nr-recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.nr-rec{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.nr-rec h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0;line-height:1.3}
+.nr-rec h3 small{display:block;font-weight:400;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.nr-rec-top{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);align-items:flex-start}
+.nr-rec-score{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.nr-rec-score small{display:block;font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.nr-pills{display:flex;flex-wrap:wrap;gap:4px}
+.nr-rec dl{display:grid;grid-template-columns:auto 1fr;gap:2px var(--cds-gap-sm);margin:0;font-size:var(--cds-font-size-caption)}
+.nr-rec dt{color:var(--color-fg-muted)}.nr-rec dd{margin:0}
+.nr-rec h4{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.nr-rec ul{list-style:none;margin:0;padding:0;font-size:var(--cds-font-size-caption);display:flex;flex-direction:column;gap:2px}
+.nr-rec ul a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.nr-rec li small{display:block;color:var(--color-fg-muted)}
+.nr-rec .nr-linkbtn{font-size:var(--cds-font-size-caption);align-self:flex-start}
+.nr-risk{font-size:var(--cds-font-size-caption);color:var(--color-warn)}
+.nr-heat td.nr-cell{text-align:center;min-width:44px;cursor:pointer;font-variant-numeric:tabular-nums}
+.nr-heat td.nr-cell.nr-lowc{opacity:.45}
+.nr-table th.nr-sort{cursor:pointer;text-decoration:underline dotted}
+</style>
+<div class="nr" lang="tr">
+  <header id="nr-head">
+    <h1 class="nr-title">Niş radarı</h1>
+    <p class="nr-lede" data-read lang="tr">Kanal açmak için ilk öneri: <b data-draw="leadNiche" data-source="recs" data-field="niche" data-row="0" class="dash-skeleton">—</b> (<span data-draw="leadLang" data-source="recs" data-field="lang_name" data-row="0" class="dash-skeleton">—</span>). Bu ay <b data-draw="leadHitCh" data-source="recs" data-field="hit_channels" data-row="0" class="dash-skeleton">—</b> farklı kanal bu konuda 100K+ izlenme aldı, bunların <b data-draw="leadYoung" data-source="recs" data-field="young_channels" data-row="0" class="dash-skeleton">—</b> tanesi 18 aydan genç; bu hafta yalnızca <b data-draw="leadWeekCh" data-source="recs" data-field="week_channels" data-row="0" class="dash-skeleton">—</b> kanal bu konuda video yükledi.</p>
+    <p class="nr-sub">Son tarama: <span data-draw="scanned" data-source="niches" data-field="scanned" data-row="0" class="dash-skeleton">—</span>. 9 dilde <span data-draw="sumNiches" data-source="summary" data-field="niches" data-row="0" class="dash-skeleton">—</span> niş tarandı. Her niş için YouTube'da 4 arama yapılır (bu ay, bu yıl, tüm zamanlar, bu hafta yüklenenler); kanalların abonesi ve açılış tarihi kanal sayfasından okunur. Video değil, farklı kanal sayılır.</p>
+  </header>
+
+  <section class="nr-tiles" id="nr-tiles">
+    <div class="nr-card" id="tile-recs" data-embeddable><div class="nr-tile-label">Kanal açılabilir niş</div><div class="nr-tile-num" data-draw="tRecs" data-source="summary" data-field="recommendable" data-row="0">—</div><div class="nr-note">Veri skoru 45+, 3+ kanal patladı, kalabalık değil, güven orta+</div></div>
+    <div class="nr-card" id="tile-opp" data-embeddable><div class="nr-tile-label">Fırsat: az kanal, patlıyor</div><div class="nr-tile-num" data-draw="tOpp" data-source="summary" data-field="opportunity" data-row="0">—</div><div class="nr-note">3+ kanal patladı, çoğu genç; bu hafta az kanal yükledi; dev kanal az</div></div>
+    <div class="nr-card" id="tile-entering" data-embeddable><div class="nr-tile-label">Yeni kanallar giriyor</div><div class="nr-tile-num" data-draw="tEnter" data-source="summary" data-field="entering" data-row="0">—</div><div class="nr-note">Genç kanal payı veya yenilik %40+</div></div>
+    <div class="nr-card" id="tile-newch" data-embeddable><div class="nr-tile-label">Patlayan genç kanal</div><div class="nr-tile-num" data-draw="tNewCh" data-source="summary" data-field="young_channels" data-row="0">—</div><div class="nr-note">18 aydan genç, bu ay 100K+ videosu olan</div></div>
+  </section>
+
+  <section class="nr-card" id="nr-filter">
+    <div class="nr-bar">
+      <select class="dash-select" id="nr-lang-select" aria-label="Dil"><option value="">Tüm diller</option><option value="en">İngilizce</option><option value="es">İspanyolca</option><option value="pt">Portekizce</option><option value="hi">Hintçe</option><option value="ar">Arapça</option><option value="tr">Türkçe</option><option value="fr">Fransızca</option><option value="de">Almanca</option><option value="id">Endonezce</option></select>
+      <select class="dash-select" id="nr-prod-select" aria-label="Üretim"><option value="">Her üretim türü</option><option value="faceless">Sadece yüzsüz üretilebilir</option></select>
+      <select class="dash-select" id="nr-rev-select" aria-label="Gelir"><option value="">Her gelir sınıfı</option><option value="orta">Gelir orta ve üstü</option><option value="yüksek">Gelir yüksek</option></select>
+    </div>
+    <p class="nr-note">Bu seçimler öneri kartlarını, haritayı, sıralamayı ve tabloları birlikte süzer.</p>
+  </section>
+
+  <section id="nr-recs-sec">
+    <h2 class="nr-h2">Kanal açmak için en iyi nişler</h2>
+    <p class="nr-note">Kanal aç skoruna göre ilk 12 niş; aynı konudan en çok 2, aynı dilden en çok 4. Taramanın kendi keşfettiği ifadeler ancak yeni doğmuş bir türse girer (en çok izlenenlerin yarısı bu yıl, patlayanların %40'ı genç kanal); film adı ya da haber olayı olabilecekler yalnızca tabloda. Her kartta o nişte patlayan genç kanallar (model alınacak), örnek videolar ve kazanan kalıp var.</p>
+    <div class="nr-recs" data-draw="recCards" data-source="niches"></div>
+  </section>
+
+  <section class="nr-card" id="nr-heatmap" data-embeddable>
+    <h2 class="nr-h2">Dil × konu: hangi dilde boşluk var?</h2>
+    <p class="nr-note">Aynı 40 konu 9 dilde tarandı. Hücre = kanal aç skoru; yeşil = az kanal patlıyor, turuncu = yeni kanallar giriyor, gri = kalabalık ya da talep zayıf. Soluk hücreler düşük güvenli. Hücreye tıkla: tabloda göster.</p>
+    <div class="nr-tablewrap"><table class="nr-table nr-heat" data-source="niches"><thead data-draw="heatHead"></thead><tbody data-draw="heatBody"></tbody></table></div>
+  </section>
+
+  <section class="nr-card" id="nr-sectors" data-embeddable>
+    <h2 class="nr-h2">Sektörler</h2>
+    <p class="nr-note">Her sektörde güveni orta ve üstü olan en iyi nişin kanal aç skoru; çubuğun yanında fırsat ya da yeni kanal girişi olan niş sayısı.</p>
+    <div class="nr-chart" data-draw="sectorBars" data-source="niches"></div>
+  </section>
+
+
+  <section class="nr-card nr-refresh" id="nr-refresh">
+    <h2 class="nr-h2">Veriyi yenile</h2>
+    <p class="nr-note">Her sabah 05:47'de (TR) kendiliğinden yenilenir. Hemen yenilemek için düğmeye bas ya da sohbette "niş radarını yenile" yaz; 9 dilde tarama yaklaşık 20-30 dakika sürer.</p>
+    <div id="nr-refresh-live" hidden>
+      <button class="nr-btn" id="nr-refresh-btn" type="button">Taramayı şimdi başlat</button>
+      <p class="nr-note" id="nr-refresh-wait" hidden>Tarama başladı. 10-15 dakika sonra sayfayı yenile.</p>
+      <p class="nr-note" id="nr-refresh-fail" hidden>Tarama başlatılamadı. Sohbette "niş radarını yenile" yaz.</p>
+      <p class="nr-note" id="nr-refresh-noconn" hidden>Bu görünümde Claude Code Remote bağlantısı yok; sohbette iste.</p>
+    </div>
+  </section>
+
+  <section class="nr-card" id="nr-map" data-embeddable>
+    <h2 class="nr-h2">Fırsat haritası</h2>
+    <p class="nr-note">Sol üst = az kanal yüklüyor ama patlayanların çoğu genç kanal. Daire büyüklüğü bu ay patlayan farklı kanal sayısı; soluk daireler düşük güvenli. Haftalık verisi okunamayan nişler haritada yok.</p>
+    <div class="nr-legend"><span><i style="background:var(--color-ok)"></i>Fırsat</span><span><i style="background:var(--color-warn)"></i>Yeni kanallar giriyor</span><span><i style="background:var(--cds-chart-reference)"></i>Normal</span><span><i style="background:var(--cds-chart-muted)"></i>Kalabalık / eski, talep zayıf</span></div>
+    <div class="nr-chart" data-draw="scatter" data-source="niches"></div>
+  </section>
+
+  <section class="nr-card" id="nr-rank" data-embeddable>
+    <h2 class="nr-h2">Kanal aç skoruna göre ilk 15 niş</h2>
+    <div class="nr-chart" data-draw="bars" data-source="niches"></div>
+  </section>
+
+  <section class="nr-card" id="nr-niches">
+    <h2 class="nr-h2">Tüm nişler</h2>
+    <div class="nr-controls">
+      <select class="dash-select" data-draw="catSelect" aria-label="Kategori" data-source="niches"></select>
+      <select class="dash-select" id="nr-label-select" aria-label="Durum">
+        <option value="">Tüm durumlar</option><option>FIRSAT: AZ KANAL, PATLIYOR</option><option>YENİ KANALLAR GİRİYOR</option><option>NORMAL</option><option>KALABALIK / ESKİ</option><option>TALEP ZAYIF</option>
+      </select>
+      <select class="dash-select" id="nr-src-select" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="liste">İngilizce liste</option><option value="dil">Diğer diller</option><option value="keşif">Keşfedilen</option></select>
+      <select class="dash-select" id="nr-conf-select" aria-label="Güven"><option value="">Tüm güven seviyeleri</option><option value="yüksek">Yüksek güven</option><option value="orta">Orta+ güven</option></select>
+    </div>
+    <div class="nr-tablewrap">
+      <table class="nr-table" data-source="niches" data-row-key="niche">
+        <thead><tr><th data-field="niche" data-sortkey="niche">Niş</th><th data-field="lang_name" data-sortkey="lang_name">Dil</th><th>Örnek videolar (bu ay en çok izlenen)</th><th data-field="category" data-sortkey="category">Kategori</th><th data-field="label" data-sortkey="label">Durum</th><th data-field="action_score" data-sortkey="action_score" class="nr-num">Kanal aç skoru</th><th data-field="score" data-sortkey="score" class="nr-num">Veri skoru</th><th data-field="score_change" data-sortkey="score_change" class="nr-num">Değişim</th><th data-field="hit_channels" data-sortkey="hit_channels" class="nr-num">Patlayan kanal</th><th data-field="young_channels" data-sortkey="young_channels" class="nr-num">Genç</th><th data-field="week_channels" data-sortkey="week_channels" class="nr-num">Bu hafta yükleyen</th><th data-field="week_median_views" data-sortkey="week_median_views" class="nr-num">Yeni video medyan izl.</th><th data-field="newness" data-sortkey="newness" class="nr-num">Yenilik</th><th data-field="big_incumbent_share" data-sortkey="big_incumbent_share" class="nr-num">Dev kanal</th><th data-field="top_channel_share" data-sortkey="top_channel_share" class="nr-num">Tek kanal payı</th><th data-field="shorts_share" data-sortkey="shorts_share" class="nr-num">Shorts</th><th data-field="long_minutes" data-sortkey="long_minutes" class="nr-num">Uzun video (dk)</th><th data-field="young_per_week" data-sortkey="young_per_week" class="nr-num">Genç kanal haftada video</th><th data-field="revenue" data-sortkey="revenue">Gelir (tahmini)</th><th data-field="production" data-sortkey="production">Üretim</th><th data-field="risks" data-sortkey="risks">Risk</th><th data-field="confidence" data-sortkey="confidence">Güven</th><th data-field="source" data-sortkey="source">Kaynak</th></tr></thead>
+        <tbody data-draw="nicheTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nr-card" id="nr-channels">
+    <h2 class="nr-h2">Bu ay patlayan genç kanallar</h2>
+    <p class="nr-note">18 aydan kısa süre önce açılmış ve bu ay 100K+ izlenen videosu olan kanallar, bu ayki toplam izlenmeye göre. "Son günler" sütunu kanalların her gün kaydedilen abone sayısından hesaplanır; ikinci tarama gününden sonra dolar.</p>
+    <div class="nr-tablewrap">
+      <table class="nr-table" data-source="channels" data-row-key="url">
+        <thead><tr><th data-field="channel">Kanal</th><th data-field="lang">Dil</th><th data-field="joined" class="nr-num">Açılış</th><th data-field="subs" class="nr-num">Abone</th><th data-field="subs_per_day_life" class="nr-num">Günde abone (açılıştan beri)</th><th data-field="subs_per_day_recent" class="nr-num">Günde abone (son günler)</th><th data-field="videos" class="nr-num">Video</th><th data-field="hit_videos" class="nr-num">100K+ video</th><th data-field="month_views" class="nr-num">Bu ayki izlenme</th><th data-field="niches">Niş</th></tr></thead>
+        <tbody data-draw="channelTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nr-card" id="nr-videos">
+    <h2 class="nr-h2">Genç kanalların patlayan videoları</h2>
+    <p class="nr-note">"Kat" = izlenme ÷ abone.</p>
+    <div class="nr-controls">
+      <select class="dash-select" id="nr-fmt-select" aria-label="Format"><option value="">Shorts + uzun</option><option value="Shorts">Sadece Shorts</option><option value="Long">Sadece uzun video</option></select>
+    </div>
+    <div class="nr-tablewrap">
+      <table class="nr-table" data-source="videos" data-row-key="url">
+        <thead><tr><th data-field="title">Video</th><th data-field="lang">Dil</th><th data-field="channel">Kanal</th><th data-field="subs" class="nr-num">Abone</th><th data-field="channel_age_days" class="nr-num">Kanal yaşı</th><th data-field="views" class="nr-num">İzlenme</th><th data-field="outlier" class="nr-num">Kat</th><th data-field="format">Format</th><th data-field="niche">Niş</th></tr></thead>
+        <tbody data-draw="videoTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="nr-card" id="nr-keywords" data-embeddable>
+    <h2 class="nr-h2">Genç ve küçük kanalların başlıklarında yükselen ifadeler</h2>
+    <p class="nr-note">Listede olmayan ve en az 3 farklı kanalın 100K+ videosunda geçen ifadeler. Koyu çubuklar ayrıca niş olarak tarandı.</p>
+    <div class="nr-chart" data-draw="kwBars" data-source="keywords"></div>
+  </section>
+
+  <section class="nr-card" id="nr-trend" data-embeddable>
+    <h2 class="nr-h2">Skor trendi: bugünün ilk 6 nişi</h2>
+    <p class="nr-note" data-draw="trendNote"></p>
+    <div class="nr-chart" data-draw="trend" data-source="history"></div>
+  </section>
+
+  <details class="nr-details" id="nr-method">
+    <summary>Ölçüler nasıl hesaplanıyor?</summary>
+    <dl>
+      <dt>Patlayan kanal</dt><dd>Nişin aramasında bu ay yüklenip 100 binden fazla izlenen videoları yapan farklı kanal sayısı (izlenmeye göre ilk 30 video içinden). Bir kanalın birden çok videosu tek sayılır.</dd>
+      <dt>Genç</dt><dd>Bu kanallardan 18 aydan kısa süre önce açılmış olanlar. Açılış tarihi kanalın Hakkında sayfasından okunur.</dd>
+      <dt>Bu hafta yükleyen</dt><dd>Bu hafta yüklenen en yeni 60 video içindeki farklı kanal sayısı. Az olması o konuda az kişinin üretim yaptığını gösterir (60 videoda tavan yapar).</dd>
+      <dt>Yeni video medyan izlenme</dt><dd>Bu hafta yüklenen o 60 videonun ortanca izlenmesi. Yüksekse sıradan yeni videolar bile izleniyor, yani talep arzdan fazla.</dd>
+      <dt>Yenilik</dt><dd>Tüm zamanların en çok izlenen 20 videosundan kaçının bu yıl yüklendiği. Yüksekse niş yeni doğmuş.</dd>
+      <dt>Dev kanal</dt><dd>Tüm zamanların ilk 20'sindeki kanallardan 1M+ aboneli ve 5 yıldan eski olanların payı.</dd>
+      <dt>Tek kanal payı</dt><dd>Bu ayki 100K+ videoların en kalabalık kanala ait payı. Yüksekse niş tek bir kanalın başarısı olabilir.</dd>
+      <dt>Fırsat skoru</dt><dd>100 × (0,25 × genç kanal payı + 0,20 × yenilik + 0,20 × düşük rekabet + 0,20 × talep + 0,15 × yeni video izlenmesi). Düşük rekabet: bu hafta yükleyen kanal azlığı (%60) ve dev kanal azlığı (%40). Talep 10 farklı kanalda, yeni video izlenmesi 20 bin ortancada tavan yapar.</dd>
+      <dt>Okunamayan arama</dt><dd>YouTube bazen sonuçları izlenme ve kanal bilgisi okunamayan bir düzende verir. Böyle bir arama 3 kez tekrarlanır; yine okunamazsa niş 'başarısız' sayılır ve sıfır kabul edilmez.</dd>
+      <dt>Güven</dt><dd>Yüksek: 6+ patlayan kanal ve kanalların %90+'ının bilgisi okundu. Orta: 3+ kanal ve %70+. Diğerleri düşük.</dd>
+      <dt>Keşif</dt><dd>İlk turda genç ve küçük kanalların başlıklarında öne çıkan ifadelerden en çok 40 tanesi ikinci turda ayrı niş olarak taranır.</dd>
+      <dt>Diller</dt><dd>İngilizce 150 niş + keşif; ayrıca 40 ana konu İspanyolca, Portekizce, Hintçe, Arapça, Türkçe, Fransızca, Almanca ve Endonezce aramalarla taranır. Diğer dillerde yalnızca başlığı o dilde olan videolar sayılır (Arapça ve Hintçe yazı, Hintçe-Latin kelimeler, her dilin sık kelimeleri). Başlıkların yarısından azı o dildeyse güven düşürülür.</dd>
+      <dt>Kanal aç skoru</dt><dd>0,7 × veri skoru + 0,15 × gelir sınıfı (yüksek 100, orta 60, düşük 25) + 0,15 × üretim kolaylığı (yüzsüz yapay zekâ + seslendirme 100, haber 85, ekran kaydı 70, oyun kaydı 60, film/anime görüntüsü 55, çekim 40, başkasının görüntüsünden derleme 35) − risk cezası (tekrar kullanılan içerik 15, çocuk kitlesi 10, şiddet/korku 5, yeni olay/trend 20). Ağırlıklar bir tercihtir; veri skoru ayrıca gösterilir. Öneri kartlarına yalnızca veri skoru 45 ve üstü, güveni orta ve üstü, en az 3 kanalın patladığı nişler girer.</dd>
+      <dt>Gelir (tahmini)</dt><dd>Sektörün ve dilin genel reklam geliri düzeyinden çıkarılan kaba sınıf (finans, iş, teknoloji, sağlık, otomobil yüksek; hikâye, oyun, eğlence düşük; İngilizce ve Almanca yukarı, Hintçe, Türkçe ve Endonezce aşağı). Bu tarama gelir ölçmez; kanal kazancı ülkeye ve izleyiciye göre çok değişir.</dd>
+      <dt>Kazanan kalıp</dt><dd>Bu ay 100K+ alan videolardan: Shorts payı, uzun videoların ortanca süresi, başlıkta sayı, soru, BÜYÜK HARF kelime ve emoji oranı, ortanca başlık uzunluğu. Model kanalların haftalık video sayısı = toplam video ÷ kanal yaşı (hafta).</dd>
+      <dt>Sınırlar</dt><dd>YouTube'un tamamı listelenemez; ölçüm, aramanın gösterdiği en çok izlenen ve en yeni videolarla yapılır. Arama sonuçları her taramada biraz oynar; tek güne değil birkaç günlük trende bak. Abone sayıları YouTube'un yuvarladığı değerlerdir.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.NR = {cat: '', label: '', fmt: '', src: '', conf: '', lang: '', prod: '', rev: '', sel: '', open: {}, sortKey: 'action_score', sortDir: -1, TRIGGER: 'trig_01DizSE56LjzkEYq6x1ZmjM1'};
+window.NR.LANGS = ['en', 'es', 'pt', 'hi', 'ar', 'tr', 'fr', 'de', 'id'];
+window.NR.LNAME = {en: 'İngilizce', es: 'İspanyolca', pt: 'Portekizce', hi: 'Hintçe', ar: 'Arapça', tr: 'Türkçe', fr: 'Fransızca', de: 'Almanca', id: 'Endonezce'};
+window.NR.color = function (label) {
+  return label === 'FIRSAT: AZ KANAL, PATLIYOR' ? 'var(--color-ok)' : label === 'YENİ KANALLAR GİRİYOR' ? 'var(--color-warn)' : label === 'NORMAL' ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)';
+};
+window.NR.pillClass = function (label) {
+  return label === 'FIRSAT: AZ KANAL, PATLIYOR' ? 'p-new' : label === 'YENİ KANALLAR GİRİYOR' ? 'p-up' : label === 'KALABALIK / ESKİ' ? 'p-old' : label === 'TALEP ZAYIF' ? 'p-weak' : '';
+};
+window.NR.fmtN = function (v) { if (v == null || v === '') return '—'; v = +v; return v >= 1000 ? d3.format('.3~s')(v).replace('G', 'B') : String(v); };
+window.NR.pct = function (v) { return v == null || v === '' ? '—' : d3.format('.0%')(+v); };
+window.NR.safeUrl = function (u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : null; };
+window.NR.months = function (days) { if (days == null) return '—'; const m = Math.round(+days / 30.4); return m < 1 ? '<1 ay' : m + ' ay'; };
+window.NR.enc = function (t) { return String(t).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D'); };
+window.NR.tip = function (wrap) {
+  let t = wrap.querySelector('.nr-tip');
+  if (!t) { t = document.createElement('div'); t.className = 'nr-tip'; t.hidden = true; wrap.appendChild(t); }
+  return {
+    show(ev, title, lines) {
+      t.replaceChildren();
+      const b = document.createElement('b'); b.textContent = title; t.appendChild(b);
+      lines.forEach((l) => { const s = document.createElement('span'); s.textContent = l; t.appendChild(s); });
+      t.hidden = false;
+      const r = wrap.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+      if (x + t.offsetWidth > wrap.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+};
+// global süzgeç: dil, üretim, gelir
+window.NR.pass = function (r) {
+  const S = window.NR;
+  if (S.lang && (r.lang || 'en') !== S.lang) return false;
+  if (S.prod === 'faceless' && !(+r.production_score >= 85)) return false;
+  if (S.rev === 'yüksek' && r.revenue !== 'yüksek') return false;
+  if (S.rev === 'orta' && r.revenue === 'düşük') return false;
+  return true;
+};
+window.NR.recommendable = function (r) {
+  return r.confidence !== 'düşük' && +r.hit_channels >= 3 && +r.score >= 45 && r.label !== 'KALABALIK / ESKİ' && r.label !== 'TALEP ZAYIF'
+    && (r.source !== 'keşif' || (+r.newness >= 0.5 && +r.young_share >= 0.4)) && ((r.lang || 'en') === 'en' || +r.lang_match >= 0.4);
+};
+window.NR.pickRecs = function (rows, n) {
+  const perC = {}, perL = {}, out = [];
+  rows.filter(window.NR.recommendable).sort((a, b) => b.action_score - a.action_score || b.score - a.score).forEach((r) => {
+    if (out.length >= n) return;
+    const c = r.concept || r.niche, l = r.lang || 'en';
+    if ((perC[c] || 0) >= 2 || (perL[l] || 0) >= 4) return;
+    perC[c] = (perC[c] || 0) + 1; perL[l] = (perL[l] || 0) + 1; out.push(r);
+  });
+  return out;
+};
+window.NR.pick = function (niche) {
+  const S = window.NR;
+  S.sel = niche; S.cat = ''; S.label = ''; S.src = ''; S.conf = '';
+  document.querySelectorAll('#nr-label-select, #nr-src-select, #nr-conf-select').forEach((x) => { x.value = ''; });
+  dash.draw('catSelect'); dash.draw('nicheTable');
+  document.querySelectorAll('#nr-niches tr.nr-hl').forEach((tr) => tr.scrollIntoView({behavior: 'smooth', block: 'center'}));
+};
+window.NR.link = function (td, url, text) {
+  const u = window.NR.safeUrl(url);
+  if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text || u; td.appendChild(a); }
+  else td.textContent = text || '—';
+};
+window.NR.redrawAll = function () { ['recCards', 'heatBody', 'sectorBars', 'scatter', 'bars', 'nicheTable', 'channelTable', 'videoTable'].forEach((n) => dash.draw(n)); };
+
+dash.calc('recs', {
+  inputs: ['niches'],
+  title: 'Önerilen nişler',
+  description: 'Güveni orta ve üstü, en az 3 farklı kanalın patladığı, kalabalık olmayan nişler (keşfedilenlerden yalnızca yeni doğan türler); kanal aç skoruna göre, aynı konudan en çok 2 ve aynı dilden en çok 4.',
+  fn: (niches) => window.NR.pickRecs(niches, 12)
+});
+dash.calc('summary', {
+  inputs: ['niches', 'channels'],
+  title: 'Özet sayılar',
+  description: 'Taranan niş sayısı, durum etiketlerinin sayısı, önerilebilir niş sayısı ve bu ay patlayan genç kanal sayısı.',
+  fn: (niches, channels) => [{
+    niches: niches.length,
+    recommendable: niches.filter(window.NR.recommendable).length,
+    opportunity: niches.filter((r) => r.label === 'FIRSAT: AZ KANAL, PATLIYOR').length,
+    entering: niches.filter((r) => r.label === 'YENİ KANALLAR GİRİYOR').length,
+    crowded: niches.filter((r) => r.label === 'KALABALIK / ESKİ').length,
+    young_channels: channels.length
+  }]
+});
+
+function nrText(name, id, field, fmt) {
+  dash.draw(name, (el) => {
+    const d = dash.data(id);
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const v = d.data[0][field];
+    el.textContent = fmt ? fmt(v) : (v == null ? '—' : String(v));
+  });
+}
+nrText('leadNiche', 'recs', 'niche');
+nrText('leadLang', 'recs', 'lang_name');
+nrText('leadHitCh', 'recs', 'hit_channels');
+nrText('leadYoung', 'recs', 'young_channels');
+nrText('leadWeekCh', 'recs', 'week_channels');
+nrText('scanned', 'niches', 'scanned', (v) => v ? d3.utcFormat('%d.%m.%Y %H:%M UTC')(new Date(v)) : '—');
+nrText('sumNiches', 'summary', 'niches');
+nrText('tRecs', 'summary', 'recommendable');
+nrText('tOpp', 'summary', 'opportunity');
+nrText('tEnter', 'summary', 'entering');
+nrText('tNewCh', 'summary', 'young_channels');
+
+document.querySelectorAll('#nr-refresh-live').forEach((box) => {
+  if (!window.NR.TRIGGER) return;
+  box.hidden = false;
+  const btn = box.querySelector('#nr-refresh-btn');
+  const show = (id) => box.querySelectorAll('.nr-note').forEach((p) => { p.hidden = p.id !== id; });
+  if (btn) btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const mcp = await claude.use('mcp');
+      if (!mcp) { show('nr-refresh-noconn'); btn.disabled = false; return; }
+      await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: window.NR.TRIGGER});
+      show('nr-refresh-wait');
+    } catch (e) {
+      show(e && (e.code === 'server_not_connected' || e.code === 'not_in_manifest' || e.code === 'blocked_by_policy') ? 'nr-refresh-noconn' : 'nr-refresh-fail');
+      btn.disabled = false;
+    }
+  });
+});
+
+[['#nr-label-select', 'label', 'nicheTable'], ['#nr-src-select', 'src', 'nicheTable'], ['#nr-conf-select', 'conf', 'nicheTable'], ['#nr-fmt-select', 'fmt', 'videoTable']]
+  .forEach(([sel, key, draw]) => document.querySelectorAll(sel).forEach((s) => s.addEventListener('change', () => { window.NR[key] = s.value; dash.draw(draw); })));
+[['#nr-lang-select', 'lang'], ['#nr-prod-select', 'prod'], ['#nr-rev-select', 'rev']]
+  .forEach(([sel, key]) => document.querySelectorAll(sel).forEach((s) => s.addEventListener('change', () => { window.NR[key] = s.value; window.NR.redrawAll(); })));
+document.querySelectorAll('#nr-niches th[data-sortkey]').forEach((th) => {
+  th.classList.add('nr-sort');
+  th.addEventListener('click', () => {
+    const S = window.NR, k = th.dataset.sortkey;
+    S.sortDir = S.sortKey === k ? -S.sortDir : (['niche', 'lang_name', 'category', 'label', 'revenue', 'production', 'risks', 'confidence', 'source'].includes(k) ? 1 : -1);
+    S.sortKey = k; dash.draw('nicheTable');
+  });
+});
+
+dash.draw('catSelect', (sel) => {
+  const d = dash.data('niches');
+  const cats = d.status === 'ok' ? Array.from(new Set(d.data.map((r) => r.category))).sort() : [];
+  sel.replaceChildren(new Option('Tüm kategoriler', ''), ...cats.map((c) => new Option(c, c)));
+  sel.value = window.NR.cat;
+  sel.onchange = () => { window.NR.cat = sel.value; dash.draw('nicheTable'); };
+});
+
+function nrEl(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+dash.draw('recCards', (el) => {
+  const d = dash.data('niches'), mo = dash.data('models'), ex = dash.data('examples');
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'Niş verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok') { el.textContent = '…'; return; }
+  const S = window.NR;
+  const recs = S.pickRecs(d.data.filter(S.pass), 12);
+  if (!recs.length) { el.textContent = 'Bu süzgeçlerle önerilebilir niş yok.'; return; }
+  const by = (ds) => { const m = {}; if (ds.status === 'ok') ds.data.forEach((v) => { (m[v.niche] = m[v.niche] || []).push(v); }); return m; };
+  const M = by(mo), E = by(ex);
+  recs.forEach((r) => {
+    const card = nrEl('article', null, 'nr-card nr-rec');
+    const top = nrEl('div', null, 'nr-rec-top');
+    const h = nrEl('h3', r.niche);
+    h.appendChild(nrEl('small', (r.lang_name || 'İngilizce') + (r.lang && r.lang !== 'en' ? ' · konu: ' + r.concept : '') + ' · ' + r.category));
+    top.appendChild(h);
+    const sc = nrEl('div', null, 'nr-rec-score');
+    const num = nrEl('span', String(r.action_score));
+    num.setAttribute('data-source', 'niches'); num.setAttribute('data-field', 'action_score'); num.setAttribute('data-where', 'niche=' + S.enc(r.niche));
+    sc.appendChild(num); sc.appendChild(nrEl('small', 'kanal aç skoru · veri ' + r.score));
+    top.appendChild(sc); card.appendChild(top);
+    const pills = nrEl('div', null, 'nr-pills');
+    pills.appendChild(nrEl('span', r.label, 'nr-pill ' + S.pillClass(r.label)));
+    pills.appendChild(nrEl('span', 'Gelir: ' + r.revenue, 'nr-pill'));
+    pills.appendChild(nrEl('span', 'Güven: ' + r.confidence, 'nr-pill'));
+    if (r.source === 'keşif') pills.appendChild(nrEl('span', 'Keşif: yeni çıkan ifade', 'nr-pill p-up'));
+    card.appendChild(pills);
+    const dl = nrEl('dl');
+    const row = (k, v) => { dl.appendChild(nrEl('dt', k)); dl.appendChild(nrEl('dd', v)); };
+    row('Talep', r.hit_channels + ' farklı kanal bu ay 100K+ aldı (' + r.young_channels + ' genç kanal)');
+    row('Rekabet', r.week_channels == null ? 'bu hafta yükleyen kanal okunamadı' : 'bu hafta ' + r.week_channels + ' kanal yükledi · yeni video ortancası ' + S.fmtN(r.week_median_views));
+    const fmt = +r.shorts_share >= 0.6 ? 'Shorts (%' + Math.round(r.shorts_share * 100) + ')' : (r.long_minutes ? 'Uzun video, ortanca ' + r.long_minutes + ' dk' : 'Uzun video') + (+r.shorts_share > 0 ? ' · Shorts %' + Math.round(r.shorts_share * 100) : '');
+    row('Format', fmt);
+    row('Tempo', r.young_per_week ? 'genç model kanallar haftada ~' + (+r.young_per_week > 50 ? '50+' : r.young_per_week) + ' video' : 'model kanal temposu okunamadı');
+    const tb = [];
+    if (r.title_numbers != null) tb.push('sayı %' + Math.round(r.title_numbers * 100));
+    if (r.title_question != null) tb.push('soru %' + Math.round(r.title_question * 100));
+    if (r.title_caps != null) tb.push('BÜYÜK HARF %' + Math.round(r.title_caps * 100));
+    if (r.title_emoji != null) tb.push('emoji %' + Math.round(r.title_emoji * 100));
+    row('Başlık', tb.length ? tb.join(' · ') + (r.title_length ? ' · ~' + r.title_length + ' karakter' : '') : '—');
+    row('Üretim', r.production);
+    card.appendChild(dl);
+    const mods = (M[r.niche] || []).slice().sort((a, b) => a.rank - b.rank);
+    if (mods.length) {
+      card.appendChild(nrEl('h4', 'Model kanallar'));
+      const ul = nrEl('ul');
+      mods.forEach((m) => {
+        const li = nrEl('li'); const u = S.safeUrl(m.url);
+        const stats = S.fmtN(m.subs) + ' abone · ' + S.months(m.age_days) + (m.subs_per_day ? ' · günde ~' + S.fmtN(m.subs_per_day) + ' abone' : '') + (m.per_week ? ' · haftada ' + (+m.per_week > 50 ? '50+' : m.per_week) + ' video' : '');
+        if (u) { const a = nrEl('a', m.channel); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.dir = 'auto'; li.appendChild(a); } else li.appendChild(nrEl('span', m.channel));
+        li.appendChild(nrEl('small', stats));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    const vids = (E[r.niche] || []).slice().sort((a, b) => a.rank - b.rank).slice(0, 3);
+    if (vids.length) {
+      card.appendChild(nrEl('h4', 'Örnek videolar'));
+      const ul = nrEl('ul');
+      vids.forEach((v) => {
+        const li = nrEl('li'); const u = S.safeUrl(v.url);
+        if (u) { const a = nrEl('a', v.title); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.title = v.title; a.dir = 'auto'; li.appendChild(a); } else li.appendChild(nrEl('span', v.title));
+        li.appendChild(nrEl('small', S.fmtN(v.views) + ' izlenme · ' + (v.format === 'Shorts' ? 'Shorts' : 'uzun') + (v.subs != null ? ' · kanal ' + S.fmtN(v.subs) + ' abone' : '')));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    if (r.risks) card.appendChild(nrEl('div', '⚠ ' + r.risks, 'nr-risk'));
+    const more = nrEl('button', 'Tabloda göster', 'nr-linkbtn'); more.type = 'button'; more.addEventListener('click', () => S.pick(r.niche));
+    card.appendChild(more);
+    el.appendChild(card);
+  });
+});
+
+dash.draw('heatHead', (thead) => {
+  const S = window.NR; thead.replaceChildren();
+  const tr = document.createElement('tr'); tr.appendChild(nrEl('th', 'Konu'));
+  S.LANGS.forEach((l) => tr.appendChild(nrEl('th', S.LNAME[l], 'nr-num')));
+  thead.appendChild(tr);
+});
+dash.draw('heatBody', (tb) => {
+  const d = dash.data('niches'); const S = window.NR;
+  tb.replaceChildren();
+  if (d.status !== 'ok') { nrEmpty(tb, d, 10, 'Niş verisi'); return; }
+  const concepts = Array.from(new Set(d.data.filter((r) => r.lang && r.lang !== 'en').map((r) => r.concept)));
+  const cell = {};
+  d.data.forEach((r) => { const c = (r.lang || 'en') === 'en' ? r.niche : r.concept; cell[c + '|' + (r.lang || 'en')] = r; });
+  const best = (c) => d3.max(S.LANGS, (l) => { const r = cell[c + '|' + l]; return r && S.pass(r) ? +r.action_score : -1; });
+  concepts.sort((a, b) => best(b) - best(a)).forEach((c) => {
+    const tr = document.createElement('tr');
+    const en = cell[c + '|en']; tr.appendChild(nrEl('td', c + (en ? ' · ' + en.category : '')));
+    S.LANGS.forEach((l) => {
+      const r = cell[c + '|' + l];
+      const td = nrEl('td', r ? String(r.action_score) : '—', 'nr-cell');
+      if (r) {
+        const on = S.pass(r);
+        td.style.background = 'color-mix(in srgb, ' + S.color(r.label) + ' ' + Math.round(10 + Math.max(0, +r.action_score - 20) * 0.9) + '%, transparent)';
+        if (r.confidence === 'düşük' || !on) td.classList.add('nr-lowc');
+        td.title = r.niche + ' · ' + r.label + ' · güven ' + r.confidence + ' · patlayan kanal ' + r.hit_channels + ' (genç ' + r.young_channels + ')';
+        td.setAttribute('data-source', 'niches'); td.setAttribute('data-field', 'action_score'); td.setAttribute('data-where', 'niche=' + S.enc(r.niche));
+        td.addEventListener('click', () => S.pick(r.niche));
+      }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('sectorBars', (el) => {
+  const d = dash.data('niches'); const S = window.NR;
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'Niş verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const g = d3.groups(d.data.filter((r) => S.pass(r) && r.confidence !== 'düşük'), (r) => r.category).map(([c, rs]) => {
+    const top = rs.slice().sort((a, b) => b.action_score - a.action_score)[0];
+    return {category: c, best: +top.action_score, top: top, n: rs.filter((r) => r.label === 'FIRSAT: AZ KANAL, PATLIYOR' || r.label === 'YENİ KANALLAR GİRİYOR').length, total: rs.length};
+  }).sort((a, b) => b.best - a.best).slice(0, 25);
+  if (!g.length) { el.textContent = 'Bu süzgeçlerle veri yok.'; return; }
+  const W = el.clientWidth || 600, bh = 18, gap = 6, H = g.length * (bh + gap) + 8;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Sektörlere göre en iyi kanal aç skoru');
+  const texts = svg.append('g').selectAll('text').data(g).join('text').attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4).text((r) => r.category);
+  let lw = 0; texts.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  lw = Math.min(lw + 8, W * 0.35); texts.attr('x', lw - 8).attr('text-anchor', 'end');
+  const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 150]);
+  const tip = S.tip(el);
+  svg.append('g').selectAll('rect').data(g).join('rect').attr('x', lw).attr('y', (r, i) => i * (bh + gap)).attr('height', bh).attr('rx', 3)
+    .attr('width', (r) => Math.max(1, x(r.best) - lw)).style('fill', (r) => S.color(r.top.label))
+    .on('pointermove', (ev, r) => tip.show(ev, r.category, ['En iyi: ' + r.top.niche + ' (' + r.top.lang_name + ') · ' + r.best, r.n + ' / ' + r.total + ' niş fırsat ya da yeni giriş', 'Tıkla: tabloda göster']))
+    .on('pointerleave', () => tip.hide()).on('click', (ev, r) => S.pick(r.top.niche));
+  svg.append('g').selectAll('text').data(g).join('text').attr('x', (r) => x(r.best) + 4).attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4)
+    .style('fill', 'var(--color-fg)').text((r) => r.best + ' · ' + r.n + ' fırsat/giriş');
+});
+
+dash.draw('scatter', (el) => {
+  const d = dash.data('niches'); const S = window.NR;
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'Niş verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => +r.hit_channels > 0 && r.week_channels != null && S.pass(r));
+  const W = el.clientWidth || 600, H = 360, m = {t: 14, r: 16, b: 40, l: 44};
+  const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const rr = d3.scaleSqrt().domain([0, 20]).range([3, 14]).clamp(true);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Nişlerin bu hafta yükleyen kanal sayısı ve genç kanal payına göre dağılımı');
+  svg.append('g').attr('class', 'nr-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 4 : 6));
+  svg.append('g').attr('class', 'nr-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')));
+  svg.append('rect').attr('x', x(0)).attr('y', y(1)).attr('width', x(30) - x(0)).attr('height', y(0.4) - y(1)).style('fill', 'var(--color-ok)').style('opacity', 0.07);
+  svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('Bu hafta yükleyen kanal (rekabet) →');
+  svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).text('↑ Patlayanlarda genç kanal payı');
+  const tip = S.tip(el);
+  svg.append('g').selectAll('circle').data(rows).join('circle')
+    .attr('cx', (r) => x(Math.min(+r.week_channels, 60))).attr('cy', (r) => y(+r.young_share)).attr('r', (r) => rr(+r.hit_channels))
+    .style('fill', (r) => S.color(r.label)).style('fill-opacity', (r) => r.confidence === 'düşük' ? 0.3 : 0.8).style('stroke', 'var(--color-bg)')
+    .on('pointermove', (ev, r) => tip.show(ev, r.niche + ' (' + (r.lang_name || 'İngilizce') + ')', [r.label + ' · kanal aç ' + r.action_score + ' · güven ' + r.confidence,
+      'Patlayan kanal: ' + r.hit_channels + ' (genç ' + r.young_channels + ')', 'Bu hafta yükleyen: ' + r.week_channels + ' kanal · yeni video medyanı ' + S.fmtN(r.week_median_views), 'Tıkla: tabloda göster']))
+    .on('pointerleave', () => tip.hide())
+    .on('click', (ev, r) => S.pick(r.niche));
+  const top = rows.filter((r) => r.label === 'FIRSAT: AZ KANAL, PATLIYOR').sort((a, b) => b.action_score - a.action_score).slice(0, 8);
+  svg.append('g').selectAll('text').data(top).join('text')
+    .attr('x', (r) => x(Math.min(+r.week_channels, 60)) + rr(+r.hit_channels) + 3).attr('y', (r) => y(+r.young_share) + 4)
+    .style('fill', 'var(--color-fg)').text((r) => r.niche);
+});
+
+dash.draw('bars', (el) => {
+  const d = dash.data('niches'); const S = window.NR;
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'Niş verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const rows = d.data.filter(S.pass).sort((a, b) => b.action_score - a.action_score).slice(0, 15);
+  if (!rows.length) { el.textContent = 'Bu süzgeçlerle veri yok.'; return; }
+  const W = el.clientWidth || 600, bh = 20, gap = 6, H = rows.length * (bh + gap) + 8;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Kanal aç skoruna göre ilk 15 niş');
+  const texts = svg.append('g').selectAll('text').data(rows).join('text').attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4).text((r) => r.niche + (r.lang && r.lang !== 'en' ? ' (' + r.lang + ')' : ''));
+  let lw = 0; texts.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  lw = Math.min(lw + 8, W * 0.45);
+  texts.attr('x', lw - 8).attr('text-anchor', 'end');
+  const x = d3.scaleLinear().domain([0, 100]).range([lw, W - 36]);
+  const tip = S.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', lw).attr('y', (r, i) => i * (bh + gap)).attr('height', bh).attr('width', (r) => Math.max(1, x(+r.action_score) - lw)).attr('rx', 3)
+    .style('fill', (r) => S.color(r.label)).style('fill-opacity', (r) => r.confidence === 'düşük' ? 0.4 : 1)
+    .on('pointermove', (ev, r) => tip.show(ev, r.niche, [r.label + ' · ' + r.category + ' · ' + (r.lang_name || 'İngilizce') + ' · güven ' + r.confidence,
+      'Veri skoru ' + r.score + ' · gelir ' + r.revenue + ' · ' + r.production, 'Patlayan kanal: ' + r.hit_channels + ' · genç: ' + r.young_channels + ' · bu hafta yükleyen: ' + (r.week_channels == null ? 'okunamadı' : r.week_channels), 'Tıkla: tabloda göster']))
+    .on('pointerleave', () => tip.hide())
+    .on('click', (ev, r) => S.pick(r.niche));
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(+r.action_score) + 4).attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4)
+    .style('fill', 'var(--color-fg)').text((r) => r.action_score);
+});
+
+function nrCell(tr, text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
+function nrEmpty(tb, d, cols, what) { const tr = document.createElement('tr'); nrCell(tr, d.status === 'error' ? what + ' yüklenemedi.' : '—').colSpan = cols; tb.appendChild(tr); }
+
+dash.draw('nicheTable', (tb) => {
+  const d = dash.data('niches');
+  const ex = dash.data('examples');
+  tb.replaceChildren();
+  if (d.status !== 'ok') { nrEmpty(tb, d, 23, 'Niş verisi'); return; }
+  const S = window.NR;
+  const byNiche = {};
+  if (ex.status === 'ok') ex.data.forEach((v) => { (byNiche[v.niche] = byNiche[v.niche] || []).push(v); });
+  const k = S.sortKey, dir = S.sortDir;
+  const rows = d.data.filter((r) => (r.niche === S.sel || S.pass(r)) && (!S.cat || r.category === S.cat) && (!S.label || r.label === S.label) && (!S.src || r.source === S.src)
+    && (!S.conf || r.confidence === 'yüksek' || (S.conf === 'orta' && r.confidence === 'orta')))
+    .sort((a, b) => { const x = a[k], y = b[k]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    if (r.niche === S.sel) tr.classList.add('nr-hl');
+    nrCell(tr, r.niche); nrCell(tr, r.lang_name || 'İngilizce');
+    const tdE = document.createElement('td'); const box = document.createElement('div'); box.className = 'nr-exlinks';
+    const vids = (byNiche[r.niche] || []).slice().sort((a, b) => a.rank - b.rank);
+    vids.slice(0, S.open[r.niche] ? vids.length : 3).forEach((v) => {
+      const u = S.safeUrl(v.url); if (!u) return;
+      const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = v.title + ' · ' + S.fmtN(v.views); a.dir = 'auto';
+      a.setAttribute('data-source', 'examples'); a.setAttribute('data-field', 'title'); a.setAttribute('data-where', 'key=' + S.enc(v.key));
+      box.appendChild(a);
+    });
+    if (vids.length > 3) {
+      const m = document.createElement('button'); m.type = 'button'; m.className = 'nr-exmore';
+      m.textContent = S.open[r.niche] ? 'daha az göster' : 'tümü (' + vids.length + ')';
+      m.addEventListener('click', () => { S.open[r.niche] = !S.open[r.niche]; dash.draw('nicheTable'); });
+      box.appendChild(m);
+    }
+    if (!vids.length) box.textContent = ex.status === 'ok' ? '—' : '…';
+    tdE.appendChild(box); tr.appendChild(tdE);
+    nrCell(tr, r.category);
+    const tdL = document.createElement('td'); const pill = document.createElement('span');
+    pill.className = 'nr-pill ' + S.pillClass(r.label); pill.textContent = r.label; tdL.appendChild(pill); tr.appendChild(tdL);
+    nrCell(tr, String(r.action_score), 'nr-num'); nrCell(tr, String(r.score), 'nr-num');
+    const ch = r.score_change; const tdc = nrCell(tr, ch == null ? '—' : (ch > 0 ? '+' : '') + ch, 'nr-num');
+    if (ch > 0) tdc.classList.add('nr-good'); else if (ch < 0) tdc.classList.add('nr-bad');
+    nrCell(tr, String(r.hit_channels), 'nr-num'); nrCell(tr, String(r.young_channels), 'nr-num');
+    nrCell(tr, r.week_channels == null ? '—' : String(r.week_channels), 'nr-num'); nrCell(tr, r.week_channels == null ? '—' : S.fmtN(r.week_median_views), 'nr-num');
+    nrCell(tr, S.pct(r.newness), 'nr-num'); nrCell(tr, S.pct(r.big_incumbent_share), 'nr-num');
+    nrCell(tr, S.pct(r.top_channel_share), 'nr-num'); nrCell(tr, S.pct(r.shorts_share), 'nr-num');
+    nrCell(tr, r.long_minutes == null ? '—' : String(r.long_minutes), 'nr-num'); nrCell(tr, r.young_per_week == null ? '—' : String(r.young_per_week), 'nr-num');
+    nrCell(tr, r.revenue || '—'); nrCell(tr, r.production || '—'); nrCell(tr, r.risks || '—', r.risks ? '' : 'nr-dim');
+    nrCell(tr, r.confidence, r.confidence === 'düşük' ? 'nr-dim' : ''); nrCell(tr, r.source);
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('channelTable', (tb) => {
+  const d = dash.data('channels');
+  tb.replaceChildren();
+  if (d.status !== 'ok') { nrEmpty(tb, d, 10, 'Kanal verisi'); return; }
+  const S = window.NR;
+  d.data.filter((c) => !S.lang || (c.lang || 'en') === S.lang).slice(0, 80).forEach((c) => {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td'); S.link(td, c.url, c.channel); tr.appendChild(td);
+    nrCell(tr, S.LNAME[c.lang || 'en'] || '—');
+    nrCell(tr, c.joined ? d3.utcFormat('%m.%Y')(new Date(c.joined + 'T00:00:00Z')) : '—', 'nr-num');
+    nrCell(tr, S.fmtN(c.subs), 'nr-num'); nrCell(tr, S.fmtN(c.subs_per_day_life), 'nr-num');
+    nrCell(tr, c.subs_per_day_recent == null ? '—' : S.fmtN(c.subs_per_day_recent), 'nr-num');
+    nrCell(tr, S.fmtN(c.videos), 'nr-num');
+    nrCell(tr, String(c.hit_videos), 'nr-num'); nrCell(tr, S.fmtN(c.month_views), 'nr-num'); nrCell(tr, c.niches);
+    tr.dataset.key = encodeURIComponent(c.url);
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('videoTable', (tb) => {
+  const d = dash.data('videos');
+  tb.replaceChildren();
+  if (d.status !== 'ok') { nrEmpty(tb, d, 9, 'Video verisi'); return; }
+  const S = window.NR;
+  d.data.filter((v) => v.channel_age_days != null && +v.channel_age_days < 548 && v.outlier != null && (!S.fmt || v.format === S.fmt) && (!S.lang || (v.lang || 'en') === S.lang))
+    .sort((a, b) => b.outlier - a.outlier).slice(0, 40).forEach((v) => {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td'); S.link(td, v.url, v.title); tr.appendChild(td);
+      nrCell(tr, S.LNAME[v.lang || 'en'] || '—');
+      nrCell(tr, v.channel); nrCell(tr, S.fmtN(v.subs), 'nr-num');
+      nrCell(tr, S.months(v.channel_age_days), 'nr-num');
+      nrCell(tr, S.fmtN(v.views), 'nr-num'); nrCell(tr, d3.format(',.0f')(+v.outlier) + '×', 'nr-num');
+      nrCell(tr, v.format === 'Shorts' ? 'Shorts' : 'Uzun'); nrCell(tr, v.niche);
+      tr.dataset.key = encodeURIComponent(v.url);
+      tb.appendChild(tr);
+    });
+});
+
+dash.draw('kwBars', (el) => {
+  const d = dash.data('keywords');
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'İfade verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const rows = d.data.slice(0, 25);
+  const W = el.clientWidth || 600, bh = 18, gap = 6, H = rows.length * (bh + gap) + 8;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Genç ve küçük kanalların başlıklarında yükselen ifadeler');
+  const texts = svg.append('g').selectAll('text').data(rows).join('text').attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4).text((r) => r.phrase);
+  let lw = 0; texts.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  lw = Math.min(lw + 8, W * 0.45); texts.attr('x', lw - 8).attr('text-anchor', 'end');
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.channels)]).range([lw, W - 110]);
+  const tip = window.NR.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', lw).attr('y', (r, i) => i * (bh + gap)).attr('height', bh).attr('rx', 3)
+    .attr('width', (r) => Math.max(1, x(+r.channels) - lw)).style('fill', dash.colors[0]).style('fill-opacity', (r) => r.scanned_as_niche ? 1 : 0.45)
+    .on('pointermove', (ev, r) => tip.show(ev, r.phrase, [r.channels + ' farklı kanal · ' + window.NR.fmtN(r.views) + ' izlenme', r.category + (r.scanned_as_niche ? ' · ayrıca niş olarak tarandı' : '')]))
+    .on('pointerleave', () => tip.hide());
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(+r.channels) + 4).attr('y', (r, i) => i * (bh + gap) + bh / 2 + 4)
+    .style('fill', 'var(--color-fg)').text((r) => r.channels + ' kanal · ' + window.NR.fmtN(r.views));
+});
+
+dash.draw('trendNote', (el) => {
+  const d = dash.data('history');
+  if (d.status !== 'ok') { el.textContent = ''; return; }
+  const dates = new Set(d.data.map((r) => r.date));
+  el.textContent = dates.size < 2 ? 'Şu an tek tarama günü var; çizgiler ikinci günden sonra oluşur.' : dates.size + ' tarama günü.';
+});
+
+dash.draw('trend', (el) => {
+  const d = dash.data('history');
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = 'Geçmiş verisi yüklenemedi.'; return; }
+  if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+  const dates = Array.from(new Set(d.data.map((r) => r.date))).sort();
+  const last = dates[dates.length - 1];
+  const top = d.data.filter((r) => r.date === last).sort((a, b) => b.score - a.score).slice(0, 6).map((r) => r.niche);
+  const W = el.clientWidth || 600, H = 280, m = {t: 12, r: 16, b: 30, l: 36};
+  const parse = (s) => new Date(s + 'T00:00:00Z');
+  const mid = (m.l + W - m.r) / 2;
+  const x = dates.length > 1 ? d3.scaleUtc().domain(d3.extent(dates, parse)).range([m.l, W - m.r]) : d3.scaleUtc().domain([parse(last), parse(last)]).range([mid, mid]);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Bugünün ilk 6 nişinin günlere göre fırsat skoru');
+  svg.append('g').attr('class', 'nr-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(dates.length, W < 420 ? 3 : 6)).tickFormat(d3.utcFormat('%d.%m')));
+  svg.append('g').attr('class', 'nr-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5));
+  const tip = window.NR.tip(el);
+  top.forEach((n, i) => {
+    const pts = d.data.filter((r) => r.niche === n).sort((a, b) => a.date < b.date ? -1 : 1);
+    const col = dash.colors[i % dash.colors.length];
+    svg.append('path').datum(pts).attr('d', d3.line().x((r) => x(parse(r.date))).y((r) => y(+r.score))).style('fill', 'none').style('stroke', col).style('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(parse(r.date))).attr('cy', (r) => y(+r.score)).attr('r', 4).style('fill', col)
+      .on('pointermove', (ev, r) => tip.show(ev, r.niche, [r.date + ' · skor ' + r.score, 'Patlayan kanal: ' + r.hit_channels + ' · genç: ' + r.young_channels]))
+      .on('pointerleave', () => tip.hide());
+  });
+  const lg = document.createElement('div'); lg.className = 'nr-legend';
+  top.forEach((n, i) => { const s = document.createElement('span'); const dot = document.createElement('i'); dot.style.background = dash.colors[i % dash.colors.length]; s.appendChild(dot); s.appendChild(document.createTextNode(n)); lg.appendChild(s); });
+  el.appendChild(lg);
+});
+</script>

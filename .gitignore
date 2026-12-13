@@ -11,6 +11,9 @@
 !.gitignore
 !.gitattributes
 !fonts/*.ttf
+!_niche/page/index.html
+!_niche/history.json
+!_niche/chan_hist.json
 **/src/**
 **/__pycache__/**
 **/out/**
