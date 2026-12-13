@@ -1,66 +1,151 @@
-# category | query   (genel niş listesi, futbol tek kategori; satır ekle/sil serbest)
+# category | query  (genel niş listesi; satır ekle/sil serbest. Keşfedilen nişler ayrıca otomatik eklenir)
 Animation | ai animation short film
 Animation | 3d animated short story
 Animation | emotional animation short
-Animation | cartoon story animation
 Animation | stickman animation story
+Animation | animated story for adults
+Animation | claymation short
+AI video | ai generated movie trailer
+AI video | ai music video
+AI video | ai cinematic short
+AI video | ai voice story
 History | history explained animated
 History | ancient history documentary
 History | what life was like in history
 History | medieval history explained
-History | forgotten history mysteries
+History | world war 2 documentary
+History | history of empires
+Archaeology | archaeology discovery
+Archaeology | ancient mysteries explained
+Mythology | mythology explained
+Mythology | greek mythology story
+Mythology | bible stories animated
 Science | science explained
-Science | space explained
-Science | what if scenario explained
+Science | physics explained simply
+Science | chemistry experiments
 Science | human body explained animation
-Science | ocean deep sea documentary
-Nature | tornado storm footage
+Science | what if scenario explained
+Space | space explained
+Space | universe size comparison
+Space | planets documentary
 Nature | animal documentary
 Nature | wildlife survival
-Nature | natural disaster explained
+Nature | deep sea creatures
+Nature | insects macro
+Nature | predator vs prey
+Weather | tornado storm footage
+Weather | natural disaster explained
+Weather | volcano eruption
 Mystery | mystery explained
 Mystery | unsolved mysteries
 Mystery | true crime documentary
-Mystery | creepy stories animated
-Mystery | conspiracy theories explained
+Mystery | missing persons case
+Horror | creepy stories animated
+Horror | horror stories narration
+Horror | analog horror
+Horror | scary videos caught on camera
 Finance | money explained
 Finance | economics explained
-Finance | how rich people think
-Finance | business story documentary
 Finance | stock market explained
+Finance | personal finance tips
+Finance | crypto news
+Business | business story documentary
+Business | how companies make money
+Business | billionaire lifestyle
+Business | side hustle ideas
 Tech | ai news explained
 Tech | tech explained
 Tech | ai tools tutorial
+Tech | gadget review
+Tech | coding tutorial
 Geography | geography explained
 Geography | country comparison
 Geography | maps explained
+Geography | abandoned places
 Psychology | psychology explained
 Psychology | dark psychology
 Psychology | self improvement motivation
+Psychology | stoicism
+Philosophy | philosophy explained
 Health | health facts explained
-Health | fitness transformation
+Health | medical documentary
+Health | what happens to your body
+Fitness | fitness transformation
+Fitness | home workout
+Fitness | calisthenics
+Food | cooking recipe
+Food | street food
+Food | food factory how it's made
+Food | eating challenge
+Travel | travel documentary
+Travel | travel vlog
+Travel | van life
+Cars | car documentary
+Cars | car restoration
+Cars | supercar
+Aviation | aviation documentary
+Aviation | plane crash explained
+Military | military technology explained
+Military | war documentary
+Engineering | engineering explained
+Engineering | construction timelapse
+Engineering | mega projects
+Engineering | how it's made factory
+Trains | train videos
+Ocean | ships at sea storm
+Sports | football story documentary
+Sports | football what if
+Sports | nba story documentary
+Sports | f1 documentary
+Sports | combat sports documentary
+Sports | sports facts
+Gaming | gaming lore explained
+Gaming | minecraft animation
+Gaming | game history documentary
+Gaming | roblox story
+Gaming | gta funny moments
+Movies | movie explained recap
+Movies | tv series recap
+Movies | movie behind the scenes
+Anime | anime recap
+Anime | anime explained
+Music | music history documentary
+Music | song meaning explained
+Celebrities | celebrity documentary
+Celebrities | celebrity interview moments
 Story | reddit stories
 Story | revenge stories
 Story | life story documentary
 Story | survival story
-Entertainment | movie explained recap
-Entertainment | anime recap
-Entertainment | celebrity documentary
-Entertainment | music history documentary
-Gaming | gaming lore explained
-Gaming | minecraft animation
-Gaming | game history documentary
-Sports | football story documentary
-Sports | football what if
-Sports | nba story documentary
-Sports | sports facts
-Sports | combat sports documentary
-Lifestyle | satisfying video
-Lifestyle | cooking recipe short
-Lifestyle | luxury lifestyle
-Lifestyle | travel documentary
-Cars | car documentary
-Cars | car explained
-Skills | life hacks
-Skills | language learning
-Skills | facts you didn't know
+Story | rags to riches story
+Story | family drama story
+Relationships | relationship advice
+Law | court cases
+Law | police bodycam
+Education | language learning
+Education | math explained
+Education | facts you didn't know
+Education | study tips
+DIY | diy crafts
+DIY | woodworking
+DIY | home renovation
+DIY | restoration video
+Home | tiny house tour
+Home | luxury house tour
+Fashion | fashion trends
+Beauty | makeup transformation
+Pets | funny dogs
+Pets | cat videos
+Survival | bushcraft survival
+Survival | primitive technology
+Outdoors | fishing videos
+Outdoors | camping in rain
+Farming | farming life
+Comedy | comedy skits
+Comedy | funny fails
+Satisfying | satisfying video
+Satisfying | asmr
+Lifestyle | day in the life
+Lifestyle | minimalism
+Religion | religion explained
+Politics | politics explained

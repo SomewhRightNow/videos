@@ -1,0 +1,66 @@
+# category | query   (genel niş listesi, futbol tek kategori; satır ekle/sil serbest)
+Animation | ai animation short film
+Animation | 3d animated short story
+Animation | emotional animation short
+Animation | cartoon story animation
+Animation | stickman animation story
+History | history explained animated
+History | ancient history documentary
+History | what life was like in history
+History | medieval history explained
+History | forgotten history mysteries
+Science | science explained
+Science | space explained
+Science | what if scenario explained
+Science | human body explained animation
+Science | ocean deep sea documentary
+Nature | tornado storm footage
+Nature | animal documentary
+Nature | wildlife survival
+Nature | natural disaster explained
+Mystery | mystery explained
+Mystery | unsolved mysteries
+Mystery | true crime documentary
+Mystery | creepy stories animated
+Mystery | conspiracy theories explained
+Finance | money explained
+Finance | economics explained
+Finance | how rich people think
+Finance | business story documentary
+Finance | stock market explained
+Tech | ai news explained
+Tech | tech explained
+Tech | ai tools tutorial
+Geography | geography explained
+Geography | country comparison
+Geography | maps explained
+Psychology | psychology explained
+Psychology | dark psychology
+Psychology | self improvement motivation
+Health | health facts explained
+Health | fitness transformation
+Story | reddit stories
+Story | revenge stories
+Story | life story documentary
+Story | survival story
+Entertainment | movie explained recap
+Entertainment | anime recap
+Entertainment | celebrity documentary
+Entertainment | music history documentary
+Gaming | gaming lore explained
+Gaming | minecraft animation
+Gaming | game history documentary
+Sports | football story documentary
+Sports | football what if
+Sports | nba story documentary
+Sports | sports facts
+Sports | combat sports documentary
+Lifestyle | satisfying video
+Lifestyle | cooking recipe short
+Lifestyle | luxury lifestyle
+Lifestyle | travel documentary
+Cars | car documentary
+Cars | car explained
+Skills | life hacks
+Skills | language learning
+Skills | facts you didn't know
