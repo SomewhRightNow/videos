@@ -7,6 +7,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name');
 ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--push', action='store_true'); ap.add_argument('--ss', default=None); ap.add_argument('--to', default=None); ap.add_argument('--plate-y', type=int, default=0); ap.add_argument('--music', default=None); ap.add_argument('--music-ss', default='0')  # --music: Kevin MacLeod track (CC BY) when the source is silent / user asks to change the sound  # shift the title plate down to cover a source caption (own design over third-party text)
 ap.add_argument('--cover-text', default=None); ap.add_argument('--cover-y', type=float, default=0.89); ap.add_argument('--cover-x', type=float, default=0.5)  # own pill over a source watermark (horizontal source), centre as fraction of the source
 ap.add_argument('--blur-tr', action='store_true'); ap.add_argument('--cover-scale', type=float, default=1.0)
+ap.add_argument('--plate-ext', type=int, default=0)  # taller title plate (px up+down) to fully cover a bigger source caption/scoreboard
 ap.add_argument('--promise', default='NEVER MISS A GOAL')  # yellow 2nd line of the subscribe pill (Ronaldo series: DON'T MISS GOAL <next>)  # broadcast source: small blur over the source's top-right corner (broadcaster logo rule)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
@@ -25,16 +26,16 @@ if not vertical and vh > 1640:   # 3:4 / 4:5 phone clips: fit the height between
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (12, 13, 18)
 im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
-PY = A.plate_y
-d.rounded_rectangle([24, 150 + PY, W - 24, 520 + PY], 34, fill=PLATE + (255 if (not vertical or PY) else 235,))
-d.text((W / 2, 205 + PY), A.label, font=fO(40), fill=(190, 192, 200), anchor='mm')
+PY = A.plate_y; E = A.plate_ext
+d.rounded_rectangle([24, 150 + PY - E, W - 24, 520 + PY + E], 34, fill=PLATE + (255 if (not vertical or PY or E) else 235,))
+d.text((W / 2, 205 + PY - E * 0.6), A.label, font=fO(40), fill=(190, 192, 200), anchor='mm')
 f = fB(160)
 while d.textlength(A.top, font=f) > W - 120: f = fB(f.size - 4)
 d.text((W / 2, 335 + PY), A.top, font=f, fill=WHITE, anchor='mm')
 f2 = fB(96)
 while d.textlength(A.bottom, font=f2) > W - 120: f2 = fB(f2.size - 4)
-d.text((W / 2, 455 + PY), A.bottom, font=f2, fill=WHITE, anchor='mm')
-sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 + PY if vertical else VY + vh + 40
+d.text((W / 2, 455 + PY + E * 0.6), A.bottom, font=f2, fill=WHITE, anchor='mm')
+sg = '@somewhrightnow'; fs = fO(26); sw = d.textlength(sg, font=fs); tx1 = W - 64; tx0 = tx1 - sw - 70; ty0 = 540 + PY + E if vertical else VY + vh + 40
 d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE + (230,))
 d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
 d.text((tx0 + 56, ty0 + 6), sg, font=fs, fill=(225, 226, 232))
