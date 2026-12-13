@@ -15,6 +15,7 @@ ap.add_argument('--letterbox', help="'S|x|y|w|h': from S sec the vertical source
 ap.add_argument('--enhance', action='store_true', help='low-bitrate source: deblock + nlmeans + CAS sharpen')
 ap.add_argument('--ss'); ap.add_argument('--to'); ap.add_argument('--music'); ap.add_argument('--music-ss', default='0')
 ap.add_argument('--blur-tr', action='store_true'); ap.add_argument('--push', action='store_true')
+ap.add_argument('--assist', help='assist player shown in the plate header');
 ap.add_argument('--home-name'); ap.add_argument('--away-name')  # display-name override (ESPN drops diacritics: FENERBAHCE -> FENERBAHÇE)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
@@ -97,6 +98,9 @@ def overlay(scorer, minute, score, path):
     d.ellipse([X0 + 56, Y0 + 52, X0 + 74, Y0 + 70], fill=WHITE)
     d.text((X0 + 88, Y0 + 61), lab, font=fl, fill=WHITE, anchor='lm')
     d.text((X1 - 40, Y0 + 61), LEAGUES.get(A.league, A.league.upper()), font=fO(32), fill=GREY, anchor='rm')
+    if A.assist:
+        fa = fO(30); at = 'ASSIST  ' + A.assist.upper()
+        d.text((W / 2, Y0 + 61), at, font=fa, fill=(245, 200, 66), anchor='mm')
     d.line([X0 + 36, Y0 + 116, X1 - 36, Y0 + 116], fill=(255, 255, 255, 34), width=2)
     # scoreboard: crest + name | score box | crest + name
     cy = Y0 + 228 + E // 2; cs = 150 + E // 4
