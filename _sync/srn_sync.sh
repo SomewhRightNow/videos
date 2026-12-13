@@ -6,7 +6,7 @@ R=https://github.com/SomewhRightNow/videos; D=/home/user/Filmler; cd "$D" 2>/dev
 LOCK=/tmp/srn_sync.lock; exec 9>$LOCK; flock -w 60 9 || exit 0
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 git remote get-url origin >/dev/null 2>&1 || git remote add origin $R
-commit_local() { git add -A >/dev/null 2>&1; git diff --cached --quiet || git commit -q -m "sync: $(hostname) $(date -u +%FT%TZ)" >/dev/null 2>&1; }
+commit_local() { cp -f CLAUDE.md AGENTS.md 2>/dev/null; git add -A >/dev/null 2>&1; git diff --cached --quiet || git commit -q -m "sync: $(hostname) $(date -u +%FT%TZ)" >/dev/null 2>&1; }
 pull() {
   git fetch -q origin workspace 2>/dev/null || return 0
   commit_local

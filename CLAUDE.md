@@ -3,6 +3,7 @@ Kullanıcı Türkçe yazar; Türkçe cevap ver. Kanal global İngilizce futbol S
 
 ## Senkron (iki hesap tek beyin)
 Bu klasör (/home/user/Filmler) GitHub SomewhRightNow/videos `workspace` dalıyla iki yönlü ANLIK senkron (hook'lar otomatik): oturum başında `_sync/bootstrap.sh` (klasör+kurallar+beceriler+araç kurulumu), HER kullanıcı mesajından önce `_sync/live.sh` (diğer hesabın yeni işi/sohbeti gelir ve gösterilir), HER cevaptan sonra konuşma kaydı + `srn_sync.sh push`. Diğer hesabın sohbeti: konusmalar/<tarih>.md — yeni oturumda oku ve kaldığı yerden devam et. Bitmiş videolar: `up-<isim>` dallarında (HANDOFF.md'de raw URL). Yeni kural -> bu dosyaya ekle; yeni bilgi/klip/yükleme -> OPERASYON.md; durum -> HANDOFF.md. Sonra push. Medya senkron edilmez.
+- BAŞKA YAPAY ZEKÂ (kullanıcı 13.12 'ChatGPT'ye aktarmak istersem'): AGENTS.md = bu dosyanın BİREBİR kopyası (ChatGPT Codex bu adı okur); _sync/srn_sync.sh her senkronda otomatik kopyalar, elle düzenleme yapma -> kuralı CLAUDE.md'ye yaz. Geçiş rehberi: CHATGPT_BASLANGIC.md.
 
 ## TEK HAFIZA (kullanıcı, 21.11)
 Tüm hesaplar tek hafızadan ilerler: kalıcı her bilgi SADECE bu klasöre yazılır (kural -> CLAUDE.md, bilgi/klip/yükleme -> OPERASYON.md, durum/açık iş -> HANDOFF.md, sohbet -> konusmalar/ otomatik). Hesaba özel hafıza/not yerine her zaman buraya yaz. Bir hesap bir şey öğrendiyse/değiştirdiyse diğeri sonraki mesajda görür (live.sh). Çelişki olursa en yeni kayıt geçerli.
