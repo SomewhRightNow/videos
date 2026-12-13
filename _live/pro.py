@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name')
 ap.add_argument('--league', default='eng.1'); ap.add_argument('--home', required=True); ap.add_argument('--away', required=True)
 ap.add_argument('--goal', action='append', required=True, help="start_sec|SCORER|MIN|H-A")
-ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--promise', default='NEVER MISS A GOAL'); ap.add_argument('--plate-y', type=int, default=0)
+ap.add_argument('--label', default='GOAL'); ap.add_argument('--promise', default='NEVER MISS A GOAL'); ap.add_argument('--plate-y', type=int, default=0)
 ap.add_argument('--ss'); ap.add_argument('--to'); ap.add_argument('--music'); ap.add_argument('--music-ss', default='0')
 ap.add_argument('--blur-tr', action='store_true'); ap.add_argument('--push', action='store_true')
 ap.add_argument('--home-name'); ap.add_argument('--away-name')  # display-name override (ESPN drops diacritics: FENERBAHCE -> FENERBAHÇE)
