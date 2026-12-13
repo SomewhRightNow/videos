@@ -1,0 +1,32 @@
+# NICHE RADAR seed queries (one per line). Broad on purpose: the radar shows which ones small/new channels are winning.
+# --- football (our channel) ---
+football animation
+football what if
+football story animated
+football history explained
+football legends story
+football funny animation
+footballer childhood story
+football documentary short
+# --- animation / story formats ---
+animated story
+3d animation short story
+ai animation short film
+what if animation
+history animated
+cat animation story
+emotional animation short
+# --- explainer / finance (kanal 2) ---
+money explained animation
+economics explained
+history of money
+how banks work
+# --- broad 'outlier' niches (example-type: tornado etc.) ---
+tornado footage
+natural disaster explained
+survival story
+true story animated
+mystery explained
+space explained
+ancient history explained
+psychology facts animation
