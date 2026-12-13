@@ -12,6 +12,7 @@ ap.add_argument('--goal', action='append', required=True, help="start_sec|SCORER
 ap.add_argument('--label', default='FROM THE STANDS'); ap.add_argument('--promise', default='NEVER MISS A GOAL'); ap.add_argument('--plate-y', type=int, default=0)
 ap.add_argument('--ss'); ap.add_argument('--to'); ap.add_argument('--music'); ap.add_argument('--music-ss', default='0')
 ap.add_argument('--blur-tr', action='store_true'); ap.add_argument('--push', action='store_true')
+ap.add_argument('--home-name'); ap.add_argument('--away-name')  # display-name override (ESPN drops diacritics: FENERBAHCE -> FENERBAHÇE)
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
 CR = f'{R}/_live/crests'; os.makedirs(CR, exist_ok=True)
@@ -38,7 +39,9 @@ def team(q):
     col = tuple(int((t.get('color') or 'd71920')[i:i + 2], 16) for i in (0, 2, 4))
     return dict(name=t['shortDisplayName'].upper(), abbr=t['abbreviation'], color=col, crest=p)
 
+FIX = {'FENERBAHCE': 'FENERBAHÇE', 'BESIKTAS': 'BEŞİKTAŞ', 'BASAKSEHIR': 'BAŞAKŞEHİR', 'GOZTEPE': 'GÖZTEPE', 'CAYKUR RIZESPOR': 'ÇAYKUR RİZESPOR', 'GENCLERBIRLIGI': 'GENÇLERBİRLİĞİ', 'ATLETICO MADRID': 'ATLÉTICO MADRID'}
 H_, A_ = team(A.home), team(A.away)
+for t, o in ((H_, A.home_name), (A_, A.away_name)): t['name'] = (o or FIX.get(t['name'], t['name'])).upper()
 if not os.path.exists(src):
     m = re.search(r'(?:x|twitter)\.com/.+/status/(\d+)', A.url)
     if m:
