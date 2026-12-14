@@ -15,6 +15,7 @@
 !_niche/history.json
 !_niche/chan_hist.json
 **/src/**
+**/node_modules/**
 **/__pycache__/**
 **/out/**
 **/audio/**
