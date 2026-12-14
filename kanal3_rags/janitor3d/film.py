@@ -58,70 +58,72 @@ def render(j):
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', '16', '-start_number', str(a), '-i', f"hd/out/clips/{s['key']}/f_%03d.jpg",
                         '-vf', vf, '-t', f'{d + 0.1:.3f}', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', out], check=True)
     return out
-with ThreadPoolExecutor(2) as ex: files = list(ex.map(render, range(len(segs))))
+if os.environ.get('AUDIO_ONLY') != '1':
+    with ThreadPoolExecutor(2) as ex: files = list(ex.map(render, range(len(segs))))
 
-# exact-frame concat
-lst = open('build/list.txt', 'w')
-fr = [round(s['t0'] * FPS) for s in segs] + [round(END * FPS)]
-for j, f in enumerate(files):
-    n = fr[j + 1] - fr[j]
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f, '-frames:v', str(n), '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', '-r', str(FPS), f'build/seg/c{j:02d}.mp4'], check=True)
-    lst.write(f"file 'seg/c{j:02d}.mp4'\n")
-lst.close()
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'build/list.txt', '-c', 'copy', 'build/cat.mp4'], check=True)
-subprocess.run(['python3', f'{T}/film_finish.py', 'build/cat.mp4', 'build/fin.mp4', '--strength', '0.6'], check=True)
+    # exact-frame concat
+    lst = open('build/list.txt', 'w')
+    fr = [round(s['t0'] * FPS) for s in segs] + [round(END * FPS)]
+    for j, f in enumerate(files):
+        n = fr[j + 1] - fr[j]
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f, '-frames:v', str(n), '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', '-r', str(FPS), f'build/seg/c{j:02d}.mp4'], check=True)
+        lst.write(f"file 'seg/c{j:02d}.mp4'\n")
+    lst.close()
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'build/list.txt', '-c', 'copy', 'build/cat.mp4'], check=True)
+    subprocess.run(['python3', f'{T}/film_finish.py', 'build/cat.mp4', 'build/fin.mp4', '--strength', '0.6'], check=True)
 
-# ---------------- overlays: hook + word captions ----------------
-FB = '/home/user/Filmler/fonts/Anton-Regular.ttf'
-fcap = ImageFont.truetype(FB, 118); fhook = ImageFont.truetype(FB, 132); FONTS = {z: ImageFont.truetype(FB, z) for z in (118, 104, 92, 82)}
-chunks = []  # (t0, t1, [(word, ws, we)])
-for i in range(len(L)):
-    ws = [(w[0], start[i] + w[1], start[i] + w[2]) for w in words[i]]
-    k = 0
-    while k < len(ws):
-        c = ws[k:k + 3]
-        if len(c) == 3 and c[1][0].endswith((',', '.')): c = c[:2]
-        chunks.append(c); k += len(c)
-spans = []
-for n, c in enumerate(chunks):
-    nxt = chunks[n + 1][0][1] if n + 1 < len(chunks) else END
-    spans.append((c[0][1] - 0.05, min(nxt, c[-1][2] + 0.6), c))
-def stroke_text(d, xy, txt, font, fill, sw=9):
-    d.text(xy, txt, font=font, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0))
-def overlay(t):
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if t < 2.5:  # hook (first frame = cover)
-        a = 255 if t < 2.2 else int(255 * (2.5 - t) / 0.3)
-        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); e = ImageDraw.Draw(lay)
-        l1, l2 = 'HE WAS "JUST"', 'THE JANITOR...'
-        for k, (s, col) in enumerate([(l1, (255, 255, 255)), (l2, (255, 214, 0))]):
-            bw = e.textlength(s, font=fhook); stroke_text(e, ((W - bw) / 2, 300 + k * 160), s, fhook, col, 10)
-        lay.putalpha(Image.fromarray((np.array(lay.split()[3]) * (a / 255)).astype(np.uint8))); im = Image.alpha_composite(im, lay); d = ImageDraw.Draw(im)
-    for (a0, a1, c) in spans:
-        if a0 <= t < a1:
-            txt = [w[0].upper() for w in c]; fc_ = fcap; sp = 28
-            for sz in (118, 104, 92, 82):
-                fc_ = FONTS[sz]; widths = [d.textlength(q, font=fc_) for q in txt]; tot = sum(widths) + sp * (len(txt) - 1)
-                if tot < W - 140: break
-            x = (W - tot) / 2; y = int(H * 0.70)
-            pop = min(1.0, (t - a0) / 0.08)
-            act = max([k for k, q in enumerate(c) if q[1] - 0.03 <= t] or [0])
-            for k, ((w, ws, we), s, bw) in enumerate(zip(c, txt, widths)):
-                col = (255, 214, 0) if k == act else (255, 255, 255)
-                stroke_text(d, (x, y + (1 - pop) * 14), s, fc_, col, 10); x += bw + sp
-            break
-    return im
-cmd_in = ['ffmpeg', '-v', 'error', '-i', 'build/fin.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
-cmd_out = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-           '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-tune', 'animation', '-pix_fmt', 'yuv420p', 'build/ov.mp4']
-pi = subprocess.Popen(cmd_in, stdout=subprocess.PIPE); po = subprocess.Popen(cmd_out, stdin=subprocess.PIPE)
-n = 0
-while True:
-    b = pi.stdout.read(W * H * 3)
-    if len(b) < W * H * 3: break
-    fr_im = Image.frombytes('RGB', (W, H), b).convert('RGBA')
-    po.stdin.write(Image.alpha_composite(fr_im, overlay(n / FPS)).convert('RGB').tobytes()); n += 1
-po.stdin.close(); po.wait(); print('frames', n)
+    # ---------------- overlays: hook + word captions ----------------
+    FB = '/home/user/Filmler/fonts/Anton-Regular.ttf'
+    fcap = ImageFont.truetype(FB, 118); fhook = ImageFont.truetype(FB, 132); FONTS = {z: ImageFont.truetype(FB, z) for z in (118, 104, 92, 82)}
+    chunks = []  # (t0, t1, [(word, ws, we)])
+    for i in range(len(L)):
+        ws = [(w[0], start[i] + w[1], start[i] + w[2]) for w in words[i]]
+        k = 0
+        while k < len(ws):
+            c = ws[k:k + 3]
+            if len(c) == 3 and c[1][0].endswith((',', '.')): c = c[:2]
+            chunks.append(c); k += len(c)
+    spans = []
+    for n, c in enumerate(chunks):
+        nxt = chunks[n + 1][0][1] if n + 1 < len(chunks) else END
+        spans.append((c[0][1] - 0.05, min(nxt, c[-1][2] + 0.6), c))
+    def stroke_text(d, xy, txt, font, fill, sw=9):
+        d.text(xy, txt, font=font, fill=fill, stroke_width=sw, stroke_fill=(0, 0, 0))
+    def overlay(t):
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        if t < 2.5:  # hook (first frame = cover)
+            a = 255 if t < 2.2 else int(255 * (2.5 - t) / 0.3)
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); e = ImageDraw.Draw(lay)
+            l1, l2 = 'HE WAS "JUST"', 'THE JANITOR...'
+            for k, (s, col) in enumerate([(l1, (255, 255, 255)), (l2, (255, 214, 0))]):
+                bw = e.textlength(s, font=fhook); stroke_text(e, ((W - bw) / 2, 300 + k * 160), s, fhook, col, 10)
+            lay.putalpha(Image.fromarray((np.array(lay.split()[3]) * (a / 255)).astype(np.uint8))); im = Image.alpha_composite(im, lay); d = ImageDraw.Draw(im)
+        for (a0, a1, c) in spans:
+            if a0 <= t < a1:
+                txt = [w[0].upper() for w in c]; fc_ = fcap; sp = 28
+                for sz in (118, 104, 92, 82):
+                    fc_ = FONTS[sz]; widths = [d.textlength(q, font=fc_) for q in txt]; tot = sum(widths) + sp * (len(txt) - 1)
+                    if tot < W - 140: break
+                x = (W - tot) / 2; y = int(H * 0.70)
+                pop = min(1.0, (t - a0) / 0.08)
+                act = max([k for k, q in enumerate(c) if q[1] - 0.03 <= t] or [0])
+                for k, ((w, ws, we), s, bw) in enumerate(zip(c, txt, widths)):
+                    col = (255, 214, 0) if k == act else (255, 255, 255)
+                    stroke_text(d, (x, y + (1 - pop) * 14), s, fc_, col, 10); x += bw + sp
+                break
+        return im
+    cmd_in = ['ffmpeg', '-v', 'error', '-i', 'build/fin.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+    cmd_out = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+               '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-tune', 'animation', '-pix_fmt', 'yuv420p', 'build/ov.mp4']
+    pi = subprocess.Popen(cmd_in, stdout=subprocess.PIPE); po = subprocess.Popen(cmd_out, stdin=subprocess.PIPE)
+    n = 0
+    while True:
+        b = pi.stdout.read(W * H * 3)
+        if len(b) < W * H * 3: break
+        fr_im = Image.frombytes('RGB', (W, H), b).convert('RGBA')
+        po.stdin.write(Image.alpha_composite(fr_im, overlay(n / FPS)).convert('RGB').tobytes()); n += 1
+    po.stdin.close(); po.wait(); print('frames', n)
+
 
 # ---------------- audio ----------------
 inputs, filt = [], []
@@ -139,11 +141,11 @@ for k, (f, tt, g) in enumerate(sfx):
 mus = len(L) + len(sfx)
 inputs += ['-i', '/home/user/Filmler/_music/story/Touching_Moments_Two_-_Higher.mp3']
 filt.append(f'[{mus}:a]aresample=48000,atrim=0:{END:.2f},afade=t=out:st={END - 1.5:.2f}:d=1.5,volume=-17dB[mu]')
-filt.append('[vo]asplit[vo1][vo2]'); filt.append('[mu][vo2]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[mud]')
+filt.append(f'[vo]apad,atrim=0:{END:.3f},asplit[vo1][vo2]'); filt.append('[mu][vo2]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[mud]')
 filt.append(vo_mix)
 filt.append('[vo1][mud]' + ''.join(f'[s{k}]' for k in range(len(sfx))) + f'amix=inputs={2 + len(sfx)}:normalize=0,atrim=0:{END:.3f}[mx]')
 fc = ';'.join(filt)
-subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', fc, '-map', '[mx]', '-ar', '48000', 'build/mix_raw.wav'], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', fc, '-map', '[mx]', '-ar', '48000', '-ac', '2', 'build/mix_raw.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/mix_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'build/mix.wav'], check=True)
 os.makedirs('out', exist_ok=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/ov.mp4', '-i', 'build/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16',
