@@ -73,7 +73,7 @@ subprocess.run(['python3', f'{T}/film_finish.py', 'build/cat.mp4', 'build/fin.mp
 
 # ---------------- overlays: hook + word captions ----------------
 FB = '/home/user/Filmler/fonts/Anton-Regular.ttf'
-fcap = ImageFont.truetype(FB, 118); fhook = ImageFont.truetype(FB, 132); fsm = ImageFont.truetype(FB, 72)
+fcap = ImageFont.truetype(FB, 118); fhook = ImageFont.truetype(FB, 132); FONTS = {z: ImageFont.truetype(FB, z) for z in (118, 104, 92, 82)}
 chunks = []  # (t0, t1, [(word, ws, we)])
 for i in range(len(L)):
     ws = [(w[0], start[i] + w[1], start[i] + w[2]) for w in words[i]]
@@ -101,10 +101,11 @@ def overlay(t):
         if a0 <= t < a1:
             txt = [w[0].upper() for w in c]; fc_ = fcap; sp = 28
             for sz in (118, 104, 92, 82):
-                fc_ = ImageFont.truetype(FB, sz); widths = [d.textlength(q, font=fc_) for q in txt]; tot = sum(widths) + sp * (len(txt) - 1)
-                if tot < W - 140: break; x = (W - tot) / 2; y = int(H * 0.70)
+                fc_ = FONTS[sz]; widths = [d.textlength(q, font=fc_) for q in txt]; tot = sum(widths) + sp * (len(txt) - 1)
+                if tot < W - 140: break
+            x = (W - tot) / 2; y = int(H * 0.70)
             pop = min(1.0, (t - a0) / 0.08)
-            act = max([k for k, x in enumerate(c) if x[1] - 0.03 <= t] or [0])
+            act = max([k for k, q in enumerate(c) if q[1] - 0.03 <= t] or [0])
             for k, ((w, ws, we), s, bw) in enumerate(zip(c, txt, widths)):
                 col = (255, 214, 0) if k == act else (255, 255, 255)
                 stroke_text(d, (x, y + (1 - pop) * 14), s, fc_, col, 10); x += bw + sp
