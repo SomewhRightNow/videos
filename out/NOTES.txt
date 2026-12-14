@@ -1,0 +1,14 @@
+janitor3d GPU output (local PC, RX 9070 XT), 14.12
+Stills: out/up/<k>.jpg = Z-Image Q8 736x1280, 8 steps, seed 21 -> realesrgan-x4plus x4 (2944x5120), q95.
+  s08 = seed 22 retry (prompt + 'still wearing his faded grey janitor overall'; seed 21 had brown suspenders).
+  s11 = new prompt 'view from behind ... holding a cardboard box' seed 22 (seed 21 was wrong: man facing camera, another person carried the box).
+  s11_alt = same prompt seed 23, FRONT view, box in both arms (start frame of clip s11_alt).
+  Style: wif2/style_3d.txt with 'football kits' -> 'clothes' (no football in this story); s10 without the skin/eyes block.
+Clips: out/clips/<k>/f_001..049.jpg = Wan2.2 TI2V-5B Q8, NO turbo, full wan2.2_vae, 20 steps, cfg 5, 49 frames 16 fps,
+  704x1280 + vae-tiling (NOT 480x832: 832x480-class res drifts faces, GPU_WORKER.md) -> animevideov3 x2 = 1408x2560, q95.
+  s01 seed 9 OK (mop moves hand to hand mid-clip) | s02 seed 9 OK (last ~0.5 s manager's hand pats janitor's head -> use first 2 s)
+  s04 = seed 10 retry (seed 9: stranger enters from left after ~1.8 s); cup does not change hands, intern lifts it toward him, clean
+  s07 seed 9 OK (mop head smears dark ~frame 18-20) | s09 seed 9 OK (blurred people appear in background, face stable)
+  s11 = seed 10 retry from behind, box stays under arm, clean (seed 9: box vanished, mop + stranger appeared)
+  s11_alt seed 9 from s11_alt still: lowers head in defeat, box held, clean. Pick one of s11 / s11_alt in the edit.
+No SKIP.
