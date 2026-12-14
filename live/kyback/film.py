@@ -1,5 +1,5 @@
 # KENAN YILDIZ "HE'S BACK" comeback edit (1440x2560). Source: user upload (640x640 skills edit, Serie A broadcast; its song is replaced).
-# 0-4 s B&W intro (injury facts) -> 4.0 drop (flash + HE'S BACK + Kevin MacLeod 'Pump') -> skills in colour. Our plate covers nothing of play;
+# 0-4.93 s B&W intro (injury facts) -> 4.93 drop (flash + HE'S BACK) -> skills in colour. Audio = source's own song (user 14.12 'şarkı kalsın'), source played continuously. Our plate covers nothing of play;
 # name strip covers the source's centre-bottom watermark; small top-right blur (broadcaster logo rule).
 import os, subprocess, json, math, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -7,7 +7,7 @@ P = os.path.dirname(os.path.abspath(__file__)); os.chdir(P)
 R = '/home/user/Filmler'; SRC = '/root/.claude/uploads/6d267fe2-b1a0-5cbc-88cc-48b415cb9ff6/cda4b302-videoplayback.mp4'
 SFX = f'{R}/_sfx/sfx-kit/sounds'; MUS = f'{R}/_music/cand/Pump.mp3'
 W, H, FPS = 1440, 2560, 30
-INTRO, S2 = 4.0, 4.93            # intro length; source time where the colour part starts
+INTRO, S2 = 4.93, 4.93            # intro length; source time where the colour part starts
 SRC_END = 30.40
 END = INTRO + (SRC_END - S2)
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
@@ -76,7 +76,7 @@ def static():
 ST = static()
 
 # ---------------- animated layer ----------------
-INTRO_TXT = [(0.15, 1.35, 'LEFT FOOT', 'FRACTURE'), (1.35, 2.55, 'SURGERY.', None), (2.55, INTRO, '100+ DAYS', 'OUT.')]
+INTRO_TXT = [(0.15, 1.6, 'LEFT FOOT', 'FRACTURE'), (1.6, 3.2, 'SURGERY.', None), (3.2, INTRO, '100+ DAYS', 'OUT.')]
 VC = VY + VS / 2
 def big(d, y, s, size, col):
     f = fB(size); d.text((W / 2, y), s, font=f, fill=col, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
@@ -123,12 +123,8 @@ ins, fl_ = [], []
 def add(path, t, g, extra=''):
     ins.extend(['-i', path]); k = len(ins) // 2 - 1
     fl_.append(f'[{k}:a]aresample=48000,{extra}volume={g}dB,adelay={int(t * 1000)}:all=1[x{k}]')
-add(f'{SFX}/booms-and-bass/bass-rumble-long.wav', 0.0, -8, f'atrim=0:{INTRO},afade=t=out:st={INTRO - 0.4}:d=0.4,')
-for tt in (0.15, 1.35, 2.55): add(f'{SFX}/cinematic-hits/cinematic-drum-big.wav', tt, -6)
-add(f'{SFX}/risers-and-fallers/riser-2s-strong.wav', INTRO - 2.0, -10)
-add(f'{SFX}/cinematic-hits/cinematic-slam-massive.wav', INTRO, -4)
-add(MUS, INTRO, -3, f'atrim=start=1.334,asetpts=PTS-STARTPTS,afade=t=out:st={END - INTRO - 1.6:.2f}:d=1.6,')
-add(f'{SFX}/whooshes/whoosh-fast-medium.wav', END - 2.35, -12)
+add(SRC, 0.0, 0, f'atrim=0:{SRC_END},')
+add(f'{SFX}/cinematic-hits/cinematic-slam-massive.wav', INTRO, -12)
 mix = ''.join(f'[x{k}]' for k in range(len(fl_))) + f'amix=inputs={len(fl_)}:normalize=0,atrim=0:{END:.3f}[m]'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', ';'.join(fl_ + [mix]), '-map', '[m]', '-ac', '2', 'build/mix_raw.wav'], check=True)
 lj = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'build/mix_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
