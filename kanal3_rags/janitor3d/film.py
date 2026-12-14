@@ -30,7 +30,8 @@ cut = [
  (start[2], 'clip', 's04', dict(a=1)),
  (wt(2, 'brought') - 0.1, 'still', 's05', dict(move='dolly', amt=0.9)),
  (start[3] - 0.1, 'still', 's06', dict(move='dolly', amt=1.2)),
- (start[4], 'clip', 's07', dict(a=22)),
+ (start[4], 'still', 's07', dict(move='dolly', amt=0.7)),
+ (wt(4, 'sat') - 0.1 - 1.72, 'clip', 's07', dict(a=22)),
  (wt(4, 'sat') - 0.1, 'still', 's08', dict(move='dolly', amt=1.0)),
  (start[5], 'still', 's10', dict(move='dolly', amt=0.9)),
  (wt(5, 'he', 1) - 0.1, 'clip', 's09', dict(a=1)),
@@ -98,14 +99,15 @@ def overlay(t):
         lay.putalpha(Image.fromarray((np.array(lay.split()[3]) * (a / 255)).astype(np.uint8))); im = Image.alpha_composite(im, lay); d = ImageDraw.Draw(im)
     for (a0, a1, c) in spans:
         if a0 <= t < a1:
-            txt = [w[0].upper() for w in c]; widths = [d.textlength(x, font=fcap) for x in txt]; sp = 28
-            tot = sum(widths) + sp * (len(txt) - 1); x = (W - tot) / 2; y = int(H * 0.70)
+            txt = [w[0].upper() for w in c]; fc_ = fcap; sp = 28
+            for sz in (118, 104, 92, 82):
+                fc_ = ImageFont.truetype(FB, sz); widths = [d.textlength(q, font=fc_) for q in txt]; tot = sum(widths) + sp * (len(txt) - 1)
+                if tot < W - 140: break; x = (W - tot) / 2; y = int(H * 0.70)
             pop = min(1.0, (t - a0) / 0.08)
-            for (w, ws, we), s, bw in zip(c, txt, widths):
-                col = (255, 214, 0) if ws - 0.03 <= t else (255, 255, 255)
-                if ws - 0.03 > t: col = (255, 255, 255)
-                if t > we and w is not c[-1][0]: col = (255, 255, 255)
-                stroke_text(d, (x, y + (1 - pop) * 14), s, fcap, col, 10); x += bw + sp
+            act = max([k for k, x in enumerate(c) if x[1] - 0.03 <= t] or [0])
+            for k, ((w, ws, we), s, bw) in enumerate(zip(c, txt, widths)):
+                col = (255, 214, 0) if k == act else (255, 255, 255)
+                stroke_text(d, (x, y + (1 - pop) * 14), s, fc_, col, 10); x += bw + sp
             break
     return im
 cmd_in = ['ffmpeg', '-v', 'error', '-i', 'build/fin.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
@@ -127,22 +129,19 @@ for i in range(len(L)):
 vo_mix = ''.join(f'[v{i}]' for i in range(len(L))) + f'amix=inputs={len(L)}:normalize=0[vo]'
 sfx = [  # (file, time, gain dB)
  ('whooshes/whoosh-slow-soft', segs[1]['t0'] - 0.4, -14), ('whooshes/whoosh-medium-soft', segs[3]['t0'] - 0.2, -16),
- ('risers-and-fallers/riser-2s-soft', segs[5]['t0'] - 1.9 + 0.1, -16), ('impacts/impact-deep-firm', segs[7]['t0'] + 0.1, -10),
+ ('risers-and-fallers/riser-2s-soft', segs[7]['t0'] - 2.0, -16), ('impacts/impact-deep-firm', segs[7]['t0'], -10),
  ('booms-and-bass/boom-drop-soft', segs[8]['t0'], -12), ('whooshes/whoosh-medium-soft', segs[10]['t0'] - 0.2, -16),
- ('celebration/' + sorted(os.listdir(f'{SFX}/celebration'))[0].rsplit('.', 1)[0], segs[11]['t0'] + 0.3, -22),
 ]
 base = len(L)
 for k, (f, tt, g) in enumerate(sfx):
-    fn = next(x for x in os.listdir(os.path.dirname(f'{SFX}/{f}')) if x.startswith(os.path.basename(f)))
-    inputs += ['-i', f"{SFX}/{os.path.dirname(f)}/{fn}"]; filt.append(f'[{base + k}:a]aresample=48000,volume={g}dB,adelay={int(max(0, tt) * 1000)}:all=1[s{k}]')
+    inputs += ['-i', f'{SFX}/{f}.wav']; filt.append(f'[{base + k}:a]aresample=48000,volume={g}dB,adelay={int(max(0, tt) * 1000)}:all=1[s{k}]')
 mus = len(L) + len(sfx)
 inputs += ['-i', '/home/user/Filmler/_music/story/Touching_Moments_Two_-_Higher.mp3']
 filt.append(f'[{mus}:a]aresample=48000,atrim=0:{END:.2f},afade=t=out:st={END - 1.5:.2f}:d=1.5,volume=-17dB[mu]')
 filt.append('[vo]asplit[vo1][vo2]'); filt.append('[mu][vo2]sidechaincompress=threshold=0.04:ratio=4:attack=20:release=400[mud]')
 filt.append(vo_mix)
 filt.append('[vo1][mud]' + ''.join(f'[s{k}]' for k in range(len(sfx))) + f'amix=inputs={2 + len(sfx)}:normalize=0,atrim=0:{END:.3f}[mx]')
-filt = [f for f in filt if not f.startswith('[v0]')]  # placeholder guard
-fc = ';'.join([x for x in filt if 'amix=inputs=9' in x or True])
+fc = ';'.join(filt)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, '-filter_complex', fc, '-map', '[mx]', '-ar', '48000', 'build/mix_raw.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/mix_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', 'build/mix.wav'], check=True)
 os.makedirs('out', exist_ok=True)
