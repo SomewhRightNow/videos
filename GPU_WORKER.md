@@ -1,4 +1,4 @@
-> **15.12: sıradaki GPU işi -> HANDOFF.md en üstteki "GPU İŞİ BEKLİYOR: talk1" (ilk konuşan animasyon; önce aşağıdaki KONUŞAN KARAKTER kurulumu).**
+> **15.12: sıradaki GPU işleri (HANDOFF.md en üst): 1) teeth1 (yeni kanal ilk Short, ÖNCELİKLİ, ~30-40 dk) 2) talk1 (ilk konuşan animasyon; önce KONUŞAN KARAKTER kurulumu).**
 
 # GPU İŞÇİSİ (kullanıcının Windows bilgisayarı, AMD RX 9070 XT 16 GB, Vulkan) — 01.12
 Bu dosyayı okuyan YEREL Claude Code oturumu (Windows, klasör C:\Filmler) tek iş yapar: bulut oturumunun hazırladığı

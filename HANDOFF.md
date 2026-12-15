@@ -1,3 +1,5 @@
+## 15.12 GPU İŞİ BEKLİYOR: teeth1 (YENİ "100 yıl önce" İngilizce kanalı İLK SHORT, 1925 diş temizliği, 12 fotogerçekçi dönem karesi Z-Image + 4 Wan klip + ESRGAN, ~30-40 dk) -> kanal3/teeth1/GPU_JOB.md.
+
 ## 15.12 mvp1 TESLİM EDİLDİ (yüklenmedi): live/mvp1/out/Most Valuable Players 2026.mp4 — Top 10 en değerli oyuncular, PRO liste şablonu. Yükle gelirse up-mvp1 dalı.
 
 ## 15.12 GPU İŞİ BEKLİYOR: talk1 (İLK KONUŞAN/DİYALOGLU ANİMASYON testi, kurgusal malzemeci + penaltı kaçıran genç oyuncu, ~16 sn dikey) -> kanal1_anim/talk1/GPU_JOB.md. Önce GPU_WORKER.md 'KONUŞAN KARAKTER' kurulumu (~22 GB, bir kez). Bulut hazır: 6 replik 2 ayrı sesle (whisper OK), aud/masks/talk.json 'gpu-in-talk1' dalında. GPU: 4 görsel + 1 Wan eylem klibi + 3 konuşan çekim (6 pencere, ~60-100 dk). Kullanıcı 'ekran kartıyla yap' derse başlat.
