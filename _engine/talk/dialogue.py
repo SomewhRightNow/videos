@@ -198,10 +198,10 @@ def main():
             for (ch, st, a), e in zip(segs, entries):
                 if ch != c:
                     continue
-                tmp = f"{job}/lines/_rh.wav"
+                tmp = "/tmp/_srn_rh.wav"
                 sf.write(tmp, a, SR)
-                open(f"{job}/lines/_rh.txt", "w").write(e["text"])
-                r = subprocess.run([RHUBARB, "-f", "json", "-r", "phonetic", "--dialogFile", f"{job}/lines/_rh.txt", tmp],
+                open("/tmp/_srn_rh.txt", "w").write(e["text"])
+                r = subprocess.run([RHUBARB, "-f", "json", "-r", "phonetic", "--dialogFile", "/tmp/_srn_rh.txt", tmp],
                                    capture_output=True, text=True)
                 if r.returncode == 0:
                     cues += [{"start": round(st + q["start"], 3), "end": round(st + q["end"], 3), "shape": q["value"]}

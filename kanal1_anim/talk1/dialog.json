@@ -1,0 +1,21 @@
+{
+ "w": 480, "h": 832,
+ "voices": {
+  "KITMAN": {"kokoro": "bm_george", "speed": 0.9},
+  "KID": {"kokoro": "am_puck", "speed": 1.05}
+ },
+ "shots": [
+  {"id": "t1", "image": "img/t1.png", "speakers": ["KITMAN", "KID"], "split": 0.5, "lead": 0.4, "tail": 0.5,
+   "prompt": "Inside a quiet football locker room at night. On the left an old kit man with a grey beard folds a shirt and talks calmly. On the right a teenage football player sits on the bench, head low, then looks up at him. Subtle natural movement, slow camera push in.",
+   "lines": [["KID", "I had one job. One kick.", 0.6],
+             ["KITMAN", "I've washed four thousand shirts in this room.", 0.35],
+             ["KITMAN", "Want to know which ones I remember?", 0.5],
+             ["KID", "Which ones?", 0.3]]},
+  {"id": "t2", "image": "img/t2.png", "speakers": ["KITMAN"], "lead": 0.2, "tail": 0.8,
+   "prompt": "Close-up of the old kit man with a grey beard in the locker room, he leans forward and speaks warmly with a small knowing smile. Slow camera push in.",
+   "lines": [["KITMAN", "The ones who asked for the ball again.", 0.4]]},
+  {"id": "t3", "image": "img/t3.png", "speakers": ["KID"], "lead": 0.3, "tail": 0.9,
+   "prompt": "The teenage football player stands up in the locker room holding a football, determined, a slow confident smile spreads across his face. Low angle, slow camera push in.",
+   "lines": [["KID", "Then give me the ball.", 0.3]]}
+ ]
+}
