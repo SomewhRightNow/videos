@@ -1,4 +1,4 @@
-> **14.12: kullanıcı GPU işi istedi -> HANDOFF.md en üstteki "GPU İŞİ BEKLİYOR: janitor3d" işini yap.**
+> **15.12: sıradaki GPU işi -> HANDOFF.md en üstteki "GPU İŞİ BEKLİYOR: talk1" (ilk konuşan animasyon; önce aşağıdaki KONUŞAN KARAKTER kurulumu).**
 
 # GPU İŞÇİSİ (kullanıcının Windows bilgisayarı, AMD RX 9070 XT 16 GB, Vulkan) — 01.12
 Bu dosyayı okuyan YEREL Claude Code oturumu (Windows, klasör C:\Filmler) tek iş yapar: bulut oturumunun hazırladığı
@@ -64,3 +64,23 @@ Kullanıcı tümden kaldırmak isterse: C:\Filmler klasörünü silmesi yeter (s
 - Top boyu değişmesi + çift kafa: en kötüsü h16 Wan-Animate klibi (top kare kare büyüyüp küçülüyor, bacak toptan geçiyor, 8-12. karelerde kafa bozuk) -> bu tür klip KULLANILMAZ. Wan i2v istemine 'ball keeps exactly the same size, only one ball, each person appears once' + negatif 'two heads, duplicate person, shrinking/growing ball, ball passing through leg' eklendi (mot_mbph.py).
 - Kalabalık kutlama sahnelerinde (h18) oyuncular Mbappé'ye benziyordu -> her oyuncuya farklı saç tarifi.
 - Kullanıcı yeniden üretimi durdurdu (12.12); iş yarım, devam ettirilmedi.
+
+## KONUŞAN KARAKTER (InfiniteTalk, ComfyUI) — kurulum bir kez (15.12, ~22 GB indirme)
+Kullanıcı 15.12: 'animasyonlarda konuşuyorlar, diyalog var, diyaloğa göre bir şeyler oluyor; bizde yok'. Hat: bulut sesi+zamanlamayı
+(_engine/talk/dialogue.py) hazırlar, PC ComfyUI'nin YERLEŞİK InfiniteTalk düğümüyle ağız-ses uyumlu, iki kişilik konuşan klipleri üretir.
+- ComfyUI güncel olmalı (WanInfiniteTalkToVideo düğümü yerleşik; yoksa update\update_comfyui.bat).
+- Eklenti: `xcopy /E /I C:\Filmler\ws\_engine\comfy_nodes\srn_talk C:\Filmler\comfy\ComfyUI_windows_portable\ComfyUI\custom_nodes\srn_talk`
+  (iki konuşmacının tam uzunluktaki izlerini PARALEL hizalayan 'WanInfiniteTalkToVideoPara'; çekirdek düğüm 1. kişiyi bitirip 2.'yi başlatıyor -> karşılıklı diyalog olmaz).
+  Başlatınca konsolda `srn_talk: WanInfiniteTalkToVideoPara loaded` görünmeli.
+- Modeller -> ComfyUI\models\ (curl.exe -L -o):
+  - unet\wan2.1-i2v-14b-480p-Q4_K_M.gguf (11.3 GB): https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/resolve/main/wan2.1-i2v-14b-480p-Q4_K_M.gguf
+  - model_patches\wan2.1_infiniteTalk_multi_fp16.safetensors (5.1 GB): https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/model_patches/wan2.1_infiniteTalk_multi_fp16.safetensors
+  - model_patches\wan2.1_infiniteTalk_single_fp16.safetensors (5.1 GB): https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/model_patches/wan2.1_infiniteTalk_single_fp16.safetensors
+  - audio_encoders\wav2vec2-chinese-base_fp16.safetensors (0.2 GB): https://huggingface.co/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors
+  - ZATEN VAR (Animate kurulumu): text_encoders\umt5_xxl_fp8_e4m3fn_scaled, vae\wan_2.1_vae, loras\lightx2v I2V 480p rank64. Dosya adı farklıysa betiğe ortam değişkeniyle ver:
+    `set TALK_LORA=<lora adı>` / `TALK_TE` / `TALK_VAE` / `TALK_UNET` / `TALK_AENC`.
+- Çalıştırma: iş klasöründe `python C:\Filmler\ws\_engine\talk\talk_gpu.py .` (sadece standart kütüphane; ComfyUI'nin python_embeded'i de olur). Çıktı out\talk\<çekim>.mp4 (sesli, 25 fps).
+  Ayar: 81 karelik pencere (3.24 sn), 9 kare bağlamla zincir; 6 adım, cfg 1, lightx2v. Grafik bulutta ComfyUI ile doğrulandı (15.12).
+- RAM: ComfyUI açıkken sd-cli çalıştırma (önce görseller sd-cli ile, sonra ComfyUI).
+- MASKE KURALI: iki kişilik çekimde 1. konuşmacı maskesi = sol yarı (dialog.json 'split'/'boxes'); görselde karakterler maskeyle AYNI tarafta olmalı, yoksa ağızlar karışır.
+- Seçenek (henüz denenmedi): LTX-2.5 (Lightricks, açık ağırlık, görüntü+sesi BİRLİKTE üretir, diyalog dahil; 22B, üretici 32 GB fp8 diyor) -> 16 GB'ta GGUF Q4 + ComfyUI 'video_ltx2_5_i2v' / 'video_ltx_2_audio_to_video' şablonları; bizim sesimizle (A2V) dudak uyumu denenebilir. LongCat-Video-Avatar 1.5/1.6 (çoklu ses akışı, Whisper kodlayıcı) GGUF ComfyUI: vantagewithai/LongCat-Video-Avatar-1.5-GGUF-ComfyUI.

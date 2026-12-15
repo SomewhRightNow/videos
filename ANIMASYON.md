@@ -29,3 +29,8 @@ Kullanıcı 01.12: her video numaralı (#1, #2, #3...) ve seri sürekli gelişec
 - 13 sahne Z-Image 480x832 (~4.5 dk/sahne) + 7 Wan klip (~6 dk) + ESRGAN; konteyner 4 kez uyudu -> tracked background task (run_in_background) ile uyumadan bitti. QC: s06 ürkütücü el/figür + s10 yanlış anlaşılabilir el hareketi yeniden çizildi; s03 klip yüz değişimi (13 kare), s05 kupa kadraj dışı (12 kare) kırpıldı; VO 'He shoots...' sessiz + 'lifts' 'licked' -> yeniden. Uzun altyazı taşması -> küçültme döngüsü. İlk kare kararma kaldırıldı (IG kapak).
 - Çıktı: wif1/out/'What If Kolo Muani Scored.mp4'. Müzik Five Armies (Kevin MacLeod). Ayrıca msy_long/out/'Messi Yamal - Reels TikTok 60s.mp4' (IG/TikTok dikey kesit, short.py).
 - 02.12 akşam What If #1 GPU sürümü: PC'de 13 sahne 736x1280 (Z-Image Q8) + 6 klip TURBO'SUZ (Wan Q8, tam VAE, 20 adım, cfg 5, negatif prompt yüz bozulması) -> yüz kayması yok; kaleci klibi 2 denemede bozuk -> çizim. Büyütme PC'de 16 sn. KURAL: hareket = turbo YOK, 20 adım (GPU ~195 sn/klip).
+
+## 15.12 v2 — KONUŞAN KARAKTERLER (diyalog)
+- Kullanıcı: 'animasyonlarda konuşuyorlar, diyalog var, diyaloğa istinaden bir şeyler oluyor'. Yeni hat: _engine/talk (REFS.md '15.12 KONUŞAN KARAKTER').
+- Senaryo kalıbı: 2 karakter, 3-6 kısa replik, bir DÖNÜM cümlesi, sonra replik sonucu EYLEM (sessiz Wan çekimi) + son tepki repliği. Çekim: two-shot (iki konuşmacı, maske) / tek yakın plan (tek konuşmacı) / eylem.
+- İlk test: kanal1_anim/talk1 (GPU bekliyor).
