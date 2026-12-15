@@ -839,3 +839,12 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 4) Fakirden zengine / aile intikam dramı (uzun, 30-50 dk): Hindi Mirastories 56 gün 16K 9.5M; EN Hearthside Drama 22K 5.5M, Fatelume 72 gün 2K 486K. Janitor hattına uyar; seri üretim politikası riski en yüksek olan.
 5) Futbol hikâyeleri İspanyolca küçük kanallarda tutuyor (Vortice Fc 86 gün 1.3K 'Mourinho tenía razón sobre Bernardo Silva' 259K) -> mevcut futbol kanalına uzun hikâye.
 Önerim: 1 + 2 (İngilizce, genç kanallar, gerçek araştırma = özgün değer, 3D hattımıza uyar).
+
+## 15.12 GLOBAL ARBİTRAJ TARAMASI SONUCU (_niche/arbitrage.py; 15 dil 210 arama -> arb/discover.json ~1000 sinyal; İngilizce boşluk arb/gap.json)
+- KANIT (arbitraj gerçekten oluyor): Hintçe '1920 kışında yorgansız nasıl uyurlardı' 16M (35K abone) -> Hint yapımı İNGİLİZCE kopyalar: Story Plug Studio 6.6M (26.8K, 189 gün), Unknown Itihaas 3M, Lukano Atit 0.7M (1.4K). 'What If You Could Choose Your Speed Every Morning' Arapça 10.6M (40 gün) + İngilizce TOI 10.7M (40 gün) + Rus kanalın İngilizcesi.
+- 1) 100 YIL ÖNCE GÜNLÜK HAYAT / hayatta kalma (EN 100K+: 11 kanal, 10 genç, 1M+ abone dev YOK) + animasyonlu gerçek hayatta kalma (7 kanal hepsi genç, dev yok: Little Less Hurry 37 gün 2M; TRZ_FTB POV Lockdown 3M). Kore 'Joseon tek odada tüm aile uyurdu?' 1.4M (1K abone). ANA ÖNERİ (yeni EN kanal, 15-20 dk).
+- 2) FUTBOL TARİHİ BELGESELİ (EN boşluk: 2 kanal): Portekiz 'Kaybolan 10 Brezilya takımı' 686K (1.8K abone, 5 video); 'LaLiga armalarının gizli anlamı' 135K; Maldini 5 forvet 631K (6K). Mevcut futbol kanalına haftalık uzun video.
+- 3) PARA ANLATIMI ANİME (EN boşluk ~0): Japonca '7 milyar yen ikramiye çıkmadan önce izle [anime anlatım]' 3.8M (1K abone!). Finans kanalına uyar.
+- 4) Küçük işletme ekonomisi ('₹180 sınırsız thali, sahibi nasıl lakh kazanıyor' BizLeak 3M; EN 9 kanal 7 genç dev yok).
+- KALABALIK (girme): yöresel korku animasyonu İngilizce (35-40 kanal, 6-9 dev), POV drama derlemeleri (9 dev), 'what if you' (aynı başlık kopyaları yarışıyor).
+- Taktik: arbitrage.py haftalık; Hintçe/Japonca/Korece genç kanal hitleri -> 1-2 hafta içinde daha kaliteli İngilizcesi (ilk giren kazanır).
