@@ -239,10 +239,9 @@ def audio():
     for a, at in zip(VO, VO_AT):
         k = int(at * VSR); vo[k:k + len(a)] += a
     sf.write('logs/vo_full.wav', vo, VSR)
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'logs/vo_full.wav', '-ss', '0', '-i', f'{R}/_music/cand/Pump.mp3', '-filter_complex',
-                    f'[1:a]atrim=0:{TOTAL:.2f},volume=0.9,afade=t=out:st={TOTAL - 1.5:.2f}:d=1.5[m];[0:a]aresample=48000,asplit[v1][v2];'
-                    f'[m]aresample=48000[m2];[m2][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[md];[md][v2]amix=inputs=2:weights=0.55 1:normalize=0,'
-                    f'loudnorm=I=-14:TP=-1.5,atrim=0:{TOTAL:.2f}', '-ar', '48000', '-ac', '2', 'logs/mix.wav'], check=True)
+    txt = ' '.join(json.load(open('vo/lines.json')))
+    subprocess.run(['python3', f'{R}/_engine/tools/vo_mix.py', '--vo', 'logs/vo_full.wav', '--music', f'{R}/_music/cand/Pump.mp3',
+                    '--dur', f'{TOTAL:.2f}', '--out', 'logs/mix.wav', '--text', txt], check=True)
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'stills':
