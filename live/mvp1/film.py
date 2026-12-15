@@ -177,10 +177,10 @@ def hook_panel(lt):
 
 def end_panel(lt):
     pan = Image.new('RGB', (PW, PHh), (16, 18, 26)); d = ImageDraw.Draw(pan)
-    d.text((PW / 2, 90), 'THE FULL TOP 10', font=fB(96), fill=WHITE, anchor='mm')
-    rows = list(reversed(ORDER)); rh = (PHh - 190) / 10
+    d.text((PW / 2, 85), 'THE FULL TOP 10', font=fB(92), fill=WHITE, anchor='mm')
+    rows = list(reversed(ORDER)); rh = (PHh - 250) / 10
     for j, k in enumerate(rows):
-        y = 170 + j * rh; name, club, ctry, flag, tid, col, val, rank = PL[k][:8]
+        y = 160 + j * rh; name, club, ctry, flag, tid, col, val, rank = PL[k][:8]
         a = min(1, max(0, (lt - j * 0.05) / 0.2))
         if a <= 0: continue
         d.rounded_rectangle([30, y + 6, PW - 30, y + rh - 6], 16, fill=(52, 40, 10) if rank == 1 else (28, 31, 42))
