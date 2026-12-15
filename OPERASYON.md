@@ -830,3 +830,12 @@ Adaylar: Haaland vs Mbappé What If; 149-0 maçı (1 Kasım 2002 Madagaskar); Ch
 - Kullanıcı 2 Short'a reklam verdi: 'The World's Most Valuable Footballers List Is Out…' (mvp1) ilk 5 sa 314 izl, 13 beğeni, ort. izleme %30.1; '1v1 With the Keeper… Wait for #1 😳' ilk 7.5 sa 306 izl, 21 beğeni. İkisinden ~14 abone (~%2.3 abone/izlenme; organik Shorts'ta tipik %0.1-0.5). Kanal: 804 abone, son 28 gün 711.8B izlenme / 2.1B saat.
 - Yorum: reklam izleyiciyi futbol ilgisine göre SEÇİLMİŞ ve kendi tıklayarak gelen kişilere gösteriyor -> beğeni/abone oranı yüksek. Organikte izlenme çok ama dönüşüm düşük = sorun içerik değil, akışta kaydırılma + kanala bağlanma sebebi (seri/vaat) eksikliği. İzleme %30 = 54 sn liste çok uzun; listeler 30-35 sn hedef.
 - Yapılacak: reklam harcaması / abone başı maliyet, Studio'da trafik kaynağı ('YouTube reklamları' vs 'Shorts akışı'), 'görüntülendi vs kaydırıldı' oranı istenecek; reklam = format test laboratuvarı.
+
+## 15.12 NİŞ KISA LİSTESİ (kullanıcı: 'Hindistan'da tutanı İngilizceye çevirip sunabiliriz, tutan/yükselen/az bilinen nişleri getir')
+Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlier: 'survival skills/bushcraft' = Kamboçya/Hindistan kopya klip çiftlikleri (tek viral klip), niş DEĞİL.
+1) Animasyonlu GERÇEK hayatta kalma hikâyeleri (EN): Little Less Hurry 37 gün 3.6K abone 2M ('Japanese Family Trapped Upstairs by Typhoon Vera 1959 | Animated Survival Story'); True Survival Stories 66 gün 12.6K 2.2M; Hindi 'Itihaas Ki Kahani' 1920 kışı 15.6M.
+2) Yöresel korku/folklor animasyonu İngilizce: StickBait 35 gün 19.3K 3.3M ('True Kuwaiti Horror Story Animated'); Tagalog Manong Dado 36 gün; Hindi FableNow 31 gün 1.2M. Kaynak = Hint/Arap/Filipin/Türk folkloru -> İngilizce.
+3) Tekrarlayan karakterli seri çizgi film (Hindi '5 behen' -> İngilizce kopya kanıtı: AB Toon Tv 90 gün 19.6K 'Six Sisters vs The Ghost Thief' 8.7M; Hindi LAKHI KAHANI 67 gün 5.8M). Risk: 'çocuklara yönelik' işaretlenirse düşük gelir/yorum yok.
+4) Fakirden zengine / aile intikam dramı (uzun, 30-50 dk): Hindi Mirastories 56 gün 16K 9.5M; EN Hearthside Drama 22K 5.5M, Fatelume 72 gün 2K 486K. Janitor hattına uyar; seri üretim politikası riski en yüksek olan.
+5) Futbol hikâyeleri İspanyolca küçük kanallarda tutuyor (Vortice Fc 86 gün 1.3K 'Mourinho tenía razón sobre Bernardo Silva' 259K) -> mevcut futbol kanalına uzun hikâye.
+Önerim: 1 + 2 (İngilizce, genç kanallar, gerçek araştırma = özgün değer, 3D hattımıza uyar).
