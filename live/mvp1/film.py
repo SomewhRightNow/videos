@@ -50,7 +50,7 @@ def rmask(w, h, r):
 
 PW, PHh = HX1 - HX0, PY1 - PY0
 def photo_src(k):
-    _, _, _, _, _, _, _, _, _, _, fn, cx, zoom, top = PL[k]
+    fn, cx, zoom, top = PL[k][9:]
     im = Image.open(f'{PH}/{fn}').convert('RGB')
     ch = im.height / zoom; cw = ch * PW / PHh
     x0 = min(max(0, cx - cw / 2), im.width - cw); y0 = min(top, im.height - ch)
