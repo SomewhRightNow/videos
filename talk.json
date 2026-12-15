@@ -1,0 +1,39 @@
+{
+ "w": 480,
+ "h": 832,
+ "shots": [
+  {
+   "id": "t1",
+   "image": "img/t1.png",
+   "prompt": "Inside a quiet football locker room at night. On the left an old kit man with a grey beard folds a shirt and talks calmly. On the right a teenage football player sits on the bench, head low, then looks up at him. Subtle natural movement, slow camera push in.",
+   "frames": 249,
+   "seed": 7,
+   "mix": "aud/t1_mix.wav",
+   "spk1": "aud/t1_s1.wav",
+   "audio_scale": 1.0,
+   "spk2": "aud/t1_s2.wav",
+   "mask1": "masks/t1_m1.png",
+   "mask2": "masks/t1_m2.png"
+  },
+  {
+   "id": "t2",
+   "image": "img/t2.png",
+   "prompt": "Close-up of the old kit man with a grey beard in the locker room, he leans forward and speaks warmly with a small knowing smile. Slow camera push in.",
+   "frames": 81,
+   "seed": 7,
+   "mix": "aud/t2_mix.wav",
+   "spk1": "aud/t2_s1.wav",
+   "audio_scale": 1.0
+  },
+  {
+   "id": "t3",
+   "image": "img/t3.png",
+   "prompt": "The teenage football player stands up in the locker room holding a football, determined, a slow confident smile spreads across his face. Low angle, slow camera push in.",
+   "frames": 61,
+   "seed": 7,
+   "mix": "aud/t3_mix.wav",
+   "spk1": "aud/t3_s1.wav",
+   "audio_scale": 1.0
+  }
+ ]
+}

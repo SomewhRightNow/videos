@@ -1,0 +1,66 @@
+{
+ "t1": {
+  "duration": 9.96,
+  "frames": 249,
+  "speakers": [
+   "KITMAN",
+   "KID"
+  ],
+  "lines": [
+   {
+    "who": "KID",
+    "text": "I had one job. One kick.",
+    "start": 0.4,
+    "end": 2.419
+   },
+   {
+    "who": "KITMAN",
+    "text": "I've washed four thousand shirts in this room.",
+    "start": 3.019,
+    "end": 5.798
+   },
+   {
+    "who": "KITMAN",
+    "text": "Want to know which ones I remember?",
+    "start": 6.148,
+    "end": 8.086
+   },
+   {
+    "who": "KID",
+    "text": "Which ones?",
+    "start": 8.586,
+    "end": 9.368
+   }
+  ]
+ },
+ "t2": {
+  "duration": 3.24,
+  "frames": 81,
+  "speakers": [
+   "KITMAN"
+  ],
+  "lines": [
+   {
+    "who": "KITMAN",
+    "text": "The ones who asked for the ball again.",
+    "start": 0.2,
+    "end": 2.492
+   }
+  ]
+ },
+ "t3": {
+  "duration": 2.44,
+  "frames": 61,
+  "speakers": [
+   "KID"
+  ],
+  "lines": [
+   {
+    "who": "KID",
+    "text": "Then give me the ball.",
+    "start": 0.3,
+    "end": 1.423
+   }
+  ]
+ }
+}
