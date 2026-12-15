@@ -825,3 +825,8 @@ Adaylar: Haaland vs Mbappé What If; 149-0 maçı (1 Kasım 2002 Madagaskar); Ch
 - KULLANILAN FOTOLAR (tekrar kullanma): ESPN haber fotoğrafları src/ph/ arda_x3, kvara_0, neves_0, vitinha_0, pedri_0 (2025 İspanya antrenmanı), olise_2, bellingham_3, mbappe_0, haaland_4, yamal_1; kanca mozaiği aynı fotolardan (Haaland/Mbappé/Arda/Olise).
 - Müzik: Kevin MacLeod 'Pump' (CC BY). VO Chatterbox Turbo, 12 satır.
 - Veri: Transfermarkt (Yamal 250, Haaland 220, Bellingham/Olise/Mbappé 200, Pedri 150, Neves/Vitinha 140, Kvaratskhelia 130, #10 beşli eşitlik 120: Arda, Doué, Fermín, E. Anderson, Y. Diomande) + Onedio listesi.
+
+## 15.12 REKLAM (ÜCRETLİ TANITIM) GÖZLEMİ (kullanıcı ekran görüntüsü)
+- Kullanıcı 2 Short'a reklam verdi: 'The World's Most Valuable Footballers List Is Out…' (mvp1) ilk 5 sa 314 izl, 13 beğeni, ort. izleme %30.1; '1v1 With the Keeper… Wait for #1 😳' ilk 7.5 sa 306 izl, 21 beğeni. İkisinden ~14 abone (~%2.3 abone/izlenme; organik Shorts'ta tipik %0.1-0.5). Kanal: 804 abone, son 28 gün 711.8B izlenme / 2.1B saat.
+- Yorum: reklam izleyiciyi futbol ilgisine göre SEÇİLMİŞ ve kendi tıklayarak gelen kişilere gösteriyor -> beğeni/abone oranı yüksek. Organikte izlenme çok ama dönüşüm düşük = sorun içerik değil, akışta kaydırılma + kanala bağlanma sebebi (seri/vaat) eksikliği. İzleme %30 = 54 sn liste çok uzun; listeler 30-35 sn hedef.
+- Yapılacak: reklam harcaması / abone başı maliyet, Studio'da trafik kaynağı ('YouTube reklamları' vs 'Shorts akışı'), 'görüntülendi vs kaydırıldı' oranı istenecek; reklam = format test laboratuvarı.
