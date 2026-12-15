@@ -45,7 +45,7 @@ Sawmills used to throw sawdust away. Now ice companies were buying it. The deman
 ## 4. THE ICE KING (≈4:10)
 One man turned this into a global business. His name was Frederic Tudor, and people in Boston thought he was crazy.
 In 1806, he loaded a ship with ice and sent it to the Caribbean island of Martinique. Ice. To the tropics.
-It didn't go well. Much of it melted, and almost nobody there knew what to do with ice anyway. He lost money for years. At one point, he was thrown in debtors' prison.
+It didn't go well. Much of it melted, and almost nobody there knew what to do with ice anyway. He lost money for years, and almost nobody would invest in him.
 But he kept going. He tested insulation. Hay, sawdust, wood shavings. He learned how to pack a ship so the ice would survive.
 And in 1833, he tried the impossible. A ship called the Tuscany left Boston with about 180 tons of ice, bound for Calcutta, in India.
 Four months at sea. Across the equator. Twice.
@@ -122,7 +122,7 @@ And if you want to know how people lived a hundred years ago, subscribe. Next ti
 - 1930'da ABD evlerinin ~%8-10'unda elektrikli buzdolabı (Henry Ford müzesi %10; başka kaynak %8) -> "about one in ten".
 - Buz blokları 100 pound'a kadar, iceman teslim, bazı evlerde dış duvarda buz kapağı (NPS, Apartment Therapy).
 - Buz hasadı: dişli büyük testereler, at/öküz, çift duvar + talaş, ocakta kesilen buz yaza kadar; eski kereste alanları talaş için kazıldı (American Heritage, BU, Farm Collector).
-- Tudor: 1806 Favorite -> Martinique (çoğu eridi), borçlular hapsi (Wikipedia, Nat Geo), 1833 Tuscany ~180 ton Kalküta, ~2/3 sağlam, sonraki 20 yıl en kârlı pazar (Wikipedia Ice trade, Nat Geo, PBS).
+- Tudor: 1806 Favorite -> Martinique (çoğu eridi), yıllarca zarar, yatırımcı bulamadı (Wikipedia), 1833 Tuscany ~180 ton Kalküta, ~2/3 sağlam, sonraki 20 yıl en kârlı pazar (Wikipedia Ice trade, Nat Geo, PBS).
 - Yakhchal ~MÖ 400, gece donan sığ havuzlar + gölge duvarı, kanat (qanat) suyu, kalın ısıya dayanıklı harç (sarooj), üstten sıcak hava çıkışı (Wikipedia, Atlas Obscura, Cleantechnica).
 - Kimjang + onggi toprağa gömülü, sıcaklık dengesi, UNESCO, kimchi buzdolabı (HKU MMEA, Korea.net, Maangchi).
 - Cook Endeavour ~7.860 lb lahana turşusu (kurban kayıtları), az iskorbüt, tartışmalı katkı (Modern Farmer, Hektoen, sea.museum). 'Önce subaylara' anekdotu 'so the story goes' ile.
