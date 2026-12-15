@@ -1,4 +1,4 @@
-## 15.12 GPU İŞİ BEKLİYOR: teeth1 (YENİ "100 yıl önce" İngilizce kanalı İLK SHORT, 1925 diş temizliği, 12 fotogerçekçi dönem karesi Z-Image + 4 Wan klip + ESRGAN, ~30-40 dk) -> kanal3/teeth1/GPU_JOB.md.
+## 15.12 teeth1 BULUTTA ÜRETİLİYOR (kullanıcı "gpusuz yap" + "bulut tam kaliteli"): sd.cpp Z-Image Q4_K 864x1536 8 adım, kare başı ~28 dk (CPU 4 çekirdek), kuyruk kanal3/teeth1/queue.sh -> img/<sahne>_21.png (s03 bitti, kullanıcıya atıldı). Wan klip YOK; hepsi depth_parallax. Referans dersleri _refs/xq/HIST_LESSONS.md (serif yıl damgası, alt zaman çizelgesi). GPU_JOB.md yedek.
 
 ## 15.12 mvp1 TESLİM EDİLDİ (yüklenmedi): live/mvp1/out/Most Valuable Players 2026.mp4 — Top 10 en değerli oyuncular, PRO liste şablonu. Yükle gelirse up-mvp1 dalı.
 
