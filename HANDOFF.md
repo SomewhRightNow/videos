@@ -1,4 +1,4 @@
-## 15.12 teeth1 BULUTTA ÜRETİLİYOR (kullanıcı "gpusuz yap" + "bulut tam kaliteli"): sd.cpp Z-Image Q4_K 864x1536 8 adım, kare başı ~28 dk (CPU 4 çekirdek), kuyruk kanal3/teeth1/queue.sh -> img/<sahne>_21.png (s03 bitti, kullanıcıya atıldı). Wan klip YOK; hepsi depth_parallax. Referans dersleri _refs/xq/HIST_LESSONS.md (serif yıl damgası, alt zaman çizelgesi). GPU_JOB.md yedek.
+## 15.12 teeth1 BULUTTA ÜRETİLİYOR (kullanıcı "gpusuz yap" + "bulut tam kaliteli"): sd.cpp Z-Image Q4_K 864x1536 8 adım, kare başı ~28 dk (CPU 4 çekirdek), kuyruk kanal3/teeth1/queue.sh -> img/<sahne>_21.png (s03 bitti, kullanıcıya atıldı). Wan klip YOK; hepsi depth_parallax. Referans dersleri _refs/xq/HIST_LESSONS.md (serif yıl damgası, alt zaman çizelgesi). GPU_JOB.md yedek. NOT 16.12: konteyner boşta kalınca yeniden başladı, nohup kuyruğu öldü (21:30-02:07 arası kare çıkmadı) -> uzun işleri harness run_in_background ile (2 sa sınır) zincirle çalıştır.
 
 ## 15.12 mvp1 TESLİM EDİLDİ (yüklenmedi): live/mvp1/out/Most Valuable Players 2026.mp4 — Top 10 en değerli oyuncular, PRO liste şablonu. Yükle gelirse up-mvp1 dalı.
 
