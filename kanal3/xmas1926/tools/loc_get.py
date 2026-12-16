@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Download the largest JPEG (else TIFF->JPEG) of LoC items. usage: loc_get.py outdir id [id...]"""
-import json, sys, os, urllib.request, time, io
+import json, sys, os, urllib.request, urllib.error, time, io
 from PIL import Image
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 meta = {}
 def get(u, t=60):
-    r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (archive research)'})
-    return urllib.request.urlopen(r, timeout=t).read()
+    for k in range(4):
+        try:
+            r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (archive research)'})
+            return urllib.request.urlopen(r, timeout=t).read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 520, 503) and k < 3: time.sleep(20 * (k + 1)); continue
+            raise
 for i in sys.argv[2:]:
     dst = f'{out}/{i}.jpg'
     try:
@@ -16,6 +21,10 @@ for i in sys.argv[2:]:
         jp = [f for f in files if 'jpeg' in (f.get('mimetype') or '')]
         tf = [f for f in files if 'tiff' in (f.get('mimetype') or '')]
         best = max(jp, key=lambda f: f.get('width') or 0) if jp else None
+        if best is None and not tf:
+            raise RuntimeError('no image files')
+        if best is None:
+            best = {'width': 0, 'url': tf[0]['url']}
         if best and (best.get('width') or 0) < 1500 and tf:
             t = min(tf, key=lambda f: f.get('size') or 1e12)
             if (t.get('size') or 0) < 150e6:
@@ -33,7 +42,7 @@ for i in sys.argv[2:]:
         print(i, w, h, str(meta[i]['rights'])[:60], flush=True)
     except Exception as e:
         print(i, 'ERR', e, flush=True)
-    time.sleep(1.5)
+    time.sleep(4)
 old = {}
 p = f'{out}/meta.json'
 if os.path.exists(p): old = json.load(open(p))
