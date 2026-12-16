@@ -57,6 +57,10 @@ def render(j):
     return out
 
 PREVIEW = os.environ.get('PREVIEW')
+if os.environ.get('RENDER_ONLY'):
+    for j, s_ in enumerate(segs):
+        if os.path.exists(src(s_['key'])): print(render(j), flush=True)
+    sys.exit(0)
 if os.environ.get('AUDIO_ONLY') != '1':
     if not PREVIEW:
         with ThreadPoolExecutor(2) as ex: files = list(ex.map(render, range(len(segs))))
