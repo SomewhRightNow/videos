@@ -36,8 +36,13 @@ def run(cmd):
 parts = []
 for k, (i, a, b) in enumerate(spans):
     f = f'{TMP}/p{k:02d}.mp4'
-    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', SRC, '-t', f'{b - a:.3f}',
-         '-vf', 'scale=1440:810:flags=lanczos,fps=30', '-af', 'afade=t=in:d=0.05,afade=t=out:st=%.3f:d=0.08' % (b - a - 0.08),
+    # first span: the film is still fading in from black at its start, so take the picture from 1.0 s
+    # (fully up) and hold its first frame for the gap; the audio keeps the real start
+    vs = max(a, 1.0) if k == 0 else a
+    pad = f',tpad=start_mode=clone:start_duration={vs - a:.3f}' if vs > a else ''
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{vs:.3f}', '-i', SRC, '-ss', f'{a:.3f}', '-i', SRC, '-t', f'{b - a:.3f}',
+         '-map', '0:v', '-map', '1:a',
+         '-vf', 'scale=1440:810:flags=lanczos,fps=30' + pad, '-af', 'afade=t=in:d=0.05,afade=t=out:st=%.3f:d=0.08' % (b - a - 0.08),
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-c:a', 'pcm_s16le', '-ar', '48000', f])
     parts.append(f)
 # end card: hold the last frame of the closing span
@@ -118,7 +123,7 @@ d.text((W // 2, py + ph // 2 - 22), 'SUBSCRIBE', font=font(92), fill=(255, 255, 
 d.text((W // 2, py + ph // 2 + 42), 'A NEW STORY FROM 100 YEARS AGO', font=font(44), fill=(255, 214, 40, 255), anchor='mm')
 top.save(f'{TMP}/top.png')
 hook = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(hook)
-d.rectangle([0, FY - 10, W, FY + 820], fill=(0, 0, 0, 120))
+d.rectangle([0, FY - 10, W, FY + 820], fill=(0, 0, 0, 70))
 shadow(d, (W // 2, FY + 250), 'CANDLES ON THE TREE.', font(140), (255, 255, 255, 255))
 shadow(d, (W // 2, FY + 420), 'LEAD ON THE BRANCHES.', font(140), (255, 255, 255, 255))
 shadow(d, (W // 2, FY + 590), 'POISON IN THE PUNCH.', font(140), (255, 70, 60, 255))
