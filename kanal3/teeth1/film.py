@@ -37,7 +37,7 @@ cut = [
  (start[7] - 0.05,      's08', 'dolly', 1.1, '1920s', 'Hog bristles, bone handle'),
  (start[8] - 0.05,      's09', 'dolly', 0.8, '1938', 'The first nylon bristles'),
  (wt(9, 'a', 1) - 0.08, 's10', 'truck', 0.9, '1943', 'World War II'),
- (wt(10, 'and') - 0.08, 's11', 'dolly', 0.8, '1946', 'The habit comes home'),
+ # s11 (1946) skipped: CPU time; s10 covers the line
  (start[11] - 0.05,     's12', 'dolly', 0.7, '1925', None),
 ]
 segs = []
@@ -213,7 +213,7 @@ r = subprocess.run(['python3', f'{T}/vo_mix.py', '--vo', 'build/vo_full.wav', '-
 sfx = [('whooshes/whoosh-slow-soft', segs[1]['t0'] - 0.35, -20), ('whooshes/whoosh-medium-soft', segs[3]['t0'] - 0.2, -22),
        ('whooshes/whoosh-slow-soft', segs[4]['t0'] - 0.35, -20), ('shimmers/shimmer-short-soft', segs[8]['t0'], -20),
        ('whooshes/whoosh-medium-soft', segs[9]['t0'] - 0.25, -20), ('booms-and-bass/boom-drop-soft', segs[9]['t0'], -16),
-       ('shimmers/shimmer-short-soft', segs[10]['t0'], -22), ('whooshes/whoosh-slow-soft', segs[11]['t0'] - 0.35, -20)]
+       ('whooshes/whoosh-slow-soft', segs[10]['t0'] - 0.35, -20)]
 ins, fl = ['-i', 'build/vm.wav'], []
 for k, (f, tt, g) in enumerate(sfx):
     ins += ['-i', f'{SFX}/{f}.wav']; fl.append(f'[{k + 1}:a]aresample=48000,volume={g}dB,adelay={int(max(0, tt) * 1000)}:all=1[s{k}]')
