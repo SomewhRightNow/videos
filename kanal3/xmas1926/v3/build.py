@@ -81,7 +81,32 @@ def shots():
     return out
 
 
-b2.shots = shots
+# captions written for v2's archive photos -> rewritten when the line shows a dramatized scene
+SUB = {4: ('CHRISTMAS MORNING', 'A Vermont farmhouse, 1926'), 6: ('A SMALL LUXURY', 'One orange, all to yourself'),
+       11: ('NO ELECTRICITY', 'Most farmhouses had no power lines yet'), 14: ('THE TOY DEPARTMENT', 'A shop window, December 1926'),
+       21: ('CHRISTMAS DINNER', 'Christmas Day, 1926'), 29: ('BOOTLEG LIQUOR', 'December 1926'),
+       34: ('THE RADIO', 'Listening in, 1926')}
+CROP = {'s01': (0.30, 0.5, 0.56)}                     # keep the tree, leave out the stranger at the right
+
+
+def shots_v3():
+    out = []
+    for s in shots():
+        if s['photo'].startswith('AI:'):
+            k = s['photo'][3:]
+            if k in CROP and s['mode'] == 'cover': s = dict(s, params=CROP[k])
+            if s['a'] in SUB and s['mode'] != 'card':
+                h, sub = SUB[s['a']]
+                s = dict(s, texts=[(kd, h, sub, ti, to) if kd == 'lower' else (kd, a, b, ti, to) for kd, a, b, ti, to in s['texts']])
+        out.append(s)
+    # one honest note at the start: the family scenes are dramatized
+    i2 = next(j for j, s in enumerate(out) if s['a'] == 2)
+    out[i2] = dict(out[i2], texts=out[i2]['texts'] + [('lower', 'DRAMATIZED SCENES', 'Archival photographs: Library of Congress',
+                                                          b2.L(2) + 0.3, b2.E(2) + 0.2)])
+    return out
+
+
+b2.shots = shots_v3
 
 if __name__ == '__main__':
     b2.main()
