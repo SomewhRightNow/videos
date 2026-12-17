@@ -34,7 +34,7 @@ national christmas tree 1923 coolidge
 winnie the pooh 1926
 life 100 years ago
 
-Photographs: Library of Congress, Prints & Photographs Division (no known restrictions). Facts checked against at least two sources each (History.com, Smithsonian, National Park Service, National Geographic, Mental Floss, Time, Food Timeline).
+Family scenes are dramatized (AI-generated illustrations of a fictional 1926 Vermont family). Real people and events are shown with archival photographs: Library of Congress, Prints & Photographs Division (no known restrictions). Facts checked against at least two sources each (History.com, Smithsonian, National Park Service, National Geographic, Mental Floss, Time, Food Timeline).
 Music: "Jingle Bells (Calm)" and "Silent Night" Kevin MacLeod (incompetech.com) Licensed under CC BY 4.0
 
 What would you miss most from a 1926 Christmas? Tell me in the comments. Subscribe for a new story from 100 years ago every week.
@@ -50,3 +50,7 @@ Altyazı: Christmas 1926.en.srt (YouTube'a İngilizce altyazı olarak yükle).
 Title: Christmas 1926: Candles, Lead… and Poison 😳
 Alt: Christmas 100 Years Ago Was NOT Safe 😳
 Description: Real candles on the tree, lead tinsel on the branches, and poisoned liquor in the punch. Christmas 1926 was beautiful… and dangerous. Full story on our channel. Photos: Library of Congress. Music: "Jingle Bells (Calm)", "Silent Night" Kevin MacLeod (incompetech.com) Licensed under CC BY 4.0 #christmas #history #1920s #100yearsago #shorts
+
+
+## v3 NOTU (17.12)
+v3 = tekrar eden kurgu aile (Walter, Ruth, Annie, Tom) fotogerçekçi sahneler + gerçek kişi/olayda LoC arşivi. YouTube Studio'da 'Altered or synthetic content' = EVET işaretle (gerçekçi yapay zekâ sahneleri). Kapak: v3/thumb.py (s03).

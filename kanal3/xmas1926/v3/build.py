@@ -83,7 +83,7 @@ def shots():
 
 # captions written for v2's archive photos -> rewritten when the line shows a dramatized scene
 SUB = {4: ('CHRISTMAS MORNING', 'A Vermont farmhouse, 1926'), 6: ('A SMALL LUXURY', 'One orange, all to yourself'),
-       11: ('NO ELECTRICITY', 'Most farmhouses had no power lines yet'), 14: ('THE TOY DEPARTMENT', 'A shop window, December 1926'),
+       11: ('NO ELECTRICITY', 'Most farmhouses had no power lines yet'), 14: ('UNDER THE TREE', 'Christmas morning, 1926'),
        21: ('CHRISTMAS DINNER', 'Christmas Day, 1926'), 29: ('BOOTLEG LIQUOR', 'December 1926'),
        34: ('THE RADIO', 'Listening in, 1926')}
 CROP = {'s01': (0.30, 0.5, 0.56), 's41': (0.25, 0.45, 0.45)}                     # keep the tree, leave out the stranger at the right
