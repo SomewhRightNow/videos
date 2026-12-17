@@ -1,3 +1,6 @@
+## 17.12 GPU İŞİ BEKLİYOR: xmas1926 (Christmas 1926 v3, rakip kanal sistemi) -> kanal3/xmas1926/v3/GPU_JOB.md
+- Kullanıcı 17.12: v1 (LoC fotoğraf panosu) 'yapay zeka belli' + 'sadece fotoğraflarla olan şeyi izlemezler, örnek kanalların sistemi, 3-5 dk, Prof'. Yeni sistem: tekrar eden kurgu aile (Walter/Ruth/Annie/Tom, Vermont 1926) fotogerçekçi Z-Image sahneleri + 10 Wan hareketi; gerçek olay/kişi satırlarında (9 satır) gerçek LoC fotoğrafı. Aynı VO/timing (film/audio/timing.json). v2/build.py = fotoğraf-only belgesel denemesi (kullanılmayacak, kurgu motoru olarak işe yarar: parallax + dissolve + gren + serif yazı).
+
 ## 16.12 FOUR GENERATIONS AGO #1: Christmas 1926 (kanal3/xmas1926/film) — RENDER
 - Kullanıcı: 'ok kanal senin patlat görelim marifetlerini' -> kanal yönetimi bende. Kanal adı Four Generations Ago (@FourGenerationsAgo), kullanıcı açıyor + logo/banner onda.
 - Hat: cinematic-film (wall look, sepya), 27 Library of Congress fotoğrafı (credits.md), Chatterbox Turbo VO 41 satır (whisper kontrol, logs/fix_loop.sh), müzik Kevin MacLeod Jingle Bells (Calm) 0-107 sn + Silent Night 137 sn->son, içki yasağı bölümü müziksiz + kalp atışı. mix whisper_match 0.994, -14 LUFS.
