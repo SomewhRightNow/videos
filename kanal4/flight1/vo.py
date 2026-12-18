@@ -1,5 +1,5 @@
 # Chatterbox Turbo per line + faster-whisper check; best of up to 4 seeds -> vo/NN.wav (48k mono)
-import json, os, sys, re, difflib, subprocess, torch, soundfile as sf
+import json, os, sys, re, difflib, subprocess, torch, numpy as np, soundfile as sf
 torch.set_num_threads(int(os.environ.get('TH', 3)))
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 from faster_whisper import WhisperModel
@@ -18,7 +18,8 @@ for i, (_, text) in enumerate(L):
         torch.manual_seed(100 + i * 13 + k * 1000)
         a = m.generate(text).squeeze(0).numpy()
         raw = f'/dev/shm/vo_{i}_{k}.wav'; sf.write(raw, a, m.sr)
-        hyp = ' '.join(s.text for s in w.transcribe(raw, language='en')[0])
+        a16 = np.interp(np.arange(0, len(a), m.sr / 16000), np.arange(len(a)), a).astype(np.float32)
+        hyp = ' '.join(s.text for s in w.transcribe(a16, language='en')[0])
         r = difflib.SequenceMatcher(None, norm(text).split(), norm(hyp).split()).ratio()
         if r > best[0]: best = (r, raw, hyp)
         if r >= 0.95: break

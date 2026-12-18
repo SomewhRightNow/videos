@@ -1,6 +1,6 @@
 #!/bin/bash
 cd /home/user/Filmler/kanal4/flight1
-ORDER="a11 a13 a17 a14 a15 a16 a12"
+ORDER="a01 a11 a13 a17 a14 a15 a16 a12"
 for k in $ORDER; do
   [ -f img/$k.jpg ] && continue
   P=$(python3 -c "import sys;sys.path.insert(0,'.');import scenes as s;print(s.S['$k']+' '+open('style.txt').read().strip())")
