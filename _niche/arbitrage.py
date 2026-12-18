@@ -33,7 +33,8 @@ Q = {
 }
 
 def discover():
-    jobs = [(l, q) for l, qs in Q.items() for q in qs.split('|')]
+    Qx = json.load(open(os.environ['ARB_Q'])) if os.environ.get('ARB_Q') else Q
+    jobs = [(l, q) for l, qs in Qx.items() for q in qs.split('|')]
     res = {}
     with cf.ThreadPoolExecutor(8) as ex:
         for (l, q), r in zip(jobs, ex.map(lambda j: P.search(j[1], MONTH, 40), jobs)):
@@ -57,7 +58,7 @@ def discover():
                            'subs': s, 'age': a, 'cvideos': c.get('videos'), 'dur': round((e.get('duration') or 0) / 60, 1),
                            'url': 'https://youtu.be/' + e['id']})
     for l in out: out[l].sort(key=lambda r: -r['views'])
-    json.dump(out, open(os.path.join(OUT, 'discover.json'), 'w'), ensure_ascii=False, indent=0)
+    json.dump(out, open(os.path.join(OUT, os.environ.get('ARB_OUT', 'discover.json')), 'w'), ensure_ascii=False, indent=0)
     for l, rs in out.items(): print(l, len(rs), 'sinyal video,', len({r['cid'] for r in rs}), 'kanal')
 
 def gap(path):
