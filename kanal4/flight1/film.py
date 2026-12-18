@@ -123,7 +123,7 @@ def card_frame(name, tt, s):
             d.text((200, y + 22), name_, font=FM(46), fill=(255, 255, 255, int(255 * a)))
             d.rounded_rectangle([x0, y, x1, y + 120], 14, fill=(20, 32, 52, int(220 * a)))
             for kind, h0, h1 in blocks:
-                if sweep <= h0: continue
+                if X(min(h1, sweep)) - X(h0) < 30: continue
                 c = AMBER if kind == 'F' else (70, 120, 200)
                 d.rounded_rectangle([X(h0) + 4, y + 8, X(min(h1, sweep)) - 4, y + 112], 10, fill=c + (255,))
                 if sweep > h0 + 1.6:
@@ -134,8 +134,8 @@ def card_frame(name, tt, s):
         if sweep > 0: d.line([(X(sweep), 590), (X(sweep), 990)], fill=(255, 255, 255, 200), width=4)
         b = ease((tt - 4.9) / 0.5)
         if b > 0:
-            d.rounded_rectangle([X(16.5) - 10, 1060, x1 + 10, 1160], 14, outline=AMBER + (int(255 * b),), width=4)
-            d.text(((X(16.5) + x1) / 2, 1110), 'LANDING: ALL 4 AWAKE', font=FM(34), fill=AMBER + (int(255 * b),), anchor='mm')
+            d.rounded_rectangle([x1 - 560, 1060, x1 + 10, 1160], 14, outline=AMBER + (int(255 * b),), width=4)
+            d.text((x1 - 275, 1110), 'LANDING: ALL 4 AWAKE', font=FM(34), fill=AMBER + (int(255 * b),), anchor='mm')
     elif name == 'meal':
         i16 = start[16] - s['t0']
         a = ease(tt / 0.5)
@@ -149,7 +149,7 @@ def card_frame(name, tt, s):
             f = ease((tt - tdish) / 0.35)
             if f > 0: d.text((cx, 830 + dy), dish, font=FM(64), fill=AMBER + (int(255 * f),), anchor='mm')
         q = ease((tt - 1.3) / 0.4)
-        d.text((W / 2, 660), '≠', font=FB(220), fill=AMBER + (int(255 * q),), anchor='mm')
+        d.text((W / 2, 660), '≠', font=FM(200), fill=AMBER + (int(255 * q),), anchor='mm')
         r = ease((tt - (wt(15, 'different') - s['t0'])) / 0.4)
         d.text((W / 2, 1060), 'DIFFERENT DISHES  ·  OFTEN DIFFERENT TIMES', font=FM(46), fill=(235, 240, 250, int(255 * r)), anchor='mm')
         u = ease((tt - i16) / 0.35)
@@ -220,12 +220,16 @@ LAB = {1: 'PILOT REST COMPARTMENT', 3: 'ALMOST A FULL DAY AT WORK', 5: 'FLIGHT P
 def big_img(num, unit, sub):
     fn, fu, fs = FB(200), FB(110), FM(40)
     tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
-    wn = tmp.textlength(num, font=fn); wu = tmp.textlength(unit, font=fu) if unit else 0; gap = 26 if unit else 0
+    pre = ''
+    if num.startswith('≈'): pre, num = '≈', num[1:]
+    fp = FM(150); wp = tmp.textlength(pre, font=fp) + 10 if pre else 0
+    wn = tmp.textlength(num, font=fn) + wp; wu = tmp.textlength(unit, font=fu) if unit else 0; gap = 26 if unit else 0
     ws = tmp.textlength(sub, font=fs) if sub else 0
     w = int(max(wn + gap + wu, ws)) + 60; h = 330
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     x = w - 30 - (wn + gap + wu)
-    d.text((x, 210), num, font=fn, fill=(255, 255, 255, 255), anchor='ls')
+    if pre: d.text((x, 200), pre, font=fp, fill=(255, 255, 255, 255), anchor='ls')
+    d.text((x + wp, 210), num, font=fn, fill=(255, 255, 255, 255), anchor='ls')
     if unit: d.text((x + wn + gap, 210), unit, font=fu, fill=AMBER + (255,), anchor='ls')
     if sub: d.text((w - 30, 280), sub, font=fs, fill=(235, 240, 250, 255), anchor='rs')
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.75)))
