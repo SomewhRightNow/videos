@@ -16,11 +16,11 @@ Singapore to New York nonstop: about 15,300 km and roughly 18.5 hours in the air
 In this video: the sleep plan that decides who rests and who lands, the hidden crew rest compartment above the passenger cabin (two bunks, one seat, a phone to the cockpit), the cabin crew's own secret bunk room, why the pilots flying the plane usually eat different meals, and the next record: Qantas plans nonstop Sydney–London flights of up to 22 hours from October 2027.
 
 00:00 The longest flight
-00:28 Before takeoff
-00:58 The hidden room
-01:28 The meal rule
-01:56 Over the Pacific
-02:12 The landing
+00:22 Before takeoff
+00:48 The hidden room
+01:24 The meal rule
+01:51 Over the Pacific
+02:08 The landing
 02:28 The next record
 
 How do pilots sleep on long flights
