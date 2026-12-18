@@ -14,6 +14,6 @@ S = {
  'a13': "Close-up from above of two separate aluminium airline meal trays side by side on a small pull-out tray table, left tray penne pasta in tomato sauce, right tray grilled chicken breast on white rice, one fork and a folded napkin, only food and trays in frame, softly blurred amber glow of cockpit instrument lights in the far background, warm low night lighting, shallow depth of field",
  'a14': "Wide-body airliner at a gate of a modern tropical airport at night, jet bridge attached, ground crew in high-visibility vests loading cargo, fuel truck beside the wing, wet tarmac reflecting lights",
  'a15': "Airliner main landing gear touching down on a runway at sunrise, puff of white tyre smoke, motion blur, low angle from the runway edge, golden light",
- 'a16': "A pilot in a white uniform shirt lying awake in a narrow bunk, staring at the low ceiling, eyes open, phone handset on the wall, dim light, claustrophobic",
+ 'a16': "A pilot in a white uniform shirt lying on his back in a narrow crew bunk, eyes open, both hands resting on his chest, a single grey interphone handset mounted in a cradle on the bunk wall beside his head, dim warm reading light, low ceiling, claustrophobic",
  'a17': "Inside a cramped windowless aircraft crew rest compartment, a female airline pilot in a white uniform shirt reclining in a single padded seat with an eye mask pushed up on her forehead, wide awake, checking her watch, low curved ceiling, dim warm light, curtain beside her",
 }
