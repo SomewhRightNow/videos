@@ -16,7 +16,7 @@ WORDS = {int(k): v for k, v in json.load(open('words.json')).items()} if os.path
 dur = [float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'vo/{i:02d}.wav'],
                             capture_output=True, text=True).stdout) for i in range(len(L))]
 LEAD, GAP, TAIL = 0.45, 0.32, 3.2
-GAPS = {3: 0.6, 6: 0.6, 12: 0.6, 16: 0.6, 18: 0.4, 21: 0.8, 22: 0.5, 25: 0.5}
+GAPS = {3: 0.9, 6: 0.9, 12: 0.9, 16: 0.9, 18: 0.5, 21: 1.0, 22: 0.5, 25: 0.6}
 start = []; t = LEAD
 for i, d in enumerate(dur): start.append(t); t += d + GAPS.get(i, GAP)
 END = start[-1] + dur[-1] + TAIL
@@ -212,7 +212,7 @@ BIG = {0: [(None, '15,300', 'KM', 'SINGAPORE → NEW YORK', True), ('eighteen', 
        14: [(0.2, 'DIFFERENT', 'MEALS', 'CAPTAIN ≠ FIRST OFFICER', False)],
        20: [('four', '4', 'PILOTS', 'ALL AWAKE FOR LANDING', False)],
        21: [('eighteen', '≈18.5', 'H', 'WHEELS DOWN · NEW YORK JFK', False)],
-       23: [('twenty', 'UP TO 22', 'H', 'SYDNEY → LONDON · FROM OCT 2027', False)],
+       23: [(('twenty', 1), 'UP TO 22', 'H', 'SYDNEY → LONDON · FROM OCT 2027', False)],
        24: [('twenty', '+20,000', 'L', 'EXTRA FUEL TANK', True)]}
 LAB = {1: 'PILOT REST COMPARTMENT', 3: 'ALMOST A FULL DAY AT WORK', 5: 'FLIGHT PLANNING · JET STREAM', 7: 'CRUISING ALTITUDE',
        8: 'UNMARKED DOOR · FORWARD CABIN', 10: 'DIRECT LINE TO THE COCKPIT', 12: 'PASSENGER CABIN · NIGHT', 13: 'DINNER IN THE COCKPIT',
@@ -251,7 +251,7 @@ def build_overlays():
             EL.append((s['t0'], seg_end, pill('PHOTO: NASA', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8)), W - 60, H - 80, 'r'))
         bigs = BIG.get(i, [])
         for n, (when, num, unit, sub, cnt) in enumerate(bigs):
-            t_in = s['t0'] + 0.45 if when is None else (start[i] + dur[i] * when if isinstance(when, float) else wt(i, when) - 0.05)
+            t_in = s['t0'] + 0.45 if when is None else (start[i] + dur[i] * when if isinstance(when, float) else (wt(i, *when) if isinstance(when, tuple) else wt(i, when)) - 0.05)
             t_out = (wt(i, bigs[n + 1][0]) - 0.15) if n + 1 < len(bigs) else seg_end - 0.2
             EL.append((t_in, t_out, ('big', num, unit, sub, cnt), W - 90, 120, 'r'))
 CACHE = {}
