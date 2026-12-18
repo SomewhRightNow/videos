@@ -1,3 +1,5 @@
+## 18.12 NİŞ ÖNERİSİ (karar kullanıcıda): yeni EN kanal 'aşırı makineler / aşırı işler' (ref O Mundo Surpreende; ayrıntı OPERASYON '18.12 ARBİTRAJ TARAMASI 3'). Four Generations Ago kurulum planı bu karara göre değişebilir; kullanıcı onaylarsa kanal adı + 10 konu + 1. video.
+
 ## 18.12 FOUR GENERATIONS AGO KURULUM PLANI (kullanıcı hafta sonu 19-20.12 yapacak)
 - Kullanıcı: (1) YouTube'da ikinci kanal (marka hesabı) 'Four Generations Ago' + handle @FourGenerationsAgo, (2) Zapier'da YENİ YouTube bağlantısı (izin ekranında yeni kanalı seç), (3) logo/banner/açıklama yükler, (4) Christmas 1926 v3 dosyaları telefonunda var mı söyler, (5) yetki kararı: bu kanalda konu+üretim+yükleme Claude'da mı (onaylarsa CLAUDE.md'ye kural).
 - Claude: logo + banner + kanal açıklaması + 10 video takvimi; Zapier upload'da 'altered/synthetic content' alanı var mı kontrol; Christmas 1926 dosyası yoksa yeniden üret (22-23.12'ye kadar yayında); teeth1 + xmas Short yükleme sırası.
