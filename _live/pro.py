@@ -53,7 +53,10 @@ if not os.path.exists(src):
     else:
         subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'mp4/best', '-o', src, A.url], check=True)
 pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
-w0, h0 = pr['width'], pr['height']; W, H = 1440, 2560; vertical = h0 / w0 > 1.5
+w0, h0 = pr['width'], pr['height']; W, H = 1440, 2560
+rot = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream_side_data=rotation', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip()
+if rot and abs(int(float(rot.split(',')[0] or 0))) % 180 == 90: w0, h0 = h0, w0   # phone video stored rotated: ffmpeg auto-rotates on decode
+vertical = h0 / w0 > 1.5
 F = f'{R}/fonts/'; fB = lambda s: ImageFont.truetype(F + 'BigShoulders-Bold.ttf', s); fO = lambda s: ImageFont.truetype(F + 'Outfit-Bold.ttf', s)
 WHITE = (255, 255, 255); RED = (215, 25, 35); PLATE = (11, 13, 20); INK = (12, 13, 18); GREY = (196, 199, 210)
 X0, X1 = 36, W - 36; Y0 = 110 + A.plate_y; E = A.plate_ext; Y1 = Y0 + 500 + E
