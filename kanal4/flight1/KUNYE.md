@@ -46,4 +46,4 @@ Etiketler: longest flight, where do pilots sleep, pilot rest, crew rest compartm
 
 Yorum sorusu: Would you sit through 22 hours nonstop, or stop halfway? What's the longest flight you've ever taken?
 Kategori: 27 Education (alternatif 19 Travel). Altered/synthetic content: EVET (yapay zekâ sahneleri + yapay zekâ seslendirme).
-Dosya (v3): out/The Longest Flight v3.mp4 + out/The Longest Flight v3.en.srt
+Dosya (v3): out/The Longest Flight v3.mp4 + out/The Longest Flight v3.en.srt + out/The Longest Flight v3.tr.srt (YouTube: Altyazılar > Türkçe > dosya yükle)
