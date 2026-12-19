@@ -1,0 +1,6 @@
+Chosen by user 19.12: 3 = VibeVoice 1.5B, voice en-Alice_woman (VibeVoice repo demo voice)
+Settings: cfg_scale 1.3, ddpm steps 10, bf16, sdpa, greedy text (do_sample False), torch seed = 7 + line index (retries: other base seed, noted below)
+Output: out/vo/NN.wav 24 kHz mono PCM, edge silence trimmed (librosa top_db 40) + 50 ms head / 80 ms tail
+Script: tts/vv_gen.py (local), one line per generate call, text prefixed "Speaker 1: "
+Retries (whisper check): line 11 (seed 7 swallowed "The flight" -> "Fly") and line 21 ("touch" heard as "touched") regenerated with base seed 100 -> clean.
+All 27 lines checked with faster-whisper small.en; remaining flags are only digits ("15,300", "22", "2027") and "JFK" spelling.

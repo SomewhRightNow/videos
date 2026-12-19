@@ -1,0 +1,8 @@
+flight1hd A) voice engines, local PC (RX 9070 XT 16 GB, Windows, ROCm torch 2.9.1 from ComfyUI portable shared via .pth into per-engine venvs)
+- VibeVoice 1.5B (microsoft/VibeVoice-1.5B, code: github vibevoice-community/VibeVoice; transformers 4.51.3 with torch.distributed import guarded): WORKS on GPU,
+  ~1x realtime (9-10 s per 10 s line). Voices = repo demo voices en-Carter_man, en-Frank_man, en-Alice_woman. cfg 1.3, 10 diffusion steps. Large/7B: microsoft repo gated/removed (HTTP 401) -> not tried.
+- IndexTTS2 (IndexTeam/IndexTTS-2; voices = official IndexTeam/IndexTTS-2-Demo examples voice_01/voice_02, the English cases): see below.
+- Higgs TTS 2 (bosonai/higgs-tts-2-3b-base, native transformers 5.21): loads (10.8 GB VRAM) but produced NOT ONE 5 s line in 25 min on ROCm/Windows -> SKIPPED (too slow on this GPU).
+- Chatterbox FULL (not turbo), built-in default voice, exaggeration 0.5 cfg_weight 0.4: ran on CPU (ttsvenv, torch CPU; output identical to GPU, only slower ~40 s/line). Only one voice ships with the model.
+Whisper (small.en) check of the 4 test lines: all engines read all words; line 26 'BAD' flags are only '22'/'non-stop' digit spelling. VibeVoice Carter added 'Okay,' before line 26 once.
+- IndexTTS2: WORKS on GPU after 3 venv-local fixes (transformers distributed import guard; audiotools ReduceOp default; torchaudio.save -> soundfile since torchcodec missing). ~6x realtime slower than VibeVoice (55-60 s per 10 s line). Reads 'There's' as 'There is'.

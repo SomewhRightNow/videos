@@ -1,0 +1,7 @@
+﻿img n01 seed 21	32.1s
+img n01 seed 22	23.1s
+img n02 seed 21	24.7s
+img n02 seed 22	24.8s
+img n03 seed 21	24.7s
+img n03 seed 22	24.6s
+vo 27 lines VibeVoice Alice\t196s
