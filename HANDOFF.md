@@ -1,3 +1,5 @@
+## 19.12 GPU İŞİ BEKLİYOR: flight1hd (ÖNCELİKLİ) — kanal4/flight1/GPU_JOB.md. Kullanıcı: 'ses kesinlikle değişmeli, normal insan gibi; fotoğraf değil hareketli; başı merakla'. A) ses yarışması (VibeVoice / IndexTTS2 / Higgs v2 / Chatterbox tam) -> kullanıcı PC'de dinleyip seçer -> 27 satır. B) 16 Wan2.2 I2V-A14B klibi (13 mevcut kare + 3 yeni) 1280x704. Girdi dalı gpu-in-flight1. Teslim dalı gpu-flight1hd. lines.json satır 0-1 yeni kanca (eski lines_v2.json).
+
 ## 19.12 FLIGHT1 v2 TESLİM: up-flight1 = v2 (gerçek Mixkit stok video + etiket düzeltmesi). Yükleme sadece 'yükle' ile (kanal henüz yok). Sıradaki: Blender kesit (v3/imza sahne) veya GPU'suz NASA/ISS videosu; flight1'den 3 Shorts.
 
 ## 19.12 FLIGHT1 HAZIR (aşırı makineler test #1)
