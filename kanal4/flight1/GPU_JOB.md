@@ -4,8 +4,8 @@ Kullanıcı 19.12: "Ses kesinlikle değişmeli, normal bir insan gibi olmalı. F
 Kullanıcıyla kısa Türkçe konuş. Ücretli servis yok, hesap/şifre isteme. ComfyUI ile sd.cpp'yi aynı anda çalıştırma (RAM).
 
 ## Girdi
-- `git -C C:\Filmler\ws pull` -> `ws\kanal4\flight1\`: scenes.py (S = sahne metinleri, M = hareket prompt'u + kare sayısı, NEG), lines.json (27 anlatım satırı, sayılar yazıyla).
-- Başlangıç kareleri: `git fetch origin gpu-in-flight1` -> `git worktree add C:\Filmler\in_flight1 origin/gpu-in-flight1` -> img\a01.jpg ... (1280x720, hepsi kontrol edildi).
+- `git -C C:\Filmler\ws pull` -> `ws\kanal4\flight1\`: scenes.py (S = sahne metinleri, M = hareket prompt'u + kare sayısı, NEG), (lines.json girdi dalında, aşağıda).
+- Başlangıç kareleri: `git fetch origin gpu-in-flight1` -> `git worktree add C:\Filmler\in_flight1 origin/gpu-in-flight1` -> img\a01.jpg ... (1280x720, hepsi kontrol edildi) + lines.json (27 anlatım satırı, sayılar yazıyla; 0-1 yeni kanca).
 
 ## A) SES — ÖNCE BU (kullanıcının 1 numaralı şikâyeti)
 Amaç: belgesel anlatıcısı gibi doğal, sakin ama canlı, nefesli bir İngilizce erkek veya kadın sesi. Yapay zekâ olduğu belli olmamalı.
