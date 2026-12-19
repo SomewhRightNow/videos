@@ -34,7 +34,7 @@ Qantas Project Sunrise Sydney London
 Ultra long haul flight explained
 How do pilots stay awake
 
-Note: cockpit, crew rest and cabin scenes are AI dramatizations, not real footage of any airline. Real photo: NASA (ISS040-E-19206, public domain). Map data: Natural Earth (public domain).
+Note: the crew rest, cockpit-meal and some cockpit scenes are AI dramatizations (labelled on screen), not real footage of any airline. Aviation footage: Mixkit (Mixkit Free License). Map data: Natural Earth (public domain).
 Sources: Singapore Airlines route data; Popular Science (longest flights by the numbers); The Points Guy (how pilots fly Newark–Singapore); Cathay Pacific (how pilots rest on long-haul flights); Business Insider (A350 crew rest); SKYbrary (food poisoning); Euronews, Australian Aviation (Project Sunrise, October 2027).
 Music: "Long Note One" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
 

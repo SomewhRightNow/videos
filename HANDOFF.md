@@ -1,3 +1,5 @@
+## 19.12 FLIGHT1 v2 TESLİM: up-flight1 = v2 (gerçek Mixkit stok video + etiket düzeltmesi). Yükleme sadece 'yükle' ile (kanal henüz yok). Sıradaki: Blender kesit (v3/imza sahne) veya GPU'suz NASA/ISS videosu; flight1'den 3 Shorts.
+
 ## 19.12 FLIGHT1 HAZIR (aşırı makineler test #1)
 - 'The Longest Flight' 3:03 2K, up-flight1 dalı (LFS) video+kapak+SRT+künye. Kanal açılınca yüklenecek (kategori 27, altered content EVET). Künye: kanal4/flight1/KUNYE.md.
 - Sıradaki: (1) Blender imza kesit sahnesi (blender/cutaway.py taslak; model orantıları + EEVEE ışık + kamera finali) -> flight1 v2 ve sonraki videolar; (2) video 2 adayı 'Inside a submarine for 90 days: where does the crew sleep?' aynı kalıp + 3D kesit; (3) flight1'den 3 Short.
