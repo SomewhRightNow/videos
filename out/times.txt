@@ -5,3 +5,101 @@ img n02 seed 22	24.8s
 img n03 seed 21	24.7s
 img n03 seed 22	24.6s
 vo 27 lines VibeVoice Alice\t196s
+clip a06 seed 21 1280x704 len 81: 81 frames	1411s
+clip a02 seed 21 960x544 len 81: 81 frames	410s
+clip a16 seed 21 960x544 len 81: 81 frames	360s
+clip a17 seed 21 960x544 len 81: 81 frames	350s
+clip a07 seed 21 960x544 len 81: 81 frames	370s
+clip n02 seed 21 960x544 len 81: 81 frames	355s
+clip n03 seed 21 960x544 len 81: 81 frames	365s
+clip a03 seed 21 960x544 len 81: 81 frames	205s  <- NaN gray frames (GPU fault), discarded
+clip a13 seed 21 960x544 len 81: 81 frames	35s  <- NaN gray frames (GPU fault), discarded
+clip n01 seed 21 960x544 len 81: 81 frames	35s  <- NaN gray frames (GPU fault), discarded
+clip a05 seed 21 960x544 len 81: 81 frames	30s  <- NaN gray frames (GPU fault), discarded
+clip a03 seed 21 960x544 len 81: 81 frames	395s
+clip a13 seed 21 960x544 len 81: 81 frames	406s
+clip n01 seed 21 960x544 len 81: 81 frames	596s
+clip a05 seed 21 960x544 len 81: 81 frames	691s
+clip a04 seed 21 960x544 len 81: 81 frames	667s
+clip a08 seed 21 960x544 len 81: 81 frames	620s
+clip a11 seed 21 960x544 len 81: 81 frames	689s
+clip a01 seed 21 960x544 len 81: 0 frames	406s FAILED A queued 0238bdb2-c8ee-4c7b-9a94-3c6b1ad5829e 
+clip a09 seed 21 960x544 len 81: 81 frames	605s
+clip a01 seed 21 960x544 len 81: 81 frames	528s
+clip n02 seed 22 960x544 len 81: 81 frames	517s
+clip n03 seed 22 960x544 len 81: 81 frames	516s
+clip a13 seed 22 960x544 len 81: 81 frames	596s
+clip n01 seed 22 960x544 len 81: 81 frames	582s
+clip a03 seed 22 960x544 len 81: 81 frames	549s
+clip a11 seed 22 960x544 len 81: 81 frames	552s
+clip a06 seed 22 1280x704 len 81: 81 frames	3110s
+clip a09 seed 22 960x544 len 81: 81 frames	520s
+clip n02 seed 23 960x544 len 81: 81 frames	520s
+clip a13 seed 23 960x544 len 81: 81 frames	556s
+clip n01 seed 23 960x544 len 81: 81 frames	544s
+clip a11 seed 23 960x544 len 81: 81 frames	541s
+clip a06 seed 23 960x544 len 81: 81 frames	520s
+  [111 124 131]
+  [111 124 131]
+  ...
+  [141 157 166]
+  [139 156 164]
+  [143 156 166]]
+
+ [[111 124 131]
+  [113 123 130]
+  [111 123 131]
+  ...
+  [140 156 164]
+  [140 157 165]
+  [141 156 166]]
+
+ [[111 124 132]
+  [112 122 131]
+  [111 123 131]
+  ...
+  [139 156 165]
+  [139 155 165]
+  [139 155 164]]
+
+ ...
+
+ [[ 87  96 100]
+  [ 86  96 100]
+  [ 87  95 100]
+  ...
+  [ 67  52  39]
+  [ 66  52  38]
+  [ 67  52  39]]
+
+ [[ 88  96 101]
+  [ 86  95  99]
+  [ 87  96 100]
+  ...
+  [ 66  52  38]
+  [ 65  52  37]
+  [ 68  52  37]]
+
+ [[ 86  95  99]
+  [ 85  94  97]
+  [ 86  95  99]
+  ...
+  [ 65  51  38]
+  [ 65  50  38]
+  [ 66  51  39]]] f20-22: 3/3 frames 1920x1088	7s  srcdiff 1.8
+upscale a06 <- a06_s23: 81/81 frames 1920x1088	132s  srcdiff 2.0
+upscale a02 <- a02_s21: 81/81 frames 1920x1088	129s  srcdiff 2.0
+upscale a16 <- a16_s21: 81/81 frames 1920x1088	132s  srcdiff 1.9
+upscale a17 <- a17_s21: 81/81 frames 1920x1088	130s  srcdiff 2.2
+upscale a07 <- a07_s21: 81/81 frames 1920x1088	130s  srcdiff 2.7
+upscale n02 <- n02_s23 f1-52: 52/52 frames 1920x1088	85s  srcdiff 2.0
+upscale n03 <- n03_s22 f1-52: 52/52 frames 1920x1088	85s  srcdiff 1.7
+upscale a03 <- a03_s22: 81/81 frames 1920x1088	131s  srcdiff 3.2
+upscale a13 <- a13_s22 f1-42: 42/42 frames 1920x1088	69s  srcdiff 2.3
+upscale n01 <- n01_s23 f1-41: 41/41 frames 1920x1088	67s  srcdiff 2.2
+upscale a05 <- a05_s21: 81/81 frames 1920x1088	130s  srcdiff 3.2
+upscale a04 <- a04_s21: 81/81 frames 1920x1088	130s  srcdiff 3.1
+upscale a08 <- a08_s21: 81/81 frames 1920x1088	130s  srcdiff 3.0
+upscale a11 <- a11_s22 f1-37: 37/37 frames 1920x1088	60s  srcdiff 1.8
+upscale a01 <- a01_s21: 81/81 frames 1920x1088	129s  srcdiff 2.3
+upscale a09 <- a09_s22 f13-81: 69/69 frames 1920x1088	110s  srcdiff 2.2
