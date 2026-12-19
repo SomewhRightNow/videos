@@ -233,9 +233,9 @@ BIG = {0: [(None, '15,300', 'KM', 'SINGAPORE → NEW YORK', True), ('eighteen', 
        21: [('eighteen', '≈18.5', 'H', 'WHEELS DOWN · NEW YORK JFK', False)],
        23: [(('twenty', 1), 'UP TO 22', 'H', 'SYDNEY → LONDON · FROM OCT 2027', False)],
        24: [('twenty', '+20,000', 'L', 'EXTRA FUEL TANK', True)]}
-LAB = {1: 'PILOT REST COMPARTMENT', 3: 'ALMOST A FULL DAY AT WORK', 5: 'FLIGHT PLANNING · JET STREAM', 7: 'CRUISING ALTITUDE',
+LAB = {1: 'PILOT REST COMPARTMENT', 3: 'ALMOST A FULL DAY AT WORK', 5: ('FLIGHT PLANNING · JET STREAM', 0), 7: 'CRUISING ALTITUDE',
        8: 'UNMARKED DOOR · FORWARD CABIN', 10: 'DIRECT LINE TO THE COCKPIT', 12: 'PASSENGER CABIN · NIGHT', 13: 'DINNER IN THE COCKPIT',
-       17: 'NIGHT OVER THE OCEAN', 18: 'CREW REST SEAT', 19: 'APPROACH · NEW YORK', 24: 'SYDNEY · TAKEOFF'}
+       17: 'NIGHT OVER THE OCEAN', 18: ('CREW REST SEAT', 0), 19: 'APPROACH · NEW YORK'}
 def big_img(num, unit, sub):
     fn, fu, fs = FB(200), FB(110), FM(40)
     tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
@@ -267,7 +267,12 @@ def build_overlays():
         if i in CH:
             EL.append((s['t0'] + 0.35, min(s['t0'] + 4.2, seg_end - 0.2), pill(CH[i][1], FM(40), lead=CH[i][0]), 110, 100, 'l'))
         if i in LAB:
-            EL.append((s['t0'] + 0.6, seg_end - 0.25, pill(LAB[i], FM(36)), 110, H - 170, 'l'))
+            lt = LAB[i]
+            if isinstance(lt, tuple):   # label only during one part of a mixed segment
+                dd = (seg_end - s['t0']) / len(s['v'][1]); a0 = s['t0'] + lt[1] * dd
+                EL.append((a0 + 0.6, a0 + dd - 0.25, pill(lt[0], FM(36)), 110, H - 170, 'l'))
+            else:
+                EL.append((s['t0'] + 0.6, seg_end - 0.25, pill(lt, FM(36)), 110, H - 170, 'l'))
         if s['v'][0] == 'img':
             EL.append((s['t0'], seg_end, pill('AI DRAMATIZATION', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8)), W - 60, H - 80, 'r'))
         if s['v'][0] == 'mix':
