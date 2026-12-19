@@ -1,0 +1,3 @@
+file '/home/user/Filmler/kanal4/flight1/build/seg/05_p0.mp4'
+file '/home/user/Filmler/kanal4/flight1/build/seg/05_p1.mp4'
+file '/home/user/Filmler/kanal4/flight1/build/seg/05_p2.mp4'

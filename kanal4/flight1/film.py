@@ -29,20 +29,22 @@ def wt(i, w, k=0, frac=None):
     return start[i] + dur[i] * (frac if frac is not None else 0.3)
 
 # visual per line: ('img', key, move, amt) | ('globe', name) | ('card', name) | ('photo', file, move, amt)
-VIS = {0: ('globe', 'g1'), 1: ('img', 'a01', 'dolly', 0.9), 2: ('img', 'a14', 'truck', 0.8), 3: ('img', 'a12', 'dolly', 0.7),
-       4: ('img', 'a04', 'truck', 0.9), 5: ('img', 'a05', 'dolly', 0.8), 6: ('card', 'sleep'), 7: ('img', 'a11', 'truck', 1.0),
+VIS = {0: ('globe', 'g1'), 1: ('img', 'a01', 'dolly', 0.9),
+       2: ('stock', [('30966', 1.0), ('28013', 6.0)]), 3: ('stock', [('6770', 3.0), ('6791', 4.0)]),
+       4: ('mix', [('s', '4008', 1.0), ('i', 'a04', 'truck', 0.9)]), 5: ('mix', [('i', 'a05', 'dolly', 0.8), ('s', '4003', 8.0), ('s', '7379', 4.0)]),
+       6: ('card', 'sleep'), 7: ('stock', [('11303', 2.0), ('6758', 3.0)]),
        8: ('img', 'a06', 'dolly', 1.0), 9: ('img', 'a02', 'dolly', 0.8), 10: ('img', 'a16', 'dolly', 0.7), 11: ('img', 'a07', 'dolly', 1.0),
-       12: ('img', 'a09', 'truck', 0.8), 13: ('img', 'a03', 'dolly', 0.8), 14: ('img', 'a13', 'dolly', 0.7), 15: ('card', 'meal'),
-       17: ('photo', 'ref/nasa_iss040e019206.jpg', 'truck', 0.6), 18: ('img', 'a17', 'dolly', 0.8), 19: ('globe', 'g2'),
-       20: ('img', 'a08', 'dolly', 0.8), 21: ('img', 'a15', 'truck', 0.9), 22: ('card', 'record'), 23: ('globe', 'g3'),
-       24: ('img', 'a10', 'truck', 0.8), 25: ('globe', 'g4'), 26: ('card', 'end')}
+       12: ('stock', [('21692', 0.0)]), 13: ('img', 'a03', 'dolly', 0.8), 14: ('img', 'a13', 'dolly', 0.7), 15: ('card', 'meal'),
+       17: ('stock', [('40102', 4.0), ('12425', 2.0)]), 18: ('mix', [('i', 'a17', 'dolly', 0.8), ('s', '4204', 6.0)]), 19: ('globe', 'g2'),
+       20: ('mix', [('s', '11864', 8.0), ('i', 'a08', 'dolly', 0.8)]), 21: ('stock', [('6933', 2.0), ('7142', 6.0)]), 22: ('card', 'record'), 23: ('globe', 'g3'),
+       24: ('stock', [('7030', 3.0), ('28000', 2.0)]), 25: ('globe', 'g4'), 26: ('card', 'end')}
 segs = []
 ks = sorted(VIS)
 for j, i in enumerate(ks):
     t0 = 0 if j == 0 else start[i] - 0.1
     t1 = start[ks[j + 1]] - 0.1 if j + 1 < len(ks) else END
     segs.append(dict(i=i, t0=t0, t1=t1, v=VIS[i]))
-for s in segs: print(f"{s['i']:2d} {s['v'][1]:6s} {s['t0']:6.2f}-{s['t1']:6.2f} ({s['t1'] - s['t0']:.2f}s)")
+for s in segs: print(f"{s['i']:2d} {str(s['v'][1])[:6]:6s} {s['t0']:6.2f}-{s['t1']:6.2f} ({s['t1'] - s['t0']:.2f}s)")
 print('END', round(END, 2))
 
 AMBER = (255, 178, 32); NAVY = (6, 12, 24)
@@ -191,11 +193,28 @@ def render_card(s, path):
     for f in range(n): pr.stdin.write(np.asarray(card_frame(s['v'][1], f / FPS, s).convert('RGB')).tobytes())
     pr.stdin.close(); pr.wait()
 
+def stock_clip(cid, off, d, path):
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(off), '-i', f'stock/hd/{cid}.mp4', '-t', f'{d:.3f}',
+                    '-vf', f'fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},unsharp=5:5:0.6,tpad=stop_mode=clone:stop_duration=2',
+                    '-t', f'{d:.3f}', '-an', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', path], check=True)
+def render_mix(s, path):
+    v = s['v']; items = v[1] if v[0] == 'mix' else [('s',) + tuple(x) for x in v[1]]
+    d = s['t1'] - s['t0'] + 0.15; n = len(items); parts = []
+    for k, it in enumerate(items):
+        dk = d / n + (0.05 if k < n - 1 else 0); p = path.replace('.mp4', f'_p{k}.mp4')
+        if it[0] == 's': stock_clip(it[1], it[2], dk, p)
+        else: render_still(dict(t0=0, t1=dk - 0.15, v=('img', it[1], it[2], it[3])), p)
+        parts.append(p)
+    lst = path.replace('.mp4', '_l.txt'); open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    fr = [round(d / n * k * FPS) for k in range(n + 1)]
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', f'fps={FPS},scale={W}:{H}', '-frames:v', str(round(d * FPS)),
+                    '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', path], check=True)
 def render(j):
     s = segs[j]; path = f'build/seg/{j:02d}.mp4'
     if os.path.exists(path) and os.environ.get('REDO') not in ('1', s['v'][1]): return path
     k = s['v'][0]
     if k in ('img', 'photo'): render_still(s, path)
+    elif k in ('stock', 'mix'): render_mix(s, path)
     elif k == 'globe': render_globe(s, path)
     else: render_card(s, path)
     print('seg', j, s['v'][1], flush=True); return path
@@ -251,6 +270,11 @@ def build_overlays():
             EL.append((s['t0'] + 0.6, seg_end - 0.25, pill(LAB[i], FM(36)), 110, H - 170, 'l'))
         if s['v'][0] == 'img':
             EL.append((s['t0'], seg_end, pill('AI DRAMATIZATION', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8)), W - 60, H - 80, 'r'))
+        if s['v'][0] == 'mix':
+            its = s['v'][1]; dd = (seg_end - s['t0']) / len(its)
+            for k, it in enumerate(its):
+                if it[0] == 'i':
+                    EL.append((s['t0'] + k * dd, s['t0'] + (k + 1) * dd, pill('AI DRAMATIZATION', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8)), W - 60, H - 80, 'r'))
         if s['v'][0] == 'photo':
             EL.append((s['t0'], seg_end, pill('PHOTO: NASA', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8)), W - 60, H - 80, 'r'))
         bigs = BIG.get(i, [])
@@ -282,7 +306,7 @@ def composite(frame, t):
 
 if __name__ == '__main__':
     if os.environ.get('AUDIO_ONLY') != '1':
-        todo = [j for j in range(len(segs)) if segs[j]['v'][0] not in ('img',) or os.path.exists(f"img/{segs[j]['v'][1]}.jpg")]
+        todo = list(range(len(segs)))
         with ThreadPoolExecutor(2) as ex: list(ex.map(render, todo))
         if os.environ.get('SEG') == '1': sys.exit(0)
         missing = [segs[j]['v'][1] for j in range(len(segs)) if not os.path.exists(f'build/seg/{j:02d}.mp4')]
