@@ -1,3 +1,8 @@
+## 19.12 FLIGHT1 HAZIR (aşırı makineler test #1)
+- 'The Longest Flight' 3:03 2K, up-flight1 dalı (LFS) video+kapak+SRT+künye. Kanal açılınca yüklenecek (kategori 27, altered content EVET). Künye: kanal4/flight1/KUNYE.md.
+- Sıradaki: (1) Blender imza kesit sahnesi (blender/cutaway.py taslak; model orantıları + EEVEE ışık + kamera finali) -> flight1 v2 ve sonraki videolar; (2) video 2 adayı 'Inside a submarine for 90 days: where does the crew sleep?' aynı kalıp + 3D kesit; (3) flight1'den 3 Short.
+- Kullanıcı 19.12: 'insan gibi düşün, YouTube açığını bul, para kazan; sadece foto+ses kısıtlar, gömdüğüm GitHub araçlarını serbest bırak'. Yön: 3D kesit (Blender) + Wan hareket (PC GPU) + konuşan karakter + kod grafik + ACE-Step müzik.
+
 ## 18.12 NİŞ ÖNERİSİ (karar kullanıcıda): yeni EN kanal 'aşırı makineler / aşırı işler' (ref O Mundo Surpreende; ayrıntı OPERASYON '18.12 ARBİTRAJ TARAMASI 3'). Four Generations Ago kurulum planı bu karara göre değişebilir; kullanıcı onaylarsa kanal adı + 10 konu + 1. video.
 
 ## 18.12 FOUR GENERATIONS AGO KURULUM PLANI (kullanıcı hafta sonu 19-20.12 yapacak)
