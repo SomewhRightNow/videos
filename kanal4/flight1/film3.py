@@ -37,8 +37,8 @@ VIS = {0: ('seq', [('c', 'a06', 4.0), ('c', 'a02', None)]), 1: ('globe', 'g1'),
        6: ('gfx', 'sleep', [('s', '35281', 0.5, None)]), 7: ('seq', [('s', '11303', 2.0, 2.6), ('s', '17999', 1.0, None)]),
        8: ('seq', [('c', 'n02', 3.2), ('c', 'a01', None)]), 9: ('seq', [('c', 'n03', 3.2), ('c', 'a17', None)]),
        10: ('seq', [('s', '6758', 3.0, None), ('c', 'a11', 2.3)]), 11: ('seq', [('s', '21692', 0.0, None), ('c', 'a07', 5.0)]),
-       12: ('seq', [('c', 'a09', 4.3), ('s', '40102', 4.0, None)]), 13: ('seq', [('c', 'n01', 2.55), ('c', 'a03', None)]),
-       14: ('seq', [('c', 'a13', 2.6), ('s', '2684', 1.0, None)]), 15: ('gfx', 'meal', [('s', '46128', 0.5, 9.6), ('s', '3361', 0.5, None)]),
+       12: ('seq', [('c', 'a09', 4.3), ('s', '4368', 4.0, None)]), 13: ('seq', [('c', 'n01', 2.55), ('c', 'a03', None)]),
+       14: ('seq', [('c', 'a13', 2.6), ('s', '2684', 1.0, None)]), 15: ('gfx', 'meal', [('s', '46128', 0.5, 9.6), ('s', '3099', 0.5, None)]),
        17: ('seq', [('s', '12425', 2.0, 4.6), ('s', '7179', 1.0, None)]), 18: ('seq', [('c', 'a16', 5.0), ('s', '4204', 6.0, None)]),
        19: ('seq', [('s', '6753', 4.0, None)]), 20: ('seq', [('s', '11864', 8.0, None), ('c', 'a08', 5.0)]),
        21: ('seq', [('s', '6933', 2.0, 3.0), ('s', '7142', 6.0, None)]), 22: ('gfx', 'record', [('s', '7142', 'cont', None)]),
@@ -209,7 +209,7 @@ def card_frame(name, tt, s, base):
         if e > 0:
             y = 1080 + int(40 * (1 - e))
             d.rounded_rectangle([W / 2 - 520, y - 85, W / 2 + 520, y + 85], 85, fill=(214, 28, 36, int(255 * e)))
-            d.text((W / 2, y), 'SUBSCRIBE  ·  MORE EXTREME MACHINES', font=FM(48), fill=(255, 255, 255, int(255 * e)), anchor='mm')
+            d.text((W / 2, y), 'SUBSCRIBE  ·  THE WORLD AMAZES', font=FM(48), fill=(255, 255, 255, int(255 * e)), anchor='mm')
     return im
 def _unused_render_card(s, path):
     global BG
@@ -370,8 +370,10 @@ if __name__ == '__main__':
                                 '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', f'build/seg3/c{j:02d}.mp4'], check=True)
                 lst.write(f"file 'seg3/c{j:02d}.mp4'\n")
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'build/list3.txt', '-c', 'copy', 'build/cat3.mp4'], check=True)
+        for j in range(len(segs)): os.remove(f'build/seg3/c{j:02d}.mp4')   # disk allowance is tight
         # crossfade-free hard cuts (competitor style); light film finish
         subprocess.run(['python3', f'{T}/film_finish.py', 'build/cat3.mp4', 'build/fin3.mp4', '--strength', '0.35'], check=True)
+        os.remove('build/cat3.mp4')
         build_overlays()
         PREV = os.environ.get('PREVIEW')
         dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', 'build/fin3.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
@@ -389,6 +391,7 @@ if __name__ == '__main__':
             n += 1
         if PREV: sys.exit(0)
         enc.stdin.close(); enc.wait()
+        os.remove('build/fin3.mp4')
     # ---------------- audio ----------------
     sr = 48000; N = int(END * sr)
     vo = np.zeros(N, np.float32)
