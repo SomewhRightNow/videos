@@ -1,13 +1,15 @@
 # Dub generator: Chatterbox Multilingual (MIT) with the English narrator's voice as prompt; per-sentence TTS, whisper QC, retry seeds.
 # python gen.py <lang> [lang ...]   (HF_HOME=/dev/shm/hf)
 import os, sys, re, json, difflib, unicodedata, numpy as np, soundfile as sf, torch
-os.environ.setdefault('HF_HOME', '/dev/shm/hf')
+if os.path.isdir('/dev/shm'): os.environ.setdefault('HF_HOME', '/dev/shm/hf')
+DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
+WROOT = '/dev/shm/whisper' if os.path.isdir('/dev/shm') else None
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
-torch.set_num_threads(4)
+if DEV == 'cpu': torch.set_num_threads(4)
 D = os.path.dirname(os.path.abspath(__file__)); REF = f'{D}/ref.wav'
-m = ChatterboxMultilingualTTS.from_pretrained(device='cpu'); SR = m.sr
-wm = WhisperModel('small', device='cpu', compute_type='int8', download_root='/dev/shm/whisper', cpu_threads=4)
+m = ChatterboxMultilingualTTS.from_pretrained(device=DEV); print('device', DEV, flush=True); SR = m.sr
+wm = WhisperModel('small', device='cpu', compute_type='int8', download_root=WROOT, cpu_threads=4)
 def norm(s):
     s = unicodedata.normalize('NFKC', s.lower()); s = re.sub(r'[^\w\s]', ' ', s); return ' '.join(s.split())
 def trim(a):
@@ -29,7 +31,7 @@ for lang in sys.argv[1:]:
         for seed in (7, 21, 42, 99):
             torch.manual_seed(seed); chunks = []
             for s in sentences(text):
-                w = m.generate(s, language_id=lang, audio_prompt_path=REF, exaggeration=0.5, cfg_weight=0.5, temperature=0.7).squeeze(0).numpy()
+                w = m.generate(s, language_id=lang, audio_prompt_path=REF, exaggeration=0.5, cfg_weight=0.5, temperature=0.7).squeeze(0).detach().cpu().numpy()
                 chunks += [trim(w), np.zeros(int(0.16 * SR), np.float32)]
             a = np.concatenate(chunks[:-1]).astype(np.float32)
             a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)

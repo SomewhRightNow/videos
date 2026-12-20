@@ -1,3 +1,4 @@
+## 20.12 GPU İŞİ BEKLİYOR: flight1dub (ÖNCELİKLİ, ~15-20 dk) — kanal4/flight1/DUB_GPU_JOB.md. Girdi dalı gpu-in-flight1dub (gen.py + 7 dil metni + ref.wav). Teslim dalı gpu-flight1dub. Bulut aynı anda CPU yedeğinde üretiyor (dub/es...).
 ## 19.12 FLIGHT1 SHORTS HAZIR: 3 dikey Short (gizli oda / yemek kuralı / 22 saat) up-flight1v3 dalında, künyeler kanal4/flight1/SHORTS_KUNYE.md (+ TR altyazı the-longest-flight-v3.tr.srt). Yükleme sadece 'yükle' ile; kanal The World Amazes açılınca. Disk ~0.7 GB boş: yeni büyük render öncesi yer açılmalı (money_final_1440p.mp4 2.4 GB silinmesi kullanıcı onayı bekliyor).
 
 ## 19.12 FLIGHT1 v3 TESLİM: up-flight1v3 dalı (the-longest-flight-v3.mp4 LFS 513 MB + SRT + thumb + KUNYE). Raw: https://media.githubusercontent.com/media/SomewhRightNow/videos/up-flight1v3/the-longest-flight-v3.mp4

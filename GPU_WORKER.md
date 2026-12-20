@@ -1,3 +1,4 @@
+> **20.12: SIRADAKİ GPU İŞİ = flight1dub (çok dilli dublaj, ~15-20 dk) -> kanal4/flight1/DUB_GPU_JOB.md**
 > **15.12: sıradaki GPU işleri (HANDOFF.md en üst): 1) teeth1 (yeni kanal ilk Short, ÖNCELİKLİ, ~30-40 dk) 2) talk1 (ilk konuşan animasyon; önce KONUŞAN KARAKTER kurulumu).**
 
 # GPU İŞÇİSİ (kullanıcının Windows bilgisayarı, AMD RX 9070 XT 16 GB, Vulkan) — 01.12
