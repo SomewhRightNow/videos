@@ -173,7 +173,7 @@ def compose(fr, t):
             if o.width > VW - 60: o = o.resize((VW - 60, int(o.height * (VW - 60) / o.width)))
             if a < 1: o = o.copy(); o.putalpha(o.split()[3].point(lambda v, a=a: int(v * a)))
             im.alpha_composite(o, (int((VW - o.width) / 2), 260))
-    if pc['kind'] == 'c': im.alpha_composite(AIT, (VW - AIT.width - 50, VH - 220))
+    pass  # AI tag removed 20.12 (user)
     if t < END - TAIL + 0.2:
         for ch in caps:
             if ch[0][1] - 0.08 <= t < ch[-1][2] + 0.15: im.alpha_composite(cap_img(ch, t), (0, 1720)); break
