@@ -1,9 +1,9 @@
 # flight1 — KÜNYE (kullanıcı 20.12: başlık, açıklama ve etiketler O Mundo Surpreende gibi)
-O Mundo Surpreende tarzı (S7wA5HB1jPw, 2,8M): başlık = 'X. Nasıl ...?' ; açıklama = 2 anlatı paragrafı (somut sayılar + 'videoda seninle birlikte takip edeceğiz' + sonda merak), 1-2 emoji; BÖLÜM YOK, ARAMA SATIRI YOK; kullanıcı 20.12 '# ve etiket de yaz' -> her dilde sonda 5 yerel hashtag + tek etiket alanı (çok dilli). Kategori: 28 Bilim ve Teknoloji (onlarınki). Tek ek: en altta 1 satır kredi (Kevin MacLeod CC BY lisansı atıf zorunlu + yapay zekâ notu).
+O Mundo Surpreende tarzı (S7wA5HB1jPw, 2,8M): başlık = 'X. Nasıl ...?' (kullanıcı 20.12: benzer ama AYNI DEĞİL) ; açıklama = 2 anlatı paragrafı (somut sayılar + 'videoda seninle birlikte takip edeceğiz' + sonda merak), 1-2 emoji; BÖLÜM YOK, ARAMA SATIRI YOK; kullanıcı 20.12 '# ve etiket de yaz' -> her dilde sonda 5 yerel hashtag + tek etiket alanı (çok dilli). Kategori: 28 Bilim ve Teknoloji (onlarınki). Tek ek: en altta 1 satır kredi (Kevin MacLeod CC BY lisansı atıf zorunlu + yapay zekâ notu).
 YouTube: Ayrıntılar > Dil > Çeviri ekle: her dil için başlık + açıklama yapıştır.
 
 == ENGLISH (varsayılan dil) ==
-Başlık: The Longest Flight. How Do Pilots Work, Sleep and Eat for Nearly a Day in the Air?
+Başlık: 18 Hours Without Landing. How Do Pilots Sleep, Eat and Stay Awake on the World's Longest Flight?
 Açıklama:
 From Singapore to New York, it's about 15,300 kilometers without a single stop. Flight SQ24 carries four pilots, and two of them are captains. While one pair stays at the controls, the other climbs a narrow stairway behind an unmarked door to a small rest compartment above the passenger cabin. Up there are two bunks and one seat, and a phone that rings straight from the cockpit.
 
@@ -15,7 +15,7 @@ AI dramatizations are labelled on screen. Footage: Mixkit. Music: "Long Note One
 Etiketler (YouTube tags, tek alan, tüm diller): longest flight, how do pilots sleep, where do pilots sleep, pilot crew rest, crew rest compartment, singapore airlines sq24, singapore to new york, why pilots eat different meals, ultra long haul flight, qantas project sunrise, aviation documentary, voo mais longo, como os pilotos dormem, vuelo más largo, cómo duermen los pilotos, en uzun uçuş, pilotlar nerede uyur, längster flug, vol le plus long, penerbangan terpanjang
 
 == PORTUGUÊS (pt-BR) ==
-Başlık: O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem por Quase um Dia no Ar?
+Başlık: 18 Horas Sem Pousar. Como os Pilotos Dormem, Comem e Ficam Acordados no Voo Mais Longo do Mundo?
 Açıklama:
 De Singapura a Nova York, são cerca de 15.300 quilômetros sem nenhuma escala. O voo SQ24 leva quatro pilotos, e dois deles são comandantes. Enquanto uma dupla fica nos comandos, a outra sobe uma escada estreita, atrás de uma porta sem identificação, até um pequeno compartimento de descanso acima da cabine de passageiros. Lá em cima há duas camas e uma poltrona, e um telefone que toca direto da cabine de comando.
 
@@ -25,7 +25,7 @@ Dramatizações feitas com IA estão indicadas na tela. Imagens: Mixkit. Música
 #aviação #piloto #voomaislongo #curiosidades #documentário
 
 == ESPAÑOL (es) ==
-Başlık: El vuelo más largo. ¿Cómo trabajan, duermen y comen los pilotos durante casi un día en el aire?
+Başlık: 18 horas sin aterrizar. ¿Cómo duermen, comen y se mantienen despiertos los pilotos en el vuelo más largo del mundo?
 Açıklama:
 De Singapur a Nueva York hay unos 15.300 kilómetros sin una sola escala. El vuelo SQ24 lleva cuatro pilotos, y dos de ellos son comandantes. Mientras una pareja se queda a los mandos, la otra sube por una escalera estrecha, detrás de una puerta sin señalizar, hasta un pequeño compartimento de descanso sobre la cabina de pasajeros. Allí arriba hay dos literas y un asiento, y un teléfono que suena directamente desde la cabina de mando.
 
@@ -35,7 +35,7 @@ Las dramatizaciones hechas con IA están indicadas en pantalla. Imágenes: Mixki
 #aviación #piloto #vuelomáslargo #curiosidades #documental
 
 == TÜRKÇE (tr) ==
-Başlık: En Uzun Uçuş. Pilotlar Neredeyse Bir Gün Boyunca Havada Nasıl Çalışır, Uyur ve Yemek Yer?
+Başlık: 18 Saat Hiç İnmeden. Dünyanın En Uzun Uçuşunda Pilotlar Nasıl Uyur, Yemek Yer ve Uyanık Kalır?
 Açıklama:
 Singapur'dan New York'a, hiç inmeden yaklaşık 15.300 kilometre. SQ24 uçuşunda dört pilot var ve ikisi kaptan. Bir çift kokpitte kalırken diğeri, üzerinde hiçbir işaret olmayan bir kapının arkasındaki dar merdivenden yolcu kabininin üstündeki küçük bir dinlenme odasına çıkıyor. Orada iki ranza, bir koltuk ve doğrudan kokpitten çalan bir telefon var.
 
@@ -45,7 +45,7 @@ Yapay zekâ canlandırmaları ekranda belirtilmiştir. Görüntüler: Mixkit. M�
 #havacılık #pilot #enuzunuçuş #belgesel #bilgi
 
 == DEUTSCH (de) ==
-Başlık: Der längste Flug. Wie arbeiten, schlafen und essen Piloten fast einen ganzen Tag in der Luft?
+Başlık: 18 Stunden ohne Landung. Wie schlafen, essen und bleiben Piloten auf dem längsten Flug der Welt wach?
 Açıklama:
 Von Singapur nach New York sind es rund 15.300 Kilometer ohne einen einzigen Zwischenstopp. Flug SQ24 hat vier Piloten an Bord, zwei davon sind Kapitäne. Während ein Paar im Cockpit bleibt, steigt das andere hinter einer unbeschrifteten Tür eine schmale Treppe hinauf, in ein kleines Ruheabteil über der Passagierkabine. Dort oben gibt es zwei Kojen, einen Sitz und ein Telefon, das direkt aus dem Cockpit klingelt.
 
@@ -55,7 +55,7 @@ KI-Nachstellungen sind im Bild gekennzeichnet. Aufnahmen: Mixkit. Musik: "Long N
 #luftfahrt #pilot #längsterflug #doku #wissen
 
 == FRANÇAIS (fr) ==
-Başlık: Le vol le plus long. Comment les pilotes travaillent, dorment et mangent pendant presque une journée dans les airs ?
+Başlık: 18 heures sans atterrir. Comment les pilotes dorment, mangent et restent éveillés sur le vol le plus long du monde ?
 Açıklama:
 De Singapour à New York, il y a environ 15 300 kilomètres sans la moindre escale. Le vol SQ24 emporte quatre pilotes, dont deux commandants. Pendant qu'un binôme reste aux commandes, l'autre monte un escalier étroit, derrière une porte sans inscription, jusqu'à un petit compartiment de repos au-dessus de la cabine passagers. Là-haut, il y a deux couchettes, un siège et un téléphone qui sonne directement depuis le cockpit.
 
@@ -65,7 +65,7 @@ Les reconstitutions par IA sont signalées à l'écran. Images : Mixkit. Musique
 #aviation #pilote #vollepluslong #documentaire #lessaviezvous
 
 == हिन्दी (hi) ==
-Başlık: सबसे लंबी उड़ान। लगभग एक दिन तक हवा में पायलट कैसे काम करते हैं, सोते हैं और खाना खाते हैं?
+Başlık: 18 घंटे बिना उतरे। दुनिया की सबसे लंबी उड़ान में पायलट कैसे सोते हैं, खाते हैं और जागते रहते हैं?
 Açıklama:
 सिंगापुर से न्यूयॉर्क तक, बिना एक भी स्टॉप के लगभग 15,300 किलोमीटर। फ्लाइट SQ24 में चार पायलट होते हैं, और उनमें से दो कैप्टन हैं। जब एक जोड़ी कॉकपिट में रहती है, तब दूसरी जोड़ी बिना किसी निशान वाले एक दरवाज़े के पीछे की संकरी सीढ़ी से यात्री केबिन के ऊपर बने एक छोटे आराम कक्ष में चढ़ जाती है। वहाँ ऊपर दो बिस्तर, एक सीट और एक फ़ोन है जो सीधे कॉकपिट से बजता है।
 
@@ -75,7 +75,7 @@ AI से बने दृश्य स्क्रीन पर चिह्न
 #aviation #pilot #हवाईजहाज #पायलट #longestflight
 
 == BAHASA INDONESIA (id) ==
-Başlık: Penerbangan Terpanjang. Bagaimana Pilot Bekerja, Tidur, dan Makan Selama Hampir Sehari di Udara?
+Başlık: 18 Jam Tanpa Mendarat. Bagaimana Pilot Tidur, Makan, dan Tetap Terjaga di Penerbangan Terpanjang Dunia?
 Açıklama:
 Dari Singapura ke New York, jaraknya sekitar 15.300 kilometer tanpa sekali pun transit. Penerbangan SQ24 membawa empat pilot, dan dua di antaranya kapten. Saat satu pasangan tetap di kokpit, pasangan lainnya menaiki tangga sempit di balik pintu tanpa tanda menuju ruang istirahat kecil di atas kabin penumpang. Di atas sana ada dua tempat tidur, satu kursi, dan telepon yang berdering langsung dari kokpit.
 
@@ -85,7 +85,7 @@ Adegan dramatisasi AI ditandai di layar. Rekaman: Mixkit. Musik: "Long Note One"
 #penerbangan #pilot #penerbanganterpanjang #faktaunik #dokumenter
 
 == العربية (ar) ==
-Başlık: أطول رحلة طيران. كيف يعمل الطيارون وينامون ويأكلون لقرابة يوم كامل في الجو؟
+Başlık: 18 ساعة دون هبوط. كيف ينام الطيارون ويأكلون ويبقون مستيقظين في أطول رحلة في العالم؟
 Açıklama:
 من سنغافورة إلى نيويورك، نحو 15,300 كيلومتر دون أي توقف. على متن الرحلة SQ24 أربعة طيارين، اثنان منهم قادة. وبينما يبقى زوج منهم في قمرة القيادة، يصعد الزوج الآخر درجًا ضيقًا خلف باب بلا أي علامة إلى حجرة راحة صغيرة فوق مقصورة الركاب. هناك في الأعلى سريران ومقعد واحد، وهاتف يرن مباشرة من قمرة القيادة.
 
