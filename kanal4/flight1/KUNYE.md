@@ -1,3 +1,5 @@
+> 20.12 GÜNCEL: başlık/açıklama/etiketler O Mundo Surpreende tarzına çevrildi -> KUNYE_LANG.md GEÇERLİ (etiket yok, hashtag yok, bölüm yok, kategori 28). Aşağıdaki eski açıklama/hashtag/etiket bloğu KULLANILMAZ.
+
 # flight1 — "The Longest Flight" (aşırı makineler kanalı test #1)
 
 Başlık (ana, kullanıcı 20.12: O Mundo Surpreende ile aynı yapı): The Longest Flight. How Do Pilots Work, Sleep and Eat for Nearly a Day in the Air?

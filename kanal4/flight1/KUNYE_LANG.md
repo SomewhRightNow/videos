@@ -1,159 +1,86 @@
-# flight1 — ÇOK DİLLİ KÜNYE (YouTube: Ayrıntılar > Dil > Çeviri ekle: her dil için başlık + açıklama)
-Başlık yapısı: O Mundo Surpreende 'O Voo Mais Longo' (2,8M) ile aynı.
+# flight1 — KÜNYE (kullanıcı 20.12: başlık, açıklama ve etiketler O Mundo Surpreende gibi)
+O Mundo Surpreende tarzı (S7wA5HB1jPw, 2,8M): başlık = 'X. Nasıl ...?' ; açıklama = 2 anlatı paragrafı (somut sayılar + 'videoda seninle birlikte takip edeceğiz' + sonda merak), 1-2 emoji; HASHTAG YOK, BÖLÜM YOK, ARAMA SATIRI YOK, ETİKET YOK (onların etiket alanı boş). Kategori: 28 Bilim ve Teknoloji (onlarınki). Tek ek: en altta 1 satır kredi (Kevin MacLeod CC BY lisansı atıf zorunlu + yapay zekâ notu).
+YouTube: Ayrıntılar > Dil > Çeviri ekle: her dil için başlık + açıklama yapıştır.
 
-== ENGLISH (varsayılan dil: English) ==
+== ENGLISH (varsayılan dil) ==
 Başlık: The Longest Flight. How Do Pilots Work, Sleep and Eat for Nearly a Day in the Air?
-Alternatif 1: There's a Door on This Plane Passengers Never See 😳
-Alternatif 2: 18 Hours Nonstop… So Where Do the Pilots Sleep?
+Açıklama:
+From Singapore to New York, it's about 15,300 kilometers without a single stop. Flight SQ24 carries four pilots, and two of them are captains. While one pair stays at the controls, the other climbs a narrow stairway behind an unmarked door to a small rest compartment above the passenger cabin. Up there are two bunks and one seat, and a phone that rings straight from the cockpit.
+
+We'll follow the crew through the whole flight, from studying the winds and planning the fuel before takeoff to the sunrise over New York. At dinner, we'll find out why the two pilots flying the plane usually eat different meals. 🌊 Over the Pacific, we'll see how the four pilots take turns sleeping so that a rested pair is at the controls for the landing. And at the end, the 22-hour flight Qantas plans to launch in 2027. ✈️
+
+AI dramatizations are labelled on screen. Footage: Mixkit. Music: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
+
+Etiketler: YOK (boş bırak)
 
 == PORTUGUÊS (pt-BR) ==
 Başlık: O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem por Quase um Dia no Ar?
 Açıklama:
-O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem por Quase um Dia no Ar?
+De Singapura a Nova York, são cerca de 15.300 quilômetros sem nenhuma escala. O voo SQ24 leva quatro pilotos, e dois deles são comandantes. Enquanto uma dupla fica nos comandos, a outra sobe uma escada estreita, atrás de uma porta sem identificação, até um pequeno compartimento de descanso acima da cabine de passageiros. Lá em cima há duas camas e uma poltrona, e um telefone que toca direto da cabine de comando.
 
-Singapura–Nova York sem escalas: cerca de 15.300 km e umas 18,5 horas no ar. O voo SQ24 da Singapore Airlines leva quatro pilotos, dois deles comandantes.
-Neste vídeo: o plano de sono que decide quem descansa e quem pousa, o compartimento secreto de descanso acima da cabine dos passageiros, por que os pilotos quase nunca comem a mesma refeição e o próximo recorde: voos Sydney–Londres de até 22 horas a partir de outubro de 2027.
+Vamos acompanhar a tripulação durante todo o voo, desde o estudo dos ventos e o cálculo do combustível antes da decolagem até o nascer do sol sobre Nova York. No jantar, vamos descobrir por que os dois pilotos nos comandos costumam comer pratos diferentes. 🌊 Sobre o Pacífico, veremos como os quatro pilotos se revezam para dormir, para que uma dupla descansada esteja nos comandos no pouso. E no fim, o voo de 22 horas que a Qantas planeja lançar em 2027. ✈️
 
-00:00 A porta escondida
-00:28 Antes da decolagem
-01:00 O quarto escondido
-01:40 A regra da refeição
-02:12 Sobre o Pacífico
-02:33 O pouso
-02:54 O próximo recorde
-
-Algumas cenas são dramatizações feitas com IA (indicadas na tela). Imagens: Mixkit. Mapas: Natural Earth. Música: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-Inscreva-se no The World Amazes.
+Dramatizações feitas com IA estão indicadas na tela. Imagens: Mixkit. Música: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == ESPAÑOL (es) ==
 Başlık: El vuelo más largo. ¿Cómo trabajan, duermen y comen los pilotos durante casi un día en el aire?
 Açıklama:
-El vuelo más largo. ¿Cómo trabajan, duermen y comen los pilotos durante casi un día en el aire?
+De Singapur a Nueva York hay unos 15.300 kilómetros sin una sola escala. El vuelo SQ24 lleva cuatro pilotos, y dos de ellos son comandantes. Mientras una pareja se queda a los mandos, la otra sube por una escalera estrecha, detrás de una puerta sin señalizar, hasta un pequeño compartimento de descanso sobre la cabina de pasajeros. Allí arriba hay dos literas y un asiento, y un teléfono que suena directamente desde la cabina de mando.
 
-Singapur–Nueva York sin escalas: unos 15.300 km y cerca de 18,5 horas en el aire. El vuelo SQ24 de Singapore Airlines lleva cuatro pilotos, dos de ellos comandantes.
-En este video: el plan de sueño que decide quién descansa y quién aterriza, el compartimento secreto de descanso sobre la cabina de pasajeros, por qué los pilotos casi nunca comen la misma comida y el próximo récord: vuelos Sídney–Londres de hasta 22 horas desde octubre de 2027.
+Vamos a acompañar a la tripulación durante todo el vuelo, desde el estudio de los vientos y el cálculo del combustible antes del despegue hasta el amanecer sobre Nueva York. En la cena, descubriremos por qué los dos pilotos a los mandos suelen comer platos distintos. 🌊 Sobre el Pacífico, veremos cómo los cuatro pilotos se turnan para dormir, para que una pareja descansada esté a los mandos en el aterrizaje. Y al final, el vuelo de 22 horas que Qantas planea lanzar en 2027. ✈️
 
-00:00 La puerta escondida
-00:28 Antes del despegue
-01:00 La habitación escondida
-01:40 La regla de la comida
-02:12 Sobre el Pacífico
-02:33 El aterrizaje
-02:54 El próximo récord
-
-Algunas escenas son dramatizaciones hechas con IA (indicadas en pantalla). Imágenes: Mixkit. Mapas: Natural Earth. Música: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-Suscríbete a The World Amazes.
+Las dramatizaciones hechas con IA están indicadas en pantalla. Imágenes: Mixkit. Música: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == TÜRKÇE (tr) ==
 Başlık: En Uzun Uçuş. Pilotlar Neredeyse Bir Gün Boyunca Havada Nasıl Çalışır, Uyur ve Yemek Yer?
 Açıklama:
-En Uzun Uçuş. Pilotlar Neredeyse Bir Gün Boyunca Havada Nasıl Çalışır, Uyur ve Yemek Yer?
+Singapur'dan New York'a, hiç inmeden yaklaşık 15.300 kilometre. SQ24 uçuşunda dört pilot var ve ikisi kaptan. Bir çift kokpitte kalırken diğeri, üzerinde hiçbir işaret olmayan bir kapının arkasındaki dar merdivenden yolcu kabininin üstündeki küçük bir dinlenme odasına çıkıyor. Orada iki ranza, bir koltuk ve doğrudan kokpitten çalan bir telefon var.
 
-Singapur–New York aktarmasız: yaklaşık 15.300 km ve 18,5 saat havada. Singapore Airlines'ın SQ24 uçuşunda dört pilot var, ikisi kaptan.
-Bu videoda: kimin dinlenip kimin ineceğini belirleyen uyku planı, yolcu kabininin üstündeki gizli dinlenme odası, pilotların neden neredeyse hiç aynı yemeği yemediği ve sıradaki rekor: Ekim 2027'den itibaren 22 saate kadar süren Sidney–Londra uçuşları.
+Kalkıştan önce rüzgârların incelenip yakıtın hesaplanmasından New York üzerinde güneşin doğuşuna kadar mürettebatı bütün uçuş boyunca takip edeceğiz. Akşam yemeğinde, uçağı uçuran iki pilotun neden genellikle farklı yemekler yediğini öğreneceğiz. 🌊 Pasifik'in üstünde, inişte kokpitte dinlenmiş bir çift olsun diye dört pilotun nasıl sırayla uyuduğunu göreceğiz. Ve sonunda, Qantas'ın 2027'de başlatmayı planladığı 22 saatlik uçuş. ✈️
 
-00:00 Gizli kapı
-00:28 Kalkıştan önce
-01:00 Gizli oda
-01:40 Yemek kuralı
-02:12 Pasifik'in üstünde
-02:33 İniş
-02:54 Sıradaki rekor
-
-Bazı sahneler yapay zekâ canlandırmasıdır (ekranda belirtilmiştir). Görüntüler: Mixkit. Harita: Natural Earth. Müzik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-The World Amazes'e abone ol.
+Yapay zekâ canlandırmaları ekranda belirtilmiştir. Görüntüler: Mixkit. Müzik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == DEUTSCH (de) ==
 Başlık: Der längste Flug. Wie arbeiten, schlafen und essen Piloten fast einen ganzen Tag in der Luft?
 Açıklama:
-Der längste Flug. Wie arbeiten, schlafen und essen Piloten fast einen ganzen Tag in der Luft?
+Von Singapur nach New York sind es rund 15.300 Kilometer ohne einen einzigen Zwischenstopp. Flug SQ24 hat vier Piloten an Bord, zwei davon sind Kapitäne. Während ein Paar im Cockpit bleibt, steigt das andere hinter einer unbeschrifteten Tür eine schmale Treppe hinauf, in ein kleines Ruheabteil über der Passagierkabine. Dort oben gibt es zwei Kojen, einen Sitz und ein Telefon, das direkt aus dem Cockpit klingelt.
 
-Singapur–New York nonstop: rund 15.300 km und etwa 18,5 Stunden in der Luft. Auf Flug SQ24 von Singapore Airlines sind vier Piloten an Bord, zwei davon Kapitäne.
-In diesem Video: der Schlafplan, der entscheidet, wer ruht und wer landet, das versteckte Ruheabteil über der Passagierkabine, warum Piloten fast nie dasselbe Essen bekommen und der nächste Rekord: Nonstop-Flüge Sydney–London mit bis zu 22 Stunden ab Oktober 2027.
+Wir begleiten die Crew durch den ganzen Flug, von der Analyse der Winde und der Treibstoffplanung vor dem Start bis zum Sonnenaufgang über New York. Beim Abendessen erfahren wir, warum die beiden Piloten am Steuer meist unterschiedliche Gerichte essen. 🌊 Über dem Pazifik sehen wir, wie die vier Piloten abwechselnd schlafen, damit bei der Landung ein ausgeruhtes Paar im Cockpit sitzt. Und am Ende: der 22-Stunden-Flug, den Qantas 2027 starten will. ✈️
 
-00:00 Die versteckte Tür
-00:28 Vor dem Start
-01:00 Der versteckte Raum
-01:40 Die Essensregel
-02:12 Über dem Pazifik
-02:33 Die Landung
-02:54 Der nächste Rekord
-
-Einige Szenen sind KI-Nachstellungen (im Bild gekennzeichnet). Aufnahmen: Mixkit. Karten: Natural Earth. Musik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-Abonniere The World Amazes.
+KI-Nachstellungen sind im Bild gekennzeichnet. Aufnahmen: Mixkit. Musik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == FRANÇAIS (fr) ==
 Başlık: Le vol le plus long. Comment les pilotes travaillent, dorment et mangent pendant presque une journée dans les airs ?
 Açıklama:
-Le vol le plus long. Comment les pilotes travaillent, dorment et mangent pendant presque une journée dans les airs ?
+De Singapour à New York, il y a environ 15 300 kilomètres sans la moindre escale. Le vol SQ24 emporte quatre pilotes, dont deux commandants. Pendant qu'un binôme reste aux commandes, l'autre monte un escalier étroit, derrière une porte sans inscription, jusqu'à un petit compartiment de repos au-dessus de la cabine passagers. Là-haut, il y a deux couchettes, un siège et un téléphone qui sonne directement depuis le cockpit.
 
-Singapour–New York sans escale : environ 15 300 km et près de 18,5 heures en vol. Le vol SQ24 de Singapore Airlines emporte quatre pilotes, dont deux commandants.
-Dans cette vidéo : le plan de sommeil qui décide qui se repose et qui atterrit, le compartiment de repos caché au-dessus de la cabine passagers, pourquoi les pilotes ne mangent presque jamais le même repas, et le prochain record : des vols Sydney–Londres sans escale jusqu'à 22 heures à partir d'octobre 2027.
+Nous allons suivre l'équipage pendant tout le vol, de l'étude des vents et du calcul du carburant avant le décollage jusqu'au lever du soleil sur New York. Au dîner, nous découvrirons pourquoi les deux pilotes aux commandes mangent généralement des plats différents. 🌊 Au-dessus du Pacifique, nous verrons comment les quatre pilotes se relaient pour dormir, afin qu'un binôme reposé soit aux commandes à l'atterrissage. Et à la fin, le vol de 22 heures que Qantas prévoit de lancer en 2027. ✈️
 
-00:00 La porte cachée
-00:28 Avant le décollage
-01:00 La pièce cachée
-01:40 La règle du repas
-02:12 Au-dessus du Pacifique
-02:33 L'atterrissage
-02:54 Le prochain record
-
-Certaines scènes sont des reconstitutions par IA (signalées à l'écran). Images : Mixkit. Cartes : Natural Earth. Musique : "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-Abonne-toi à The World Amazes.
+Les reconstitutions par IA sont signalées à l'écran. Images : Mixkit. Musique : "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == हिन्दी (hi) ==
 Başlık: सबसे लंबी उड़ान। लगभग एक दिन तक हवा में पायलट कैसे काम करते हैं, सोते हैं और खाना खाते हैं?
 Açıklama:
-सबसे लंबी उड़ान। लगभग एक दिन तक हवा में पायलट कैसे काम करते हैं, सोते हैं और खाना खाते हैं?
+सिंगापुर से न्यूयॉर्क तक, बिना एक भी स्टॉप के लगभग 15,300 किलोमीटर। फ्लाइट SQ24 में चार पायलट होते हैं, और उनमें से दो कैप्टन हैं। जब एक जोड़ी कॉकपिट में रहती है, तब दूसरी जोड़ी बिना किसी निशान वाले एक दरवाज़े के पीछे की संकरी सीढ़ी से यात्री केबिन के ऊपर बने एक छोटे आराम कक्ष में चढ़ जाती है। वहाँ ऊपर दो बिस्तर, एक सीट और एक फ़ोन है जो सीधे कॉकपिट से बजता है।
 
-सिंगापुर से न्यूयॉर्क नॉनस्टॉप: लगभग 15,300 किमी और करीब 18.5 घंटे हवा में। Singapore Airlines की उड़ान SQ24 में चार पायलट होते हैं, जिनमें दो कैप्टन हैं।
-इस वीडियो में: नींद की योजना जो तय करती है कि कौन आराम करेगा और कौन लैंड करेगा, यात्री केबिन के ऊपर छिपा हुआ आराम कक्ष, पायलट लगभग कभी एक जैसा खाना क्यों नहीं खाते, और अगला रिकॉर्ड: अक्टूबर 2027 से 22 घंटे तक की सिडनी–लंदन नॉनस्टॉप उड़ानें।
+हम पूरी उड़ान में क्रू के साथ रहेंगे, टेकऑफ़ से पहले हवाओं का अध्ययन और ईंधन की योजना से लेकर न्यूयॉर्क के ऊपर सूर्योदय तक। डिनर के समय हम जानेंगे कि विमान उड़ा रहे दोनों पायलट आमतौर पर अलग-अलग खाना क्यों खाते हैं। 🌊 प्रशांत महासागर के ऊपर हम देखेंगे कि चारों पायलट बारी-बारी से कैसे सोते हैं, ताकि लैंडिंग के समय आराम की हुई जोड़ी कॉकपिट में हो। और आख़िर में, वह 22 घंटे की उड़ान जिसे Qantas 2027 में शुरू करने की योजना बना रहा है। ✈️
 
-00:00 छिपा हुआ दरवाज़ा
-00:28 उड़ान से पहले
-01:00 छिपा हुआ कमरा
-01:40 खाने का नियम
-02:12 प्रशांत महासागर के ऊपर
-02:33 लैंडिंग
-02:54 अगला रिकॉर्ड
-
-कुछ दृश्य AI से बनाए गए नाट्य रूपांतरण हैं (स्क्रीन पर लिखा है)। फुटेज: Mixkit. नक्शे: Natural Earth. संगीत: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-The World Amazes को सब्सक्राइब करें।
+AI से बने दृश्य स्क्रीन पर चिह्नित हैं। फुटेज: Mixkit. संगीत: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == BAHASA INDONESIA (id) ==
 Başlık: Penerbangan Terpanjang. Bagaimana Pilot Bekerja, Tidur, dan Makan Selama Hampir Sehari di Udara?
 Açıklama:
-Penerbangan Terpanjang. Bagaimana Pilot Bekerja, Tidur, dan Makan Selama Hampir Sehari di Udara?
+Dari Singapura ke New York, jaraknya sekitar 15.300 kilometer tanpa sekali pun transit. Penerbangan SQ24 membawa empat pilot, dan dua di antaranya kapten. Saat satu pasangan tetap di kokpit, pasangan lainnya menaiki tangga sempit di balik pintu tanpa tanda menuju ruang istirahat kecil di atas kabin penumpang. Di atas sana ada dua tempat tidur, satu kursi, dan telepon yang berdering langsung dari kokpit.
 
-Singapura–New York tanpa transit: sekitar 15.300 km dan kurang lebih 18,5 jam di udara. Penerbangan SQ24 Singapore Airlines membawa empat pilot, dua di antaranya kapten.
-Dalam video ini: jadwal tidur yang menentukan siapa yang istirahat dan siapa yang mendarat, ruang istirahat rahasia di atas kabin penumpang, kenapa pilot hampir tidak pernah makan menu yang sama, dan rekor berikutnya: penerbangan Sydney–London tanpa transit hingga 22 jam mulai Oktober 2027.
+Kita akan mengikuti kru sepanjang penerbangan, dari mempelajari angin dan menghitung bahan bakar sebelum lepas landas hingga matahari terbit di atas New York. Saat makan malam, kita akan tahu kenapa dua pilot yang menerbangkan pesawat biasanya makan menu yang berbeda. 🌊 Di atas Pasifik, kita akan melihat bagaimana keempat pilot bergantian tidur, agar pasangan yang sudah beristirahat memegang kendali saat mendarat. Dan di akhir, penerbangan 22 jam yang direncanakan Qantas mulai 2027. ✈️
 
-00:00 Pintu tersembunyi
-00:28 Sebelum lepas landas
-01:00 Ruang tersembunyi
-01:40 Aturan makan
-02:12 Di atas Pasifik
-02:33 Pendaratan
-02:54 Rekor berikutnya
-
-Beberapa adegan adalah dramatisasi AI (ditandai di layar). Rekaman: Mixkit. Peta: Natural Earth. Musik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
-Subscribe ke The World Amazes.
+Adegan dramatisasi AI ditandai di layar. Rekaman: Mixkit. Musik: "Long Note One" Kevin MacLeod (incompetech.com), CC BY 4.0.
 
 == العربية (ar) ==
 Başlık: أطول رحلة طيران. كيف يعمل الطيارون وينامون ويأكلون لقرابة يوم كامل في الجو؟
 Açıklama:
-أطول رحلة طيران. كيف يعمل الطيارون وينامون ويأكلون لقرابة يوم كامل في الجو؟
+من سنغافورة إلى نيويورك، نحو 15,300 كيلومتر دون أي توقف. على متن الرحلة SQ24 أربعة طيارين، اثنان منهم قادة. وبينما يبقى زوج منهم في قمرة القيادة، يصعد الزوج الآخر درجًا ضيقًا خلف باب بلا أي علامة إلى حجرة راحة صغيرة فوق مقصورة الركاب. هناك في الأعلى سريران ومقعد واحد، وهاتف يرن مباشرة من قمرة القيادة.
 
-من سنغافورة إلى نيويورك دون توقف: نحو 15,300 كم وقرابة 18.5 ساعة في الجو. على متن الرحلة SQ24 للخطوط الجوية السنغافورية أربعة طيارين، اثنان منهم قادة.
-في هذا الفيديو: خطة النوم التي تحدد من يرتاح ومن يهبط بالطائرة، وغرفة الراحة السرية فوق مقصورة الركاب، ولماذا لا يتناول الطياران الوجبة نفسها تقريبًا أبدًا، والرقم القياسي القادم: رحلات سيدني–لندن دون توقف حتى 22 ساعة اعتبارًا من أكتوبر 2027.
+سنرافق الطاقم طوال الرحلة، من دراسة الرياح وحساب الوقود قبل الإقلاع حتى شروق الشمس فوق نيويورك. وعلى العشاء، سنعرف لماذا يتناول الطياران اللذان يقودان الطائرة عادةً وجبات مختلفة. 🌊 وفوق المحيط الهادئ، سنرى كيف يتناوب الطيارون الأربعة على النوم، حتى يكون زوج مرتاح في القمرة عند الهبوط. وفي النهاية، رحلة الـ22 ساعة التي تخطط Qantas لإطلاقها في 2027. ✈️
 
-00:00 الباب المخفي
-00:28 قبل الإقلاع
-01:00 الغرفة المخفية
-01:40 قاعدة الوجبات
-02:12 فوق المحيط الهادئ
-02:33 الهبوط
-02:54 الرقم القياسي القادم
-
-بعض المشاهد تمثيل درامي بالذكاء الاصطناعي (مشار إليه على الشاشة). اللقطات: Mixkit. الخرائط: Natural Earth. الموسيقى: "Long Note One" Kevin MacLeod (incompetech.com)، CC BY 4.0.
-اشترك في The World Amazes.
+المشاهد المصنوعة بالذكاء الاصطناعي مشار إليها على الشاشة. اللقطات: Mixkit. الموسيقى: "Long Note One" Kevin MacLeod (incompetech.com)، CC BY 4.0.
