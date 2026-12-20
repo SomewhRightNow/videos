@@ -25,7 +25,7 @@ Algumas cenas são dramatizações feitas com IA. Imagens: Mixkit. Música: "Lon
 #aviação #piloto #voomaislongo #curiosidades #documentário
 
 == ESPAÑOL (es) ==
-Başlık: 18 horas sin aterrizar. ¿Cómo duermen, comen y se mantienen despiertos los pilotos en el vuelo más largo del mundo?
+Başlık: 18 horas sin aterrizar. ¿Cómo duermen y comen los pilotos en el vuelo más largo del mundo?
 Açıklama:
 De Singapur a Nueva York hay unos 15.300 kilómetros sin una sola escala. El vuelo SQ24 lleva cuatro pilotos, y dos de ellos son comandantes. Mientras una pareja se queda a los mandos, la otra sube por una escalera estrecha, detrás de una puerta sin señalizar, hasta un pequeño compartimento de descanso sobre la cabina de pasajeros. Allí arriba hay dos literas y un asiento, y un teléfono que suena directamente desde la cabina de mando.
 
@@ -45,7 +45,7 @@ Bazı sahneler yapay zekâ canlandırmasıdır. Görüntüler: Mixkit. Müzik: "
 #havacılık #pilot #enuzunuçuş #belgesel #bilgi
 
 == DEUTSCH (de) ==
-Başlık: 18 Stunden ohne Landung. Wie schlafen, essen und bleiben Piloten auf dem längsten Flug der Welt wach?
+Başlık: 18 Stunden ohne Landung. Wie schlafen, essen und arbeiten Piloten auf dem längsten Flug der Welt?
 Açıklama:
 Von Singapur nach New York sind es rund 15.300 Kilometer ohne einen einzigen Zwischenstopp. Flug SQ24 hat vier Piloten an Bord, zwei davon sind Kapitäne. Während ein Paar im Cockpit bleibt, steigt das andere hinter einer unbeschrifteten Tür eine schmale Treppe hinauf, in ein kleines Ruheabteil über der Passagierkabine. Dort oben gibt es zwei Kojen, einen Sitz und ein Telefon, das direkt aus dem Cockpit klingelt.
 
@@ -55,7 +55,7 @@ Einige Szenen sind KI-Nachstellungen. Aufnahmen: Mixkit. Musik: "Long Note One" 
 #luftfahrt #pilot #längsterflug #doku #wissen
 
 == FRANÇAIS (fr) ==
-Başlık: 18 heures sans atterrir. Comment les pilotes dorment, mangent et restent éveillés sur le vol le plus long du monde ?
+Başlık: 18 heures sans atterrir. Comment les pilotes dorment et mangent sur le vol le plus long du monde ?
 Açıklama:
 De Singapour à New York, il y a environ 15 300 kilomètres sans la moindre escale. Le vol SQ24 emporte quatre pilotes, dont deux commandants. Pendant qu'un binôme reste aux commandes, l'autre monte un escalier étroit, derrière une porte sans inscription, jusqu'à un petit compartiment de repos au-dessus de la cabine passagers. Là-haut, il y a deux couchettes, un siège et un téléphone qui sonne directement depuis le cockpit.
 
@@ -75,7 +75,7 @@ Açıklama:
 #aviation #pilot #हवाईजहाज #पायलट #longestflight
 
 == BAHASA INDONESIA (id) ==
-Başlık: 18 Jam Tanpa Mendarat. Bagaimana Pilot Tidur, Makan, dan Tetap Terjaga di Penerbangan Terpanjang Dunia?
+Başlık: 18 Jam Tanpa Mendarat. Bagaimana Pilot Tidur, Makan, dan Tetap Terjaga di Penerbangan Terpanjang?
 Açıklama:
 Dari Singapura ke New York, jaraknya sekitar 15.300 kilometer tanpa sekali pun transit. Penerbangan SQ24 membawa empat pilot, dan dua di antaranya kapten. Saat satu pasangan tetap di kokpit, pasangan lainnya menaiki tangga sempit di balik pintu tanpa tanda menuju ruang istirahat kecil di atas kabin penumpang. Di atas sana ada dua tempat tidur, satu kursi, dan telepon yang berdering langsung dari kokpit.
 
