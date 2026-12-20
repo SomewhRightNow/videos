@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import numpy as np
 import sys
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
-TX = {'en': ('HOURS', TX[1], TX[2], TX[3], ''), 'tr': ('SAAT', 'İNİŞ YOK', 'KAPTAN · UYUYOR', 'UÇAĞI KİM UÇURUYOR?', '_tr')}[LANG]
+TX = {'en': ('HOURS', 'NO LANDING', 'CAPTAIN · ASLEEP', "WHO'S FLYING?", ''), 'tr': ('SAAT', 'İNİŞ YOK', 'KAPTAN · UYUYOR', 'UÇAĞI KİM UÇURUYOR?', '_tr')}[LANG]
 FD = '/home/user/Filmler/fonts'; W, H = 2560, 1440; GREEN = (46, 229, 157); YEL = (255, 206, 32)
 def cover(p, w, h, fx=0.5, fy=0.5):
     im = Image.open(p).convert('RGB'); s = max(w / im.width, h / im.height)
