@@ -1,22 +1,22 @@
-Barcelona vs Real Sociedad (2-0) Goal | Raphinha
+Barcelona vs Real Sociedad (3-0) Goal | Raphinha
 
 Alternatif başlıklar (maç bitince skoru güncelle):
-- Barcelona vs Real Sociedad (2-0) Free Kick Goal | Raphinha
-- Barcelona vs Real Sociedad (2-0) Goal & Celebration | Raphinha
+- Barcelona vs Real Sociedad (3-0) Free Kick Goal | Raphinha
+- Barcelona vs Real Sociedad (3-0) Goal & Celebration | Raphinha
 
-TR başlık: Barcelona - Real Sociedad (2-0) Gol | Raphinha
-TR açıklama: Raphinha 5. dakikada serbest vuruştan sol ayakla attı, Barcelona 2-0 öne geçti. Spotify Camp Nou, LaLiga. Golü kaçırma, abone ol!
+TR başlık: Barcelona - Real Sociedad (3-0) Gol | Raphinha
+TR açıklama: Raphinha 5. dakikada serbest vuruştan sol ayakla attı, Barcelona 2-0 öne geçti; maç 3-0 bitti. Spotify Camp Nou, LaLiga. Golü kaçırma, abone ol!
 
 Playlist: GOAL OF THE DAY
 
 Açıklama:
-Barcelona vs Real Sociedad (2-0) Goal | Raphinha
+Barcelona vs Real Sociedad (3-0) Goal | Raphinha
 
 
-Barcelona Real Sociedad 2-0
+Barcelona Real Sociedad 3-0
 Raphinha Barcelona goal 1'
 Raphinha Barcelona goal (Free kick) 5'
-Score at the time of the goal. Match still in progress.
+J. Cancelo Barcelona goal 51'
 
 In this video: Raphinha's free kick at the Spotify Camp Nou, then the Barcelona players celebrate together.
 
