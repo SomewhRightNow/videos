@@ -26,7 +26,8 @@ if not os.path.exists(WJ):
         W[i] = [(w.word.strip(), w.start, w.end) for s in m.transcribe(a16, language='en', word_timestamps=True)[0] for w in s.words]
     json.dump(W, open(WJ, 'w'))
 W = {int(k): v for k, v in json.load(open(WJ)).items()}
-SHOW = {2: L[2][1].replace('Ootkee-ahvik', 'Utqiaġvik')}
+SHOW = {2: L[2][1].replace('Oot-kee-ahg-vik', 'Utqiaġvik').replace('November eighteenth', 'November 18'), 3: L[3][1].replace('sixty-five', '65'),
+        5: L[5][1].replace('twenty-three', '23'), 9: L[9][1].replace('sixty-five', '65')}
 def words(i): return (SHOW.get(i) or L[i][1]).split()
 def wt(i, key):   # global time of first word containing key
     ws = words(i); tm = times(i)
@@ -97,8 +98,8 @@ def pill(text, font, fg=(255, 255, 255), bg=(6, 10, 18, 200), pad=(28, 16), dot=
     return im
 def hook_img():
     im = Image.new('RGBA', (VW, 620), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((VW / 2, 200), 'THE LONGEST NIGHT', font=FB(150), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
-    d.text((VW / 2, 350), 'STARTS TOMORROW', font=FB(118), fill=AMBER + (255,), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((VW / 2, 200), 'THE LONGEST NIGHT', font=FB(128), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((VW / 2, 350), 'STARTS TOMORROW', font=FB(106), fill=AMBER + (255,), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
     d.rectangle([VW / 2 - 150, 395, VW / 2 + 150, 407], fill=AMBER + (255,))
     d.text((VW / 2, 480), 'DEC 21 · 20:50 UTC', font=FM(54), fill=(235, 240, 250, 255), anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0, 255))
     return shadow(im, 18)
@@ -140,11 +141,11 @@ def annotate(im, p, t):
         if vis:
             r = 14 + 6 * math.sin(t * 6); d.ellipse([x - r - 16, y - r - 16, x + r + 16, y + r + 16], outline=AMBER + (int(200 * a_in),), width=5)
             d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=AMBER + (int(255 * a_in),))
-            lab = fade(pill('UTQIAĠVIK, ALASKA', FB(70), dot=AMBER), a_in); put(im, lab, VW / 2, max(330, y - 260))
+            lab = fade(pill('UTQIAĠVIK, ALASKA', FB(70), dot=AMBER), a_in); put(im, lab, VW / 2, 330)
         b = ease((t - wt(2, 'November') + 0.1) / 0.35)
-        if b > 0: put(im, fade(pill('LAST SUNSET · NOV 18', FM(54), fg=AMBER), b), VW / 2, 470)
+        if b > 0: put(im, fade(pill('LAST SUNSET · NOV 18', FM(54), fg=AMBER), b), VW / 2, 460)
         c = ease((t - wt(2, 'January') + 0.1) / 0.35)
-        if c > 0: put(im, fade(pill('NEXT SUNRISE · LATE JAN', FM(54), fg=GREEN), c), VW / 2, 590)
+        if c > 0: put(im, fade(pill('NEXT SUNRISE · LATE JAN', FM(54), fg=GREEN), c), VW / 2, 575)
     elif p['key'] == '27439':
         put(im, fade(BIG65, min(a_in, ease((p['tb'] - t) / 0.25))), VW / 2, 260)
     elif p['key'] == '4357':
@@ -159,7 +160,7 @@ def annotate(im, p, t):
             if k % 2 == 0:
                 y0 = cy - R * 1.32 + k * R * 2.64 / 40; d.line([(cx, y0), (cx, y0 + R * 2.64 / 40)], fill=(200, 210, 230, int(150 * e)), width=4)
         d.line([(cx - ux * ln, cy - uy * ln), (cx + ux * ln, cy + uy * ln)], fill=AMBER + (int(255 * e),), width=10)
-        f = ease((t - wt(5, 'twenty') + 0.1) / 0.35)
+        f = ease((t - wt(5, '23') + 0.1) / 0.35)
         if f > 0:
             ang0 = -90; ang1 = -90 + math.degrees(math.atan2(uy, ux)) + 90
             d.arc([cx - R * 1.15, cy - R * 1.15, cx + R * 1.15, cy + R * 1.15], min(ang0, ang1), max(ang0, ang1), fill=GREEN + (int(255 * f),), width=8)
