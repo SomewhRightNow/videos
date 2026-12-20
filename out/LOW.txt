@@ -1,0 +1,9 @@
+lang	line	score	flags	hyp
+es	01	0.734	LOWSCORE	 15.300 kilómetros, unas 18 horas y media sin tocar el suelo.
+pt	01	0.636	LOWSCORE	 15.300 km, cerca de 18 horas e meia sem tocar o chão.
+de	01	0.667	LOWSCORE	 15.300 Kilometer, rund 18,5 Stunden ohne den Boden zu berühren.
+de	09	0.964	GAP1.4s	 gewinnen gibt es zwei Koeien und einen Sitz. Das ist alles kein Fenster und die Decke ist  direkt über dem Gesicht.
+de	22	1.0	GAP1.3s	 Aber dieser Rekord wird nicht halten.
+fr	01	0.742	LOWSCORE	 15 300 kilomètres, environ 18 heures et demi sans toucher le sol.
+tr	01	0.763	LOWSCORE	 15.300 kilometre, yere hiç değmeden yaklaşık 18 buçuk saat.
+hi	01	0.648	LOWSCORE	 15,300 किलोमेटर  जमीं को चुवे बिना लगभभक साड़े अथारा कंटे

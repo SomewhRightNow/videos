@@ -1,0 +1,3 @@
+flight1dub GPU (RX 9070 XT, Chatterbox Multilingual, ROCm): start 11:01:58, gen end 12:48, fixes end 12:53
+langs es pt de fr tr hi x27 lines (ar skipped on user request 20.12; id not supported)
+fix: fr/01 + hi/01 regenerated (8 seeds, whisper medium) - content correct, low score only because whisper writes 15.300/18,5 as digits; internal pauses >0.45s capped in 47 files
