@@ -1,14 +1,14 @@
 # flight1 — "The Longest Flight" (aşırı makineler kanalı test #1)
 
-Başlık (ana): There's a Door on This Plane Passengers Never See 😳
-Alternatif 1: 18 Hours Nonstop… So Where Do the Pilots Sleep?
-Alternatif 2: Why the Two Pilots on the Longest Flight Never Eat the Same Meal
+Başlık (ana, kullanıcı 20.12: O Mundo Surpreende ile aynı yapı): The Longest Flight. How Do Pilots Work, Sleep and Eat for Nearly a Day in the Air?
+Alternatif 1: There's a Door on This Plane Passengers Never See 😳
+Alternatif 2: 18 Hours Nonstop… So Where Do the Pilots Sleep?
 
-TR başlık: Bu Uçakta Yolcuların Hiç Görmediği Bir Kapı Var 😳
+TR başlık: En Uzun Uçuş. Pilotlar Neredeyse Bir Gün Boyunca Havada Nasıl Çalışır, Uyur ve Yemek Yer?
 TR açıklama: Dünyanın en uzun yolcu uçuşlarından Singapur–New York: dört pilot, yolcuların üstünde gizli bir dinlenme odası, pilotların neden aynı yemeği yemediği ve 22 saatlik yeni rekor.
 
 Açıklama:
-There's a Door on This Plane Passengers Never See 😳
+The Longest Flight. How Do Pilots Work, Sleep and Eat for Nearly a Day in the Air?
 
 
 Singapore to New York nonstop: about 15,300 km and roughly 18.5 hours in the air. Singapore Airlines flight SQ24 is one of the longest passenger flights in the world, and it carries four pilots, two of them captains.
@@ -47,3 +47,5 @@ Etiketler: longest flight, where do pilots sleep, pilot rest, crew rest compartm
 Yorum sorusu: Would you sit through 22 hours nonstop, or stop halfway? What's the longest flight you've ever taken?
 Kategori: 27 Education (alternatif 19 Travel). Altered/synthetic content: EVET (yapay zekâ sahneleri + yapay zekâ seslendirme).
 Dosya (v3): out/The Longest Flight v3.mp4 + out/The Longest Flight v3.en.srt + out/The Longest Flight v3.tr.srt (YouTube: Altyazılar > Türkçe > dosya yükle)
+
+Diğer diller (başlık + açıklama çevirileri): KUNYE_LANG.md (pt-BR, es, tr, de, fr, hi, id, ar)
