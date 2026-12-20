@@ -1,3 +1,5 @@
+## 20.12 GPU İŞİ HAZIR: gpu-flight1dub (~1 sa 55 dk, 11:00-12:55, Chatterbox Multilingual GPU) — dub/es pt de fr tr hi: her biri 27 satır (NN.wav 24 kHz + qc_NN.json). AR YOK (kullanıcı 20.12: "arapçaya gerek yok"); id Chatterbox'ta yok. Satır içi 0.45 sn üstü sessizlikler kısaltıldı (47 dosya). out/LOW.txt: 01. satır tüm dillerde düşük skor ama içerik doğru (whisper 15.300/18,5 sayıyla yazıyor); hi/01 telaffuzu en zayıf satır. out/times.txt, out/gen_scores.txt.
+
 ## 20.12 GPU İŞİ BEKLİYOR: flight1dub (ÖNCELİKLİ, ~15-20 dk) — kanal4/flight1/DUB_GPU_JOB.md. Girdi dalı gpu-in-flight1dub (gen.py + 7 dil metni + ref.wav). Teslim dalı gpu-flight1dub. Bulut aynı anda CPU yedeğinde üretiyor (dub/es...).
 ## 19.12 FLIGHT1 SHORTS HAZIR: 3 dikey Short (gizli oda / yemek kuralı / 22 saat) up-flight1v3 dalında, künyeler kanal4/flight1/SHORTS_KUNYE.md (+ TR altyazı the-longest-flight-v3.tr.srt). Yükleme sadece 'yükle' ile; kanal The World Amazes açılınca. Disk ~0.7 GB boş: yeni büyük render öncesi yer açılmalı (money_final_1440p.mp4 2.4 GB silinmesi kullanıcı onayı bekliyor).
 
