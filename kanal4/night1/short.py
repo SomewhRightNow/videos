@@ -27,7 +27,7 @@ if not os.path.exists(WJ):
     json.dump(W, open(WJ, 'w'))
 W = {int(k): v for k, v in json.load(open(WJ)).items()}
 SHOW = {2: L[2][1].replace('Oot-kee-ahg-vik', 'Utqiaġvik').replace('November eighteenth', 'November 18'), 3: L[3][1].replace('sixty-five', '65'),
-        5: L[5][1].replace('twenty-three', '23'), 9: L[9][1].replace('sixty-five', '65')}
+        4: L[4][1].replace('twenty-three', '23'), 7: L[7][1].replace('sixty-five', '65')}
 def words(i): return (SHOW.get(i) or L[i][1]).split()
 def wt(i, key):   # global time of first word containing key
     ws = words(i); tm = times(i)
@@ -49,9 +49,8 @@ for i in range(len(L)):
     if ch: caps.append(ch)
 # ---------- visuals: (line, kind, key, src_offset, focus0, focus1, frac_of_line) ----------
 VIS = [(0, 'mk', '4034', 0.0, .45, .55, 1), (1, 'mk', '27776', 3.0, .40, .60, 1), (2, 'g', 'g1', 0, 0, 0, 1),
-       (3, 'mk', '27439', 6.0, .5, .5, 1), (4, 'mk', '4357', 0.0, .55, .45, 1), (5, 'g', 'g2', 0, 0, 0, 1),
-       (6, 'g', 'g3', 0, 0, 0, 1), (7, 'g', 'g4', 0, 0, 0, .5), (7, 'mk', '21291', 4.0, .80, .86, .5),
-       (8, 'mk', '13069', 0.0, .62, .66, 1), (9, 'mk', '4035', 0.0, .40, .60, 1)]
+       (3, 'mk', '27439', 6.0, .5, .5, 1), (4, 'g', 'g2', 0, 0, 0, 1), (5, 'g', 'g3', 0, 0, 0, 1),
+       (6, 'g', 'g4', 0, 0, 0, .5), (6, 'mk', '21291', 4.0, .80, .86, .5), (7, 'mk', '4035', 0.0, .40, .60, 1)]
 pieces = []
 for n, (i, kind, key, off, f0, f1, fr) in enumerate(VIS):
     same = [v for v in VIS if v[0] == i]; k = same.index(VIS[n])
@@ -98,10 +97,10 @@ def pill(text, font, fg=(255, 255, 255), bg=(6, 10, 18, 200), pad=(28, 16), dot=
     return im
 def hook_img():
     im = Image.new('RGBA', (VW, 620), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((VW / 2, 200), 'THE LONGEST NIGHT', font=FB(128), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
-    d.text((VW / 2, 350), 'STARTS TOMORROW', font=FB(106), fill=AMBER + (255,), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((VW / 2, 200), 'NO SUNRISE', font=FB(150), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((VW / 2, 350), 'SINCE NOVEMBER', font=FB(118), fill=AMBER + (255,), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
     d.rectangle([VW / 2 - 150, 395, VW / 2 + 150, 407], fill=AMBER + (255,))
-    d.text((VW / 2, 480), 'DEC 21 · 20:50 UTC', font=FM(54), fill=(235, 240, 250, 255), anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0, 255))
+    d.text((VW / 2, 480), 'TOMORROW: LONGEST NIGHT OF THE YEAR', font=FM(46), fill=(235, 240, 250, 255), anchor='ms', stroke_width=5, stroke_fill=(0, 0, 0, 255))
     return shadow(im, 18)
 FC = FB(104)
 def cap_img(ch, t):
@@ -160,7 +159,7 @@ def annotate(im, p, t):
             if k % 2 == 0:
                 y0 = cy - R * 1.32 + k * R * 2.64 / 40; d.line([(cx, y0), (cx, y0 + R * 2.64 / 40)], fill=(200, 210, 230, int(150 * e)), width=4)
         d.line([(cx - ux * ln, cy - uy * ln), (cx + ux * ln, cy + uy * ln)], fill=AMBER + (int(255 * e),), width=10)
-        f = ease((t - wt(5, '23') + 0.1) / 0.35)
+        f = ease((t - wt(4, '23') + 0.1) / 0.35)
         if f > 0:
             ang0 = -90; ang1 = -90 + math.degrees(math.atan2(uy, ux)) + 90
             d.arc([cx - R * 1.15, cy - R * 1.15, cx + R * 1.15, cy + R * 1.15], min(ang0, ang1), max(ang0, ang1), fill=GREEN + (int(255 * f),), width=8)
@@ -171,7 +170,7 @@ def annotate(im, p, t):
         m = gmeta('g3', t, p); x, y, vis = G.proj(90, 0, m['lat0'], m['lon0'], m['roll'], m['cx'], m['cy'], m['R'])
         d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(255, 255, 255, int(255 * a_in)))
         put(im, fade(pill('NORTH POLE · NO SUN', FM(52), dot=(120, 140, 170)), a_in), VW / 2, 360)
-        b = ease((t - wt(6, 'tomorrow') + 0.1) / 0.35)
+        b = ease((t - wt(5, 'tomorrow') + 0.1) / 0.35)
         if b > 0: put(im, fade(pill('DEC 21 · 20:50 UTC', FB(74), fg=AMBER), b), VW / 2, 480)
     elif p['key'] == 'g4':
         m = gmeta('g4', t, p); x, y, vis = G.proj(-90, 0, m['lat0'], m['lon0'], m['roll'], m['cx'], m['cy'], m['R'])
