@@ -1,3 +1,4 @@
+## 20.12 flight1 TESLİM: v4 etiketsiz (up-flight1v4) + Shorts A/B/C etiketsiz + 6 dil dublaj m4a (es pt de fr tr hi) gönderildi. Yükleme sadece "yükle" ile.
 ## 20.12 GPU İŞİ HAZIR: gpu-flight1dub (~1 sa 55 dk, 11:00-12:55, Chatterbox Multilingual GPU) — dub/es pt de fr tr hi: her biri 27 satır (NN.wav 24 kHz + qc_NN.json). AR YOK (kullanıcı 20.12: "arapçaya gerek yok"); id Chatterbox'ta yok. Satır içi 0.45 sn üstü sessizlikler kısaltıldı (47 dosya). out/LOW.txt: 01. satır tüm dillerde düşük skor ama içerik doğru (whisper 15.300/18,5 sayıyla yazıyor); hi/01 telaffuzu en zayıf satır. out/times.txt, out/gen_scores.txt.
 
 ## 20.12 GPU İŞİ BEKLİYOR: flight1dub (ÖNCELİKLİ, ~15-20 dk) — kanal4/flight1/DUB_GPU_JOB.md. Girdi dalı gpu-in-flight1dub (gen.py + 7 dil metni + ref.wav). Teslim dalı gpu-flight1dub. Bulut aynı anda CPU yedeğinde üretiyor (dub/es...).
