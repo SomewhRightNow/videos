@@ -7,9 +7,9 @@ Alternatif 1: There's a Door on This Plane Passengers Never See 😳
 Alternatif 2: 18 Hours Nonstop… So Where Do the Pilots Sleep?
 
 == PORTUGUÊS (pt-BR) ==
-Başlık: O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem Durante Quase um Dia no Ar?
+Başlık: O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem por Quase um Dia no Ar?
 Açıklama:
-O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem Durante Quase um Dia no Ar?
+O Voo Mais Longo. Como os Pilotos Trabalham, Dormem e Comem por Quase um Dia no Ar?
 
 Singapura–Nova York sem escalas: cerca de 15.300 km e umas 18,5 horas no ar. O voo SQ24 da Singapore Airlines leva quatro pilotos, dois deles comandantes.
 Neste vídeo: o plano de sono que decide quem descansa e quem pousa, o compartimento secreto de descanso acima da cabine dos passageiros, por que os pilotos quase nunca comem a mesma refeição e o próximo recorde: voos Sydney–Londres de até 22 horas a partir de outubro de 2027.
