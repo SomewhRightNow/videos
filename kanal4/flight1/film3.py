@@ -326,7 +326,6 @@ def build_overlays():
             a0, a1 = (s['t0'], seg_end) if k is None else (s['parts'][k]['t0'], s['parts'][k]['t1'])
             if i == 0: a0 = 3.4   # after the hook text
             EL.append((a0 + 0.5, a1 - 0.25, pill(txt, FM(36)), 110, H - 170, 'l'))
-        for p in s['parts']:
         bigs = BIG.get(i, [])
         for n, (when, num, unit, sub, cnt) in enumerate(bigs):
             t_in = s['t0'] + 0.45 if when is None else (start[i] + dur[i] * when if isinstance(when, float) else (wt(i, *when) if isinstance(when, tuple) else wt(i, when)) - 0.05)
