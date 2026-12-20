@@ -1,6 +1,6 @@
 # flight1 — "extreme machines" channel test #1 (2560x1440, 30 fps). Ref: O Mundo Surpreende (OPERASYON 18.12).
 # Layers: AI stills (Z-Image) -> depth_parallax 2.5D; code globe routes (globe.py); graphic cards; big white number + amber unit
-# top-right, chapter tag top-left, mono labels lower-left, AI tag bottom-right; VO (Chatterbox Turbo) + Kevin MacLeod + soft SFX + cabin hum.
+# top-right, chapter tag top-left, mono labels lower-left (AI tag removed 20.12, user); VO (Chatterbox Turbo) + Kevin MacLeod + soft SFX + cabin hum.
 # Env: SEG=1 renders only base segments; PREVIEW=t1,t2 writes stills of the final composite; AUDIO_ONLY=1.
 import json, os, subprocess, sys, math, numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -317,7 +317,6 @@ def hook_img():
 def build_overlays():
     EL.clear()
     EL.append((0.15, 3.3, hook_img(), 80, H - 520, 'l'))   # 0-3 s curiosity line over the strongest moving shot
-    aitag = lambda: pill('AI DRAMATIZATION', FMR(24), fg=(220, 225, 235), bg=(0, 0, 0, 110), pad=(14, 8))
     for s in segs:
         i = s['i']; seg_end = s['t1']
         if s['v'][0] == 'gfx': continue
@@ -328,7 +327,6 @@ def build_overlays():
             if i == 0: a0 = 3.4   # after the hook text
             EL.append((a0 + 0.5, a1 - 0.25, pill(txt, FM(36)), 110, H - 170, 'l'))
         for p in s['parts']:
-            if p['kind'] == 'c': EL.append((p['t0'], p['t1'], aitag(), W - 60, H - 80, 'r'))
         bigs = BIG.get(i, [])
         for n, (when, num, unit, sub, cnt) in enumerate(bigs):
             t_in = s['t0'] + 0.45 if when is None else (start[i] + dur[i] * when if isinstance(when, float) else (wt(i, *when) if isinstance(when, tuple) else wt(i, when)) - 0.05)
