@@ -15,6 +15,7 @@ AI dramatization (labelled). Footage: Mixkit. Music: "Long Note One" Kevin MacLe
 #shorts #aviation #pilot #avgeek #crewrest #airplane #pilotlife #longestflight #flightattendant #travel
 IG/TikTok: Pilots sleep in a room you've never seen 😳 It's right above your seat. #aviation #pilot #avgeek #travel #airplane
 Yorum sorusu: Did you know this room existed above your seat?
+Etiketler (YouTube tags): crew rest compartment, where do pilots sleep, secret room on plane, hidden room airplane, pilot rest area, a350 crew rest, flight attendant bunk, longest flight, ultra long haul, pilot life, aviation facts, avgeek, airplane secrets, how pilots sleep, plane hidden door
 
 ## Short B — out/short_B_meal_rule.mp4 (34 sn)
 YouTube başlık: Why Pilots Don't Eat the Same Meal 🤔
@@ -31,6 +32,7 @@ AI dramatization (labelled). Footage: Mixkit. Music: "Long Note One" Kevin MacLe
 #shorts #aviation #pilot #avgeek #pilotlife #airplane #airlinefood #flight #travel #didyouknow
 IG/TikTok: Pilots almost never eat the same meal. Here's why 🍝🍗 #aviation #pilot #didyouknow #travel #avgeek
 Yorum sorusu: Which would you pick on a long flight, pasta or chicken?
+Etiketler (YouTube tags): why pilots eat different meals, pilot meal rule, pilots food poisoning, airline food, pilot life, aviation facts, avgeek, airplane secrets, pilot rules, cockpit meals, long haul flight, did you know, flight crew rules, airline safety
 
 ## Short C — out/short_C_22_hours.mp4 (36 sn)
 YouTube başlık: 22 Hours Without Landing? It's Coming ✈️
@@ -47,5 +49,6 @@ Footage: Mixkit. Map data: Natural Earth. Music: "Long Note One" Kevin MacLeod (
 #shorts #aviation #qantas #projectsunrise #longestflight #avgeek #airplane #travel #sydney #london
 IG/TikTok: 22 hours without landing. Would you do it? ✈️ #aviation #qantas #travel #avgeek #longestflight
 Yorum sorusu: Would you fly 22 hours nonstop, or stop halfway?
+Etiketler (YouTube tags): longest flight in the world, qantas project sunrise, sydney london nonstop, 22 hour flight, ultra long haul, airbus a350-1000ulr, longest flight 2027, aviation news, avgeek, qantas, nonstop flight, flight record, travel, aviation facts
 
 Hepsi: Kategori 27 Education, altered/synthetic content EVET (A ve B'de yapay zekâ sahneleri; hepsinde yapay zekâ seslendirme). Yükleme sadece 'yükle' ile, kanal açılınca; uzun video önce yüklenirse Short'lara 'related video' olarak bağlanır.
