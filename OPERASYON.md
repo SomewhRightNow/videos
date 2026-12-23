@@ -917,3 +917,4 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 - Klipler (bir daha kullanma): Mixkit 4034, 27776, 27439, 21291, 4035 + kendi Dünya render'ları.
 - 22.12 brif: VERİ ALINAMADI (Zapier'de yalnız The World Amazes bağlı). Öneri: Chelsea 0-2 Aston Villa (Alysson 9', 37'), Athletic 2-1 Betis (Nico Williams 66' frikik, İ. Williams kırmızı). GtP gün 5 = Haaland bekliyor.
 - 22.12 cav1: Chelsea 0-2 Aston Villa 'BEST MOMENTS' tribün derlemesi (kullanıcı yükledi, X @pitchreplay 2135250061315785095), pro.py --ss 4.4 (kaynak 'Best moments' yazısı atıldı), 66.7 sn, -14.1 LUFS, check 0 FAIL. Goller net seçilemedi -> plaka 'ALYSSON (2 GOALS) FT'. Yüklenmedi.
+- 23.12 brif: VERİ ALINAMADI (ana kanal Zapier'de yok). 22.12 büyük ligde maç yok. Öneri: GtP gün 5 Haaland (26.12 Newcastle-City öncesi), Boxing Day maç önü (City@Newcastle 20:00 UTC, Liverpool@Hull).
