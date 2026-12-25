@@ -207,7 +207,7 @@ def annotate(im, p, t):
         b = ease((t - wt(2, '1995') + 0.1) / 0.35)
         if b > 0: put(im, fade(pill('1995', FB(120), fg=GREEN), b), VW / 2, 450)
         c = ease((t - wt(2, 'whole') + 0.1) / 0.35)
-        if c > 0: put(im, fade(pill('KIRIBATI · ONE COUNTRY, ONE DATE', FM(46), fg=GREEN), c), VW / 2, int(m['cy'] + m['R'] * 0.62))
+        if c > 0: put(im, fade(pill('KIRIBATI · ONE COUNTRY, ONE DATE', FM(46), fg=GREEN), c), VW / 2, 610)
     elif k == 'g4':
         TT = json.load(open(f'{B}/g4T.json')); T = TT[min(len(TT) - 1, max(0, round(t * FPS) - round(p['ta'] * FPS)))]
         m = dict(lat0=22, lon0=-15 * T - 30, roll=0, cx=VW / 2, cy=VH * 0.47, R=640, T=T); lm = -15 * T

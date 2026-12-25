@@ -920,3 +920,9 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 - 23.12 brif: VERİ ALINAMADI (ana kanal Zapier'de yok). 22.12 büyük ligde maç yok. Öneri: GtP gün 5 Haaland (26.12 Newcastle-City öncesi), Boxing Day maç önü (City@Newcastle 20:00 UTC, Liverpool@Hull).
 - 24.12 brif: VERİ ALINAMADI (ana kanal Zapier'de yok). 23.12 büyük ligde maç yok. Öneri değişmedi: GtP gün 5 Haaland (26.12 öncesi yayın), Boxing Day tribün alarmı.
 - 25.12 brif: VERİ ALINAMADI (ana kanal Zapier'de yok). 24.12 maç yok. Yarın Boxing Day: 7 PL maçı (Villa-Leeds 12:30 UTC ... Newcastle-City 20:00).
+
+## 25.12 KANAL4 ny1 'New Year Takes 26 Hours' Short HAZIR (yüklenmedi)
+- Örnek: GeoGlobeTales 'First & Last Places to Celebrate New Year' (SIaTAcRvZnE, 15,7M, 2,1M abone kanal) + küçük kanal outlier The IQ Builder 'Who Gets 2027 First?' (30K abone, 5 günde 412K). Uçak gemisinde Noel elendi: Aralık 2026'da 8+ kanal aynı başlık.
+- kanal4/ny1: lines.json (8 satır), vo.py (Chatterbox Turbo, whisper .91-1.0), globe_shots.py (g1-g5: gerçek 31 Aralık güneş konumu, gece ışıkları, Kiritimati pini, tarih çizgisi 1995 bükülmesi, gece yarısı meridyeni sözcüklere zaman-bükmeli, Samoa/Am. Samoa), short.py, subs.py (9 dil SRT out/altyazi). Mixkit: 4157 4156 4155 1572 4692 1926 (bir kez kullanıldı; 1577 4064 4151 4158 4244 4119 1906 indirildi, kullanılmadı). Müzik Movement Proposition (Kevin MacLeod, ilk kullanım).
+- Çıktı out/'New Year 26 Hours Short.mp4' 53.25 sn 1440x2560, -14.3 LUFS, check 0 FAIL, motion PASS %3.8, whisper 1.0. Dal up-ny1 (LFS): https://media.githubusercontent.com/media/SomewhRightNow/videos/up-ny1/new-year-26-hours.mp4 (200, 172 MB). Künye 9 dil out/KUNYE_ny1.txt. Önerilen yayın 29-30.12.
+- Mixkit 720p-only klipler dikeyde bulanık -> sadece -1080/-2160 veren klipler seçildi (range isteğiyle 206 kontrolü).
