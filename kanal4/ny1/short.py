@@ -65,9 +65,23 @@ for n, (i, kind, key, off, f0, f1, fr) in enumerate(VIS):
     pieces.append(dict(i=i, kind=kind, key=key, off=off, f0=f0, f1=f1, ta=a, tb=b))
 for p in pieces: print(f"{p['ta']:6.2f} {p['tb']-p['ta']:5.2f} {p['kind']} {p['key']}")
 print('END', round(END, 2))
-GM = {}
+GM = {}; G4T = []
 def render_piece(k, p):
     out = f'{B}/p{k:02d}.mp4'; nf = round(p['tb'] * FPS) - round(p['ta'] * FPS); d = nf / FPS
+    if p['key'] == 'g4':   # time-warp: midnight hits each region as it is named (render is linear T 11->28)
+        import glob, shutil
+        fd = f'{B}/g4f'; shutil.rmtree(fd, ignore_errors=True); os.makedirs(fd)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{B}/g4.mp4', '-q:v', '2', f'{fd}/%04d.jpg'], check=True)
+        fs = sorted(glob.glob(f'{fd}/*.jpg')); n0 = len(fs)
+        kt = [p['ta'], wt(3, 'Zealand'), wt(3, 'Australia'), wt(3, 'Asia'), wt(3, 'Europe'), wt(3, 'Americas'), p['tb']]
+        kT = [11.0, 11.0, 13.0, 16.0, 23.0, 27.0, 28.0]
+        G4T.clear()
+        with open(f'{B}/g4l.txt', 'w') as f:
+            for j in range(nf):
+                T = float(np.interp(p['ta'] + j / FPS, kt, kT)); G4T.append(T)
+                f.write(f"file '{fs[min(n0 - 1, round((T - 11) / 17 * (n0 - 1)))]}'\nduration {1 / FPS:.6f}\n")
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/g4l.txt', '-frames:v', str(nf), '-r', str(FPS), '-an', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', out], check=True)
+        json.dump(G4T, open(f'{B}/g4T.json', 'w')); return out
     if p['kind'] == 'g':
         src = f"{B}/{p['key']}.mp4"; sd = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
         sp = min(1.0, sd / d)
@@ -195,7 +209,8 @@ def annotate(im, p, t):
         c = ease((t - wt(2, 'whole') + 0.1) / 0.35)
         if c > 0: put(im, fade(pill('KIRIBATI · ONE COUNTRY, ONE DATE', FM(46), fg=GREEN), c), VW / 2, int(m['cy'] + m['R'] * 0.62))
     elif k == 'g4':
-        m = gmeta('g4', t, p); lm = -15 * m['T']
+        TT = json.load(open(f'{B}/g4T.json')); T = TT[min(len(TT) - 1, max(0, round(t * FPS) - round(p['ta'] * FPS)))]
+        m = dict(lat0=22, lon0=-15 * T - 30, roll=0, cx=VW / 2, cy=VH * 0.47, R=640, T=T); lm = -15 * T
         pts = [(la, lm) for la in range(-75, 81, 2)]; pp = path_pts(pts, m)
         for w, al in ((26, 60), (12, 140), (5, 255)):
             for (x0, y0, v0), (x1, y1, v1) in zip(pp, pp[1:]):
@@ -228,7 +243,7 @@ def annotate(im, p, t):
         if b > 0: put(im, fade(pill('UNINHABITED · +26 HOURS', FM(52), fg=GREEN), b), VW / 2, 460)
 def compose(fr, t):
     im = Image.fromarray(fr).convert('RGBA')
-    pc = [p for p in pieces if p['ta'] <= t < p['tb'] + 1e-6]; pc = pc[-1] if pc else pieces[-1]
+    fi = round(t * FPS); pc = [p for p in pieces if round(p['ta'] * FPS) <= fi < round(p['tb'] * FPS)]; pc = pc[-1] if pc else pieces[-1]
     if t < 2.9: im.alpha_composite(fade(HOOK, 1 if t < 2.6 else (2.9 - t) / 0.3), (0, 200))
     else: annotate(im, pc, t)
     if t < END - TAIL + 0.1:
