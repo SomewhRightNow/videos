@@ -94,12 +94,12 @@ def render_piece(k, p):
         cardw, cardh = 1720, 1290
         fc = (f"[0:v]fps={FPS},crop={cw}:{h0},split[a][b];"
               f"[a]scale={VW}:-2,crop={VW}:{VH},boxblur=30:3,eq=brightness=-0.32:saturation=0.6[bg];"
-              f"[b]scale='{cardw}*{z}':-2:eval=frame:flags=lanczos,crop={cardw}:{cardh}:{px.replace(str(VW), str(cardw))}:{py.replace(str(VH), str(cardh))},"
+              f"[b]scale='{cardw}*{z}':-2:eval=frame:flags=lanczos,crop={cardw}:{cardh}:'{px.replace(str(VW), str(cardw))}':'{py.replace(str(VH), str(cardh))}',"
               f"unsharp=5:5:0.6,pad={cardw + 16}:{cardh + 16}:8:8:color=0xE8E2D0[fg];"
               f"[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
     else:
         fc = (f"[0:v]fps={FPS},scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},"
-              f"scale='{VW}*{z}':-2:eval=frame:flags=lanczos,crop={VW}:{VH}:{px}:{py},unsharp=5:5:0.4,format=yuv420p[v]")
+              f"scale='{VW}*{z}':-2:eval=frame:flags=lanczos,crop={VW}:{VH}:'{px}':'{py}',unsharp=5:5:0.4,format=yuv420p[v]")
     g = '0' if p['src'] in LOUD else '-14'
     fc += f";[0:a]aresample=48000,volume={g}dB,afade=t=in:d=0.05,afade=t=out:st={max(0, d - 0.08):.3f}:d=0.08[a]"
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f"{p['off']:.3f}", '-i', src, '-filter_complex', fc, '-map', '[v]', '-map', '[a]',
