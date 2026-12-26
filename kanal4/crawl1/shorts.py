@@ -4,7 +4,10 @@ import os, sys, json, re, math, difflib, subprocess, io, contextlib, numpy as np
 from PIL import Image, ImageDraw
 P = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, P); os.chdir(P)
 with contextlib.redirect_stdout(io.StringIO()):
-    PV = os.environ.pop('PREVIEW', None); import long as G
+    PV = os.environ.pop('PREVIEW', None); _wj = '/dev/shm/crawl1/L/words.json'; _stub = not os.path.exists(_wj)   # long.py would re-transcribe 31 lines; shorts do not need its word times
+    if _stub: os.makedirs(os.path.dirname(_wj), exist_ok=True); json.dump({'n': len(json.load(open('lines.json')))}, open(_wj, 'w'))
+    import long as G
+    if _stub and os.path.exists(_wj): os.remove(_wj)
 import src
 K = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in 'ABC' else 'A'
 B = f'/dev/shm/crawl1/S/{K}'; os.makedirs(B, exist_ok=True)
@@ -20,21 +23,21 @@ LINES = {
        ('r2', LG('r2'), "A rocket that tall can't tilt. Not even a little.", None),
        ('r3', LG('r3'), 'So giant hydraulic cylinders at every corner push and pull, keeping the rocket level the entire way up.', None),
        ('r4', LG('r4'), 'For Artemis II, the climb took about 45 minutes. And the crawler never stopped.', None),
-       ('z1', N_ + '07.wav', 'The full story is on our channel.', None)],
+       ('z1', (os.environ.get('Z1') or N_ + '07.wav'), 'The full story is on our channel.', None)],
  'B': [('b1', N_ + '03.wav', 'This machine burns a gallon of diesel every 32 feet.', None),
        ('s1', 'short_v/vo/01.wav', "It's NASA's crawler-transporter. It weighs 6.6 million pounds. Empty.", None),
        ('m3', LG('m3'), 'Every track has 57 steel shoes. And each shoe weighs about a ton.', None),
        ('d2', LG('d2'), 'Top speed? 0.82 miles per hour. You could walk faster.', None),
        ('b2', N_ + '04.wav', "For one trip to the launch pad, that's around 660 gallons.", 'gallons'),
        ('s7', 'short_v/vo/07.wav', 'Would you take the wheel? Tell us in the comments.', None),
-       ('z1', N_ + '07.wav', 'The full story is on our channel.', None)],
+       ('z1', (os.environ.get('Z1') or N_ + '07.wav'), 'The full story is on our channel.', None)],
  'C': [('c1', N_ + '05.wav', "NASA's newest Moon rocket rides on a machine built in 1965.", None),
        ('c2', N_ + '06.wav', 'Back then, nothing on Earth could carry a rocket standing up. So NASA hired a company that made giant mining machines.', None),
        ('x1', LG('x1'), 'The crawlers carried every Saturn V to the pad, starting with Apollo 4 in 1967.', None),
        ('x2', LG('x2'), 'Then, for 30 years, every Space Shuttle.', None),
        ('x3', LG('x3'), "When the new SLS rocket arrived, about 6 million pounds heavier than the Shuttle, NASA didn't build a new machine.", None),
        ('x4', LG('x4'), 'It rebuilt the old one. Bigger bearings, stronger hydraulic cylinders, larger generators and brakes.', 'brakes'),
-       ('z1', N_ + '07.wav', 'The full story is on our channel.', None)]}[K]
+       ('z1', (os.environ.get('Z1') or N_ + '07.wav'), 'The full story is on our channel.', None)]}[K]
 # shots per line: (src, offset, cx0, cx1, zoom0, zoom1, weight)   cx = crop centre as fraction of source width
 SHOTS = {
  'A': {'a1': [('broll', 264.4, .58, .58, 1.0, 1.10, 1)],
@@ -260,7 +263,11 @@ if __name__ == '__main__':
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/l.txt', '-map', '0:a', '-c:a', 'pcm_s16le', f'{B}/nat.wav'], check=True)
     if PV:
         ts = [p['ta'] + (p['tb'] - p['ta']) * f for p in pieces for f in (0.45, 0.92)] if PV == 'grid' else [float(x) for x in PV.split(',')]
-        ims = [(x, grab(x)) for x in ts]; ims = [(x, i.resize((270, 480))) for x, i in ims if i]; cols = 9; R = (len(ims) + cols - 1) // cols
+        from multiprocessing import get_context
+        def _g(x): i = grab(x); return (x, i.resize((270, 480)) if i else None)
+        globals()['_g'] = _g
+        with get_context('fork').Pool(3) as pl: ims = [y for y in pl.map(_g, ts) if y[1]]
+        ims = ims; cols = 9; R = (len(ims) + cols - 1) // cols
         S_ = Image.new('RGB', (cols * 274, R * 484)); [S_.paste(i, ((q % cols) * 274, (q // cols) * 484)) for q, (x, i) in enumerate(ims)]; S_.save(f'{B}/grid.jpg', quality=88); sys.exit()
     vo = np.zeros(int(END * SR) + SR, np.float32)
     for s, a in zip(start, AUD): k = int(s * SR); vo[k:k + len(a)] += a
