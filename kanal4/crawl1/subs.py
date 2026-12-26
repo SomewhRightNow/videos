@@ -32,12 +32,12 @@ T = {
  "When the new SLS rocket arrived, about 6 million pounds heavier than the Shuttle,\nNASA didn't build a new machine.",
  "It rebuilt the old one. Bigger bearings, stronger hydraulic cylinders,\nlarger generators and brakes. The upgrade was finished in 2016.",
  "So when Artemis II lifted off, the first part of its journey\nhad been on a machine built for Apollo, more than 60 years earlier.",
- "Every astronaut heading to the Moon\nstill starts the trip at less than one mile per hour.",
+ "So every NASA Moon rocket\nstill starts its trip at less than one mile per hour.",
  "Would you want to drive it? Tell us in the comments."],
 'tr': ["1 Nisan 2026'da dört astronot Ay'a doğru yola çıktı.",
  "Ama roketleri tek bir santim uçamadan önce\nçok daha yavaş bir yolculuk yapmak zorundaydı.",
  "6,4 kilometre. Yaklaşık 12 saat. Üstelik\nAy'a inişlerden bile daha yaşlı bir makinenin sırtında.",
- "Bu, NASA'nın palet taşıyıcısı: Crawler-Transporter.\nVe çalışma şekli sandığınızdan çok daha tuhaf.",
+ "Bu, NASA'nın paletli dev taşıyıcısı: Crawler-Transporter.\nVe çalışma şekli sandığınızdan çok daha tuhaf.",
  "1960'ların başında NASA'nın bir sorunu vardı.",
  "Saturn V Ay roketi 111 metre boyunda olacaktı.",
  "Yatırarak inşa etmek için fazla uzundu. Florida'nın yağmuru ve rüzgârı\nyüzünden de açık havada parça parça dikmek kötü bir fikirdi.",
@@ -63,7 +63,7 @@ T = {
  "Mekikten yaklaşık 2.700 ton daha ağır yeni SLS roketi gelince\nNASA yeni bir makine yapmadı.",
  "Eskisini yeniden inşa etti. Daha büyük rulmanlar, daha güçlü hidrolik silindirler,\ndaha büyük jeneratörler ve frenler. Yenileme 2016'da bitti.",
  "Yani Artemis II havalandığında, yolculuğunun ilk kısmını\n60 yıldan uzun süre önce Apollo için yapılmış bir makinede geçirmişti.",
- "Ay'a giden her astronot, yolculuğa hâlâ\nsaatte 1,6 kilometreden yavaş başlıyor.",
+ "Yani NASA'nın her Ay roketi yolculuğuna hâlâ\nsaatte 1,6 kilometreden yavaş başlıyor.",
  "Onu sürmek ister miydin? Yorumlarda yaz."],
 'pt-BR': ["Em 1º de abril de 2026, quatro astronautas partiram para a Lua.",
  "Mas antes que o foguete voasse um único centímetro,\nele precisou fazer uma viagem muito mais lenta.",
@@ -94,7 +94,7 @@ T = {
  "Quando chegou o novo foguete SLS, cerca de 2.700 toneladas mais pesado que o ônibus espacial,\na NASA não construiu uma máquina nova.",
  "Reconstruiu a antiga. Rolamentos maiores, cilindros hidráulicos mais fortes,\ngeradores e freios maiores. A reforma terminou em 2016.",
  "Ou seja, quando o Artemis II decolou, o começo da viagem\ntinha sido numa máquina feita para a Apollo, mais de 60 anos antes.",
- "Todo astronauta a caminho da Lua\nainda começa a viagem a menos de 1,6 km/h.",
+ "Ou seja, todo foguete lunar da NASA\nainda começa a viagem a menos de 1,6 km/h.",
  "Você teria coragem de dirigir? Conta nos comentários."],
 'es': ["El 1 de abril de 2026, cuatro astronautas partieron hacia la Luna.",
  "Pero antes de que su cohete volara un solo centímetro,\ntuvo que hacer un viaje mucho más lento.",
@@ -125,7 +125,7 @@ T = {
  "Cuando llegó el nuevo cohete SLS, unas 2.700 toneladas más pesado que el transbordador,\nla NASA no construyó una máquina nueva.",
  "Reconstruyó la vieja. Rodamientos más grandes, cilindros hidráulicos más fuertes,\ngeneradores y frenos mayores. La mejora terminó en 2016.",
  "Así que cuando Artemis II despegó, la primera parte de su viaje\nla hizo en una máquina construida para el Apolo, más de 60 años antes.",
- "Todo astronauta que va a la Luna\nsigue empezando el viaje a menos de 1,6 km/h.",
+ "Así que todo cohete lunar de la NASA\nsigue empezando su viaje a menos de 1,6 km/h.",
  "¿Te animarías a conducirlo? Cuéntanos en los comentarios."],
 'de': ["Am 1. April 2026 brachen vier Astronauten zum Mond auf.",
  "Doch bevor ihre Rakete auch nur einen Zentimeter fliegen konnte,\nmusste sie eine viel langsamere Reise antreten.",
@@ -156,7 +156,7 @@ T = {
  "Als die neue SLS-Rakete kam, rund 2.700 Tonnen schwerer als das Shuttle,\nbaute die NASA keine neue Maschine.",
  "Sie baute die alte um. Größere Lager, stärkere Hydraulikzylinder,\ngrößere Generatoren und Bremsen. Der Umbau war 2016 fertig.",
  "Als Artemis II abhob, hatte der erste Teil der Reise also\nauf einer Maschine stattgefunden, die über 60 Jahre zuvor für Apollo gebaut wurde.",
- "Jeder Astronaut auf dem Weg zum Mond\nbeginnt die Reise noch immer mit weniger als 1,6 km/h.",
+ "Jede Mondrakete der NASA\nbeginnt ihre Reise also noch immer mit weniger als 1,6 km/h.",
  "Würdest du ihn fahren wollen? Schreib es in die Kommentare."],
 'fr': ["Le 1er avril 2026, quatre astronautes sont partis pour la Lune.",
  "Mais avant que leur fusée ne vole d'un seul centimètre,\nelle a dû faire un voyage bien plus lent.",
@@ -187,7 +187,7 @@ T = {
  "Quand la nouvelle fusée SLS est arrivée, environ 2 700 tonnes plus lourde que la navette,\nla NASA n'a pas construit de nouvelle machine.",
  "Elle a reconstruit l'ancienne. Roulements plus gros, vérins hydrauliques plus puissants,\ngénérateurs et freins plus grands. La rénovation s'est achevée en 2016.",
  "Ainsi, quand Artemis II a décollé, le début de son voyage\ns'était fait sur une machine construite pour Apollo, plus de 60 ans plus tôt.",
- "Chaque astronaute en route vers la Lune\ncommence encore le voyage à moins de 1,6 km/h.",
+ "Chaque fusée lunaire de la NASA\ncommence donc encore son voyage à moins de 1,6 km/h.",
  "Aimeriez-vous le conduire ? Dites-le en commentaire."],
 'id': ["Pada 1 April 2026, empat astronaut berangkat ke Bulan.",
  "Tapi sebelum roket mereka terbang satu senti pun,\nroket itu harus menempuh perjalanan yang jauh lebih lambat.",
@@ -218,7 +218,7 @@ T = {
  "Saat roket SLS baru datang, sekitar 2.700 ton lebih berat dari pesawat ulang-alik,\nNASA tidak membuat mesin baru.",
  "NASA membangun ulang yang lama. Bantalan lebih besar, silinder hidraulik lebih kuat,\ngenerator dan rem lebih besar. Peningkatan selesai pada 2016.",
  "Jadi saat Artemis II lepas landas, bagian pertama perjalanannya\ndilakukan di atas mesin buatan era Apollo, lebih dari 60 tahun sebelumnya.",
- "Setiap astronaut yang menuju Bulan\nmasih memulai perjalanan di bawah 1,6 km/jam.",
+ "Jadi setiap roket Bulan NASA\nmasih memulai perjalanannya di bawah 1,6 km/jam.",
  "Mau coba mengemudikannya? Tulis di kolom komentar."],
 'hi': ["1 अप्रैल 2026 को चार अंतरिक्ष यात्री चाँद के लिए रवाना हुए।",
  "लेकिन उनका रॉकेट एक इंच भी उड़ पाता, उससे पहले\nउसे एक बहुत धीमा सफ़र तय करना पड़ा।",
@@ -249,7 +249,7 @@ T = {
  "जब नया SLS रॉकेट आया, जो शटल से लगभग 2,700 टन भारी था,\nतो NASA ने नई मशीन नहीं बनाई।",
  "उसने पुरानी को फिर से बनाया। बड़े बेयरिंग, मज़बूत हाइड्रॉलिक सिलेंडर,\nबड़े जनरेटर और ब्रेक। यह अपग्रेड 2016 में पूरा हुआ।",
  "तो जब आर्टेमिस II ने उड़ान भरी, उसके सफ़र का पहला हिस्सा\n60 से ज़्यादा साल पहले अपोलो के लिए बनी मशीन पर हुआ था।",
- "चाँद पर जाने वाला हर अंतरिक्ष यात्री\nआज भी सफ़र 1.6 किमी प्रति घंटे से कम रफ़्तार पर शुरू करता है।",
+ "यानी NASA का हर चंद्र रॉकेट\nआज भी अपना सफ़र 1.6 किमी प्रति घंटे से कम रफ़्तार पर शुरू करता है।",
  "क्या आप इसे चलाना चाहेंगे? कमेंट में बताइए।"],
 'ar': ["في الأول من أبريل 2026، انطلق أربعة رواد فضاء نحو القمر.",
  "لكن قبل أن يطير صاروخهم سنتيمترًا واحدًا،\nكان عليه أن يقوم برحلة أبطأ بكثير.",
@@ -280,17 +280,34 @@ T = {
  "وعندما جاء صاروخ SLS الجديد، الأثقل من المكوك بنحو 2700 طن،\nلم تبنِ ناسا آلة جديدة.",
  "بل أعادت بناء القديمة. محامل أكبر، وأسطوانات هيدروليكية أقوى،\nومولدات ومكابح أكبر. واكتمل التحديث عام 2016.",
  "فعندما أقلعت أرتميس 2، كان الجزء الأول من رحلتها\nعلى آلة بُنيت لبرنامج أبولو قبل أكثر من 60 عامًا.",
- "كل رائد فضاء متجه إلى القمر\nما زال يبدأ رحلته بأقل من 1.6 كم في الساعة.",
+ "لذا فإن كل صاروخ قمري لناسا\nما زال يبدأ رحلته بأقل من 1.6 كم في الساعة.",
  "هل كنت ستقودها؟ أخبرنا في التعليقات."],
 }
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}'.replace(',1000', ',999')
+import textwrap
+def wrap(x, w=44):
+    x = x.replace('\n', ' ')
+    if len(x) <= w: return x
+    best = min((k for k, c in enumerate(x) if c == ' '), key=lambda k: abs(k - len(x) / 2)); return x[:best] + '\n' + x[best + 1:]
+def split_cue(s):   # one long line -> up to 3 cues of <= ~84 chars, cut at newline / sentence / comma / space nearest the middle
+    if len(s) <= 84: return [s]
+    flat = s.replace('\n', ' '); mid = len(flat) / 2; cand = []
+    for k, c in enumerate(flat):
+        if c == ' ' and 0 < k < len(flat) - 1:
+            bonus = 0 if flat[k - 1] in '.?!।؟' else 14 if flat[k - 1] in ',:;،' else 30
+            cand.append((abs(k - mid) + bonus, k))
+    k = min(cand)[1]; return split_cue(flat[:k]) + split_cue(flat[k + 1:])
 os.makedirs('out/altyazi', exist_ok=True)
 for lang, lines in T.items():
     assert len(lines) == LG.N, (lang, len(lines))
     with open(f'out/altyazi/crawl1_{lang}.srt', 'w', encoding='utf-8') as f:
+        n = 0
         for i, s in enumerate(lines):
             a = LG.start[i]; b = min(LG.start[i] + LG.dur[i] + 0.15, LG.start[i + 1] - 0.02 if i < LG.N - 1 else LG.END)
-            f.write(f'{i + 1}\n{ts(a)} --> {ts(b)}\n{s}\n\n')
+            parts = split_cue(s); tot = sum(map(len, parts)); acc = 0
+            for q in parts:
+                x0 = a + (b - a) * acc / tot; acc += len(q); x1 = a + (b - a) * acc / tot; n += 1
+                f.write(f'{n}\n{ts(x0)} --> {ts(x1 - 0.02)}\n{wrap(q)}\n\n')
 print('srt ok', list(T))
