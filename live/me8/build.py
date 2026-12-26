@@ -16,7 +16,7 @@ SEG = [(7, 'ARDA GÜLER', 'at BAYERN MUNICH · FREE KICK', 'CHAMPIONS LEAGUE', '
        (2, 'ARDA GÜLER', 'TÜRKIYE · THE BANGER', 'TÜRKIYE', 'uefa.euro', 465, 40.6, 48.6),
        (1, 'ARDA GÜLER', 'REAL MADRID vs ELCHE · FROM HIS OWN HALF', 'LALIGA', 'esp.1', 86, 48.6, N / 30 - 0.04)]
 LAB = {7: 'VS BAYERN', 6: 'BACKHEEL', 5: 'SPECTACULAR', 4: 'VISION', 3: 'VS GEORGIA', 2: 'BANGER', 1: 'VS ELCHE'}
-TAG = 'ARDA GÜLER · PURE MAGIC'
+TAG = 'WAIT FOR #1…'; TAG1 = 'THIS IS WHY YOU WAITED'
 SY0, SH = 295, 690                      # source video area (720 x 690)
 SC = W / 720; VH = int(SH * SC); X0, X1 = 36, W - 36; Y0 = (2330 - (500 + 90 + VH)) // 2; Y1 = Y0 + 500; VY = Y1 + 90
 ROWY = {1: 725, 2: 767, 3: 810, 4: 852, 5: 894, 6: 934, 7: 977}   # source list rows (src y)
@@ -66,12 +66,12 @@ def plate(rank, name, sub, comp, lg, tid):
     d.text((nx0 + 4, cy + 62), sub, font=fit(d, sub, fO, 38, nmax), fill=GREY, anchor='lm')
     gy0, gy1 = Y1 - 128, Y1 - 34
     d.rounded_rectangle([X0 + 36, gy0, X1 - 36, gy1], 22, fill=(25, 28, 40))
-    ft = fit(d, TAG, fB, 70, 1000); tw = d.textlength(TAG, font=ft); gx = W / 2 - (62 + 24 + tw) / 2; gcy = (gy0 + gy1) / 2
+    tg = TAG1 if rank == 1 else TAG; ft = fit(d, tg, fB, 70, 1000); tw = d.textlength(tg, font=ft); gx = W / 2 - (62 + 24 + tw) / 2; gcy = (gy0 + gy1) / 2
     d.ellipse([gx, gcy - 31, gx + 62, gcy + 31], fill=WHITE); pc = (gx + 31, gcy)
     d.polygon([(pc[0] + 13 * math.cos(math.radians(a)), pc[1] + 13 * math.sin(math.radians(a))) for a in range(-90, 270, 72)], fill=INK)
     for a in range(-90, 270, 72):
         x, y = pc[0] + 13 * math.cos(math.radians(a)), pc[1] + 13 * math.sin(math.radians(a)); d.line([x, y, pc[0] + 29 * math.cos(math.radians(a)), pc[1] + 29 * math.sin(math.radians(a))], fill=INK, width=4)
-    d.text((gx + 86, gcy + 2), TAG, font=ft, fill=YEL if rank == 1 else WHITE, anchor='lm')
+    d.text((gx + 86, gcy + 2), tg, font=ft, fill=YEL if rank == 1 else WHITE, anchor='lm')
     sg = '@somewhrightnow'; fsg = fO(26); sgw = d.textlength(sg, font=fsg); tx1 = X1 - 28; tx0 = tx1 - sgw - 70; ty0 = Y1 + 22
     d.rounded_rectangle([tx0, ty0 - 20, tx1, ty0 + 46], 20, fill=PLATE + (235,))
     d.rounded_rectangle([tx0 + 16, ty0 + 10, tx0 + 46, ty0 + 32], 7, fill=RED); d.polygon([(tx0 + 27, ty0 + 15), (tx0 + 27, ty0 + 27), (tx0 + 37, ty0 + 21)], fill=WHITE)
