@@ -229,6 +229,6 @@ donc encore son voyage à moins de 1,6 km/h.
 
 49
 00:02:48,300 --> 00:02:51,390
-Aimeriez-vous le conduire
-? Dites-le en commentaire.
+Aimeriez-vous le conduire ?
+Dites-le en commentaire.
 

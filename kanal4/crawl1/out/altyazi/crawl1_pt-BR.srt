@@ -106,7 +106,7 @@ e motores elétricos giram as esteiras.
 
 23
 00:01:23,810 --> 00:01:27,622
-No Artemis II, ele levou o
+Na Artemis II, ele levou o
 foguete e a torre de lançamento.
 
 24
@@ -159,7 +159,7 @@ durante toda a subida.
 
 34
 00:02:02,830 --> 00:02:08,640
-No Artemis II, a subida levou cerca de
+Na Artemis II, a subida levou cerca de
 45 minutos. E o crawler nunca parou.
 
 35
@@ -198,7 +198,7 @@ A reforma terminou em 2016.
 
 42
 00:02:36,480 --> 00:02:39,983
-Ou seja, quando o Artemis II
+Ou seja, quando a Artemis II
 decolou, o começo da viagem tinha
 
 43
