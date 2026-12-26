@@ -1,0 +1,223 @@
+1
+00:00:00,600 --> 00:00:05,010
+Am 1. April 2026 brachen vier
+Astronauten zum Mond auf.
+
+2
+00:00:05,130 --> 00:00:07,918
+Doch bevor ihre Rakete auch nur
+einen Zentimeter fliegen konnte,
+
+3
+00:00:07,938 --> 00:00:09,980
+musste sie eine viel
+langsamere Reise antreten.
+
+4
+00:00:10,100 --> 00:00:12,484
+Sechseinhalb Kilometer. Fast 12 Stunden.
+
+5
+00:00:12,504 --> 00:00:16,510
+Auf dem Rücken einer Maschine, die
+älter ist als die Mondlandungen.
+
+6
+00:00:16,630 --> 00:00:18,884
+Das ist der Crawler-Transporter der NASA.
+
+7
+00:00:18,904 --> 00:00:21,880
+Und wie er funktioniert, ist
+seltsamer, als du denkst.
+
+8
+00:00:22,500 --> 00:00:25,990
+Anfang der 1960er-Jahre
+hatte die NASA ein Problem.
+
+9
+00:00:26,110 --> 00:00:30,320
+Die Mondrakete Saturn V
+sollte 111 Meter hoch werden.
+
+10
+00:00:30,440 --> 00:00:32,062
+Zu hoch, um sie liegend zu bauen.
+
+11
+00:00:32,082 --> 00:00:34,400
+Und Floridas Regen und
+Wind machten es zu einer
+
+12
+00:00:34,420 --> 00:00:36,490
+schlechten Idee, sie im Freien zu stapeln.
+
+13
+00:00:36,610 --> 00:00:39,004
+Also wählten die Ingenieure etwas Kühnes:
+
+14
+00:00:39,024 --> 00:00:42,006
+die Rakete stehend in einem
+riesigen Gebäude bauen.
+
+15
+00:00:42,026 --> 00:00:44,420
+Und dann das Ganze zur Startrampe fahren.
+
+16
+00:00:44,540 --> 00:00:48,800
+Nichts auf der Erde konnte das.
+Also beauftragte die NASA 1963 die
+
+17
+00:00:48,820 --> 00:00:53,470
+Marion Power Shovel Company, einen
+Hersteller riesiger Bergbaumaschinen.
+
+18
+00:00:53,590 --> 00:00:57,560
+Zwei Jahre später rollte der erste
+Crawler zu seiner ersten Testfahrt.
+
+19
+00:00:58,180 --> 00:01:05,790
+Jeder Crawler wiegt rund 3.000 Tonnen,
+bevor er überhaupt etwas trägt.
+
+20
+00:01:05,910 --> 00:01:10,000
+Er ist 40 Meter lang und rollt
+auf acht riesigen Raupenketten.
+
+21
+00:01:10,120 --> 00:01:14,570
+Jede Kette hat 57 Stahlglieder.
+Und jedes wiegt etwa eine Tonne.
+
+22
+00:01:14,690 --> 00:01:18,580
+An jedem Ende gibt es eine Fahrerkabine,
+deshalb muss er nie wenden.
+
+23
+00:01:18,700 --> 00:01:21,197
+Im Inneren treiben
+Dieselmotoren Generatoren an,
+
+24
+00:01:21,217 --> 00:01:23,190
+und Elektromotoren bewegen die Ketten.
+
+25
+00:01:23,810 --> 00:01:29,700
+Für Artemis II trug er die Rakete samt
+Startturm. Rund 5.000 Tonnen zusätzlich.
+
+26
+00:01:29,820 --> 00:01:34,910
+Höchstgeschwindigkeit? 1,3 km/h.
+Zu Fuß wärst du schneller.
+
+27
+00:01:35,030 --> 00:01:38,560
+Die 6,4 Kilometer zur Startrampe
+dauerten fast 12 Stunden.
+
+28
+00:01:38,680 --> 00:01:42,450
+Teams laufen die ganze Strecke
+nebenher und beobachten jede Kette.
+
+29
+00:01:42,570 --> 00:01:47,340
+Und er ist durstig. Alle 10 Meter
+verbrennt er rund 4 Liter Diesel.
+
+30
+00:01:47,960 --> 00:01:49,620
+Dann kommt der schwierigste Teil.
+
+31
+00:01:49,640 --> 00:01:52,930
+Die Startrampe liegt auf einem
+Hügel, mit einer Steigung von 5 %.
+
+32
+00:01:53,050 --> 00:01:56,380
+Eine so hohe Rakete darf sich
+nicht neigen. Kein bisschen.
+
+33
+00:01:56,500 --> 00:01:59,724
+Also drücken und ziehen riesige
+Hydraulikzylinder an jeder Ecke
+
+34
+00:01:59,744 --> 00:02:02,710
+und halten die Rakete den ganzen
+Weg nach oben waagerecht.
+
+35
+00:02:02,830 --> 00:02:05,973
+Bei Artemis II dauerte der
+Anstieg etwa 45 Minuten.
+
+36
+00:02:05,993 --> 00:02:08,640
+Und der Crawler hielt kein einziges Mal an.
+
+37
+00:02:09,260 --> 00:02:15,150
+Die Crawler brachten jede Saturn V zur
+Rampe, beginnend mit Apollo 4 im Jahr 1967.
+
+38
+00:02:15,270 --> 00:02:18,040
+Dann, 30 Jahre lang, jedes Space Shuttle.
+
+39
+00:02:18,160 --> 00:02:22,144
+Als die neue SLS-Rakete kam,
+rund 2.700 Tonnen schwerer
+
+40
+00:02:22,164 --> 00:02:25,930
+als das Shuttle, baute die
+NASA keine neue Maschine.
+
+41
+00:02:26,050 --> 00:02:31,183
+Sie baute die alte um. Größere
+Lager, stärkere Hydraulikzylinder,
+
+42
+00:02:31,203 --> 00:02:35,860
+größere Generatoren und Bremsen.
+Der Umbau war 2016 fertig.
+
+43
+00:02:36,480 --> 00:02:39,829
+Als Artemis II abhob, hatte der
+erste Teil der Reise also auf einer
+
+44
+00:02:39,849 --> 00:02:43,450
+Maschine stattgefunden, die über 60
+Jahre zuvor für Apollo gebaut wurde.
+
+45
+00:02:43,570 --> 00:02:45,920
+Jede Mondrakete der NASA beginnt ihre Reise
+
+46
+00:02:45,940 --> 00:02:48,180
+also noch immer mit weniger als 1,6 km/h.
+
+47
+00:02:48,300 --> 00:02:51,390
+Würdest du ihn fahren wollen?
+Schreib es in die Kommentare.
+

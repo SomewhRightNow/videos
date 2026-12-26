@@ -1,0 +1,234 @@
+1
+00:00:00,600 --> 00:00:05,010
+Le 1er avril 2026, quatre astronautes
+sont partis pour la Lune.
+
+2
+00:00:05,130 --> 00:00:07,900
+Mais avant que leur fusée ne
+vole d'un seul centimètre,
+
+3
+00:00:07,920 --> 00:00:09,980
+elle a dû faire un voyage bien plus lent.
+
+4
+00:00:10,100 --> 00:00:12,470
+Six kilomètres et demi. Près de 12 heures.
+
+5
+00:00:12,490 --> 00:00:16,510
+Sur le dos d'une machine plus vieille
+que les premiers pas sur la Lune.
+
+6
+00:00:16,630 --> 00:00:18,697
+Voici le crawler-transporter de la NASA.
+
+7
+00:00:18,717 --> 00:00:21,880
+Et son fonctionnement est plus
+étrange que vous ne le pensez.
+
+8
+00:00:22,500 --> 00:00:25,990
+Au début des années 1960,
+la NASA avait un problème.
+
+9
+00:00:26,110 --> 00:00:30,320
+La fusée lunaire Saturn V allait
+mesurer 111 mètres de haut.
+
+10
+00:00:30,440 --> 00:00:32,461
+Trop haute pour être assemblée couchée.
+
+11
+00:00:32,481 --> 00:00:36,490
+Et la pluie et le vent de Floride rendaient
+l'assemblage en plein air risqué.
+
+12
+00:00:36,610 --> 00:00:40,856
+Les ingénieurs ont donc choisi une idée
+audacieuse : assembler la fusée debout,
+
+13
+00:00:40,876 --> 00:00:44,420
+dans un bâtiment géant. Puis conduire
+le tout jusqu'au pas de tir.
+
+14
+00:00:44,540 --> 00:00:47,006
+Rien sur Terre ne pouvait le faire.
+
+15
+00:00:47,026 --> 00:00:51,055
+En 1963, la NASA a engagé la
+Marion Power Shovel Company,
+
+16
+00:00:51,075 --> 00:00:53,470
+fabricant d'engins miniers géants.
+
+17
+00:00:53,590 --> 00:00:57,560
+Deux ans plus tard, le premier crawler
+partait pour son premier essai.
+
+18
+00:00:58,180 --> 00:01:05,790
+Chaque crawler pèse environ 3 000 tonnes,
+avant même de porter quoi que ce soit.
+
+19
+00:01:05,910 --> 00:01:10,000
+Il mesure 40 mètres de long et
+roule sur huit chenilles géantes.
+
+20
+00:01:10,120 --> 00:01:14,570
+Chaque chenille compte 57 patins en acier.
+Et chaque patin pèse environ une tonne.
+
+21
+00:01:14,690 --> 00:01:16,708
+Il y a une cabine de
+conduite à chaque extrémité,
+
+22
+00:01:16,728 --> 00:01:18,580
+donc il n'a jamais besoin
+de faire demi-tour.
+
+23
+00:01:18,700 --> 00:01:21,151
+À l'intérieur, des moteurs diesel
+font tourner des générateurs,
+
+24
+00:01:21,171 --> 00:01:23,190
+et des moteurs électriques
+entraînent les chenilles.
+
+25
+00:01:23,810 --> 00:01:27,796
+Pour Artemis II, il a porté la
+fusée et sa tour de lancement.
+
+26
+00:01:27,816 --> 00:01:29,700
+Environ 5 000 tonnes de plus.
+
+27
+00:01:29,820 --> 00:01:34,910
+Vitesse maximale ? 1,3 km/h.
+À pied, vous iriez plus vite.
+
+28
+00:01:35,030 --> 00:01:38,560
+Les 6,4 km jusqu'au pas de tir
+ont pris près de 12 heures.
+
+29
+00:01:38,680 --> 00:01:42,450
+Des équipes marchent à côté tout le
+long, en surveillant chaque chenille.
+
+30
+00:01:42,570 --> 00:01:47,340
+Et il a soif. Il brûle environ 4
+litres de diesel tous les 10 mètres.
+
+31
+00:01:47,960 --> 00:01:49,382
+Vient ensuite le plus dur.
+
+32
+00:01:49,402 --> 00:01:52,930
+Le pas de tir est sur un tertre
+surélevé, avec une rampe de 5 %.
+
+33
+00:01:53,050 --> 00:01:56,380
+Une fusée aussi haute ne peut
+pas pencher. Pas même un peu.
+
+34
+00:01:56,500 --> 00:01:59,618
+Alors d'énormes vérins hydrauliques
+à chaque coin poussent et tirent,
+
+35
+00:01:59,638 --> 00:02:02,710
+pour garder la fusée parfaitement
+de niveau pendant toute la montée.
+
+36
+00:02:02,830 --> 00:02:06,243
+Pour Artemis II, la montée
+a duré environ 45 minutes.
+
+37
+00:02:06,263 --> 00:02:08,640
+Et le crawler ne s'est jamais arrêté.
+
+38
+00:02:09,260 --> 00:02:12,882
+Les crawlers ont amené chaque
+Saturn V au pas de tir,
+
+39
+00:02:12,902 --> 00:02:15,150
+à commencer par Apollo 4 en 1967.
+
+40
+00:02:15,270 --> 00:02:18,040
+Puis, pendant 30 ans,
+chaque navette spatiale.
+
+41
+00:02:18,160 --> 00:02:21,948
+Quand la nouvelle fusée SLS est
+arrivée, environ 2 700 tonnes plus
+
+42
+00:02:21,968 --> 00:02:25,930
+lourde que la navette, la NASA n'a
+pas construit de nouvelle machine.
+
+43
+00:02:26,050 --> 00:02:27,896
+Elle a reconstruit l'ancienne.
+
+44
+00:02:27,916 --> 00:02:31,443
+Roulements plus gros, vérins
+hydrauliques plus puissants,
+
+45
+00:02:31,463 --> 00:02:35,860
+générateurs et freins plus grands.
+La rénovation s'est achevée en 2016.
+
+46
+00:02:36,480 --> 00:02:39,851
+Ainsi, quand Artemis II a décollé,
+le début de son voyage s'était
+
+47
+00:02:39,871 --> 00:02:43,450
+fait sur une machine construite pour
+Apollo, plus de 60 ans plus tôt.
+
+48
+00:02:43,570 --> 00:02:48,180
+Chaque fusée lunaire de la NASA commence
+donc encore son voyage à moins de 1,6 km/h.
+
+49
+00:02:48,300 --> 00:02:51,390
+Aimeriez-vous le conduire
+? Dites-le en commentaire.
+

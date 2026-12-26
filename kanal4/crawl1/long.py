@@ -38,15 +38,15 @@ def wt(i, key, nth=0):
 SH = {
  'h1': [('launch2', 52.0, 'in'), ('launch1', 50.0, 'u')],
  'h2': [('launch2', 333.0, 'r'), ('broll', 205.0, 'in')],
- 'h3': [('drone', 96.0, 'r'), ('m2500', 98.0, 'in'), ('apollo', 640.0, 'l')],
- 'h4': [('m2500', 30.6, 'in'), ('driver', 150.0, 'r')],
+ 'h3': [('drone', 96.0, 'r'), ('m2500', 98.2, 'in'), ('apollo', 640.0, 'l')],
+ 'h4': [('m2500', 30.6, 'in'), ('driver', 149.1, 'r')],
  'p1': [('apollo', 1046.0, 'in')],
  'p2': [('apollo', 20.0, 'u'), ('apollo', 1244.0, 'in')],
- 'p3': [('apollo', 118.0, 'in'), ('apollo', 412.0, 'r')],
+ 'p3': [('apollo', 118.0, 'in'), ('apollo', 413.5, 'r')],
  'p4': [('launchroll', 139.5, 'in'), ('launchroll', 258.0, 'in'), ('rover', 150.0, 'in')],
  'p5': [('hist', 39.0, 'in'), ('hist', 92.0, 'r'), ('hist', 432.0, 'in')],
  'p6': [('apollo', 902.0, 'in'), ('apollo', 952.0, 'l')],
- 'm1': [('driver', 17.0, 'in'), ('m2500', 121.0, 'r')],
+ 'm1': [('driver', 16.5, 'in'), ('m2500', 121.0, 'r')],
  'm2': [('drone', 112.0, 'l'), ('ct2vab', 456.8, 'r')],
  'm3': [('m2500', 101.0, 'in'), ('ct2vab', 199.0, 'r'), ('ct2vab', 270.0, 'in')],
  'm4': [('m2500', 166.0, 'in'), ('m2500', 323.0, 'r')],
@@ -54,11 +54,11 @@ SH = {
  'd1': [('broll', 164.0, 'u'), ('broll', 215.0, 'in')],
  'd2': [('broll', 128.0, 'in'), ('driver', 133.0, 'r')],
  'd3': [('tl39b', 14.0, 'in'), ('rover', 470.0, 'in')],
- 'd4': [('m2500', 211.0, 'in'), ('ct2vab', 530.0, 'r'), ('m2500', 480.0, 'in')],
+ 'd4': [('m2500', 211.6, 'in'), ('ct2vab', 530.0, 'r'), ('m2500', 480.0, 'in')],
  'd5': [('ct2vab', 81.0, 'in'), ('m2500', 413.0, 'r')],
  'r1': [('broll', 252.0, 'in'), ('broll', 265.0, 'u')],
  'r2': [('broll', 278.0, 'u')],
- 'r3': [('broll', 240.0, 'in'), ('m2500', 256.0, 'r')],
+ 'r3': [('broll', 240.0, 'in'), ('m2500', 254.3, 'r'), ('m2500', 256.7, 'in')],
  'r4': [('tl39b', 38.0, 'in'), ('broll', 229.0, 'in')],
  'x1': [('apollo', 1196.0, 'in'), ('hist', 517.0, 'r'), ('hist', 538.0, 'in')],
  'x2': [('ksc_060111_sts135_rollout', 13.0, 'in'), ('ksc_060111_sts135_rollout', 92.0, 'in')],
@@ -66,7 +66,7 @@ SH = {
  'x4': [('ct2vab', 294.0, 'in'), ('ct2vab', 317.0, 'r'), ('ct2vab', 461.2, 'in')],
  'e1': [('launch2', 70.0, 'u'), ('launch1', 34.0, 'in')],
  'e2': [('sunset', 6.0, 'r'), ('apollo', 612.0, 'in')],
- 'e3': [('drone', 300.0, 'in')],
+ 'e3': [('drone', 299.4, 'in')],
 }
 ARCH = {'apollo': ('880:660:226:34', 1720, 1290), 'hist': ('686:462:17:12,setsar=1', 1720, 1290), 'ksc_060111_sts135_rollout': ('592:332:104:59', 2080, 1170)}   # 4:3 archive -> framed card over blurred fill
 AMB = {'broll', 'ct2vab', 'm2500', 'drone', 'tl39b', 'launchroll'}   # b-roll ambience; interview/narrated/archive clips are muted
@@ -348,6 +348,7 @@ if __name__ == '__main__':
         open(f'{B}/l.txt', 'w').write(''.join(f"file '{f}'\n" for f in files))
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/l.txt', '-map', '0:v', '-c:v', 'copy', f'{B}/base.mp4'], check=True)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/l.txt', '-map', '0:a', '-c:a', 'pcm_s16le', f'{B}/nat.wav'], check=True)
+    if os.environ.get('PIECES') == 'only': sys.exit()
     if PREV:
         for tt in [float(x) for x in PREV.split(',')]:
             fr = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{tt:.3f}', '-i', f'{B}/base.mp4', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout

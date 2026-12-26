@@ -1,0 +1,216 @@
+1
+00:00:00,600 --> 00:00:05,010
+Pada 1 April 2026, empat
+astronaut berangkat ke Bulan.
+
+2
+00:00:05,130 --> 00:00:07,320
+Tapi sebelum roket mereka
+terbang satu senti pun,
+
+3
+00:00:07,340 --> 00:00:09,980
+roket itu harus menempuh
+perjalanan yang jauh lebih lambat.
+
+4
+00:00:10,100 --> 00:00:12,539
+Enam setengah kilometer. Hampir 12 jam.
+
+5
+00:00:12,559 --> 00:00:16,510
+Di atas punggung mesin yang lebih
+tua dari pendaratan di Bulan.
+
+6
+00:00:16,630 --> 00:00:18,912
+Inilah crawler-transporter milik NASA.
+
+7
+00:00:18,932 --> 00:00:21,880
+Dan cara kerjanya lebih
+aneh dari yang kamu kira.
+
+8
+00:00:22,500 --> 00:00:25,990
+Pada awal 1960-an, NASA punya masalah.
+
+9
+00:00:26,110 --> 00:00:30,320
+Roket Bulan Saturn V
+akan setinggi 111 meter.
+
+10
+00:00:30,440 --> 00:00:32,636
+Terlalu tinggi untuk
+dirakit sambil berbaring.
+
+11
+00:00:32,656 --> 00:00:36,490
+Dan hujan serta angin Florida membuat
+perakitan di udara terbuka jadi ide buruk.
+
+12
+00:00:36,610 --> 00:00:39,069
+Jadi para insinyur memilih cara yang berani:
+
+13
+00:00:39,089 --> 00:00:41,660
+merakit roket berdiri di
+dalam gedung raksasa.
+
+14
+00:00:41,680 --> 00:00:44,420
+Lalu mengendarai semuanya
+ke landasan peluncuran.
+
+15
+00:00:44,540 --> 00:00:48,315
+Tak ada apa pun di Bumi yang
+sanggup. Maka pada 1963,
+
+16
+00:00:48,335 --> 00:00:53,470
+NASA menyewa Marion Power Shovel
+Company, pembuat mesin tambang raksasa.
+
+17
+00:00:53,590 --> 00:00:57,560
+Dua tahun kemudian, crawler pertama
+keluar untuk uji coba pertamanya.
+
+18
+00:00:58,180 --> 00:01:05,790
+Setiap crawler beratnya sekitar 3.000
+ton, bahkan sebelum membawa apa pun.
+
+19
+00:01:05,910 --> 00:01:10,000
+Panjangnya 40 meter, dan berjalan
+di atas delapan rantai raksasa.
+
+20
+00:01:10,120 --> 00:01:14,570
+Setiap rantai punya 57 sepatu baja. Dan
+setiap sepatu beratnya sekitar satu ton.
+
+21
+00:01:14,690 --> 00:01:18,580
+Ada kabin pengemudi di tiap ujung, jadi
+ia tak pernah perlu berbalik arah.
+
+22
+00:01:18,700 --> 00:01:21,015
+Di dalamnya, mesin diesel memutar generator,
+
+23
+00:01:21,035 --> 00:01:23,190
+dan motor listrik menggerakkan rantainya.
+
+24
+00:01:23,810 --> 00:01:29,700
+Untuk Artemis II, ia membawa roket dan
+menara peluncurnya. Sekitar 5.000 ton lagi.
+
+25
+00:01:29,820 --> 00:01:34,910
+Kecepatan maksimum? 1,3 km/jam.
+Jalan kaki pun lebih cepat.
+
+26
+00:01:35,030 --> 00:01:38,560
+Perjalanan 6,4 km ke landasan
+memakan waktu hampir 12 jam.
+
+27
+00:01:38,680 --> 00:01:42,450
+Tim berjalan di sampingnya sepanjang
+jalan, mengawasi setiap rantai.
+
+28
+00:01:42,570 --> 00:01:47,340
+Dan ia sangat boros. Ia membakar
+sekitar 4 liter solar setiap 10 meter.
+
+29
+00:01:47,960 --> 00:01:49,278
+Lalu tiba bagian tersulit.
+
+30
+00:01:49,298 --> 00:01:52,930
+Landasan peluncuran berada di atas
+gundukan tinggi, dengan tanjakan 5%.
+
+31
+00:01:53,050 --> 00:01:56,380
+Roket setinggi itu tidak
+boleh miring. Sedikit pun.
+
+32
+00:01:56,500 --> 00:02:00,305
+Jadi silinder hidraulik raksasa di
+setiap sudut mendorong dan menarik,
+
+33
+00:02:00,325 --> 00:02:02,710
+menjaga roket tetap rata sepanjang tanjakan.
+
+34
+00:02:02,830 --> 00:02:06,438
+Untuk Artemis II, tanjakan
+itu memakan sekitar 45 menit.
+
+35
+00:02:06,458 --> 00:02:08,640
+Dan crawler tidak pernah berhenti.
+
+36
+00:02:09,260 --> 00:02:15,150
+Crawler membawa setiap Saturn V ke landasan,
+dimulai dengan Apollo 4 pada 1967.
+
+37
+00:02:15,270 --> 00:02:18,040
+Lalu, selama 30 tahun,
+setiap pesawat ulang-alik.
+
+38
+00:02:18,160 --> 00:02:22,105
+Saat roket SLS baru datang,
+sekitar 2.700 ton lebih berat
+
+39
+00:02:22,125 --> 00:02:25,930
+dari pesawat ulang-alik, NASA
+tidak membuat mesin baru.
+
+40
+00:02:26,050 --> 00:02:31,725
+NASA membangun ulang yang lama. Bantalan
+lebih besar, silinder hidraulik lebih kuat,
+
+41
+00:02:31,745 --> 00:02:35,860
+generator dan rem lebih besar.
+Peningkatan selesai pada 2016.
+
+42
+00:02:36,480 --> 00:02:40,185
+Jadi saat Artemis II lepas landas,
+bagian pertama perjalanannya dilakukan
+
+43
+00:02:40,205 --> 00:02:43,450
+di atas mesin buatan era Apollo,
+lebih dari 60 tahun sebelumnya.
+
+44
+00:02:43,570 --> 00:02:48,180
+Jadi setiap roket Bulan NASA masih memulai
+perjalanannya di bawah 1,6 km/jam.
+
+45
+00:02:48,300 --> 00:02:51,390
+Mau coba mengemudikannya?
+Tulis di kolom komentar.
+

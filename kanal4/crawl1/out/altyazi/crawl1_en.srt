@@ -1,0 +1,202 @@
+1
+00:00:00,600 --> 00:00:05,010
+On April 1, 2026, four
+astronauts left for the Moon.
+
+2
+00:00:05,130 --> 00:00:09,980
+But before their rocket could fly a single
+inch, it had to make a much slower trip.
+
+3
+00:00:10,100 --> 00:00:12,080
+Four miles. Almost 12 hours.
+
+4
+00:00:12,100 --> 00:00:16,510
+On the back of a machine that is
+older than the Moon landings.
+
+5
+00:00:16,630 --> 00:00:21,880
+This is NASA's crawler-transporter. And the
+way it works is stranger than you think.
+
+6
+00:00:22,500 --> 00:00:25,990
+In the early 1960s, NASA had a problem.
+
+7
+00:00:26,110 --> 00:00:30,320
+The Saturn V moon rocket
+would stand 363 feet tall.
+
+8
+00:00:30,440 --> 00:00:32,163
+Too tall to build lying down.
+
+9
+00:00:32,183 --> 00:00:36,490
+And Florida's rain and wind made
+stacking it out in the open a bad idea.
+
+10
+00:00:36,610 --> 00:00:40,330
+So engineers chose something bold.
+Build the rocket standing up,
+
+11
+00:00:40,350 --> 00:00:44,420
+inside a giant building. Then drive
+the whole thing to the launch pad.
+
+12
+00:00:44,540 --> 00:00:46,852
+Nothing on Earth could do that.
+
+13
+00:00:46,872 --> 00:00:50,988
+So in 1963, NASA hired the
+Marion Power Shovel Company,
+
+14
+00:00:51,008 --> 00:00:53,470
+a maker of giant mining machines.
+
+15
+00:00:53,590 --> 00:00:57,560
+Two years later, the first crawler
+rolled out on its first test run.
+
+16
+00:00:58,180 --> 00:01:01,339
+Each crawler weighs about
+6.6 million pounds.
+
+17
+00:01:01,359 --> 00:01:05,790
+That's roughly 3,000 tonnes,
+before it carries anything at all.
+
+18
+00:01:05,910 --> 00:01:10,000
+It is 131 feet long, and it
+rolls on eight giant tracks.
+
+19
+00:01:10,120 --> 00:01:14,570
+Every track has 57 steel shoes.
+And each shoe weighs about a ton.
+
+20
+00:01:14,690 --> 00:01:18,580
+There is a driver's cab at each end,
+so it never has to turn around.
+
+21
+00:01:18,700 --> 00:01:23,190
+Inside, diesel engines run generators,
+and electric motors turn the tracks.
+
+22
+00:01:23,810 --> 00:01:27,752
+For Artemis II, it carried the
+rocket and its launch tower.
+
+23
+00:01:27,772 --> 00:01:29,700
+About 11 million pounds more.
+
+24
+00:01:29,820 --> 00:01:34,910
+Top speed? 0.82 miles per
+hour. You could walk faster.
+
+25
+00:01:35,030 --> 00:01:38,560
+The four-mile trip to the launch
+pad took almost 12 hours.
+
+26
+00:01:38,680 --> 00:01:42,450
+Teams walk beside it the whole
+way, watching every track.
+
+27
+00:01:42,570 --> 00:01:47,340
+And it is thirsty. It burns a
+gallon of diesel every 32 feet.
+
+28
+00:01:47,960 --> 00:01:52,930
+Then comes the hardest part. The launch pad
+sits on a raised mound, with a 5% ramp.
+
+29
+00:01:53,050 --> 00:01:56,380
+A rocket that tall can't
+tilt. Not even a little.
+
+30
+00:01:56,500 --> 00:02:00,084
+So giant hydraulic cylinders
+at every corner push and pull,
+
+31
+00:02:00,104 --> 00:02:02,710
+keeping the rocket level the entire way up.
+
+32
+00:02:02,830 --> 00:02:08,640
+For Artemis II, the climb took about 45
+minutes. And the crawler never stopped.
+
+33
+00:02:09,260 --> 00:02:15,150
+The crawlers carried every Saturn V to
+the pad, starting with Apollo 4 in 1967.
+
+34
+00:02:15,270 --> 00:02:18,040
+Then, for 30 years, every Space Shuttle.
+
+35
+00:02:18,160 --> 00:02:21,932
+When the new SLS rocket
+arrived, about 6 million pounds
+
+36
+00:02:21,952 --> 00:02:25,930
+heavier than the Shuttle, NASA
+didn't build a new machine.
+
+37
+00:02:26,050 --> 00:02:31,204
+It rebuilt the old one. Bigger
+bearings, stronger hydraulic cylinders,
+
+38
+00:02:31,224 --> 00:02:35,860
+larger generators and brakes. The
+upgrade was finished in 2016.
+
+39
+00:02:36,480 --> 00:02:39,983
+So when Artemis II lifted off,
+the first part of its journey had
+
+40
+00:02:40,003 --> 00:02:43,450
+been on a machine built for Apollo,
+more than 60 years earlier.
+
+41
+00:02:43,570 --> 00:02:48,180
+So every NASA Moon rocket still starts
+its trip at less than one mile per hour.
+
+42
+00:02:48,300 --> 00:02:51,390
+Would you want to drive it?
+Tell us in the comments.
+

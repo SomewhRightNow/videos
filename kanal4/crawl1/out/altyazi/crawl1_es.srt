@@ -1,0 +1,227 @@
+1
+00:00:00,600 --> 00:00:05,010
+El 1 de abril de 2026, cuatro
+astronautas partieron hacia la Luna.
+
+2
+00:00:05,130 --> 00:00:07,908
+Pero antes de que su cohete
+volara un solo centímetro,
+
+3
+00:00:07,928 --> 00:00:09,980
+tuvo que hacer un viaje mucho más lento.
+
+4
+00:00:10,100 --> 00:00:12,836
+Seis kilómetros y medio. Casi 12 horas.
+
+5
+00:00:12,856 --> 00:00:16,510
+A lomos de una máquina más
+vieja que los alunizajes.
+
+6
+00:00:16,630 --> 00:00:18,892
+Este es el crawler-transporter de la NASA.
+
+7
+00:00:18,912 --> 00:00:21,880
+Y su forma de funcionar es
+más extraña de lo que crees.
+
+8
+00:00:22,500 --> 00:00:25,990
+A principios de los años sesenta,
+la NASA tenía un problema.
+
+9
+00:00:26,110 --> 00:00:30,320
+El cohete lunar Saturno V iba
+a medir 111 metros de alto.
+
+10
+00:00:30,440 --> 00:00:32,425
+Demasiado alto para armarlo acostado.
+
+11
+00:00:32,445 --> 00:00:36,490
+Y la lluvia y el viento de Florida
+hacían mala idea apilarlo al aire libre.
+
+12
+00:00:36,610 --> 00:00:38,784
+Así que los ingenieros eligieron algo audaz:
+
+13
+00:00:38,804 --> 00:00:41,478
+armar el cohete de pie, dentro
+de un edificio gigante.
+
+14
+00:00:41,498 --> 00:00:44,420
+Y luego llevarlo entero hasta
+la plataforma de lanzamiento.
+
+15
+00:00:44,540 --> 00:00:46,907
+Nada en la Tierra podía hacerlo.
+
+16
+00:00:46,927 --> 00:00:50,487
+En 1963, la NASA contrató
+a Marion Power Shovel,
+
+17
+00:00:50,507 --> 00:00:53,470
+fabricante de máquinas mineras gigantes.
+
+18
+00:00:53,590 --> 00:00:57,560
+Dos años después, el primer
+crawler salió a su primera prueba.
+
+19
+00:00:58,180 --> 00:01:05,790
+Cada crawler pesa unas 3.000
+toneladas, antes de cargar nada.
+
+20
+00:01:05,910 --> 00:01:10,000
+Mide 40 metros de largo y avanza
+sobre ocho orugas gigantes.
+
+21
+00:01:10,120 --> 00:01:14,570
+Cada oruga tiene 57 zapatas de acero. Y
+cada zapata pesa cerca de una tonelada.
+
+22
+00:01:14,690 --> 00:01:16,858
+Tiene una cabina de
+conducción en cada extremo,
+
+23
+00:01:16,878 --> 00:01:18,580
+así que nunca necesita dar la vuelta.
+
+24
+00:01:18,700 --> 00:01:20,883
+Dentro, motores diésel mueven generadores,
+
+25
+00:01:20,903 --> 00:01:23,190
+y motores eléctricos hacen girar las orugas.
+
+26
+00:01:23,810 --> 00:01:27,941
+Para Artemis II, cargó el cohete
+y su torre de lanzamiento.
+
+27
+00:01:27,961 --> 00:01:29,700
+Unas 5.000 toneladas más.
+
+28
+00:01:29,820 --> 00:01:34,910
+¿Velocidad máxima? 1,3 km/h.
+Caminando irías más rápido.
+
+29
+00:01:35,030 --> 00:01:38,560
+El viaje de 6,4 km hasta la
+plataforma duró casi 12 horas.
+
+30
+00:01:38,680 --> 00:01:42,450
+Los equipos caminan a su lado todo
+el trayecto, vigilando cada oruga.
+
+31
+00:01:42,570 --> 00:01:47,340
+Y tiene mucha sed. Quema unos 4
+litros de diésel cada 10 metros.
+
+32
+00:01:47,960 --> 00:01:49,358
+Luego llega lo más difícil.
+
+33
+00:01:49,378 --> 00:01:52,930
+La plataforma está sobre un montículo
+elevado, con una rampa del 5%.
+
+34
+00:01:53,050 --> 00:01:56,380
+Un cohete tan alto no puede
+inclinarse. Ni un poco.
+
+35
+00:01:56,500 --> 00:02:00,019
+Por eso cilindros hidráulicos gigantes
+en cada esquina empujan y tiran,
+
+36
+00:02:00,039 --> 00:02:02,710
+manteniendo el cohete nivelado
+durante toda la subida.
+
+37
+00:02:02,830 --> 00:02:08,640
+Con Artemis II, la subida duró unos 45
+minutos. Y el crawler nunca se detuvo.
+
+38
+00:02:09,260 --> 00:02:12,882
+Los crawlers llevaron cada
+Saturno V a la plataforma,
+
+39
+00:02:12,902 --> 00:02:15,150
+empezando por el Apolo 4 en 1967.
+
+40
+00:02:15,270 --> 00:02:18,040
+Después, durante 30 años,
+cada transbordador espacial.
+
+41
+00:02:18,160 --> 00:02:22,159
+Cuando llegó el nuevo cohete SLS,
+unas 2.700 toneladas más pesado
+
+42
+00:02:22,179 --> 00:02:25,930
+que el transbordador, la NASA
+no construyó una máquina nueva.
+
+43
+00:02:26,050 --> 00:02:31,842
+Reconstruyó la vieja. Rodamientos más
+grandes, cilindros hidráulicos más fuertes,
+
+44
+00:02:31,862 --> 00:02:35,860
+generadores y frenos mayores.
+La mejora terminó en 2016.
+
+45
+00:02:36,480 --> 00:02:39,929
+Así que cuando Artemis II despegó,
+la primera parte de su viaje la
+
+46
+00:02:39,949 --> 00:02:43,450
+hizo en una máquina construida para
+el Apolo, más de 60 años antes.
+
+47
+00:02:43,570 --> 00:02:48,180
+Así que todo cohete lunar de la NASA sigue
+empezando su viaje a menos de 1,6 km/h.
+
+48
+00:02:48,300 --> 00:02:51,390
+¿Te animarías a conducirlo?
+Cuéntanos en los comentarios.
+

@@ -1,0 +1,213 @@
+1
+00:00:00,600 --> 00:00:05,010
+1 Nisan 2026'da dört astronot
+Ay'a doğru yola çıktı.
+
+2
+00:00:05,130 --> 00:00:07,656
+Ama roketleri tek bir
+santim uçamadan önce çok
+
+3
+00:00:07,676 --> 00:00:09,980
+daha yavaş bir yolculuk yapmak zorundaydı.
+
+4
+00:00:10,100 --> 00:00:12,246
+6,4 kilometre. Yaklaşık 12 saat.
+
+5
+00:00:12,266 --> 00:00:16,510
+Üstelik Ay'a inişlerden bile daha
+yaşlı bir makinenin sırtında.
+
+6
+00:00:16,630 --> 00:00:19,526
+Bu, NASA'nın paletli dev
+taşıyıcısı: Crawler-Transporter.
+
+7
+00:00:19,546 --> 00:00:21,880
+Ve çalışma şekli
+sandığınızdan çok daha tuhaf.
+
+8
+00:00:22,500 --> 00:00:25,990
+1960'ların başında
+NASA'nın bir sorunu vardı.
+
+9
+00:00:26,110 --> 00:00:30,320
+Saturn V Ay roketi 111
+metre boyunda olacaktı.
+
+10
+00:00:30,440 --> 00:00:32,255
+Yatırarak inşa etmek için fazla uzundu.
+
+11
+00:00:32,275 --> 00:00:34,467
+Florida'nın yağmuru ve
+rüzgârı yüzünden de açık
+
+12
+00:00:34,487 --> 00:00:36,490
+havada parça parça dikmek kötü bir fikirdi.
+
+13
+00:00:36,610 --> 00:00:41,545
+Mühendisler cesur bir yol seçti: roketi
+dev bir binanın içinde dik olarak kurmak.
+
+14
+00:00:41,565 --> 00:00:44,420
+Sonra hepsini birden
+fırlatma rampasına sürmek.
+
+15
+00:00:44,540 --> 00:00:47,601
+Dünyada bunu yapabilecek hiçbir şey yoktu.
+
+16
+00:00:47,621 --> 00:00:53,470
+1963'te NASA, dev maden makineleri yapan
+Marion Power Shovel şirketiyle anlaştı.
+
+17
+00:00:53,590 --> 00:00:57,560
+İki yıl sonra ilk crawler
+ilk deneme sürüşüne çıktı.
+
+18
+00:00:58,180 --> 00:01:01,551
+Her biri yaklaşık 3.000 ton ağırlığında.
+
+19
+00:01:01,571 --> 00:01:05,790
+Üstelik bu, daha hiçbir
+şey taşımazkenki ağırlığı.
+
+20
+00:01:05,910 --> 00:01:10,000
+40 metre uzunluğunda ve sekiz
+dev palet üzerinde ilerliyor.
+
+21
+00:01:10,120 --> 00:01:14,570
+Her palette 57 çelik pabuç var.
+Ve her pabuç yaklaşık bir ton.
+
+22
+00:01:14,690 --> 00:01:18,580
+İki ucunda da birer sürücü kabini var,
+bu yüzden hiç geri dönmesi gerekmiyor.
+
+23
+00:01:18,700 --> 00:01:21,105
+İçeride dizel motorlar
+jeneratörleri çalıştırıyor,
+
+24
+00:01:21,125 --> 00:01:23,190
+paletleri de elektrik motorları döndürüyor.
+
+25
+00:01:23,810 --> 00:01:29,700
+Artemis II için roketi ve fırlatma
+kulesini taşıdı. Yaklaşık 5.000 ton daha.
+
+26
+00:01:29,820 --> 00:01:34,910
+Azami hız mı? Saatte 1,3 kilometre.
+Yürüyerek onu geçebilirsiniz.
+
+27
+00:01:35,030 --> 00:01:38,560
+Rampaya 6,4 kilometrelik
+yolculuk yaklaşık 12 saat sürdü.
+
+28
+00:01:38,680 --> 00:01:42,450
+Ekipler yol boyunca yanında
+yürüyor, her paleti izliyor.
+
+29
+00:01:42,570 --> 00:01:47,340
+Ve çok yakıyor. Her 10 metrede
+yaklaşık 4 litre dizel.
+
+30
+00:01:47,960 --> 00:01:49,287
+Sonra en zor kısım geliyor.
+
+31
+00:01:49,307 --> 00:01:52,930
+Fırlatma rampası yükseltilmiş bir
+tepenin üstünde, %5 eğimli bir yokuşla.
+
+32
+00:01:53,050 --> 00:01:56,380
+O boyda bir roket eğilemez. Birazcık bile.
+
+33
+00:01:56,500 --> 00:01:59,530
+Bu yüzden her köşedeki
+dev hidrolik silindirler
+
+34
+00:01:59,550 --> 00:02:02,710
+itip çekerek roketi yokuş
+boyunca dümdüz tutuyor.
+
+35
+00:02:02,830 --> 00:02:08,640
+Artemis II'de tırmanış yaklaşık 45
+dakika sürdü. Ve crawler hiç durmadı.
+
+36
+00:02:09,260 --> 00:02:15,150
+Crawler'lar 1967'deki Apollo 4'ten
+başlayarak her Saturn V'i rampaya taşıdı.
+
+37
+00:02:15,270 --> 00:02:18,040
+Sonra 30 yıl boyunca her uzay mekiğini.
+
+38
+00:02:18,160 --> 00:02:22,122
+Mekikten yaklaşık 2.700
+ton daha ağır yeni SLS
+
+39
+00:02:22,142 --> 00:02:25,930
+roketi gelince NASA yeni bir makine yapmadı.
+
+40
+00:02:26,050 --> 00:02:31,747
+Eskisini yeniden inşa etti. Daha büyük
+rulmanlar, daha güçlü hidrolik silindirler,
+
+41
+00:02:31,767 --> 00:02:35,860
+daha büyük jeneratörler ve
+frenler. Yenileme 2016'da bitti.
+
+42
+00:02:36,480 --> 00:02:40,121
+Yani Artemis II havalandığında,
+yolculuğunun ilk kısmını 60 yıldan
+
+43
+00:02:40,141 --> 00:02:43,450
+uzun süre önce Apollo için
+yapılmış bir makinede geçirmişti.
+
+44
+00:02:43,570 --> 00:02:48,180
+Yani NASA'nın her Ay roketi yolculuğuna hâlâ
+saatte 1,6 kilometreden yavaş başlıyor.
+
+45
+00:02:48,300 --> 00:02:51,390
+Onu sürmek ister miydin? Yorumlarda yaz.
+
