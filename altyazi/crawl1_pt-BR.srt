@@ -1,0 +1,218 @@
+1
+00:00:00,600 --> 00:00:05,010
+Em 1º de abril de 2026, quatro
+astronautas partiram para a Lua.
+
+2
+00:00:05,130 --> 00:00:07,644
+Mas antes que o foguete
+voasse um único centímetro,
+
+3
+00:00:07,664 --> 00:00:09,980
+ele precisou fazer uma
+viagem muito mais lenta.
+
+4
+00:00:10,100 --> 00:00:12,704
+Seis quilômetros e meio. Quase 12 horas.
+
+5
+00:00:12,724 --> 00:00:16,510
+Nas costas de uma máquina mais
+velha que os pousos na Lua.
+
+6
+00:00:16,630 --> 00:00:18,560
+Este é o crawler-transporter da NASA.
+
+7
+00:00:18,580 --> 00:00:21,880
+E o jeito que ele funciona é mais
+estranho do que você imagina.
+
+8
+00:00:22,500 --> 00:00:25,990
+No começo dos anos 1960,
+a NASA tinha um problema.
+
+9
+00:00:26,110 --> 00:00:30,320
+O foguete lunar Saturn V
+teria 111 metros de altura.
+
+10
+00:00:30,440 --> 00:00:32,480
+Alto demais para ser montado deitado.
+
+11
+00:00:32,500 --> 00:00:36,490
+E a chuva e o vento da Flórida tornavam
+má ideia empilhá-lo ao ar livre.
+
+12
+00:00:36,610 --> 00:00:38,798
+Então os engenheiros escolheram algo ousado:
+
+13
+00:00:38,818 --> 00:00:41,408
+montar o foguete em pé,
+dentro de um prédio gigante.
+
+14
+00:00:41,428 --> 00:00:44,420
+Depois levar tudo de uma vez
+até a plataforma de lançamento.
+
+15
+00:00:44,540 --> 00:00:50,274
+Nada na Terra fazia isso. Então, em 1963,
+a NASA contratou a Marion Power Shovel,
+
+16
+00:00:50,294 --> 00:00:53,470
+fabricante de máquinas
+gigantes de mineração.
+
+17
+00:00:53,590 --> 00:00:57,560
+Dois anos depois, o primeiro crawler
+saiu para o seu primeiro teste.
+
+18
+00:00:58,180 --> 00:01:05,790
+Cada crawler pesa cerca de 3.000 toneladas,
+antes de carregar qualquer coisa.
+
+19
+00:01:05,910 --> 00:01:10,000
+Tem 40 metros de comprimento e
+anda sobre oito esteiras gigantes.
+
+20
+00:01:10,120 --> 00:01:14,570
+Cada esteira tem 57 sapatas de aço. E
+cada sapata pesa cerca de uma tonelada.
+
+21
+00:01:14,690 --> 00:01:18,580
+Há uma cabine de motorista em cada ponta,
+então ele nunca precisa dar meia-volta.
+
+22
+00:01:18,700 --> 00:01:23,190
+Lá dentro, motores a diesel movem geradores,
+e motores elétricos giram as esteiras.
+
+23
+00:01:23,810 --> 00:01:27,622
+No Artemis II, ele levou o
+foguete e a torre de lançamento.
+
+24
+00:01:27,642 --> 00:01:29,700
+Cerca de 5.000 toneladas a mais.
+
+25
+00:01:29,820 --> 00:01:34,910
+Velocidade máxima? 1,3 km/h.
+Você andaria mais rápido.
+
+26
+00:01:35,030 --> 00:01:38,560
+A viagem de 6,4 km até a
+plataforma levou quase 12 horas.
+
+27
+00:01:38,680 --> 00:01:42,450
+Equipes caminham ao lado dele o
+tempo todo, vigiando cada esteira.
+
+28
+00:01:42,570 --> 00:01:47,340
+E ele é beberrão. Queima cerca de 4
+litros de diesel a cada 10 metros.
+
+29
+00:01:47,960 --> 00:01:49,492
+Aí vem a parte mais difícil.
+
+30
+00:01:49,512 --> 00:01:52,930
+A plataforma fica sobre um morro
+elevado, com uma rampa de 5%.
+
+31
+00:01:53,050 --> 00:01:56,380
+Um foguete tão alto não pode
+inclinar. Nem um pouco.
+
+32
+00:01:56,500 --> 00:02:00,070
+Então cilindros hidráulicos gigantes
+em cada canto empurram e puxam,
+
+33
+00:02:00,090 --> 00:02:02,710
+mantendo o foguete nivelado
+durante toda a subida.
+
+34
+00:02:02,830 --> 00:02:08,640
+No Artemis II, a subida levou cerca de
+45 minutos. E o crawler nunca parou.
+
+35
+00:02:09,260 --> 00:02:12,828
+Os crawlers levaram todos
+os Saturn V à plataforma,
+
+36
+00:02:12,848 --> 00:02:15,150
+começando pela Apollo 4, em 1967.
+
+37
+00:02:15,270 --> 00:02:18,040
+Depois, por 30 anos, todos
+os ônibus espaciais.
+
+38
+00:02:18,160 --> 00:02:21,886
+Quando chegou o novo foguete SLS,
+cerca de 2.700 toneladas mais
+
+39
+00:02:21,906 --> 00:02:25,930
+pesado que o ônibus espacial, a NASA
+não construiu uma máquina nova.
+
+40
+00:02:26,050 --> 00:02:31,733
+Reconstruiu a antiga. Rolamentos maiores,
+cilindros hidráulicos mais fortes,
+
+41
+00:02:31,753 --> 00:02:35,860
+geradores e freios maiores.
+A reforma terminou em 2016.
+
+42
+00:02:36,480 --> 00:02:39,983
+Ou seja, quando o Artemis II
+decolou, o começo da viagem tinha
+
+43
+00:02:40,003 --> 00:02:43,450
+sido numa máquina feita para a
+Apollo, mais de 60 anos antes.
+
+44
+00:02:43,570 --> 00:02:48,180
+Ou seja, todo foguete lunar da NASA ainda
+começa a viagem a menos de 1,6 km/h.
+
+45
+00:02:48,300 --> 00:02:51,390
+Você teria coragem de dirigir?
+Conta nos comentários.
+
