@@ -130,27 +130,87 @@ CACHE = {}
 def C(key, fn):
     if key not in CACHE: CACHE[key] = fn()
     return CACHE[key]
+import math
+def counter(val, fmt, unit, sub, y, im, a):
+    o = C(('cnt', unit, fmt(val)), lambda: big(fmt(val), unit, sub)); put(im, fade(o, a), VW / 2, y)
+def cars(im, t0, t, y):   # ~2,000 cars: grid of 200 icons (1 icon = 10 cars) filling in
+    n = int(min(1, max(0, (t - t0) / 1.4)) * 200); d = ImageDraw.Draw(im)
+    cw, ch, cols = 52, 30, 20; x0 = (VW - cols * (cw + 10)) / 2
+    for k in range(n):
+        x = x0 + (k % cols) * (cw + 10); yy = y + (k // cols) * (ch + 12)
+        d.rounded_rectangle([x, yy + 8, x + cw, yy + ch], 7, fill=(255, 255, 255, 235))
+        d.rounded_rectangle([x + 10, yy, x + cw - 12, yy + 14], 6, fill=(255, 255, 255, 235))
+        d.ellipse([x + 6, yy + ch - 6, x + 18, yy + ch + 6], fill=(20, 20, 20, 255)); d.ellipse([x + cw - 18, yy + ch - 6, x + cw - 6, yy + ch + 6], fill=(20, 20, 20, 255))
+    if n >= 200: put(im, C('carsp', lambda: pill('= ABOUT 2,000 CARS', FB(64), fg=AMBER)), VW / 2, y + 10 * (ch + 12) + 30)
+def stackbar(im, t0, t, y):   # crawler 6.6 + rocket 11 = 17.6M lb
+    d = ImageDraw.Draw(im); H = 520; x = VW / 2 - 90; base = y + H; k = 17.6
+    h1 = H * 6.6 / k; h2 = H * 11 / k * ease((t - t0) / 0.8)
+    d.rectangle([x, base - h1, x + 180, base], fill=(150, 156, 166, 240)); d.text((x + 210, base - h1 / 2), 'CRAWLER 6.6M', font=FM(42), fill=(255, 255, 255, 255), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    if h2 > 2:
+        d.rectangle([x, base - h1 - h2, x + 180, base - h1], fill=AMBER + (245,)); d.text((x + 210, base - h1 - h2 / 2), 'ROCKET+TOWER 11M', font=FM(42), fill=AMBER + (255,), anchor='lm', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    if t - t0 > 0.9: put(im, C('tot', lambda: pill('17.6 MILLION LB MOVING', FB(60), fg=AMBER)), VW / 2, base + 30)
+def race(im, t0, t, y):   # walker 3 mph vs crawler 0.82 mph
+    d = ImageDraw.Draw(im); L0, L1 = 140, VW - 140; u = max(0, t - t0); span = L1 - L0
+    pw = min(1, u / 2.4); pc = pw * 0.82 / 3.0
+    for k, (lab, p, col) in enumerate((('YOU, WALKING · 3 MPH', pw, (255, 255, 255)), ('CRAWLER · 0.82 MPH', pc, AMBER))):
+        yy = y + k * 150; d.rounded_rectangle([L0, yy + 60, L1, yy + 84], 12, fill=(0, 0, 0, 150))
+        d.rounded_rectangle([L0, yy + 60, L0 + span * p, yy + 84], 12, fill=col + (255,))
+        d.text((L0, yy + 40), lab, font=FM(44), fill=col + (255,), anchor='ls', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+def clock(im, t0, t, y, hours=12):
+    d = ImageDraw.Draw(im); cx, cy, r = VW / 2, y + 170, 150; u = min(1, max(0, (t - t0) / 2.2)); hh = hours * u
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(6, 10, 18, 210), outline=AMBER + (255,), width=10)
+    for k in range(12):
+        a_ = k / 12 * 2 * math.pi; d.line([(cx + math.sin(a_) * (r - 30), cy - math.cos(a_) * (r - 30)), (cx + math.sin(a_) * (r - 12), cy - math.cos(a_) * (r - 12))], fill=(255, 255, 255, 255), width=6)
+    for L_, ang, w in ((r - 40, hh * 2 * math.pi, 10), (r - 70, hh / 12 * 2 * math.pi, 14)):
+        d.line([(cx, cy), (cx + math.sin(ang) * L_, cy - math.cos(ang) * L_)], fill=AMBER + (255,), width=w)
+    d.text((cx, cy + r + 90), f'{hh:4.1f} HOURS', font=FB(96), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((cx, cy + r + 160), 'FOR 4 MILES (6.4 KM)', font=FM(46), fill=AMBER + (255,), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+def fuel(im, t0, t, y):
+    d = ImageDraw.Draw(im); u = min(1, max(0, (t - t0) / 2.6)); cx, cy, r = VW / 2, y + 230, 210
+    d.pieslice([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=(6, 10, 18, 215))
+    d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=(255, 255, 255, 255), width=10)
+    d.arc([cx - r + 6, cy - r + 6, cx + r - 6, cy + r - 6], 180, 215, fill=(230, 40, 48, 255), width=18)
+    ang = math.pi * (1 - (1 - 0.85 * u)); d.line([(cx, cy), (cx - math.cos(ang) * (r - 25), cy - math.sin(ang) * (r - 25))], fill=AMBER + (255,), width=12)
+    d.text((cx - r + 20, cy + 10), 'E', font=FB(56), fill=(230, 40, 48, 255), anchor='lt'); d.text((cx + r - 20, cy + 10), 'F', font=FB(56), fill=(255, 255, 255, 255), anchor='rt')
+    g = int(660 * u); d.text((cx, cy + 150), f'{g:,} GALLONS', font=FB(104), fill=(255, 255, 255, 255), anchor='ms', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    d.text((cx, cy + 220), 'BURNED ON ONE 4-MILE TRIP', font=FM(44), fill=AMBER + (255,), anchor='ms', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+def level(im, t0, t, y):   # ramp tilts 5% (≈2.9°), rocket icon + bubble stay level
+    d = ImageDraw.Draw(im); u = ease((t - t0) / 1.0); ang = math.radians(2.9 * 3) * u   # exaggerated x3 for readability
+    cx, cy = VW / 2, y + 330; L_ = 520
+    p1 = (cx - L_ * math.cos(ang), cy + L_ * math.sin(ang)); p2 = (cx + L_ * math.cos(ang), cy - L_ * math.sin(ang))
+    d.line([p1, p2], fill=(255, 255, 255, 255), width=14)
+    d.text((p2[0] - 10, p2[1] - 40), '5% RAMP', font=FM(42), fill=(255, 255, 255, 255), anchor='rs', stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    d.rectangle([cx - 26, cy - 300, cx + 26, cy - 20], fill=AMBER + (255,)); d.polygon([(cx - 26, cy - 300), (cx + 26, cy - 300), (cx, cy - 360)], fill=(255, 255, 255, 255))
+    d.rounded_rectangle([cx - 230, cy + 60, cx + 230, cy + 130], 35, fill=(6, 10, 18, 220), outline=GREEN + (255,), width=6)
+    d.line([(cx - 40, cy + 60), (cx - 40, cy + 130)], fill=(255, 255, 255, 200), width=3); d.line([(cx + 40, cy + 60), (cx + 40, cy + 130)], fill=(255, 255, 255, 200), width=3)
+    wob = 6 * math.sin(t * 9) * (1 - u); d.ellipse([cx - 32 + wob, cy + 72, cx + 32 + wob, cy + 118], fill=GREEN + (255,))
+    d.text((cx, cy + 200), 'ROCKET STAYS LEVEL', font=FB(70), fill=GREEN + (255,), anchor='ms', stroke_width=6, stroke_fill=(0, 0, 0, 255))
+def yearroll(im, t0, t1, t, y):
+    u = ease((t - t1) / 1.2) if t >= t1 else 0; yr = int(1965 + 61 * u)
+    o = big(str(yr), 'BUILT FOR APOLLO' if yr < 2026 else 'STILL ON THE JOB', 'NASA ARCHIVE FOOTAGE' if yr == 1965 else '')
+    put(im, fade(o, ease((t - t0 + 0.1) / 0.3)), VW / 2, y)
 def annotate(im, t):
     li = max([i for i in range(len(L)) if t >= start[i] - 0.1] or [0])
     a = lambda tt: ease((t - tt + 0.1) / 0.3)
     if li == 1:
         put(im, fade(C('ct', lambda: pill('NASA CRAWLER-TRANSPORTER', FB(66), dot=AMBER)), a(start[1])), VW / 2, 300)
-        if t >= wt(1, '6.6') - 0.1: put(im, fade(C('w1', lambda: big('6.6M LB', 'EMPTY WEIGHT', '≈ 3,000 TONNES')), a(wt(1, '6.6'))), VW / 2, 440)
+        t6 = wt(1, '6.6')
+        if t >= t6 - 0.1:
+            v = 6.6 * min(1, (t - t6 + 0.1) / 0.9); counter(round(v, 1), lambda x: f'{x:.1f}M LB', 'EMPTY WEIGHT', '≈ 3,000 TONNES', 420, im, 1)
+            cars(im, t6 + 1.0, t, 900)
     elif li == 2:
-        if t >= wt(2, '11') - 0.1: put(im, fade(C('w2', lambda: big('+11M LB', 'ROCKET + LAUNCH TOWER', '≈ 5,000 TONNES')), a(wt(2, '11'))), VW / 2, 300)
-        else: put(im, fade(C('sls', lambda: pill('ARTEMIS II · SLS ROCKET', FB(66), dot=AMBER)), a(start[2])), VW / 2, 300)
+        put(im, fade(C('sls', lambda: pill('ARTEMIS II · SLS MOON ROCKET', FB(62), dot=AMBER)), a(start[2])), VW / 2, 300)
+        if t >= wt(2, '11') - 0.1: stackbar(im, wt(2, '11'), t, 460)
     elif li == 3:
-        if t < wt(3, 'Four') - 0.1: put(im, fade(C('sp', lambda: big('0.82 MPH', 'TOP SPEED, LOADED', '≈ 1.3 KM/H')), a(wt(3, 'Less'))), VW / 2, 300) if t >= wt(3, 'Less') - 0.1 else None
-        else:
-            put(im, fade(C('tr', lambda: big('~12 HOURS', 'FOR 4 MILES', '≈ 6.4 KM · TIMELAPSE')), a(wt(3, 'Four'))), VW / 2, 300)
+        tl = wt(3, 'Less'); tf = wt(3, '4')
+        if tl - 0.1 <= t < tf - 0.1: race(im, tl, t, 360)
+        elif t >= tf - 0.1: clock(im, tf, t, 300)
     elif li == 4:
-        if t >= wt(4, 'gallon') - 0.1: put(im, fade(C('fu', lambda: big('1 GALLON', 'EVERY 32 FEET', '≈ 390 LITRES PER KM')), a(wt(4, 'gallon'))), VW / 2, 300)
+        if t >= wt(4, 'gallon') - 0.2: fuel(im, wt(4, 'gallon'), t, 300)
     elif li == 5:
-        put(im, fade(C('rp', lambda: pill('5% RAMP TO LAUNCH PAD 39B', FB(62), dot=AMBER)), a(wt(5, 'ramp'))), VW / 2, 300) if t >= wt(5, 'ramp') - 0.1 else None
-        if t >= wt(5, 'level') - 0.1: put(im, fade(C('lv', lambda: pill('ROCKET KEPT LEVEL', FM(56), fg=GREEN)), a(wt(5, 'level'))), VW / 2, 420)
+        if t >= wt(5, 'ramp') - 0.1: level(im, wt(5, 'ramp'), t, 260)
     elif li == 6:
-        if t >= wt(6, '1965') - 0.1: put(im, fade(C('y', lambda: big('1965', 'BUILT FOR APOLLO', 'NASA ARCHIVE FOOTAGE')), a(wt(6, '1965'))), VW / 2, 300)
-        if t >= wt(6, '60') - 0.1: put(im, fade(C('y2', lambda: pill('STILL WORKING IN 2026', FM(54), fg=GREEN)), a(wt(6, '60'))), VW / 2, 780)
+        if t >= wt(6, '1965') - 0.1: yearroll(im, wt(6, '1965'), wt(6, '60'), t, 300)
 def compose(fr, t):
     im = Image.fromarray(fr).convert('RGBA')
     if t < 2.9: im.alpha_composite(fade(HOOK, 1 if t < 2.6 else (2.9 - t) / 0.3), (0, 220))
