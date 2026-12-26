@@ -937,3 +937,10 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 - Kullanılan NASA klipleri: Artemis II kalkış + rollout b-roll, CT-2 (ct2vab), m2500, driver, drone, tl39b, launchroll, rover, sunset, apollo/hist arşivi, STS-135 rollout (KSC_060111). Tekrar kullanma (Shorts kesitleri bu videonun parçasıdır, hariç).
 - DERS: çekim başlangıcı kaynak kesmesine çok yakınsa 3-15 karelik parlama kalıyor -> render sonrası cutcheck.py şart.
 - PLAN (kullanıcı 26.12): önce bu uzun video, sonra içinden Shorts kesitleri.
+
+## 26.12 YOUTUBE DUBLAJ KURALLARI (resmi yardım sayfaları 15569972, 13338784, 9891124)
+- OTOMATİK DUBLAJ (ücretsiz, YouTube yapar): 'uygun' kanallarda varsayılan açık; kapalıysa elle açılır. Mobil Studio: profil > Settings > Content > Automatic dubbing ('Publish manually' = önce incele). Masaüstü: Settings > Channel > Advanced settings / 'Dubbing and languages' > Allow automatic dubbing.
+- İngilizce orijinalden diller: Arapça, Bengalce, Felemenkçe, Fransızca*, Almanca*, İbranice, Hintçe*, Endonezce*, İtalyanca*, Japonca, Korece, Malayalam, Lehçe, Portekizce*, Pencapça, Rusça, İspanyolca*, Tamil, Telugu, Ukraynaca (* doğal tonlama). TÜRKÇE YOK (Türkçe yalnız kaynak dil olabiliyor -> İngilizceye).
+- Dublaj YENİ yüklemede otomatik üretilir; eskilere 'zamanla' gelebilir, isteyerek başlatma yok -> ÖNCE ayarı aç, SONRA yükle. defaultAudioLanguage=en şart gibi (yanlışsa kötü çeviri). 120 dk üstü, konuşması az/çok hızlı, telifli içerikte yapılmaz.
+- KENDİ SES PARÇAMIZ (.m4a; Türkçe için tek yol): 'Gelişmiş özellikler' gerekir: Studio > Settings > Channel > Feature eligibility > telefon doğrulama + kimlik VEYA video doğrulama (~24 saat, akıllı telefonla) ya da kanal geçmişi. Sonra Languages > video > Add language > Dub > Add. API ile eklenemez. Aynı dilde otomatik dublaj varsa önce silinir.
+- Kanal durumu 26.12: 24 abone, 4 video, ny1 Short 1273 izlenme; 4 videonun ses dili 'en' doğru.

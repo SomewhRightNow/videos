@@ -324,3 +324,4 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 ## 26.12 KANAL4 crawl1 (NASA crawler, uzun video) TESLİM EDİLDİ, 'yükle' bekliyor
 - Künye: kanal4/crawl1/out/KUNYE_crawl1.txt (9 dil), altyazı out/altyazi, kapak out/thumb_crawl1.jpg, video dalı up-crawl1. Sonraki adım: kullanıcı onaylarsa Zapier (kanal4 bağlantısı) ile yükle, sonra aynı videodan 3 Shorts kesiti.
+- 26.12: crawl1 yükleme öncesi kullanıcı otomatik dublajı açacak (kurallar OPERASYON '26.12 YOUTUBE DUBLAJ KURALLARI'); açınca 'yükle' -> Zapier. Türkçe dublaj ancak Gelişmiş özellikler onayıyla elle (.m4a henüz üretilmedi; /dev/shm silindi, fon sesi final videodan ya da kaynaklardan yeniden kurulacak).
