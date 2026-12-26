@@ -326,3 +326,8 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - Herkese açık, kategori 28, 22 etiket, 9 dil başlık/açıklama + 9 altyazı (serving), özel kapak. Metinler kanal4/crawl1/meta.py -> out/KUNYE_crawl1.txt.
 - Otomatik dublaj: kullanıcı ayarın açık olduğunu söylemedi; API'den görünmez -> Studio > Languages'tan kendisi kontrol edecek. Türkçe otomatik listede yok (elle .m4a, Gelişmiş özellikler onayı sonrası).
 - SIRADAKİ: aynı videodan 3 Shorts kesiti (kullanıcı planı) + 48 saat sonra tıklama/izlenme süresi bakışı.
+
+## 26.12 crawl1 SHORTS (3 adet, uzun videodan kesit) HAZIR, YÜKLEME 'yükle' BEKLİYOR (kanal4 The World Amazes)
+- A rampa 30,8 sn / B yakıt 29 sn / C 1965 38 sn; 1440x2560 30 fps. Dosyalar: up-crawlshorts dalı (LFS), crawl_short_A|B|C.mp4. Künye + 9 dil altyazı: kanal4/crawl1/shorts/out/ (KUNYE_shorts.txt, altyazi/crawl_<A|B|C>_<dil>.srt). PUT gövdesi: shorts_meta.body(k, vid, privacy).
+- Yükleyince: Studio'da her Short'a 'İlgili video' = oeffhiH6lcc (kullanıcı elle, API yok).
+- Uzun video durumu 26.12 15:05: 9 altyazı serving, ses izi tek (İngilizce); otomatik dublaj görünmüyor.

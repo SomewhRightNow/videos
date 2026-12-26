@@ -1,0 +1,43 @@
+1
+00:00:00,120 --> 00:00:03,423
+¿Cómo subes una cuesta con un
+cohete lunar sin que se incline?
+
+2
+00:00:03,483 --> 00:00:05,881
+Este es el crawler-transporter de la NASA.
+
+3
+00:00:05,901 --> 00:00:09,910
+A sus espaldas, unas 5.000 toneladas
+de cohete y torre de lanzamiento.
+
+4
+00:00:09,970 --> 00:00:12,756
+Y el último tramo del
+camino es una rampa del 5%.
+
+5
+00:00:12,816 --> 00:00:15,984
+Un cohete tan alto no puede
+inclinarse. Ni un poco.
+
+6
+00:00:16,044 --> 00:00:19,453
+Por eso cilindros hidráulicos gigantes
+en cada esquina empujan y tiran,
+
+7
+00:00:19,473 --> 00:00:22,061
+manteniendo el cohete nivelado
+durante toda la subida.
+
+8
+00:00:22,121 --> 00:00:27,567
+Con Artemis II, la subida duró unos 45
+minutos. Y el crawler nunca se detuvo.
+
+9
+00:00:27,627 --> 00:00:29,428
+La historia completa está en nuestro canal.
+

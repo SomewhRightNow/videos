@@ -67,6 +67,13 @@ if __name__ == '__main__':
         assert set(M[k]) == set(LANGS); [print('LONG TITLE', k, l, len(M[k][l][0])) for l in LANGS if len(M[k][l][0]) > 97]
         assert len(TAGS[k]) < 480, (k, len(TAGS[k]))
     for k, v in NEW.items(): assert len(v) == 9, (k, len(v))
+    if len(sys.argv) > 1 and sys.argv[1] == 'kunye':
+        NM = {'A': '1) RAMPA', 'B': '2) YAKIT', 'C': '3) 1965'}; o = ['The World Amazes: 3 Shorts (uzun videodan kesit). Kategori: Bilim ve Teknoloji (28). Cocuklara ozel degil. Baslik/aciklama 9 dil + 9 altyazi.', 'Studio notu: her Short -> Ilgili video = uzun video (oeffhiH6lcc). API ile yapilamiyor.', '']
+        for k in 'ABC':
+            o += ['=' * 60, NM[k], '=' * 60]
+            for l in LANGS: o += [f'[{l}] BASLIK: {M[k][l][0]}', f'[{l}] ACIKLAMA:', desc(k, l), '']
+            o += ['Etiketler (YouTube tags): ' + TAGS[k], '']
+        open('shorts/out/KUNYE_shorts.txt', 'w', encoding='utf-8').write('\n'.join(o))
     if len(sys.argv) > 1 and sys.argv[1] == 'srt':
         import subprocess, textwrap; os.makedirs('shorts/out/altyazi', exist_ok=True)
         src_ = _s[_s.index('def ts(x)'):_s.index("os.makedirs('out/altyazi'")]; exec(src_)

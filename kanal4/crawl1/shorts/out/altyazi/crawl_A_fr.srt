@@ -1,0 +1,47 @@
+1
+00:00:00,120 --> 00:00:03,423
+Comment faire monter une pente à une
+fusée lunaire sans la laisser pencher ?
+
+2
+00:00:03,483 --> 00:00:05,873
+Voici le crawler-transporter de la NASA.
+
+3
+00:00:05,893 --> 00:00:09,910
+Sur son dos, environ 5 000 tonnes
+de fusée et de tour de lancement.
+
+4
+00:00:09,970 --> 00:00:12,756
+Et la dernière partie du
+trajet est une rampe de 5 %.
+
+5
+00:00:12,816 --> 00:00:15,984
+Une fusée aussi haute ne peut
+pas pencher. Pas même un peu.
+
+6
+00:00:16,044 --> 00:00:19,065
+Alors d'énormes vérins hydrauliques
+à chaque coin poussent et tirent,
+
+7
+00:00:19,085 --> 00:00:22,061
+pour garder la fusée parfaitement
+de niveau pendant toute la montée.
+
+8
+00:00:22,121 --> 00:00:25,320
+Pour Artemis II, la montée
+a duré environ 45 minutes.
+
+9
+00:00:25,340 --> 00:00:27,567
+Et le crawler ne s'est jamais arrêté.
+
+10
+00:00:27,627 --> 00:00:29,428
+L'histoire complète est sur notre chaîne.
+

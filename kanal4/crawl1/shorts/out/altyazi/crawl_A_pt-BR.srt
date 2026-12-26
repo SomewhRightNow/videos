@@ -1,0 +1,43 @@
+1
+00:00:00,120 --> 00:00:03,423
+Como subir uma ladeira com um foguete
+lunar sem deixar ele inclinar?
+
+2
+00:00:03,483 --> 00:00:05,692
+Este é o crawler-transporter da NASA.
+
+3
+00:00:05,712 --> 00:00:09,910
+Nas costas, cerca de 5.000 toneladas
+de foguete e torre de lançamento.
+
+4
+00:00:09,970 --> 00:00:12,756
+E o último trecho do
+caminho é uma rampa de 5%.
+
+5
+00:00:12,816 --> 00:00:15,984
+Um foguete tão alto não pode
+inclinar. Nem um pouco.
+
+6
+00:00:16,044 --> 00:00:19,503
+Então cilindros hidráulicos gigantes
+em cada canto empurram e puxam,
+
+7
+00:00:19,523 --> 00:00:22,061
+mantendo o foguete nivelado
+durante toda a subida.
+
+8
+00:00:22,121 --> 00:00:27,567
+Na Artemis II, a subida levou cerca de
+45 minutos. E o crawler nunca parou.
+
+9
+00:00:27,627 --> 00:00:29,428
+A história completa está no nosso canal.
+

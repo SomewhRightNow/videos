@@ -1,0 +1,41 @@
+1
+00:00:00,120 --> 00:00:03,423
+Bir Ay roketini hiç eğmeden
+yokuş yukarı nasıl sürersiniz?
+
+2
+00:00:03,483 --> 00:00:05,881
+Bu, NASA'nın paletli dev taşıyıcısı.
+
+3
+00:00:05,901 --> 00:00:09,910
+Sırtında yaklaşık 5.000 tonluk
+roket ve fırlatma kulesi var.
+
+4
+00:00:09,970 --> 00:00:12,756
+Ve yolun son kısmı %5 eğimli bir rampa.
+
+5
+00:00:12,816 --> 00:00:15,984
+O boyda bir roket eğilemez. Birazcık bile.
+
+6
+00:00:16,044 --> 00:00:18,980
+Bu yüzden her köşedeki
+dev hidrolik silindirler
+
+7
+00:00:18,999 --> 00:00:22,061
+itip çekerek roketi yokuş
+boyunca dümdüz tutuyor.
+
+8
+00:00:22,121 --> 00:00:27,567
+Artemis II'de tırmanış yaklaşık 45
+dakika sürdü. Ve crawler hiç durmadı.
+
+9
+00:00:27,627 --> 00:00:29,428
+Hikâyenin tamamı kanalımızda.
+

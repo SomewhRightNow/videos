@@ -46,14 +46,14 @@ SHOTS = {
        'r2': [('broll', 276.2, .50, .50, 1.0, 1.10, 1)],
        'r3': [('ct2vab', 152.7, .30, .30, 1.0, 1.08, .5), ('broll', 230.0, .42, .42, 1.0, 1.10, .5)],
        'r4': [('tl39b', 26.0, .335, .37, 1.0, 1.0, .5), ('rover', 390.0, .55, .60, 1.0, 1.0, .5)],
-       'z1': [('drone', 432.0, .50, .50, 1.0, 1.06, 1)]},
- 'B': {'b1': [('m2500', 401.0, .80, .80, 1.0, 1.06, 1)],
+       'z1': [('drone', 433.1, .46, .46, 1.0, 1.06, 1)]},
+ 'B': {'b1': [('broll', 159.5, .50, .50, 1.0, 1.10, 1)],
        's1': [('ct2vab', 101.1, .33, .33, 1.0, 1.08, .5), ('rover', 224.0, .40, .46, 1.0, 1.0, .5)],
        'm3': [('driver', 141.0, .40, .40, 1.0, 1.08, .5), ('m2500', 479.0, .55, .55, 1.0, 1.0, .5)],
        'd2': [('broll', 104.0, .72, .72, 1.0, 1.08, .5), ('broll', 129.0, .52, .56, 1.0, 1.0, .5)],
-       'b2': [('m2500', 410.0, .12, .12, 1.0, 1.06, .5), ('rover', 144.5, .45, .45, 1.0, 1.08, .5)],
+       'b2': [('m2500', 410.0, .12, .12, 1.0, 1.06, .5), ('broll', 212.0, .45, .45, 1.0, 1.08, .5)],
        's7': [('driver', 66.2, .55, .55, 1.0, 1.06, .5), ('driver', 47.0, .50, .50, 1.0, 1.06, .5)],
-       'z1': [('m2500', 356.0, .50, .50, 1.0, 1.06, 1)]},
+       'z1': [('broll', 176.0, .42, .42, 1.0, 1.06, 1)]},
  'C': {'c1': [('rover', 235.0, .47, .47, 1.0, 1.10, 1)],
        'c2': [('hist', 39.0, 0, 0, 1.0, 1.10, .34), ('hist', 92.0, 0, 0, 1.0, 1.10, .33), ('hist', 432.0, 0, 0, 1.0, 1.10, .33)],
        'x1': [('apollo', 1196.0, 0, 0, 1.0, 1.10, .5), ('hist', 517.0, 0, 0, 1.0, 1.10, .5)],
@@ -61,7 +61,7 @@ SHOTS = {
        'x3': [('launchroll', 258.0, .48, .48, 1.0, 1.06, .5), ('rover', 183.0, .30, .40, 1.0, 1.0, .5)],
        'x4': [('m2500', 189.0, .35, .35, 1.0, 1.08, .34), ('ct2vab', 314.0, .35, .35, 1.0, 1.08, .33), ('launchroll', 243.0, .35, .35, 1.0, 1.08, .33)],
        'z1': [('broll', 189.0, .42, .42, 1.0, 1.06, 1)]}}[K]
-HOOK = {'A': ('11 MILLION POUNDS', "DON'T TIP IT", 'UP A HILL'), 'B': ('NASA MACHINE', '0.006 MPG', 'NOT A TYPO'), 'C': ('MACHINE FROM', '1965', 'ROCKET FROM 2026')}[K]
+HOOK = {'A': ('11 MILLION POUNDS', "DON'T TIP IT", 'GOING UPHILL'), 'B': ('NASA MACHINE', '0.006 MPG', 'NOT A TYPO'), 'C': ('MACHINE FROM', '1965', 'ROCKET FROM 2026')}[K]
 MUS = {'A': ('Volatile_Reaction', 20.0), 'B': ('Rocket', 12.0), 'C': ('Heroic_Age', 0.0)}[K]
 TAIL = 1.5; AMB = {'broll', 'ct2vab', 'm2500', 'launchroll'}
 # ---------- words + timing
@@ -76,13 +76,13 @@ def whisper_words():
     for _, w, *_r in LINES:
         a, sr = sf.read(w); a = a.mean(1) if a.ndim > 1 else a
         a16 = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32)
-        o.append([(x.word.strip(), x.start, x.end) for s in m.transcribe(a16, language='en', word_timestamps=True)[0] for x in s.words])
+        o.append([(x.word.strip(), x.start, x.end) for s in m.transcribe(a16, language='en', word_timestamps=True, temperature=0.0, condition_on_previous_text=False, beam_size=3)[0] for x in s.words])
     json.dump({'key': key, 'w': o}, open(f, 'w')); return o
 WW = whisper_words(); AUD = []; TM = []
 for (id_, w, txt, cut), ww in zip(LINES, WW):
     a, sr = sf.read(w, dtype='float32'); a = a.mean(1) if a.ndim > 1 else a
     if cut:   # keep the line only up to the given word (natural pause after it)
-        e = [x[2] for x in ww if cut in x[0].lower()][0]; k = [i for i, x in enumerate(ww) if cut in x[0].lower()][0]
+        e = [x[2] for x in ww if x[0].lower().strip('.,') in (cut, cut.replace('brakes', 'breaks'))][0]; k = [i for i, x in enumerate(ww) if x[0].lower().strip('.,') in (cut, cut.replace('brakes', 'breaks'))][0]
         nx = ww[k + 1][1] if k + 1 < len(ww) else len(a) / sr; end = min(nx - 0.02, e + 0.22); a = a[:int(end * sr)].copy(); f = int(0.05 * sr); a[-f:] *= np.linspace(1, 0, f); ww = ww[:k + 1]
     else:     # trim trailing silence
         lv = np.abs(a) > 0.01; last = np.nonzero(lv)[0][-1]; a = a[:min(len(a), last + int(0.10 * sr))]
@@ -121,14 +121,14 @@ for i in range(N):
         if len(ch) == 3 or len(' '.join(c[0] for c in ch)) > 14 or x[-1] in '.?!,': caps.append((IDS[i], ch)); ch = []
     if ch: caps.append((IDS[i], ch))
 # ---------- footage
-ARCH = {'apollo': ('880:660:226:34', 1376, 1032), 'hist': ('686:462:17:12,setsar=1', 1376, 1032), 'sts': ('592:332:104:59', 1376, 774)}
+ARCH = {'apollo': ('880:660:226:34', 1376, 1032), 'hist': ('686:462:17:12,setsar=1', 1376, 1032), 'sts': ('400:332:218:59', 1376, 1142)}
 def render_piece(p):
     k, off, c0, c1, z0, z1, _ = p['s']; nf = round(p['tb'] * FPS) - round(p['ta'] * FPS); d = nf / FPS; out = f'{B}/p_{k}_{off}_{c0}_{c1}_{z1}_{nf}.mov'
     if os.path.exists(out): return out
     u = f'min(t/{d:.3f},1)'; url = src.pick(k); z = f'({z0}+({z1}-{z0})*{u})'
     if k in ARCH:
         crop, cw, chh = ARCH[k]; cy = 1130
-        fc = (f"[0:v]fps={FPS},crop={crop},scale={cw}:{chh}:flags=lanczos,setsar=1,split[a][b];[a]scale=-2:{VH},crop={VW}:{VH},boxblur=36:3,eq=brightness=-0.30:saturation=0.6[bg];"
+        fc = (f"[0:v]fps={FPS},crop={crop},scale={cw}:{chh}:flags=lanczos,setsar=1,split[a][b];[a]scale=-2:{VH},crop={VW}:{VH},boxblur=36:3,eq=brightness=-0.14:saturation=0.7[bg];"
               f"[b]scale='{cw}*{z}':-2:eval=frame:flags=lanczos,crop={cw}:{chh},unsharp=5:5:0.6,pad={cw + 16}:{chh + 16}:8:8:color=0xE8E2D0[fg];[bg][fg]overlay=(W-w)/2:{cy}-h/2,format=yuv420p[v]")
     else:   # 4K original: take a static band around the pan path, then scale + moving crop
         fc = (f"[0:v]fps={FPS},scale='-2':'{VH}*{z}':eval=frame:flags=lanczos,crop={VW}:{VH}:'max(0,min(iw-{VW},iw*({c0}+({c1}-{c0})*{u})-{VW}/2))':'(ih-{VH})/2',unsharp=5:5:0.35,setsar=1,format=yuv420p[v]")
@@ -159,7 +159,7 @@ def race(im, t0, t, y):
     for k, (lab, r_, p, col) in enumerate((('YOU, WALKING', '~3 MPH', pw, W3), ('CRAWLER, LOADED', '0.82 MPH', pw * 0.82 / 3.0, AMBER))):
         yy = y + k * 210
         d.text((x, yy + 50), lab, font=FB(72), fill=col + (255,), anchor='ls'); d.text((x + w, yy + 50), r_, font=FB(72), fill=col + (255,), anchor='rs')
-        d.rounded_rectangle([x, yy + 80, x + w, yy + 122], 21, fill=(255, 255, 255, 50)); d.rounded_rectangle([x, yy + 80, x + max(42, w * p), yy + 122], 21, fill=col + (255,))
+        d.rounded_rectangle([x, yy + 80, x + w, yy + 122], 21, fill=(58, 66, 84, 255)); d.rounded_rectangle([x, yy + 80, x + max(42, w * p), yy + 122], 21, fill=col + (255,))
 def endcard(im, a):
     im.alpha_composite(Image.new('RGBA', (VW, VH), (0, 0, 0, int(130 * a))))
     def mk():
@@ -176,8 +176,9 @@ def cap_img(ch, t):
         if tw <= VW - 150: break
         z -= 4
     im = Image.new('RGBA', (VW, 220), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (VW - tw) / 2
-    for (w_, a, b), s_, wd in zip(ch, txt, ws):
-        on = a - 0.05 <= t < b + 0.10
+    cur = max([q for q, c in enumerate(ch) if t >= c[1] - 0.05] or [-1])   # only the word being spoken is amber
+    for q, ((w_, a, b), s_, wd) in enumerate(zip(ch, txt, ws)):
+        on = q == cur
         d.text((x, 150), s_, font=f, fill=(AMBER if on else W3) + (255,), anchor='ls', stroke_width=11, stroke_fill=(0, 0, 0, 255)); x += wd + sp
     return im
 def arch_tag(im): cput(im, C('arch', lambda: pill('NASA ARCHIVE FILM', FM(42), fg=AMBER)), 1130 + 540)
@@ -213,7 +214,7 @@ def annotate(im, t):
         else: cput(im, C('sat', lambda: num('363 FT', 'THE SATURN V ROCKET')), Y - 60, pop(T('c2', 'rocket')), 1) if t >= T('c2', 'rocket') - 0.1 else None
     elif k == 'x1':
         arch_tag(im); a = T('x1', 'Apollo'); cput(im, C('x1', lambda: num('1967', 'APOLLO 4 · FIRST TO FLY')), Y - 60, pop(a), 1) if t >= a - 0.1 else cput(im, C('x1b', lambda: num('SATURN V', 'EVERY SINGLE ONE')), Y - 60, pop(T('x1', 'Saturn')), 1) if t >= T('x1', 'Saturn') - 0.1 else None
-    elif k == 'x2': cput(im, C('x2', lambda: num('1981–2011', 'SPACE SHUTTLE ERA')), Y - 20, pop(t0), 1)
+    elif k == 'x2': cput(im, C('x2', lambda: num('1981–2011', 'SPACE SHUTTLE ERA')), Y - 90, pop(t0), 1)
     elif k == 'x3':
         a = T('x3', '6')
         if t >= a - 0.1: cput(im, C('x3', lambda: num('+6M LB', 'HEAVIER THAN THE SHUTTLE')), Y, pop(a), 1)
@@ -254,6 +255,8 @@ def bed():
     b = mus * 0.12 / rms(mus) + nat * min(3.0, 0.06 / max(rms(nat), 1e-6)) + out[:n] * 0.9; b /= max(1.0, np.abs(b).max() / 0.95); sf.write(f'{B}/bed.wav', b, SR)
 def T_(i, k): return T(i, k) if i in IDS else 0.0
 if __name__ == '__main__':
+    os.makedirs('shorts/out', exist_ok=True); json.dump([[IDS[i], round(start[i], 3), round(start[i] + len(AUD[i]) / SR + 0.1, 3)] for i in range(N)], open(f'shorts/out/timing_{K}.json', 'w')); json.dump([round(p['ta'], 3) for p in pieces], open(f'{B}/cuts.json', 'w'))
+    if PV == 'time': sys.exit()
     print(K, 'END', round(END, 2)); [print(f"{p['ta']:6.2f} {p['tb'] - p['ta']:4.1f} {p['id']} {p['s'][0]} {p['s'][1]}") for p in pieces]
     if os.environ.get('PIECES') != '0':
         from concurrent.futures import ThreadPoolExecutor

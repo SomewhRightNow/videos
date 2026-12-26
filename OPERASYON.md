@@ -945,3 +945,10 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 - Dublaj YENİ yüklemede otomatik üretilir; eskilere 'zamanla' gelebilir, isteyerek başlatma yok -> ÖNCE ayarı aç, SONRA yükle. defaultAudioLanguage=en şart gibi (yanlışsa kötü çeviri). 120 dk üstü, konuşması az/çok hızlı, telifli içerikte yapılmaz.
 - KENDİ SES PARÇAMIZ (.m4a; Türkçe için tek yol): 'Gelişmiş özellikler' gerekir: Studio > Settings > Channel > Feature eligibility > telefon doğrulama + kimlik VEYA video doğrulama (~24 saat, akıllı telefonla) ya da kanal geçmişi. Sonra Languages > video > Add language > Dub > Add. API ile eklenemez. Aynı dilde otomatik dublaj varsa önce silinir.
 - Kanal durumu 26.12: 24 abone, 4 video, ny1 Short 1273 izlenme; 4 videonun ses dili 'en' doğru.
+
+## 26.12 crawl1 SHORTS — 3 dikey kesit (kanal4)
+- Motor kanal4/crawl1/shorts.py (long.py grafiklerini kullanır; long.py'nin 31 satırlık whisper'ını atlar), src.py (NASA 4K orig URL haritası, uzaktan -ss ile okunur, indirme yok), vo_short.py (8 yeni satır), shorts_meta.py (srt | kunye | body()), finish_short.sh A|B|C (karışım, -14 LUFS, check, hareket, siyah/donma, plansız kesme).
+- Komut: python3 shorts.py A PREVIEW=grid ile kare ızgarası; PIECES=0 sadece üst katman. Parça önbelleği /dev/shm/crawl1/S/<k>/p_*.mov.
+- Müzik: A Volatile Reaction, B Rocket, C Heroic Age (Kevin MacLeod CC BY). Sıradaki kanal4 videosunda başka parça.
+- Kullanılan NASA çekimleri: shorts.py SHOTS sözlüğü (kaynak + saniye).
+- Ders: m2500 356 (kabin) aşırı hızlandırılmış, kareler zıplıyor -> kullanma. Whisper 'brakes' -> 'breaks' yazıyor.
