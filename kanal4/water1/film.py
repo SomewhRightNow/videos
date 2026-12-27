@@ -228,12 +228,14 @@ if __name__ == '__main__':
         sys.exit()
     vo_full(); NF = round(END * FPS); J = 4; pids = []; seg = [(NF * j // J, NF * (j + 1) // J) for j in range(J)]; ladder(Image.new('RGBA', (VW, VH)), 0)
     ONLY = [int(x) for x in os.environ.get('SEG', '0,1,2,3').split(',')]      # SEG=1 re-renders one killed quarter only
+    RG = os.environ.get('RANGE')      # RANGE=a,b re-renders only these frames (key-frame aligned) to patch_a.mp4
+    if RG: seg = [tuple(int(x) for x in RG.split(','))]; ONLY = [0]
     for j, (a_, b_) in enumerate(seg):
         if j not in ONLY: continue
         pid = os.fork()
         if pid == 0:
             dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, (a_ - 0.5) / FPS):.4f}', '-i', f'{B}/base.mp4', '-frames:v', str(b_ - a_), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-            enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{VW}x{VH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'faster', '-threads', '2', '-vf', 'scale=out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', f'{B}/ov{j}.mp4'], stdin=subprocess.PIPE)
+            enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{VW}x{VH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'faster', '-threads', '2', '-vf', 'scale=out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', f'{B}/patch_{a_}.mp4' if RG else f'{B}/ov{j}.mp4'], stdin=subprocess.PIPE)
             fs = VW * VH * 3; n = a_
             while n < b_:
                 buf = dec.stdout.read(fs)
@@ -241,5 +243,7 @@ if __name__ == '__main__':
                 enc.stdin.write(compose(np.frombuffer(buf, np.uint8).reshape(VH, VW, 3), n / FPS).tobytes()); n += 1
             enc.stdin.close(); enc.wait(); os._exit(0 if n == b_ else 3)
         pids.append(pid)
-    ok = all(os.waitpid(pid, 0)[1] == 0 for pid in pids); open(f'{B}/ol.txt', 'w').write(''.join(f"file '{B}/ov{j}.mp4'\n" for j in range(J)))
+    ok = all(os.waitpid(pid, 0)[1] == 0 for pid in pids)
+    if RG: print('patch ok' if ok else 'PATCH FAILED'); sys.exit()
+    open(f'{B}/ol.txt', 'w').write(''.join(f"file '{B}/ov{j}.mp4'\n" for j in range(J)))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/ol.txt', '-c', 'copy', f'{B}/ov.mp4'], check=True); print('render ok' if ok else 'RENDER SEGMENT FAILED', NF, END)
