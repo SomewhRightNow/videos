@@ -145,7 +145,12 @@ def annotate(im, t):
         t0 = T(key, n, f) - .05
         if t0 <= t < t1: put(im, C(('s', txt), lambda: slam(txt, col, z)), VW / 2 - C(('s', txt), lambda: slam(txt, col, z)).width / 2, y, ease((t - t0) / .22), 60)
     if li == 0:
-        sl('NEVER STOP SQUEEZING', 'never', start[1] - .1, ICE, f=.7); ts = T('squeeze', 0, .4) - .1; d = ImageDraw.Draw(im)
+        sl('NEVER STOP SQUEEZING', 'never', start[1] - .1, ICE, f=.7, z=172); ts = T('squeeze', 0, .4) - .1; d = ImageDraw.Draw(im)
+        for num, unit, col, x, t0 in (('10', 'LEVELS OF PRESSURE', ICE, 100, .35), ('7', 'WATER ENDS HERE', (255, 90, 80), 1790, 2.3)):     # opening promise: ten levels, water is gone by level seven
+            def mk(num=num, unit=unit, col=col):
+                o = Image.new('RGBA', (740, 620), (0, 0, 0, 0)); q = ImageDraw.Draw(o); q.text((370, 90), 'LEVEL' if num == '7' else 'ONE GLASS', font=FB(76), fill=W_ + (255,), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0, 255))
+                q.text((370, 420), num, font=FB(340), fill=col + (255,), anchor='ms', stroke_width=12, stroke_fill=(0, 0, 0, 255)); q.text((370, 520), unit, font=FB(62), fill=W_ + (255,), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0, 255)); return shadow(o)
+            if t0 <= t < ts: put(im, C(('op', num), mk), x, 360, ease((t - t0) / .3) * (1 - ss((t - ts + .35) / .3)), 50)
         if t >= ts:      # two glowing presses close in on the glass, pulsing
             u = ease((t - ts) / .45); pu = 14 * abs(math.sin((t - ts) * 5)); lay = Image.new('RGBA', (VW, 700), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
             for sx, x0 in ((1, 150 + 520 * u + pu), (-1, VW - 150 - 520 * u - pu)):
