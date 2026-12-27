@@ -27,9 +27,9 @@ LN = {
 SH = {
  'A': {'n0': [('black', 0, 108, None)], 'n1': [('glass2', 0, 93, None)], 'l9': [('press2', 0, 150, None), ('lock', 60, 141, 'room')], 'n2': [('anvil', 60, 183, None)],
        'l16': [('anvil2', 34, 76, None), ('black2', 0, 141, 'black')], 'l17': [('super', 0, 111, None), ('super2', 0, 111, 'flows')], 'n3': [('jup', 0, None, None), ('split', 40, 121, 'stops')]},
- 'B': {'n4': [('glass', 30, 123, None), ('boom', .1, None, 'bomb'), ('press2', 60, 150, 'just')], 'l21': [('wd', 0, None, None), ('shrink', 0, 117, 'whole')], 'l22': [('ns2', 0, None, None)],
+ 'B': {'n4': [('glass', 30, 123, None), ('boom', 0, None, 'bomb'), ('press2', 60, 150, 'just')], 'l21': [('wd', 0, None, None), ('shrink', 0, 117, 'whole')], 'l22': [('ns2', 0, None, None)],
        'l23': [('bact', 0, 123, None), ('glass2', 0, 93, 'weighs')], 'l24': [('ocean', 0, None, None), ('block', 0, 90, 'whole')], 'l25': [('merge', 0, None, None), ('prim', 0, None, 'squeeze'), ('app', 0, None, 'nothing')],
-       'l26': [('bare', 0, None, None), ('boom', .9, None, 'gone'), ('redwing', 0, None, 'energy')]}}[K]
+       'l26': [('bare', 0, None, None), ('boom2', 0, None, 'gone'), ('redwing', 0, None, 'energy')]}}[K]
 STEP = {'black': 3, 'glass': 3, 'glass2': 3, 'press2': 3, 'lock': 3, 'anvil': 3, 'anvil2': 3, 'black2': 3, 'super': 2, 'super2': 2, 'split': 3, 'shrink': 3, 'bact': 3, 'block': 3}
 HOOK = {'A': ('THIS IS ICE', '2,000°C', "DON'T TOUCH IT"), 'B': ('ONE GLASS OF WATER', '5 MEGATONS', 'HOW???')}[K]; MUS = {'A': ('Mechanolith', 5.0), 'B': ('Industrial_Cinematic', 30.0)}[K]; TAIL = 1.6
 # ---------- voice + word times
@@ -107,7 +107,7 @@ def size(im, t, t0, txt, col=AMBER):
     def mk():
         o = Image.new('RGBA', (VW, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(o); f = FB(fit(txt, 170, VW - 240)); w = max(d.textlength(txt, font=f), 640) + 110; d.rounded_rectangle([VW / 2 - w / 2, 0, VW / 2 + w / 2, 310], 34, fill=(4, 9, 18, 205)); d.text((VW / 2, 60), 'OUR GLASS OF WATER IS NOW', font=FM(46), fill=col + (255,), anchor='mm'); d.text((VW / 2, 250), txt, font=f, fill=W3 + (255,), anchor='ms'); return o
     cput(im, C(('sz', txt), mk), 480, ease((t - t0) / .3), 1)
-SRC = {'jup': 'NASA · HUBBLE DATA', 'wd': 'NASA ANIMATION', 'ns2': 'NASA ANIMATION', 'merge': 'NASA SIMULATION', 'prim': 'NASA ANIMATION', 'app': 'NASA SIMULATION', 'bare': 'NASA SIMULATION', 'boom': 'NASA ANIMATION', 'ocean': 'NASA VISUALIZATION', 'redwing': 'U.S. BOMB TEST FILM · 1956'}
+SRC = {'jup': 'NASA · HUBBLE DATA', 'wd': 'NASA ANIMATION', 'ns2': 'NASA ANIMATION', 'merge': 'NASA SIMULATION', 'prim': 'NASA ANIMATION', 'app': 'NASA SIMULATION', 'bare': 'NASA SIMULATION', 'boom': 'NASA ANIMATION', 'boom2': 'NASA ANIMATION', 'ocean': 'NASA VISUALIZATION', 'redwing': 'U.S. BOMB TEST FILM · 1956'}
 def annotate(im, t):
     li = max([i for i in range(N) if t >= bnd[i]] or [0]); k = IDS[li]; out = lambda t1, d=.2: min(1, max(0, (t1 - t) / d)); on = lambda key, n=0, kk=None: ease((t - T(kk or k, key, n) + .08) / .25)
     if li == 0:

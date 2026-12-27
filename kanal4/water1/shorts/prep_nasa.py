@@ -4,7 +4,7 @@ import subprocess, sys, concurrent.futures as cf
 S = '/dev/shm/water1/src'; O = '/dev/shm/water1/V'
 J = {'wd': ('wd', 6.4, 5.4, 608, 1080, .705, .5, 'full'), 'ns2': ('ns2', .3, 3.2, 810, 1440, .345, .5, 'full'), 'merge': ('ns', 31.0, 2.8, 608, 1080, .505, .5, 'full'),
      'prim': ('prim', 0.0, 5.4, 608, 1080, .33, .5, 'full'), 'app': ('app', 1.0, 5.0, 608, 1080, .5, .5, 'full'), 'bare': ('bare', 1.5, 5.0, 608, 1080, .5, .5, 'full'),
-     'boom': ('boom', .3, 2.6, 810, 1440, .53, .5, 'full'), 'redwing': ('redwing', .5, 4.4, 596, 446, 0, 0, 'card'), 'ocean': ('ocean', 7.0, 4.0, 1440, 1440, .5, .5, 'fit'), 'jup': ('jup', 28.5, 3.2, 810, 1440, .5, .5, 'full')}
+     'boom': ('boom', 0, 1.6, 810, 1440, .53, .5, 'full'), 'boom2': ('boom', 5.7, 2.25, 810, 1440, .45, .5, 'full'), 'redwing': ('redwing', .5, 4.4, 596, 446, 0, 0, 'card'), 'ocean': ('ocean', 7.0, 4.0, 1440, 1440, .5, .5, 'fit'), 'jup': ('jup', 28.5, 3.2, 810, 1440, .5, .5, 'full')}
 def run(n):
     s, o, d, w, h, cx, cy, m = J[n]; nf = round(d * 30); u = f'min(t/{d},1)'
     if m == 'card':

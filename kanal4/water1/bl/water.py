@@ -77,7 +77,9 @@ def backdrop(c0=(.012, .05, .13), c1=(.16, .46, .80), k=1., z=1.6, y=9, rad=5.2)
     b = box((44, .1, 26), 'bd', m, (0, y, z), 0); return b
 def cup(level=1.9, R=.72, H=2.35, wall=.055, base=.16):
     gm, _ = glassmat('glass', (1, 1, 1), 1.45); pr = [(0, 0), (R-.06, 0), (R, .05), (R+.06, H), (R+.06-wall/2, H+.02), (R+.06-wall, H), (R-wall, base+.06), (R-wall-.08, base), (0, base)]
-    g = lathe(pr, 'glass', gm, close=False); wm, wp = glassmat('water', WAT, 1.33); ri = lambda z: R-wall+.06*(z/H)+.004
+    g = lathe(pr, 'glass', gm, close=False); wm, wp = glassmat('water', WAT, 1.33)
+    if os.environ.get('GLOW'): wp.inputs['Emission Color'].default_value = (.03, .26, .62, 1); wp.inputs['Emission Strength'].default_value = float(os.environ['GLOW'])
+    ri = lambda z: R-wall+.06*(z/H)+.004
     w_ = lathe([(0, base-.002), (R-wall-.08, base-.002), (ri(base+.06), base+.06), (ri(level), level), (ri(level)-.03, level-.012), (0, level-.012)], 'water', wm, close=False); return g, w_, wp
 CAM = ''
 if SHOT[-1] == '2': CAM = '2'; SHOT = SHOT[:-1]

@@ -5,10 +5,3 @@ shrink 0 36 3 1
 shrink 36 72 3 1
 shrink 72 108 3 1
 shrink 108 117 3 1
-bact 0 36 3 .66
-bact 36 72 3 .66
-bact 72 108 3 .66
-bact 108 123 3 .66
-block 0 36 3 .62
-block 36 72 3 .62
-block 72 90 3 .62
