@@ -79,12 +79,15 @@ def cup(level=1.9, R=.72, H=2.35, wall=.055, base=.16):
     gm, _ = glassmat('glass', (1, 1, 1), 1.45); pr = [(0, 0), (R-.06, 0), (R, .05), (R+.06, H), (R+.06-wall/2, H+.02), (R+.06-wall, H), (R-wall, base+.06), (R-wall-.08, base), (0, base)]
     g = lathe(pr, 'glass', gm, close=False); wm, wp = glassmat('water', WAT, 1.33); ri = lambda z: R-wall+.06*(z/H)+.004
     w_ = lathe([(0, base-.002), (R-wall-.08, base-.002), (ri(base+.06), base+.06), (ri(level), level), (ri(level)-.03, level-.012), (0, level-.012)], 'water', wm, close=False); return g, w_, wp
+CAM = ''
+if SHOT[-1] == '2': CAM = '2'; SHOT = SHOT[:-1]
 if SHOT in ('glass', 'sink', 'shrink'):
     table(); studio(.55); backdrop(); g, wt, wp = cup(); base = [v.co.copy() for v in wt.data.vertices]; cd.lens = 58; cd.dof.aperture_fstop = 4
     def icecube(sz, cloud):
-        m, p = glassmat('ice', (.93, .975, 1), 1.31, .06); bump(m, p, 5, .5, 6, .05); o = box((sz,)*3, 'ice', m, bev=.05)
-        cm, cp = mat('cl', (.9, .95, 1), .9, 0.); cp.inputs['Alpha'].default_value = cloud; cp.inputs['Emission Color'].default_value = (.75, .9, 1, 1); cp.inputs['Emission Strength'].default_value = .55
-        c = inst(ball(sz*.30, cm, 3)); c.parent = o; return o
+        if cloud < .5: m, p = glassmat('ice', (.93, .975, 1), 1.31, .06); bump(m, p, 5, .5, 6, .05)
+        else:
+            m, p = mat('ice6', (.86, .94, 1), .42, 0., IOR=1.4, Transmission_Weight=.45, Subsurface_Weight=.35); nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); n = node(nt, 'ShaderNodeTexNoise', Scale=2.6, Detail=9.); nt.links.new(tc.outputs['Object'], n.inputs['Vector']); r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = .38; r.inputs['From Max'].default_value = .62; r.inputs['To Min'].default_value = .02; r.inputs['To Max'].default_value = .34; nt.links.new(n.outputs[0], r.inputs[0]); nt.links.new(r.outputs[0], p.inputs['Emission Strength']); p.inputs['Emission Color'].default_value = (.62, .84, 1, 1); bump(m, p, 6, .7, 7, .05)
+        return box((sz,)*3, 'ice', m, bev=.045)
     if SHOT == 'sink': i1, i2 = icecube(.46, .35), icecube(.46, .75)
     if SHOT == 'shrink':
         sm = [mat('sand%d' % i, c, .55, 0., Transmission_Weight=.25)[0] for i, c in enumerate(((.62, .43, .22), (.74, .58, .36), (.45, .28, .13)))]; random.seed(4); gs = []
@@ -98,11 +101,13 @@ if SHOT in ('glass', 'sink', 'shrink'):
         for v, b in zip(wt.data.vertices, base):
             if b.z > 1.85: r = math.hypot(b.x, b.y); v.co.z = b.z+.006*math.sin(r*16-f*.35)*(1-ss(f/90) if SHOT != 'glass' else .35)
         if SHOT == 'glass': an = math.radians(lerp(-100, -72, f/200)); r = lerp(9.2, 7.0, ss(f/200)); look((r*math.cos(an), r*math.sin(an), 2.1), (0, 0, 1.12))
+        if SHOT == 'glass' and CAM: an = math.radians(lerp(-60, -98, f/150)); r = lerp(3.6, 4.6, ss(f/150)); look((r*math.cos(an), r*math.sin(an), lerp(2.75, 2.35, f/150)), (0, 0, 1.62)); cd.dof.aperture_fstop = 2
         if SHOT == 'sink':
             i1.location = (-.26, .05, 1.80+.035*math.sin(f*.11)); i1.rotation_euler = (.12*math.sin(f*.07), .25, .3+f*.004)
             t = max(0, f-24)/30; z = max(.43, 2.9-4.5*t*t) if t < .5 else 0
             zi = 1.775; vt = .62; t1 = .5; z = 2.9-4.5*t*t if t < t1 else max(.405, zi-vt*(t-t1)-(.0)); i2.location = (.27, -.05, z); i2.rotation_euler = (.35*ss(t)*(1-ss((1.2-z)*1.6+.2)) if z > .41 else 0, .5*(z-.405)*.35, .9)
             an = math.radians(lerp(-96, -80, f/150)); r = lerp(8.0, 6.6, f/150); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, 1.08))
+            if CAM: an = math.radians(lerp(-84, -62, f/150)); r = lerp(4.0, 3.3, f/150); look((r*math.cos(an), r*math.sin(an), .95), (.05, 0, .62), (.27, -.05, .42)); cd.dof.aperture_fstop = 2.5
         if SHOT == 'shrink':
             k = lerp(1, .0125, ss((f-18)/40)**.42 if f > 18 else 0); g.scale = wt.scale = (k,)*3; on = f > 58; g.hide_render = wt.hide_render = on; core.hide_render = not on; pl.energy = .035 if on else 0
             d = lerp(8.0, .52, ss((f-20)/70)); look((-.35*d, -.90*d, .34*d+.02), (0, 0, lerp(1.15, .02, ss((f-14)/46)))); cd.dof.aperture_fstop = 4 if d > 2 else 8
@@ -112,28 +117,39 @@ if SHOT == 'press':
     for i in range(6):
         an = i/6*6.283+.5; r = lathe([(0, .26), (.075, .26), (.075, 3.0), (0, 3.0)], 'rod', st, 24, close=False); r.location = (1.24*math.cos(an), 1.24*math.sin(an), 0); n = lathe([(0, 3.18), (.13, 3.18), (.13, 3.30), (0, 3.30)], 'nut', dk, 6, False, False); n.location = r.location
     wm, wp = glassmat('water', WAT, 1.33); wt = lathe([(0, .301), (.803, .301), (.803, 1.301), (0, 1.301)], 'water', wm, close=False); base = [v.co.copy() for v in wt.data.vertices]
+    if CAM:   # frost front: noise + height mask mixes clear water with white cracked ice
+        nt = wm.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); n1 = node(nt, 'ShaderNodeTexNoise', Scale=3.2, Detail=8.); nt.links.new(tc.outputs['Object'], n1.inputs['Vector']); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sx.inputs[0]); a1 = nt.nodes.new('ShaderNodeMath'); a1.operation = 'MULTIPLY_ADD'; a1.inputs[1].default_value = -.45; nt.links.new(sx.outputs[2], a1.inputs[0]); nt.links.new(n1.outputs[0], a1.inputs[2])
+        ad = nt.nodes.new('ShaderNodeMath'); ad.inputs[1].default_value = .62; nt.links.new(a1.outputs[0], ad.inputs[0]); fz = nt.nodes.new('ShaderNodeMapRange'); fz.clamp = True; nt.links.new(ad.outputs[0], fz.inputs[0]); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 5.5; n9 = node(nt, 'ShaderNodeTexNoise', Scale=2.2, Detail=5.); nt.links.new(tc.outputs['Object'], n9.inputs['Vector']); mv = nt.nodes.new('ShaderNodeMix'); mv.data_type = 'VECTOR'; mv.inputs[0].default_value = .42; nt.links.new(tc.outputs['Object'], mv.inputs[4]); nt.links.new(n9.outputs['Color'], mv.inputs[5]); nt.links.new(mv.outputs[1], vo.inputs['Vector']); vr = nt.nodes.new('ShaderNodeMapRange'); vr.inputs['From Max'].default_value = .10; vr.inputs['To Min'].default_value = 1.; vr.inputs['To Max'].default_value = .62; nt.links.new(vo.outputs[0], vr.inputs[0])
+        icm, icp = mat('icevi', (.80, .92, 1), .35, 0., Transmission_Weight=.35, IOR=1.31, Subsurface_Weight=.3); bump(icm, icp, 7, .6, 6, .05); icp.inputs['Emission Color'].default_value = (.45, .75, 1, 1); icp.inputs['Emission Strength'].default_value = .10
+        nt2 = wm.node_tree; ice = nt2.nodes.new('ShaderNodeBsdfPrincipled'); ice.inputs['Base Color'].default_value = (.80, .92, 1, 1); ice.inputs['Roughness'].default_value = .4; ice.inputs['Transmission Weight'].default_value = .30; ice.inputs['IOR'].default_value = 1.31; ice.inputs['Emission Color'].default_value = (.45, .75, 1, 1); em_ = nt2.nodes.new('ShaderNodeMath'); em_.operation = 'MULTIPLY'; em_.inputs[1].default_value = .28; nt2.links.new(vr.outputs[0], em_.inputs[0]); nt2.links.new(em_.outputs[0], ice.inputs['Emission Strength'])
+        mx = nt2.nodes.new('ShaderNodeMixShader'); nt2.links.new(fz.outputs[0], mx.inputs[0]); nt2.links.new(wp.outputs[0], mx.inputs[1]); nt2.links.new(ice.outputs[0], mx.inputs[2]); nt2.links.new(mx.outputs[0], [n for n in nt2.nodes if n.type == 'OUTPUT_MATERIAL'][0].inputs[0])
     ps = lathe([(0, 0), (.77, 0), (.795, .03), (.795, .13), (.76, .15), (.76, .20), (.795, .22), (.795, .42), (.77, .45), (.42, .47), (.42, 4), (0, 4)], 'piston', st, close=False); cd.lens = 58; cd.dof.aperture_fstop = 4.5
     def upd(f):
         z = 2.45 if f < 0 else lerp(2.75, 2.02, ss(f/40)) if f < 40 else lerp(2.02, 1.90, ss((f-40)/90)); z += (.004*math.sin(f*2.1) if f > 40 else 0); ps.location.z = z; lv = min(z, 2.02)
         for v, b in zip(wt.data.vertices, base): v.co.z = b.z if b.z < .8 else lv+.0005
         an = math.radians(lerp(-104, -78, f/150)); r = lerp(11.5, 8.8, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 2.5), (0, 0, 1.66))
+        if CAM:
+            q = ss((f-46)/44); fz.inputs['From Min'].default_value = lerp(1.35, -.35, q); fz.inputs['From Max'].default_value = lerp(1.75, .05, q); ps.location.z = lerp(1.95, 1.86, ss(f/150))+.004*math.sin(f*2.1)*(1-q); lv = ps.location.z
+            for v, b in zip(wt.data.vertices, base): v.co.z = b.z if b.z < .8 else lv+.0005
+            an = math.radians(lerp(-62, -88, f/150)); r = lerp(5.6, 4.7, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, 1.12)); cd.dof.aperture_fstop = 3
 if SHOT == 'jet':
     table((.02, .022, .026), .5); st, sp = mat('steel', (.42, .43, .45), .30, 1.); bump(st, sp, 50, .06); br, _ = mat('brass', (.78, .50, .18), .25, 1.); dk, _ = mat('dk', (.004, .004, .005), .8, 0.)
     area((-4, -2, 4), (0, 0, .5), 1.2, 420, (.8, .9, 1), 3); area((4, 3, 3), (0, 0, .5), 1., 520, (1, .88, .7), 3); area((0, 6, 2), (0, 0, .6), 5, 260, (.12, .3, .7), 2)
     pA = box((5, 1.9, .34), 'pa', st, (0, -.965, .55)); pB = box((5, 1.9, .34), 'pb', st, (0, .965, .55)); fill = box((5, .032, .336), 'fill', st, (0, 0, .55), 0)
     jm, jp = mat('jet', (.9, .97, 1), .15, 0., Emission_Strength=1.6); jp.inputs['Emission Color'].default_value = (.75, .9, 1, 1)
     nz = lathe([(0, 1.02), (.03, 1.02), (.10, 1.12), (.10, 1.5), (.17, 1.58), (.17, 2.0), (.26, 2.05), (.26, 2.5), (.17, 2.55), (.17, 5), (0, 5)], 'nz', st, 48, close=False); cl = lathe([(.175, 1.62), (.23, 1.62), (.23, 1.9), (.175, 1.9)], 'cl', br, 6, False); jt = lathe([(0, .72), (.013, .72), (.011, 1.03), (0, 1.03)], 'jt', jm, 16, close=False); j2 = lathe([(0, .0), (.05, .0), (.014, .4), (0, .4)], 'j2', jm, 16, close=False)
-    random.seed(8); dm = ball(1, jm, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.6, 2.6), random.uniform(1.0, 3.2), random.uniform(.003, .010)) for _ in range(900)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
+    random.seed(8); dm = ball(1, jm, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.5, 3.4), random.uniform(.6, 3.4), random.uniform(.0014, .0048)) for _ in range(2200)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
     MS = [(inst(ball(1, mm, 2)), random.random(), random.random()*6.28) for _ in range(0)]; cd.lens = 62; cd.dof.aperture_fstop = 3.2
     def upd(f):
         x = lerp(-.9, .75, f/130)
         for o in (nz, cl, jt, j2): o.location.x = x
         fill.location.x = x+2.5+.015
         for o, ph, an, vr, vz, r in DR:
-            u = ((f/30*2.2+ph) % 1)*.42; o.location = (x+vr*u*math.cos(an)*(.8), vr*u*math.sin(an), .73+vz*u-6.5*u*u); s = r*(1 if o.location.z > .725 else 0); o.scale = (s, s, s*2.2); o.rotation_euler = (0, .5, an)
+            u = ((f/30*2.2+ph) % 1)*.42; o.location = (x+vr*u*math.cos(an)*(.8), vr*u*math.sin(an), .73+vz*u-6.5*u*u); s = r*(1 if o.location.z > .725 else 0); o.scale = (s, s, s*7); o.rotation_euler = Vector((vr*math.cos(an)*.8, vr*math.sin(an), vz-13*u)).to_track_quat('Z', 'Y').to_euler()
         for o, ph, an in MS:
             u = (f/30*.9+ph) % 1; o.location = (x+.55*u*math.cos(an), .55*u*math.sin(an), .75+.35*u); o.scale = (.05+.24*u,)*3
         an = math.radians(lerp(-118, -96, f/130)); r = 4.9; look((x*.6+r*math.cos(an), r*math.sin(an), 2.0), (x*.75, 0, .95), (x, 0, .8))
+        if CAM: an = math.radians(lerp(-70, -92, f/130)); r = 2.7; look((x*.8+r*math.cos(an), r*math.sin(an), 1.35), (x*.92, 0, .86), (x, 0, .75)); cd.dof.aperture_fstop = 1.8
 if SHOT in ('lock', 'split'):
     w.node_tree.nodes['Background'].inputs[0].default_value = (.004, .008, .016, 1); area((6, -6, 8), (0, 0, 0), 4, 1500, (1, .95, .9)); area((-8, 3, 3), (0, 0, 0), 4, 1700, (.35, .6, 1)); area((2, 8, -3), (0, 0, 0), 4, 900, (.5, .8, 1))
     om, op = mat('O', (.62, .035, .03), .22, 0., Coat_Weight=.6); hm, hp = mat('H', (.82, .85, .9), .22, 0., Coat_Weight=.6); op.inputs['Emission Color'].default_value = (1, .05, .03, 1); op.inputs['Emission Strength'].default_value = .10
@@ -149,7 +165,7 @@ if SHOT in ('lock', 'split'):
                     M.append((inst(mo), inst(mh), inst(mh), c, liq, Euler([random.random()*6.28 for _ in range(3)]).to_quaternion(), Euler((0, 0, math.pi/2*((i+j+k) % 4))).to_quaternion(), [random.random()*6.28 for _ in range(6)], Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))), Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1)))))
     h1, h2 = Vector((.40, .30, 0)), Vector((-.40, .30, 0)); cd.lens = 50; cd.dof.aperture_fstop = 1.4
     def upd(f):
-        q = ss((f-66)/16) if SHOT == 'lock' else 1; b = 0 if SHOT == 'lock' else max(0, (f-40)/30)
+        q = ss((f-66)/16) if SHOT == 'lock' else 1; b = 0 if SHOT == 'lock' else max(0, (f-(0 if CAM else 40))/(60 if CAM else 30))
         am = lerp(.16, .025, q) if SHOT == 'lock' else .03+.05*ss(f/40)
         if SHOT == 'split': hp.inputs['Emission Strength'].default_value = .9*ss(b*1.3)
         for idx, (o, a1, a2, c, l, r0, r1, ph, v1, v2) in enumerate(M):
@@ -158,6 +174,7 @@ if SHOT in ('lock', 'split'):
             pair = Vector((.36 if idx % 2 else -.36, 0, 0))*ss(b*.9) if SHOT == 'split' else Vector(); o.location = pos+pair
             a1.location = pos+rr @ h1+v1*b*1.3+pair*0; a2.location = pos+rr @ h2+(v2*b*1.3 if idx % 2 else pair)
         an = math.radians(lerp(-66, -32, f/150)); r = lerp(21, 17.5, f/150); look((r*math.cos(an), r*math.sin(an), 6.2), (0, 0, -.15), (r*.2*math.cos(an), r*.2*math.sin(an), 1.4))
+        if CAM: an = math.radians(lerp(-24, -50, f/150)); r = lerp(10.5, 12.5, f/150); look((r*math.cos(an), r*math.sin(an), 2.2), (0, 0, 0), (r*.3*math.cos(an), r*.3*math.sin(an), .6)); cd.dof.aperture_fstop = 1.1
 if SHOT == 'super':
     w.node_tree.nodes['Background'].inputs[0].default_value = (.010, .003, .002, 1); area((6, -6, 8), (0, 0, 0), 4, 700, (1, .8, .6)); area((-8, 3, 3), (0, 0, 0), 4, 1100, (1, .25, .08)); area((2, 8, -3), (0, 0, 0), 4, 700, (.3, .5, 1))
     om, op = mat('O', (.035, .035, .045), .18, .6, Coat_Weight=.8); hm, hp = mat('H', (1, .7, .3), .3, 0., Emission_Strength=5.); hp.inputs['Emission Color'].default_value = (1, .45, .10, 1); mo, mh = ball(.40, om), ball(.10, hm, 2); random.seed(6); d = 1.9; n = 4; OO = []
@@ -171,6 +188,7 @@ if SHOT == 'super':
         for o, c, v, p in HH:
             q = c+v*(f/30*1.9); q += Vector((.25*math.sin(f*.12+p[0]), .30*math.sin(f*.15+p[1]), .30*math.sin(f*.13+p[2]))); o.location = [((x+4) % 8)-4 for x in q]
         an = math.radians(lerp(-70, -40, f/150)); r = lerp(16.5, 13.5, f/150); look((r*math.cos(an), r*math.sin(an), 5.6), (0, 0, 0), (r*.22*math.cos(an), r*.22*math.sin(an), 1.2))
+        if CAM: an = math.radians(lerp(-20, -48, f/150)); r = lerp(7.6, 6.4, f/150); look((r*math.cos(an), r*math.sin(an), 1.6), (0, 0, 0), (r*.42*math.cos(an), r*.42*math.sin(an), .5)); cd.dof.aperture_fstop = .9
 if SHOT == 'black':
     table((.02, .02, .022), .28); area((-3, 2.6, 2.4), (0, 0, .7), .6, 260, (.75, .86, 1), 3); area((3.2, 2, 2), (0, 0, .7), .5, 160, (1, .8, .6), 3); area((-1, -4, 5), (0, 0, .6), 1.6, 90)
     m, p = mat('blk', (.004, .004, .006), .07, 0., Coat_Weight=1.); nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 2.1; nz = node(nt, 'ShaderNodeTexNoise', Scale=3., Detail=6.); mxv = nt.nodes.new('ShaderNodeMix'); mxv.data_type = 'VECTOR'; mxv.inputs[0].default_value = .22
@@ -188,8 +206,9 @@ if SHOT == 'anvil':
         an = i/6*6.283+.4; o = lathe([(0, 1.0), (.014, 1.0), (.014, 7), (0, 7)], 'l', lm, 10, close=False); sgn = 1 if i % 2 else -1; o.rotation_euler = (Vector((math.cos(an)*.42, math.sin(an)*.42, sgn)).to_track_quat('Z', 'Y')).to_euler(); LS.append(o)
     pl = bpy.data.lights.new('p', 'POINT'); po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, -.35, 0); pl.shadow_soft_size = .1; cd.lens = 62; cd.dof.aperture_fstop = 5
     def upd(f):
-        on = 1 if f >= 84 else 0; k = math.exp(-max(0, f-84)/16.)*on; gl = on*(.25+.75*k); lp.inputs['Emission Strength'].default_value = 26*k; [setattr(o, 'hide_render', k < .04) for o in LS]; wp.inputs['Emission Strength'].default_value = 60*gl; pl.energy = 420*gl; pl.color = (.75, .92, 1) if f < 90 else (1, .55, .25)
-        an = math.radians(lerp(-112, -80, f/150)); r = lerp(8.0, 4.6, ss(f/80)); look((r*math.cos(an), r*math.sin(an), .62*r/5), (0, 0, 0)); cam.location.x += .02*k*math.sin(f*5)
+        F0_ = 60 if CAM else 128; on = 1 if f >= F0_ else 0; k = math.exp(-max(0, f-F0_)/16.)*on; gl = on*(.25+.75*k); lp.inputs['Emission Strength'].default_value = 26*k; [setattr(o, 'hide_render', k < .04) for o in LS]; wp.inputs['Emission Strength'].default_value = 60*gl; pl.energy = 420*gl; pl.color = (.75, .92, 1) if f < F0_+6 else (1, .55, .25)
+        an = math.radians(lerp(-112, -80, f/150)); r = lerp(8.0, 4.6, ss(f/130)); look((r*math.cos(an), r*math.sin(an), .62*r/5), (0, 0, 0)); cam.location.x += .02*k*math.sin(f*5)
+        if CAM: an = math.radians(lerp(-70, -104, f/150)); r = lerp(3.0, 1.75, ss(f/70)); look((r*math.cos(an), r*math.sin(an), .22*r), (0, 0, 0)); cam.location.x += .01*k*math.sin(f*5); cd.dof.aperture_fstop = 3
 if SHOT == 'bact':
     w.node_tree.nodes['Background'].inputs[0].default_value = (.004, .020, .018, 1); area((3, -4, 6), (0, 0, 0), 3, 420, (.8, 1, .95)); area((-5, 3, 2), (0, 0, 0), 3, 620, (.15, .9, .65)); area((3, 5, -1), (0, 0, 0), 3, 420, (.2, .5, 1))
     m, p = mat('bac', (.10, .42, .22), .35, 0., Subsurface_Weight=.6); p.inputs['Subsurface Radius'].default_value = (.2, .5, .3); bump(m, p, 9, .5, 5, .05); em, ep = mat('core', (.4, .8, 1), .1, 0., Emission_Strength=1.1); ep.inputs['Emission Color'].default_value = (.25, .7, 1, 1)
@@ -247,7 +266,9 @@ if SHOT == 'diamond':   # rough diamond holding a tiny drop of trapped water-ice
     for i in range(7): q = inst(ball(.055 if i == 0 else random.uniform(.012, .03), em, 3)); q.parent = o; q.location = (0, 0, 0) if i == 0 else [random.gauss(0, .22) for _ in range(3)]; q.scale = (1, .8, 1.15); D.append(q)
     pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 8; pl.color = (.2, .55, 1); pl.shadow_soft_size = .05; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, 0, .15); cd.lens = 62; cd.dof.aperture_fstop = 4
     def upd(f):
-        o.rotation_euler = (.12, .10, .35+f*.0085); r = lerp(8.4, 3.3, ss((f-20)/130)); an = math.radians(-92); look((r*math.cos(an), r*math.sin(an), .22*r), (0, 0, 0)); ep.inputs['Emission Strength'].default_value = 4+1.6*math.sin(f*.15)
+        o.rotation_euler = (.12, .10, .35+f*.0085); r = lerp(8.4, 3.2, ss((f-20)/200)); an = math.radians(-92); look((r*math.cos(an), r*math.sin(an), .22*r), (0, 0, 0)); 
+        if CAM: r = lerp(3.4, 1.62, ss(f/130)); look((r*math.cos(an), r*math.sin(an), .10*r), (0, 0, .02))
+        ep.inputs['Emission Strength'].default_value = 4+1.6*math.sin(f*.15)
 os.makedirs(OUT, exist_ok=True)
 for f in range(F0, F1, ST):
     fn = f'{OUT}/f_{f:04d}.jpg'
