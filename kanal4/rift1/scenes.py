@@ -94,8 +94,22 @@ def quake(cam0, cam1, tg0, tg1, T0, T1, T2, T3, foc=.95):    # T0 bang, T0-T1 ru
         return tone(im, 1.3, seed=int(t * 30))
     return f
 SC['quake'] = quake((3950, 0, 118), (4130, 0, 96), (4950, 0, -205), (4950, 0, -200), .8, 5.2, 6.0, 8.4)
+RV = None
 def river(u, t, W, H):
-    d = L('crack'); x = 3500 + 620 * u; y0 = np.mean([yc(x + k) for k in (-80, 0, 80)]); xt = x + 420; yt = np.mean([yc(xt + k) for k in (-90, 0, 90)]); z = flo(x) + 66; im, dep, c = frame(d, [x, y0 + 10, z], [xt, yt, z - 62], .75, W, H, pack(tm=t, **{**DEEP, 'dens': .0030, 'key': 1.0, 'mode': 3, 'e': (0, 1e5, 95., 34.)}), roll=.03 * math.sin(t * .4)); SN.draw(im, c[0], *c[1:], t, .3); return tone(im, 1.3, seed=int(t * 30))
+    global RV
+    d = L('crack')
+    if RV is None: g = np.random.default_rng(5); n = 6000; RV = dict(x0=g.uniform(0, 1100, n), o=g.normal(0, 1, n), h=g.exponential(1, n), v=g.uniform(.75, 1.35, n), p=g.uniform(0, 6.28, n), F=cv2.GaussianBlur(d['HM'][0], (0, 0), 9))
+    x = 3500 + 420 * u; y0 = np.mean([yc(x + k) for k in (-80, 0, 80)]); xt = x + 420; yt = np.mean([yc(xt + k) for k in (-90, 0, 90)]); z = flo(x) + 62; im, dep, c = frame(d, [x, y0 + 10, z], [xt, yt, z - 66], .75, W, H, pack(tm=t, **{**DEEP, 'dens': .0030, 'key': .95}), roll=.03 * math.sin(t * .4))
+    q = RV; F = q['F']; lay = np.zeros((H, W), np.float32); X0 = x + 15; px = X0 + (q['x0'] + t * 95 * q['v'] - 420 * u) % 1100; Yc = d['YC']
+    def pos(px):
+        yy = np.interp(px, np.arange(len(Yc)), Yc) + q['o'] * 13 + 3 * np.sin(px * .03 + q['p']); f = F[np.clip(yy, 0, F.shape[0] - 1).astype(int), np.clip(px, 0, F.shape[1] - 1).astype(int)]; return np.stack([px, yy, f + 4 + q['h'] * 6.5 + 1.5 * np.sin(px * .06 + q['p'] * 2)], 1)
+    def prj(P): v = P - c[0]; f, r, w = c[1], c[2], c[3]; zz = v @ f; return W / 2 + (v @ r) / np.maximum(zz, 1) * c[4] * W, H / 2 - (v @ w) / np.maximum(zz, 1) * c[4] * W, zz
+    A, B = pos(px), pos(px - 9 * q['v']); xa, ya, za = prj(A); xb, yb, zb = prj(B); ok = (za > 60) & (zb > 60) & (xa > 0) & (xa < W - 1) & (ya > 0) & (ya < H - 1); ii = np.nonzero(ok)[0]; ii = ii[dep[ya[ii].astype(int), xa[ii].astype(int)] > za[ii] * .97]; fo = np.exp(-za * .0022)
+    for lv in range(6):
+        l2 = np.zeros((H, W), np.uint8); w = [260, 150, 100, 70, 45, 0]; sel = [i for i in ii if w[lv] <= za[i] < ([1e9] + w)[lv]]
+        for i in sel: cv2.line(l2, (int(xa[i] * 8), int(ya[i] * 8)), (int(xb[i] * 8), int(yb[i] * 8)), int(255 * min(1, .35 + .4 * q['v'][i])), max(1, int((1, 1, 1.6, 1.8, 2, 2.4)[lv] * W / 1600)), cv2.LINE_AA, 3)
+        lay += l2.astype(np.float32) / 255 * (.22, .38, .5, .6, .6, .5)[lv]
+    s = W / 1600; im += (lay * .75 + cv2.GaussianBlur(lay, (0, 0), 7 * s) * .8 + cv2.GaussianBlur(lay, (0, 0), 28 * s) * .8)[..., None] * np.array([.10, .62, .95], np.float32); SN.draw(im, c[0], *c[1:], t, .2); return tone(im, 1.3, seed=int(t * 30))
 SC['river'] = river
 # ---- the island
 def atoll(kind):
@@ -105,9 +119,9 @@ def atoll(kind):
         if kind == 'live': a = -1.9 + .75 * u; r = 330 - 70 * e; cam = [C + r * math.cos(a), C - r * math.sin(a), 118 - 46 * e]; tg = [C, C, -4 + 14 * e]; P = dict(wl=0., tm=t, sunny=1., sea=1.1, wclear=.42, clo=.28, dens=.00016, amb=.40, key=2.1, lcol=(1.08, 1., .88), zmax=3., tmax=3000., lt=(-.5, .45, .62)); ex = 1.15
         elif kind == 'sink': a = -1.15 + .35 * u; r = 330; wl = 14 * smooth((u - .12) / .8) ** 1.6; cam = [C + r * math.cos(a), C - r * math.sin(a), 135 + wl]; tg = [C, C, -4 + wl]; P = dict(wl=wl, tm=t, sunny=1 - .45 * e, sea=1.1, wclear=.30, clo=.28, dens=.00016, amb=.40 - .15 * e, key=2.1 - .6 * e, lcol=(1.08, 1., .88), zmax=3., tmax=3000., lt=(-.5, .45, .62)); ex = 1.15 - .2 * e
         else:
-            a = -2.3 + .8 * u; r = 380 - 90 * e; cam = [C + r * math.cos(a), C - r * math.sin(a), 120 - 50 * e]; tg = [C, C, -16]; P = dict(bump=1.2, wl=1e3, tm=t, dens=.0026, amb=.9, key=1.5, fl=(.0015, .005, .014), fh=(.010, .050, .105), zmax=8., tmax=1500., lt=(-.5, .45, .62), lcol=(.5, .8, 1.05)); ex = 1.35
+            a = -2.3 + .8 * u; r = 380 - 90 * e; cam = [C + r * math.cos(a), C - r * math.sin(a), 120 - 50 * e]; tg = [C, C, -16]; P = dict(bump=1.2, wl=1e3, tm=t, dens=.0028, amb=.75, key=1.15, fl=(.0015, .005, .014), fh=(.010, .050, .105), zmax=8., tmax=1500., lt=(-.5, .45, .62), lcol=(.5, .8, 1.05)); ex = 1.35
         lp = NOLP
-        if kind == 'dark': b = a + .35; q = [C + 168 * math.cos(b), C - 168 * math.sin(b), 16 + 2 * math.sin(t)]; lp = np.array([[*q, 16., 44., 1., .93, .76]])
+        if kind == 'dark': b = a + .35; q = [C + 168 * math.cos(b), C - 168 * math.sin(b), 16 + 2 * math.sin(t)]; lp = np.array([[*q, 8., 42., 1., .93, .76]])
         im, dep, c = frame(d, cam, tg, .95 if kind != 'dark' else .8, W, H, pack(**P), lp, col=Q)
         if kind == 'dark':
             X, Y, Z = project(q, *c, W, H); X is not None and glow(im, X, Y, W * .004 * 160 / Z, (2.4, 2.2, 1.7)); SN.draw(im, c[0], *c[1:], t, .35)
@@ -115,11 +129,40 @@ def atoll(kind):
     return f
 for k in ('live', 'sink', 'dark'): SC['ato_' + k] = atoll(k)
 def ever(u, t, W, H):                                        # tip above the waves, then down the whole mountain
-    d = L('ever'); cx, cy = d['C']; e = smooth((u - .30) / .62); a = -.55 + .82 * smooth(u * 1.1); r = 100 + 250 * e; z = 9 - 57 * e; cam = [cx + r * math.cos(a), cy - r * math.sin(a), z]; tg = [cx, cy, 5 - 38 * e]
-    if z > .3: P = dict(wl=0., tm=t, sunny=1., sea=1.6, wclear=.35, clo=.10, dens=.0002, amb=.34, key=1.7, lcol=(1.08, 1., .9), zmax=12., tmax=2500., lt=(-.5, .5, .55)); ex = 1.1
-    else: P = dict(bump=.7, wl=1e3, tm=t, dens=.0014, amb=.55, key=1.7, fl=(.002, .010, .026), fh=(.018, .105, .19), zmax=12., tmax=1800., lt=(-.5, .5, .55), lcol=(.6, .9, 1.05), zlo=-80.); ex = 1.3
+    d = L('ever'); cx, cy = d['C']; e = smooth((u - .30) / .62); a = -.75 + .95 * smooth(u * 1.05); r = 100 + 165 * e; z = 9 - 52 * e; cam = [cx + r * math.cos(a), cy - r * math.sin(a), z]; tg = [cx, cy, 5 - 40 * e]
+    if 'BL' not in d: d['BL'] = cv2.GaussianBlur(cv2.dilate(d['HM'][0], np.ones((41, 41))), (0, 0), 14)
+    k = [cx + (r - q) * math.cos(a) for q in (0, 30, 60)], [cy - (r - q) * math.sin(a) for q in (0, 30, 60)]; g = max(d['BL'][int(np.clip(y, 0, 1418)), int(np.clip(x, 0, 1418))] for x, y in zip(*k)); cam[2] = max(z, g + 5)
+    if cam[2] > .3: P = dict(wl=0., tm=t, sunny=1., sea=1.6, wclear=.35, clo=.10, dens=.0002, amb=.34, key=1.7, lcol=(1.08, 1., .9), zmax=12., tmax=2500., lt=(-.5, .5, .55)); ex = 1.1
+    else: P = dict(bump=.9, wl=1e3, tm=t, dens=.0030, amb=.42, key=1.35, fl=(.002, .010, .026), fh=(.015, .090, .165), zmax=12., tmax=1600., lt=(-.5, .5, .55), lcol=(.62, .88, 1.0)); ex = 1.2
     im, dep, c = frame(d, cam, tg, .85, W, H, pack(**P), col=d['COL']); z <= .3 and SN.draw(im, c[0], *c[1:], t, .25); return tone(im, ex, seed=int(t * 30))
 SC['ever'] = ever
+import globe as G
+def _tr(P, k): return P[max(0, int(k[0])):int(k[1])]
+def ridgeP():                                                # present South America / Africa plate edge as unit vectors
+    o = [p for n, p in bounds() if ('SA' in n and 'AF' in n)]; return [np.array([G.vec(a, b) for a, b in p]) for p in o]
+def tear(u, t, W, H):                                        # today -> back together -> torn apart along a stepped line
+    k = 1 - smooth(u / .30) if u < .36 else smooth((u - .42) / .52); th = 57. * (1 - k); cam = G.camera(-14 - 8 * k + 2 * u, -6 + 2 * k, 3.05 - .35 * smooth(u), roll=.02); f = 1.32
+    pl = 1. if u < .90 else 1 - smooth((u - .90) / .1); im = G.draw(cam, W, H, f, 1., pl, th, sun=(-38, 22)); g = smooth((u - .33) / .06)
+    if g > 0:
+        M = G.rot(-30.6, 44., -G.SGN * th / 2)
+        for p in ridgeP(): G.line3(im, (p @ M.T) * 1.001, cam, W, H, f, (1.5, .50, .10), 2.4 + 2 * math.exp(-abs(u - .40) * 30), g * (1 + .25 * math.sin(t * 6)))
+    return tone(im, 1.25, seed=int(t * 30))
+SC['tear'] = tear
+def spl(P, n=400): P = np.array(P, float); q = np.linspace(0, len(P) - 1, n); from scipy.interpolate import CubicSpline; return CubicSpline(np.arange(len(P)), P)(q)
+def abw(u, t, W, H):                                         # cold water from Antarctica: north along the west side, blocked by the ridge, then through the gap
+    cam = G.camera(-30 + 8 * smooth(u), -46 + 40 * smooth(u), 2.9 - 1.15 * smooth(u), -28 + 7 * smooth(u), -40 + 38 * smooth(u)); f = 1.15; im = G.draw(cam, W, H, f, 0., 0., sun=(-60, 5)); lay = np.zeros((H, W), np.float32); g = np.random.default_rng(3); n = 1500
+    A = spl([(-42, -72), (-46, -62), (-50, -52), (-46, -44), (-39, -33), (-34, -24), (-31, -14), (-32, -5), (-28, -1.5), (-24, -.6), (-18.5, -.3), (-15, .0), (-10, -1.5), (-4, -5)], 1200); head = smooth(u * 1.12) * 1.02; w = np.interp(np.arange(1200) / 1200, [0, .35, .55, .74, .80, .88, 1], [4.2, 3.2, 3.0, 2.2, .42, .5, 3.])
+    s0, of, v = g.uniform(0, 1, n), g.normal(0, .5, n), g.uniform(.8, 1.2, n); s = (s0 + t * .05 * v) % 1.; s = s[(s < head)]; m = len(s); of = of[:m]
+    def P(s): i = np.clip(s * 1199, 0, 1198.9); lo, la = np.interp(i, np.arange(1200), A[:, 0]), np.interp(i, np.arange(1200), A[:, 1]); dl = np.gradient(A[:, 0]), np.gradient(A[:, 1]); q = np.hypot(*dl); nx, ny = -dl[1] / q, dl[0] / q; j = i.astype(int); lo = lo + nx[j] * of * w[j] + .3 * np.sin(s * 60 + of * 9); la = la + ny[j] * of * w[j]; return np.stack([np.cos(la * G.R_) * np.cos(lo * G.R_), np.cos(la * G.R_) * np.sin(lo * G.R_), np.sin(la * G.R_)], 1) * 1.001
+    xa, ya, za, fr = G.proj(P(s), cam, W, H, f); xb, yb, _, _ = G.proj(P(np.maximum(0, s - .010)), cam, W, H, f); l2 = np.zeros((H, W), np.uint8)
+    for i in np.nonzero(fr)[0]: cv2.line(l2, (int(xa[i] * 8), int(ya[i] * 8)), (int(xb[i] * 8), int(yb[i] * 8)), 235, max(1, int(2.2 * W / 1600)), cv2.LINE_AA, 3)
+    lay = l2.astype(np.float32) / 255; q = W / 1600; im += (lay * .9 + cv2.GaussianBlur(lay, (0, 0), 6 * q) * 1.0 + cv2.GaussianBlur(lay, (0, 0), 24 * q) * 1.2)[..., None] * np.array([.12, .75, 1.15], np.float32)
+    for p in ridgeP(): G.line3(im, p * 1.001, cam, W, H, f, (1.2, .42, .10), 1.6, .55)
+    return tone(im, 1.25, seed=int(t * 30))
+SC['abw'] = abw
+def dot(u, t, W, H):                                         # everything humans have seen of the deep sea floor = one Rhode Island
+    e = smooth(u * 1.02); dist = 1 + 1.9 * (1 - e) + .105 * e; cam = G.camera(-44 - 27.0 * smooth(u * 1.25), 14 + 26.2 * smooth(u * 1.25), dist, -46 - 25.5 * smooth(u * 1.3), 12 + 29.6 * smooth(u * 1.3)); im = G.draw(cam, W, H, 1.15, 0., 0., 0., smooth((u - .22) / .3), (-71.5, 41.6, .0060), sun=(-62, 25)); return tone(im, 1.2, seed=int(t * 30))
+SC['dot'] = dot
 def main():
     m, n = sys.argv[1:3]; f = SC[n]
     if m == 'test':
