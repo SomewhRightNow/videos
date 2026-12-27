@@ -71,15 +71,19 @@ def table(col=(.035, .035, .04), rough=.32):
 def studio(k=1.):   # dark-field light: two strips behind the glass, one soft key
     area((-3.2, 2.6, 2.2), (0, 0, 1), .5, 260*k, (.72, .86, 1), 4); area((3.4, 2.2, 2.2), (0, 0, 1), .5, 220*k, (1, .93, .84), 4); area((-1.5, -4, 5), (0, 0, .8), 2.2, 130*k, (1, .97, .93)); area((0, 7, 2.5), (0, 0, 1), 6, 200*k, (.10, .24, .52), 2.4)
 WAT = (.86, .955, 1.)
+def backdrop(c0=(.012, .05, .13), c1=(.16, .46, .80), k=1., z=1.6, y=9, rad=5.2):   # glowing gradient wall: makes glass and water readable
+    m = bpy.data.materials.new('bd'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); e.inputs[1].default_value = k; tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1/rad, 1, 1.35/rad); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'QUADRATIC_SPHERE'; cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*c0, 1); cr.color_ramp.elements[1].color = (*c1, 1)
+    nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], gr.inputs[0]); nt.links.new(gr.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs[0])
+    b = box((44, .1, 26), 'bd', m, (0, y, z), 0); return b
 def cup(level=1.9, R=.72, H=2.35, wall=.055, base=.16):
     gm, _ = glassmat('glass', (1, 1, 1), 1.45); pr = [(0, 0), (R-.06, 0), (R, .05), (R+.06, H), (R+.06-wall/2, H+.02), (R+.06-wall, H), (R-wall, base+.06), (R-wall-.08, base), (0, base)]
     g = lathe(pr, 'glass', gm, close=False); wm, wp = glassmat('water', WAT, 1.33); ri = lambda z: R-wall+.06*(z/H)+.004
     w_ = lathe([(0, base-.002), (R-wall-.08, base-.002), (ri(base+.06), base+.06), (ri(level), level), (ri(level)-.03, level-.012), (0, level-.012)], 'water', wm, close=False); return g, w_, wp
 if SHOT in ('glass', 'sink', 'shrink'):
-    table(); studio(); g, wt, wp = cup(); base = [v.co.copy() for v in wt.data.vertices]; cd.lens = 70; cd.dof.aperture_fstop = 4
+    table(); studio(.55); backdrop(); g, wt, wp = cup(); base = [v.co.copy() for v in wt.data.vertices]; cd.lens = 58; cd.dof.aperture_fstop = 4
     def icecube(sz, cloud):
         m, p = glassmat('ice', (.93, .975, 1), 1.31, .06); bump(m, p, 5, .5, 6, .05); o = box((sz,)*3, 'ice', m, bev=.05)
-        cm, cp = mat('cl', (.9, .95, 1), .9, 0.); cp.inputs['Alpha'].default_value = cloud
+        cm, cp = mat('cl', (.9, .95, 1), .9, 0.); cp.inputs['Alpha'].default_value = cloud; cp.inputs['Emission Color'].default_value = (.75, .9, 1, 1); cp.inputs['Emission Strength'].default_value = .55
         c = inst(ball(sz*.30, cm, 3)); c.parent = o; return o
     if SHOT == 'sink': i1, i2 = icecube(.46, .35), icecube(.46, .75)
     if SHOT == 'shrink':
@@ -93,17 +97,17 @@ if SHOT in ('glass', 'sink', 'shrink'):
     def upd(f):
         for v, b in zip(wt.data.vertices, base):
             if b.z > 1.85: r = math.hypot(b.x, b.y); v.co.z = b.z+.006*math.sin(r*16-f*.35)*(1-ss(f/90) if SHOT != 'glass' else .35)
-        if SHOT == 'glass': an = math.radians(lerp(-100, -72, f/200)); r = lerp(7.6, 5.6, ss(f/200)); look((r*math.cos(an), r*math.sin(an), 2.0), (0, 0, 1.18))
+        if SHOT == 'glass': an = math.radians(lerp(-100, -72, f/200)); r = lerp(9.2, 7.0, ss(f/200)); look((r*math.cos(an), r*math.sin(an), 2.1), (0, 0, 1.12))
         if SHOT == 'sink':
             i1.location = (-.26, .05, 1.80+.035*math.sin(f*.11)); i1.rotation_euler = (.12*math.sin(f*.07), .25, .3+f*.004)
             t = max(0, f-24)/30; z = max(.43, 2.9-4.5*t*t) if t < .5 else 0
             zi = 1.775; vt = .62; t1 = .5; z = 2.9-4.5*t*t if t < t1 else max(.405, zi-vt*(t-t1)-(.0)); i2.location = (.27, -.05, z); i2.rotation_euler = (.35*ss(t)*(1-ss((1.2-z)*1.6+.2)) if z > .41 else 0, .5*(z-.405)*.35, .9)
-            an = math.radians(lerp(-96, -80, f/150)); r = lerp(6.2, 5.2, f/150); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, 1.12))
+            an = math.radians(lerp(-96, -80, f/150)); r = lerp(8.0, 6.6, f/150); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, 1.08))
         if SHOT == 'shrink':
             k = lerp(1, .0125, ss((f-18)/40)**.42 if f > 18 else 0); g.scale = wt.scale = (k,)*3; on = f > 58; g.hide_render = wt.hide_render = on; core.hide_render = not on; pl.energy = .035 if on else 0
-            d = lerp(6.2, .52, ss((f-20)/70)); look((-.35*d, -.90*d, .34*d+.02), (0, 0, lerp(1.15, .02, ss((f-14)/46)))); cd.dof.aperture_fstop = 4 if d > 2 else 8
+            d = lerp(8.0, .52, ss((f-20)/70)); look((-.35*d, -.90*d, .34*d+.02), (0, 0, lerp(1.15, .02, ss((f-14)/46)))); cd.dof.aperture_fstop = 4 if d > 2 else 8
 if SHOT == 'press':
-    table(); studio(1.1); st, sp = mat('steel', (.45, .46, .48), .26, 1.); bump(st, sp, 40, .05); dk, _ = mat('dark', (.05, .055, .065), .4, .9)
+    table(); studio(.8); backdrop(); st, sp = mat('steel', (.45, .46, .48), .26, 1.); bump(st, sp, 40, .05); dk, _ = mat('dark', (.05, .055, .065), .4, .9)
     gm, _ = glassmat('tube', (1, 1, 1), 1.47); lathe([(.80, .3), (1.05, .3), (1.05, 2.9), (.80, 2.9)], 'tube', gm); lathe([(0, 0), (1.5, 0), (1.5, .26), (1.4, .3), (0, .3)], 'base', st, close=False); lathe([(1.02, 2.86), (1.35, 2.86), (1.4, 2.92), (1.4, 3.12), (1.35, 3.18), (.86, 3.18), (.86, 2.9), (1.02, 2.9)], 'ring', st)
     for i in range(6):
         an = i/6*6.283+.5; r = lathe([(0, .26), (.075, .26), (.075, 3.0), (0, 3.0)], 'rod', st, 24, close=False); r.location = (1.24*math.cos(an), 1.24*math.sin(an), 0); n = lathe([(0, 3.18), (.13, 3.18), (.13, 3.30), (0, 3.30)], 'nut', dk, 6, False, False); n.location = r.location
@@ -112,15 +116,15 @@ if SHOT == 'press':
     def upd(f):
         z = 2.45 if f < 0 else lerp(2.75, 2.02, ss(f/40)) if f < 40 else lerp(2.02, 1.90, ss((f-40)/90)); z += (.004*math.sin(f*2.1) if f > 40 else 0); ps.location.z = z; lv = min(z, 2.02)
         for v, b in zip(wt.data.vertices, base): v.co.z = b.z if b.z < .8 else lv+.0005
-        an = math.radians(lerp(-104, -78, f/150)); r = lerp(8.2, 6.6, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 2.35), (0, 0, 1.72))
+        an = math.radians(lerp(-104, -78, f/150)); r = lerp(11.5, 8.8, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 2.5), (0, 0, 1.66))
 if SHOT == 'jet':
     table((.02, .022, .026), .5); st, sp = mat('steel', (.42, .43, .45), .30, 1.); bump(st, sp, 50, .06); br, _ = mat('brass', (.78, .50, .18), .25, 1.); dk, _ = mat('dk', (.004, .004, .005), .8, 0.)
     area((-4, -2, 4), (0, 0, .5), 1.2, 420, (.8, .9, 1), 3); area((4, 3, 3), (0, 0, .5), 1., 520, (1, .88, .7), 3); area((0, 6, 2), (0, 0, .6), 5, 260, (.12, .3, .7), 2)
     pA = box((5, 1.9, .34), 'pa', st, (0, -.965, .55)); pB = box((5, 1.9, .34), 'pb', st, (0, .965, .55)); fill = box((5, .032, .336), 'fill', st, (0, 0, .55), 0)
     jm, jp = mat('jet', (.9, .97, 1), .15, 0., Emission_Strength=1.6); jp.inputs['Emission Color'].default_value = (.75, .9, 1, 1)
     nz = lathe([(0, 1.02), (.03, 1.02), (.10, 1.12), (.10, 1.5), (.17, 1.58), (.17, 2.0), (.26, 2.05), (.26, 2.5), (.17, 2.55), (.17, 5), (0, 5)], 'nz', st, 48, close=False); cl = lathe([(.175, 1.62), (.23, 1.62), (.23, 1.9), (.175, 1.9)], 'cl', br, 6, False); jt = lathe([(0, .72), (.013, .72), (.011, 1.03), (0, 1.03)], 'jt', jm, 16, close=False); j2 = lathe([(0, .0), (.05, .0), (.014, .4), (0, .4)], 'j2', jm, 16, close=False)
-    random.seed(8); dm = ball(1, jm, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.6, 2.6), random.uniform(1.0, 3.2), random.uniform(.004, .012)) for _ in range(420)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
-    MS = [(inst(ball(1, mm, 2)), random.random(), random.random()*6.28) for _ in range(26)]; cd.lens = 62; cd.dof.aperture_fstop = 3.2
+    random.seed(8); dm = ball(1, jm, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.6, 2.6), random.uniform(1.0, 3.2), random.uniform(.003, .010)) for _ in range(900)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
+    MS = [(inst(ball(1, mm, 2)), random.random(), random.random()*6.28) for _ in range(0)]; cd.lens = 62; cd.dof.aperture_fstop = 3.2
     def upd(f):
         x = lerp(-.9, .75, f/130)
         for o in (nz, cl, jt, j2): o.location.x = x
@@ -153,7 +157,7 @@ if SHOT in ('lock', 'split'):
             rr = r0.slerp(r1, dl); rr = Quaternion((math.sin(ph[3]), math.cos(ph[4]), .3), .5*(1-dl)*math.sin(f*.15+ph[5])*2) @ rr
             pair = Vector((.36 if idx % 2 else -.36, 0, 0))*ss(b*.9) if SHOT == 'split' else Vector(); o.location = pos+pair
             a1.location = pos+rr @ h1+v1*b*1.3+pair*0; a2.location = pos+rr @ h2+(v2*b*1.3 if idx % 2 else pair)
-        an = math.radians(lerp(-66, -32, f/150)); r = lerp(16.5, 14.2, f/150); look((r*math.cos(an), r*math.sin(an), 6.2), (0, 0, -.15), (r*.2*math.cos(an), r*.2*math.sin(an), 1.4))
+        an = math.radians(lerp(-66, -32, f/150)); r = lerp(21, 17.5, f/150); look((r*math.cos(an), r*math.sin(an), 6.2), (0, 0, -.15), (r*.2*math.cos(an), r*.2*math.sin(an), 1.4))
 if SHOT == 'super':
     w.node_tree.nodes['Background'].inputs[0].default_value = (.010, .003, .002, 1); area((6, -6, 8), (0, 0, 0), 4, 700, (1, .8, .6)); area((-8, 3, 3), (0, 0, 0), 4, 1100, (1, .25, .08)); area((2, 8, -3), (0, 0, 0), 4, 700, (.3, .5, 1))
     om, op = mat('O', (.035, .035, .045), .18, .6, Coat_Weight=.8); hm, hp = mat('H', (1, .7, .3), .3, 0., Emission_Strength=5.); hp.inputs['Emission Color'].default_value = (1, .45, .10, 1); mo, mh = ball(.40, om), ball(.10, hm, 2); random.seed(6); d = 1.9; n = 4; OO = []
