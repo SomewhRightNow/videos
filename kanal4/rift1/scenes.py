@@ -207,6 +207,46 @@ SC['abw'] = abw
 def dot(u, t, W, H):                                         # everything humans have seen of the deep sea floor = one Rhode Island
     e = smooth(u * 1.02); dist = 1 + 1.9 * (1 - e) + .105 * e; cam = G.camera(-44 - 27.0 * smooth(u * 1.25), 14 + 26.2 * smooth(u * 1.25), dist, -46 - 25.5 * smooth(u * 1.3), 12 + 29.6 * smooth(u * 1.3)); im = G.draw(cam, W, H, 1.15, 0., 0., 0., smooth((u - .22) / .3), (-71.5, 41.6, .0060), sun=(-62, 25)); return tone(im, 1.2, seed=int(t * 30))
 SC['dot'] = dot
+# ---- marine snow: soft clumps built from thousands of tiny bits
+def clump(seed, n=2600, arms=9):                              # random-walk aggregate, points in a unit ball
+    r = np.random.default_rng(seed); P = [np.zeros((1, 3))]
+    for k in range(arms * 3): b = P[r.integers(len(P))]; o = b[r.integers(len(b))]; m = int(n / arms / 3); P.append(o + np.cumsum(r.normal(0, .035 if k % 3 else .055, (m, 3)), 0) * r.uniform(.5, 1.))
+    q = np.concatenate(P); q -= q.mean(0); return q / np.percentile(np.linalg.norm(q, axis=1), 97)
+def splat(lay, x, y, a):                                      # additive points, bilinear
+    h, w = lay.shape; ok = (x > 1) & (y > 1) & (x < w - 3) & (y < h - 3); x, y, a = x[ok], y[ok], a[ok]; i, j = x.astype(int), y.astype(int); u, v = x - i, y - j
+    for di, dj, k in ((0, 0, (1 - u) * (1 - v)), (1, 0, u * (1 - v)), (0, 1, (1 - u) * v), (1, 1, u * v)): lay += np.bincount((j + dj) * w + i + di, a * k, h * w).reshape(h, w).astype(np.float32)
+SPR = None
+def sprites():
+    global SPR
+    if SPR is None:
+        SPR = []
+        for k in range(18): q = clump(40 + k, 1500, 5); l = np.zeros((160, 160), np.float32); splat(l, 80 + q[:, 0] * 46, 80 + q[:, 1] * 46, np.full(len(q), .16)); l = cv2.GaussianBlur(l, (0, 0), 1.3) + cv2.GaussianBlur(l, (0, 0), 5) * 1.2; SPR.append(np.clip(l, 0, 1.4))
+    return SPR
+def water_bg(W, H, t, cx=.5, cy=.42):
+    y, x = np.mgrid[0:1:H * 1j, 0:1:W * 1j].astype(np.float32); g = np.exp(-(((x - cx) * 1.5) ** 2 + ((y - cy) * 1.15) ** 2) * 2.6); return np.stack([.002 + .007 * g, .006 + .034 * g, .014 + .062 * g], -1)
+def snowfall(u, t, W, H):                                     # clumps sink past the lens, sharp ones and blurred ones
+    r = np.random.default_rng(8); n = 520; im = water_bg(W, H, t); S = sprites(); s = W / 1920; z = np.sort(r.random(n) ** 1.6)[::-1] * 7 + .55; X, Y, sz, v, a = r.uniform(-1, 1, n), r.random(n), r.random(n) ** 2 * .8 + .35, r.uniform(.7, 1.3, n), r.uniform(0, 6.28, n); lay = np.zeros((H, W), np.float32)
+    for k in range(n):
+        zz = z[k]; x = W / 2 + (X[k] * 2.6 * zz + .10 * math.sin(t * .5 + a[k]) + .05 * t) / zz * W * .36; y = ((Y[k] + t * .085 * v[k] / zz ** .75) % 1.2 - .1) * H; R = max(3, int(118 * s * sz[k] / zz)); bl = abs(1 / zz - 1 / 1.9) * 15 * s
+        if x < -R or x > W + R: continue
+        if R <= 5: cv2.circle(lay, (int(x * 8), int(y * 8)), int(max(.7, R * .22) * 8), .30, -1, cv2.LINE_AA, 3); continue
+        q = cv2.warpAffine(S[k % 18], cv2.getRotationMatrix2D((80, 80), math.degrees(a[k] + t * .12 * (v[k] - 1) * 3), 1.), (160, 160)); q = cv2.resize(q, (2 * R, 2 * R), interpolation=cv2.INTER_AREA if R < 80 else cv2.INTER_CUBIC); q = cv2.GaussianBlur(q, (0, 0), bl) if bl > .8 else q; x0, y0 = int(x) - R, int(y) - R; xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + 2 * R), min(H, y0 + 2 * R)
+        if xb > xa and yb > ya: lay[ya:yb, xa:xb] += q[ya - y0:yb - y0, xa - x0:xb - x0] * (.62 if zz > 1. else .34)
+    lay = np.minimum(lay, 1.5); im += lay[..., None] * np.array([.52, .60, .58], np.float32); return tone(im, 1.25, seed=int(t * 30))
+SC['snowfall'] = snowfall
+FL = None
+def floc(u, t, W, H):                                         # falling together with one single clump
+    global FL
+    if FL is None: q = clump(7, 26000, 16); r = np.random.default_rng(3); FL = (q, r.random(len(q)) ** 2 * 1.2 + .25, r.random((330, 4)), clump(91, 5200, 7))
+    q, w_, D_, q2 = FL; s = W / 1920; a = t * .16; c, d = math.cos(a), math.sin(a); im = water_bg(W, H, t, .5, .5); e = 1.0 + .16 * smooth(u)
+    def cl(q, w_, cx, cy, R, a, dim):
+        c, d = math.cos(a), math.sin(a); x = q[:, 0] * c + q[:, 2] * d; z = -q[:, 0] * d + q[:, 2] * c; y = q[:, 1]; k = 1 / (1 + z * .22); lay = np.zeros((H, W), np.float32); lay2 = np.zeros((H, W), np.float32); f = np.abs(z) < .38; A = w_ * (1.05 - .55 * z) * .055 * dim
+        splat(lay, cx + x[f] * R * k[f], cy + y[f] * R * k[f], A[f]); splat(lay2, cx + x[~f] * R * k[~f], cy + y[~f] * R * k[~f], A[~f]); return cv2.GaussianBlur(lay, (0, 0), 1.2 * s) * 2.6 + cv2.GaussianBlur(lay2, (0, 0), 3.2 * s) * 3.6 + cv2.GaussianBlur(lay + lay2, (0, 0), 16 * s) * 1.6
+    L_ = cl(q, w_, W * (.53 + .012 * math.sin(t * .6)), H * (.50 + .010 * math.sin(t * .8)), 330 * s * e, a, 1.); L_ += cl(q2, np.full(len(q2), .9), W * .20, H * (.86 - .035 * t), 120 * s, -a * 1.4 + 1, .8); lay = np.zeros((H, W), np.float32)
+    for X, Y, Z, V in D_: y = (Y - t * (.10 + .28 * Z)) % 1.; cv2.circle(lay, (int((X + .012 * math.sin(t + V * 6)) * W * 8), int(y * H * 8)), int((.9 + 2.6 * Z ** 6 * 3) * s * 8), .12 + .30 * V ** 2, -1, cv2.LINE_AA, 3)
+    L_ = np.minimum(L_, 1.6); k = np.clip(L_ / 1.1, 0, 1)[..., None]; im += L_[..., None] * (np.array([.62, .50, .34], np.float32) * (1 - k) + np.array([.80, .78, .66], np.float32) * k) + cv2.GaussianBlur(lay, (0, 0), 1.6 * s)[..., None] * np.array([.42, .60, .66], np.float32); return tone(im, 1.2, seed=int(t * 30))
+SC['floc'] = floc
+SC['quake2'] = quake((4400, 0, 52), (4300, 0, 66), (5250, 0, -150), (5150, 0, -175), -6., -1., .4, 5.6)
 def main():
     m, n = sys.argv[1:3]; f = SC[n]
     if m == 'test':

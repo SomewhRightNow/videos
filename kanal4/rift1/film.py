@@ -4,7 +4,7 @@
 import os, sys, json, math, subprocess, numpy as np, soundfile as sf, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 P = os.path.dirname(os.path.abspath(__file__)); os.chdir(P)
-B = '/dev/shm/rift/L'; S = '/dev/shm/rift/src'; NO = '/dev/shm/rift/noaa'; os.makedirs(B, exist_ok=True)
+B = os.environ.get('LB', '/dev/shm/rift/L'); S = '/dev/shm/rift/src'; NO = '/dev/shm/rift/noaa'; os.makedirs(B, exist_ok=True)
 VO = os.environ.get('VO', 'vo'); VW, VH, FPS = 2560, 1440, 30; GAP, TAIL, HEAD = 0.26, 7.5, 0.35
 FD = '/home/user/Filmler/fonts'; ICE = (120, 220, 255); AMBER = (255, 178, 32); RED = (226, 40, 48); W_ = (255, 255, 255)
 FB = lambda z: ImageFont.truetype(f'{FD}/Outfit-Bold.ttf', int(z)); FM = lambda z: ImageFont.truetype(f'{FD}/GeistMono-Bold.ttf', int(z))
@@ -33,7 +33,7 @@ def wt(i, key, nth=0, frac=0.3):
     return start[i] + dur[i] * frac
 # ---------------- shots: line -> [(src, offset|cont, move, weight | "word" = the cut lands on that word)]
 SH = {int(k): v for k, v in json.load(open('shots.json')).items()}
-TRIM = {'helm': '.80:.17:.10', 'mid': '.84:.08:0', 'bigred': '.86:.14:.12', 'pig': '.56:.18:.06', 'csq': '.9:.1:.08', 'high': '.86:.14:.13', 'atolla': '.9:.1:0', 'gsq': '.84:.08:.13', 'trawl': '.94:.03:.03'}   # keep-size : x : y (fractions)
+TRIM = {'helm': '.80:.17:.14', 'mid': '.84:.08:0', 'bigred': '.86:.14:.12', 'pig': '.56:.215:.06', 'csq': '.9:.1:.08', 'high': '.86:.14:.13', 'atolla': '.9:.1:0', 'gsq': '.84:.08:.13', 'trawl': '.94:.03:.03'}   # keep-size : x : y (fractions)
 LINEOF = {}; pieces = []; last = {}
 for i in range(N):
     a0 = 0.0 if i == 0 else start[i] - GAP / 2; b0 = start[i + 1] - GAP / 2 if i < N - 1 else END; sh = SH[i]; T_ = [a0] + [None] * (len(sh) - 1) + [b0]
@@ -105,22 +105,22 @@ def depth(t):
     for (a, x), (b, y) in zip(KF, KF[1:]):
         if a <= t < b: return x + (y - x) * ss((t - a) / max(1e-3, b - a))
     return KF[-1][1]
-HIDE = [(21, 31), (37, 39), (41, 42), (43, 44)]              # map / globe shots: no depth line
+HIDE = [(21, 31), (37, 39), (41, 42), (43, 45)]              # map / globe shots: no depth line
 def hud(im, t):
     if t < start[4] + .1 or t > END - TAIL: return
     a = ease((t - start[4] - .1) / .5) * (1 - ss((t - (END - TAIL - .5)) / .5))
     for i, j in HIDE: a *= 1 - ss((t - start[i] + .15) / .3) * (1 - ss((t - start[j] + .15) / .3))
     if a <= .01: return
-    x, y0, y1 = 2478, 190, 1200; Y = lambda d: y0 + (y1 - y0) * d / DM; D = depth(t); lay = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle([x - 330, y0 - 92, x + 46, y1 + 74], 28, fill=(4, 9, 18, 150)); d.text((x - 306, y0 - 52), 'DEPTH', font=FM(34), fill=ICE + (255,), anchor='lm'); d.line([(x, y0), (x, y1)], fill=(255, 255, 255, 70), width=8); mx = max(depth(q) for q in np.linspace(start[4], t, 24)) if t > start[31] else D; d.line([(x, y0), (x, Y(D))], fill=(40, 150, 230, 255), width=12)
+    x, y0, y1 = 2478, 190, 1200; Y = lambda d: y0 + (y1 - y0) * d / DM; D = depth(t); lay = Image.new('RGBA', (VW, VH), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); d.rounded_rectangle([x - 330, y0 - 92, x + 46, y1 + 74], 28, fill=(4, 9, 18, 96)); d.text((x - 306, y0 - 52), 'DEPTH', font=FM(34), fill=ICE + (255,), anchor='lm'); d.line([(x, y0), (x, y1)], fill=(255, 255, 255, 70), width=8); mx = max(depth(q) for q in np.linspace(start[4], t, 24)) if t > start[31] else D; d.line([(x, y0), (x, Y(D))], fill=(40, 150, 230, 255), width=12)
     kn = t >= wt(35, 'ring', 0, .45); M = [(200, 'LAST PLANT', '200 M', D >= 199 or t > start[9]), (1000, 'LAST SUNLIGHT', '1,000 M', t >= start[12]), (4500, 'ROBOT LIMIT', '4,500 M', t >= start[40]), (7856, 'BOTTOM', '7,856 M', True)]
     for dv, nm, lb, on in M:
         if not on: continue
-        yy = Y(dv); d.ellipse([x - 11, yy - 11, x + 11, yy + 11], fill=(235, 240, 250, 255)); up = -18 if dv != 1000 else 22; near = abs(Y(D) - yy) < 60 and dv != 7856
+        yy = Y(dv); d.ellipse([x - 11, yy - 11, x + 11, yy + 11], fill=(235, 240, 250, 255)); near = abs(Y(D) - yy) < 62
         if near: continue
-        d.text((x - 34, yy + (0 if dv != 1000 else 18)), nm, font=FM(26), fill=(200, 212, 228, 255), anchor='rm')
+        d.text((x - 34, yy + (-8 if dv == 200 else 24 if dv == 1000 else 0)), nm, font=FM(32), fill=(214, 224, 238, 255), anchor='rm', stroke_width=4, stroke_fill=(4, 9, 18, 200))
     if t >= start[12]:                                        # the thing that does not belong: we swam past it
         pu = 1 + .22 * math.sin(t * 5); yy = Y(900); d.ellipse([x - 17 * pu, yy - 17 * pu, x + 17 * pu, yy + 17 * pu], fill=AMBER + (255,))
-        if abs(Y(D) - yy) >= 60: d.text((x - 34, yy - 16), '???' if not kn else 'ISLAND', font=FB(34), fill=AMBER + (255,), anchor='rm')
+        if abs(Y(D) - yy) >= 60: d.text((x - 34, yy - 14), '???' if not kn else 'ISLAND', font=FB(38), fill=AMBER + (255,), anchor='rm')
     yy = Y(D); p = 1 + .2 * math.sin(t * 6); d.ellipse([x - 24 * p, yy - 24 * p, x + 24 * p, yy + 24 * p], outline=ICE + (230,), width=5); tx = f'{int(round(D if D < 100 else round(D / 10) * 10 if abs(D - round(D / 10) * 10) > 0 and D not in (3846, 2986, 7856) else D)):,} M'; f = FB(58); w = d.textlength(tx, font=f); yq = max(y0 + 6, min(y1 - 6, yy)); d.rounded_rectangle([x - 60 - w - 22, yq - 42, x - 48, yq + 42], 16, fill=(10, 34, 62, 240)); d.text((x - 70, yq), tx, font=f, fill=W_ + (255,), anchor='rm'); im.alpha_composite(fade(lay, a))
 def eiffel(h, col):                                          # simple tower outline for scale (330 m)
     w = h * .40; im = Image.new('RGBA', (int(w) + 8, int(h) + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = w / 2 + 4; hw = lambda q: w * .5 * (math.exp(-3.1 * q) * .97 + .012); pts = [(c - hw(q), h + 4 - q * h) for q in np.linspace(0, 1, 60)] + [(c + hw(q), h + 4 - q * h) for q in np.linspace(1, 0, 60)]; d.polygon(pts, fill=col + (255,)); r = w * .27; d.pieslice([c - r, h + 4 - r * 1.05, c + r, h + 4 + r * 1.05], 180, 360, fill=(0, 0, 0, 0)); 
@@ -131,7 +131,7 @@ def bars(im, t, x, y, items):                                # animated comparis
         u = ease((t - t0) / .9)
         if u <= 0: continue
         w = int(20 + 1180 * v * u); o = Image.new('RGBA', (1560, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.text((10, 34), nm, font=FB(56), fill=W_ + (255,), anchor='lm', stroke_width=6, stroke_fill=(0, 0, 0, 255)); d.rounded_rectangle([10, 78, 10 + w, 158], 18, fill=col + (255,)); u > .6 and d.text((w + 40, 118), lab, font=FB(60), fill=col + (255,), anchor='lm', stroke_width=6, stroke_fill=(0, 0, 0, 255)); put(im, shadow(o, 14, .6), x, y + k * 220, min(1, u * 3))
-SRCLAB = {'b_drain': 'REAL DEPTH DATA · HEIGHT EXAGGERATED', 'b_jump': 'REAL DEPTH DATA · HEIGHT EXAGGERATED', 'b_tear': 'RECONSTRUCTION FROM REAL COASTLINES', 'b_abw': 'REAL RELIEF DATA · FLOW SIMPLIFIED', 'b_river': 'REAL DEPTH DATA ×4 · FLOW SIMULATED', 'b_ever': 'REAL ELEVATION DATA · TRUE SCALE', 'b_dot': 'REAL RELIEF DATA', 'b_mig': 'SIMULATION · NOT TO SCALE', 'b_bio': 'SIMULATION', 'b_spit': 'SIMULATION', 'b_bottom': '3D RECONSTRUCTION', 'b_quake': 'REAL DEPTH DATA ×4 · RUPTURE SIMULATED', 'b_quake2': 'REAL DEPTH DATA ×4 · RUPTURE SIMULATED', 'b_sub1': '3D ON REAL DEPTH DATA · HEIGHT ×4'}
+SRCLAB = {'b_drain': 'REAL DEPTH DATA · HEIGHT EXAGGERATED', 'b_jump': 'REAL DEPTH DATA · HEIGHT EXAGGERATED', 'b_tear': 'RECONSTRUCTION FROM REAL COASTLINES', 'b_abw': 'REAL RELIEF DATA · FLOW SIMPLIFIED', 'b_river': 'REAL DEPTH DATA ×4 · FLOW SIMULATED', 'b_ever': 'REAL ELEVATION DATA · TRUE SCALE', 'b_dot': 'REAL RELIEF DATA', 'b_mig': 'SIMULATION · NOT TO SCALE', 'b_bio': 'SIMULATION', 'b_spit': 'SIMULATION', 'b_snowfall': 'SIMULATION', 'b_floc': 'SIMULATION', 'b_bottom': '3D RECONSTRUCTION', 'b_quake': 'REAL DEPTH DATA ×4 · RUPTURE SIMULATED', 'b_quake2': 'REAL DEPTH DATA ×4 · RUPTURE SIMULATED', 'b_sub1': '3D ON REAL DEPTH DATA · HEIGHT ×4'}
 SAME = {'cgar', 'gsq', 'pig', 'liz', 'bubble', 'weird', 'sponge', 'anc', 'poly', 'wall'}
 PT = [p['ta'] for p in pieces]
 def cur(t): return pieces[max(k for k in range(len(PT)) if t >= PT[k] - 1e-6)]['src']
@@ -147,14 +147,15 @@ def annotate(im, t):
         if t0 <= t < till: put(im, C(('p', txt), lambda: pill(txt, FB(z), fg=col, dot=dot)), x, y, ease((t - t0) / .3), 30)
     def sl(txt, key, t1, col=W_, y=1080, f=.3, n=0, z=210):
         t0 = T(key, n, f) - .05 if isinstance(key, str) else key
-        if t0 <= t < t1: o = C(('s', txt), lambda: slam(txt, col, z)); put(im, o, VW / 2 - o.width / 2, y, ease((t - t0) / .22), 60)
+        if t0 <= t < t1: o = C(('s', txt), lambda: slam(txt, col, z)); put(im, o, CX - o.width / 2, y, ease((t - t0) / .22), 60)
+    CX = VW / 2 if (li < 4 or any(i <= li < j for i, j in HIDE)) else (VW - 380) / 2
     e = start[li + 1] - GAP / 2 if li + 1 < N else END - TAIL
     if li == 0:
         for tx, x, y in (('BRAZIL', 150, 1130), ('AFRICA', 1660, 560)):
             if t < 2.0: put(im, C(('pn', tx), lambda: pill(tx, FB(78), pad=(40, 20))), x, y, ease((t - .1) / .3) * (1 - ss((t - 1.6) / .35)), 30)
         sl('SPLIT OPEN', 'split', e, AMBER, f=.8, z=230, y=1010)
     elif li == 1: b('nine|900|950', '950 KM', 'ONE SINGLE CRACK', '590 MILES', col=AMBER, till=T('years', 0, .45) - .1); sl('ALMOST NOTHING', 'almost', e, (255, 90, 80), f=.85, z=200)
-    elif li == 2: pl('"IT\'S DEAD DOWN THERE"', 'dead', 160, z=84, f=.35, till=T('Then', 0, .4) - .1); b('2026|twenty', '2026', 'THE FIRST ROBOT GOES IN', None, f=.5, till=T('switched', 0, .8) - .15); sl('LIGHTS ON', 'lights', e + .1, ICE, f=.9)
+    elif li == 2: pl('"IT\'S DEAD DOWN THERE"', 'dead', 160, z=84, f=.35, till=T('Then', 0, .4) - .1); b('2026|twenty', '2026', 'A ROBOT GOES IN', None, f=.5, till=T('switched', 0, .8) - .15); sl('LIGHTS ON', 'lights', e + .1, ICE, f=.9)
     elif li == 3: 
         t0 = start[3] + .1; o = C('qqq', lambda: slam('???', AMBER, 620)); put(im, o, VW / 2 - o.width / 2, 240, ease((t - t0) / .5) * (.86 + .14 * math.sin(t * 5)), 60); sl('IT SHOULD NOT BE HERE', 'no', e, W_, f=.55, z=120, y=1130)
     elif li in (5, 6):
@@ -176,7 +177,7 @@ def annotate(im, t):
     elif li == 17: b('bottom', '~800 ×', 'THE PRESSURE UP HERE', None, f=.4, col=AMBER); pl('= A SMALL CAR ON YOUR THUMBNAIL', 'car', 1090, z=80, f=.75)
     elif li == 18: pl('ROBOT: TITANIUM', 'titanium', 160, z=84, dot=(170, 180, 195), f=.2); pl('JELLYFISH: NOTHING', 'nothing', 320, z=84, dot=ICE, f=.55)
     elif li == 20: pl('REAL SEAFLOOR DATA', 'real', 160, z=92, dot=ICE, f=.2); pl('EVERY CLIFF IS REALLY THERE', 'cliffs', 330, z=70, f=.5)
-    elif li == 21: sl('WHO DID THIS?', 'who', T('look|map', 0, .3) - .1, AMBER, f=.05, z=190); pl('BRAZIL', 'Brazil', 1090, x=520, z=84, f=.4); pl('AFRICA', 'Africa', 330, x=1500, z=84, f=.5)
+    elif li == 21: sl('WHO DID THIS?', 'who', T('look|map', 0, .3) - .1, AMBER, f=.05, z=190); tv = next(t - p['ta'] + p['off'] for p in pieces if p['src'] == 'b_tear'); q = ss((tv - .5) / 6.5); pl('BRAZIL', 'Brazil', int(780 - 60 * q), x=int(470 + 640 * q), z=84, f=.4); pl('AFRICA', 'Africa', 250, x=1640, z=84, f=.5)
     elif li == 22: b('hundred|100', '100+ MILLION', 'YEARS AGO: ONE LAND', None, f=.12, z=150, y=860, till=T('still', 0, .6) - .1); b('fingernails', 'STILL TEARING', 'AS FAST AS YOUR FINGERNAILS GROW', None, f=.8, z=150, y=880, off=-1.6, col=AMBER)
     elif li == 23: b('nine|900', '900 KM', 'SIDEWAYS', None, f=.55, col=AMBER, till=T('jump', 1, .85) - .1); sl('THIS IS OUR CRACK', 'crack', e, ICE, f=.9, z=160, y=1060)
     elif li == 24: b('twenty|29|August', '29 AUG 2016', 'MID-ATLANTIC', None, f=.25, z=150, till=T('magnitude', 0, .55) - .05); b('magnitude', 'M 7.1', 'RIGHT HERE', None, f=.55, col=(255, 90, 80))
@@ -213,7 +214,7 @@ def annotate(im, t):
     elif li == 43: b('seen', '< 0.001 %', 'OF THE DEEP FLOOR HAS BEEN SEEN', None, f=.4, col=AMBER, z=190, till=T('Rhode', 0, .7) - .1); pl('RHODE ISLAND', 'Rhode', 160, z=92, dot=(90, 230, 150), f=.7); sl('EVERYTHING ELSE: A GUESS', 'else', e, W_, f=.88, z=130)
     elif li == 44: sl('3 KM NOBODY HAS SEEN', 'three|3', T('Tell', 0, .85) - .1, AMBER, f=.65, z=160); sl('YOUR GUESS?', 'Tell', e, W_, f=.85, z=220)
     if t < END - TAIL and li > 0:
-        k = cur(t); lab = SRCLAB.get(k) or (('NOAA · SAME KIND OF LIFE, FILMED ELSEWHERE' if k in SAME else 'NOAA OCEAN EXPLORATION') if not k.startswith('b_') else '3D RECONSTRUCTION' if 'ato' in k else 'REAL DEPTH DATA · HEIGHT ×4'); o = tag(lab); put(im, o, VW - 90 - o.width, 1330, .9)
+        k = cur(t); lab = SRCLAB.get(k) or ('NOAA · FILMED ELSEWHERE' if k in ('dumbo', 'casper') else ('NOAA · SAME KIND OF LIFE, FILMED ELSEWHERE' if k in SAME else 'NOAA OCEAN EXPLORATION') if not k.startswith('b_') else '3D RECONSTRUCTION' if 'ato' in k else 'REAL DEPTH DATA · HEIGHT ×4'); o = tag(lab); put(im, o, VW - 90 - o.width, 1330, .9)
 def endcard(a, t):
     im = Image.new('RGBA', (VW, VH), (0, 0, 0, int(105 * a))); d = ImageDraw.Draw(im); A = int(255 * a); d.text((VW / 2, 190), "WHAT IS LIVING IN THE LAST 3 KM?", font=FB(120), fill=AMBER + (A,), anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0, A)); x0, y0, w, h = 1310, 380, 1060, 596; d.rounded_rectangle([x0 - 8, y0 - 8, x0 + w + 8, y0 + h + 8], 26, outline=ICE + (A,), width=8); d.text((x0 + w / 2, y0 + h + 70), 'NEVER STOP CRUSHING WATER  ▲', font=FB(52), fill=W_ + (A,), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0, A)); d.text((x0 + w / 2, y0 + h / 2), 'WATCH NEXT', font=FB(84), fill=W_ + (int(A * .8),), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0, A))
     p = 1 + .025 * math.sin(t * 5); cx, cy = 690, 640; d.rounded_rectangle([cx - 440 * p, cy - 100 * p, cx + 440 * p, cy + 100 * p], 100, fill=RED + (A,)); d.text((cx, cy), 'SUBSCRIBE', font=FB(118), fill=W_ + (A,), anchor='mm'); d.text((cx, cy + 190), 'THE WORLD AMAZES', font=FB(70), fill=W_ + (A,), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0, A)); return im
@@ -244,8 +245,16 @@ if __name__ == '__main__':
         open(f'{B}/l.txt', 'w').write(''.join(f"file '{f}'\n" for f in files)); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{B}/l.txt', '-c', 'copy', f'{B}/base.mp4'], check=True)
     if os.environ.get('PIECES') == 'only': sys.exit()
     if PREV:
+        def direct(tt):                                       # SRCPREV=1: frame straight from the source (no base.mp4 needed); missing 3D scene -> its test still
+            p = pieces[max(k for k in range(len(PT)) if tt >= PT[k] - 1e-6)]; f = path(p['src']); q = p['off'] + tt - p['ta']; tr = TRIM.get(p['src']); im = None
+            if os.path.exists(f):
+                r = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '1', '-ss', f'{q:.3f}', '-i', f, '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'], capture_output=True).stdout
+                if r: import io; im = Image.open(io.BytesIO(r)).convert('RGB')
+            if im is None: g = f"/dev/shm/rift/t_{p['src'][2:]}.jpg"; im = Image.open(g).crop((0, 0, 960, 540)) if os.path.exists(g) else Image.new('RGB', (1920, 1080), (60, 20, 20)); print('NO FRAME', p['src'], round(q, 2), os.path.exists(g))
+            if tr and os.path.exists(f): k, x, y = map(float, tr.split(':')); w, h = im.size; im = im.crop((int(w * x), int(h * y), int(w * (x + k)), int(h * (y + k))))
+            k = max(VW / im.width, VH / im.height); im = im.resize((round(im.width * k), round(im.height * k))); x, y = (im.width - VW) // 2, (im.height - VH) // 2; return im.crop((x, y, x + VW, y + VH)).tobytes()
         def one(tt):
-            fr = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '1', '-ss', f'{tt:.3f}', '-i', f'{B}/base.mp4', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            fr = direct(tt) if os.environ.get('SRCPREV') else subprocess.run(['ffmpeg', '-v', 'error', '-threads', '1', '-ss', f'{tt:.3f}', '-i', f'{B}/base.mp4', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
             if len(fr) == VW * VH * 3: Image.fromarray(compose(np.frombuffer(fr, np.uint8).reshape(VH, VW, 3), tt)).resize((640, 360), Image.LANCZOS).save(f'{B}/prev_{tt:06.2f}.jpg', quality=85)
         with ThreadPoolExecutor(4) as ex: list(ex.map(one, [float(x) for x in PREV.split(',')]))
         sys.exit()

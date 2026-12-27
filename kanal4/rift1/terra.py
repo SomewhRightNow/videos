@@ -49,7 +49,7 @@ def lev(HM, x, y, l):
     return bil(HM[4], (x - 7.5) * .0625, (y - 7.5) * .0625)
 @njit(fastmath=True, cache=True)
 def pre_row(j, HM, cam, F, R, U, foc, W, Hh, P, T, q8, TP, qp):       # cone march per block: stop well before anything can be touched
-    wl, R2, zmax, tmax, kstep, sea = P[0], P[2], P[3], P[4], P[14], P[17]; pix = 1. / (foc * W); gh, gw = HM[0].shape
+    wl, R2, zmax, tmax, kstep, sea = P[0], P[2], P[3], P[4], max(P[14], .42), P[17]; pix = 1. / (foc * W); gh, gw = HM[0].shape
     for i in range(T.shape[1]):
         a = ((i + .5) * q8 - W / 2) * pix; b = (Hh / 2 - (j + .5) * q8) * pix; dx = F[0] + a * R[0] + b * U[0]; dy = F[1] + a * R[1] + b * U[1]; dz = F[2] + a * R[2] + b * U[2]; q = 1 / math.sqrt(dx * dx + dy * dy + dz * dz); dx *= q; dy *= q; dz *= q; hh = math.sqrt(dx * dx + dy * dy); cone = pix * q8 * 1.5; t = .02; ok = .02
         if qp > 0:                                             # second level starts where the coarse one stopped
@@ -72,7 +72,7 @@ def pre_row(j, HM, cam, F, R, U, foc, W, Hh, P, T, q8, TP, qp):       # cone mar
 def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep, T0, q8):
     wl, dens, R2, zmax, tmax, amb, key, tm, mode, e0, e1, e2, e3, wclear, kstep, sunny, clo, sea, under, shaft = P[0], P[1], P[2], P[3], P[4], P[5], P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13], P[14], P[15], P[16], P[17], P[18], P[19]
     fl = P[20:23]; fh = P[23:26]; lt = P[26:29]; lcol = P[29:32]; zlo = P[32]; bump = P[33]; pix = 1. / (foc * W)
-    H0 = HM[0]; gh, gw = H0.shape
+    H0 = HM[0]; gh, gw = H0.shape; kf = max(kstep, .65)       # the empty part is already skipped by the prepass: bigger steps are safe here
     if 1:
         for i in range(W):
             a = (i + .5 - W / 2) * pix; b = (Hh / 2 - j - .5) * pix; dx = F[0] + a * R[0] + b * U[0]; dy = F[1] + a * R[1] + b * U[1]; dz = F[2] + a * R[2] + b * U[2]; q = 1 / math.sqrt(dx * dx + dy * dy + dz * dz); dx *= q; dy *= q; dz *= q; hh = math.sqrt(dx * dx + dy * dy)
@@ -92,11 +92,11 @@ def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, de
                     if (x < 0 and dx < 0) or (y < 0 and dy < 0) or (x > gw - 1 and dx > 0) or (y > gh - 1 and dy > 0): break
                 l = int(math.log2(max(1., t * pix * 1.3))); c = z - lev(HM, x, y, l)
                 if c < 0: hit = 1; break
-                pt = t; t += max(.12 + t * pix * .7, c * kstep)
+                pt = t; t += max(.12 + t * pix * .7, c * kf)
                 if sea > 0 and R2 < 1e8 and tw > 1e8 and cam[2] + dz * t + (hh * t) ** 2 / (2 * R2) < wl: tw = t
             if hit:
                 lo = pt; hi = t
-                for _ in range(7):
+                for _ in range(6):
                     m = (lo + hi) * .5; x = cam[0] + dx * m; y = cam[1] + dy * m; z = cam[2] + dz * m + (hh * m) ** 2 / (2 * R2)
                     if z < lev(HM, x, y, l): hi = m
                     else: lo = m
