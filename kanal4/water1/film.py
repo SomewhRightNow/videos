@@ -136,7 +136,13 @@ def annotate(im, t):
     def sl(txt, key, t1, col=W_, y=1080, f=.3, n=0, z=210):
         t0 = T(key, n, f) - .05
         if t0 <= t < t1: put(im, C(('s', txt), lambda: slam(txt, col, z)), VW / 2 - C(('s', txt), lambda: slam(txt, col, z)).width / 2, y, ease((t - t0) / .22), 60)
-    if li == 0: sl('NEVER STOP SQUEEZING', 'never', start[1] - .1, ICE, f=.7)
+    if li == 0:
+        sl('NEVER STOP SQUEEZING', 'never', start[1] - .1, ICE, f=.7); ts = T('squeeze', 0, .4) - .1; d = ImageDraw.Draw(im)
+        if t >= ts:      # two glowing presses close in on the glass, pulsing
+            u = ease((t - ts) / .45); pu = 14 * abs(math.sin((t - ts) * 5)); lay = Image.new('RGBA', (VW, 700), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            for sx, x0 in ((1, 150 + 520 * u + pu), (-1, VW - 150 - 520 * u - pu)):
+                for k in range(3): x = x0 - sx * k * 130; dl.polygon([(x, 350), (x - sx * 110, 190), (x - sx * 40, 190), (x + sx * 70, 350), (x - sx * 40, 510), (x - sx * 110, 510)], fill=AMBER + (int(255 * u * (1 - .28 * k)),))
+            im.alpha_composite(shadow(lay, 16, .6), (0, 330))
     elif li == 1:
         q = [T('steel') - .35, T('freeze'), T('turn', 0, .55), T('stop', 0, .85), start[2] - GAP / 2]
         sl('CUTS STEEL', 'cut', q[1] - .12); sl('FREEZES WHILE HOT', 'freeze', q[2] - .12, ICE); sl('TURNS BLACK', 'black', q[3] - .5, AMBER, f=.6); sl('STOPS BEING WATER', 'stop', q[4], (255, 90, 80), f=.85)

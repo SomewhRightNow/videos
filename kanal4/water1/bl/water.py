@@ -6,7 +6,7 @@ SHOT, OUT, W, H, SPP, F0, F1, ST = a[0], a[1], int(a[2]), int(a[3]), int(a[4]), 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; C = S.collection
 S.render.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.12
-cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = int(os.environ.get("MB", 7)); cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = int(os.environ.get("MB", 7))
+cy.use_denoising = True; cy.denoising_prefilter = 'ACCURATE'; cy.denoising_quality = 'BALANCED'; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = int(os.environ.get("MB", 7)); cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = int(os.environ.get("MB", 7))
 cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 4
 S.render.use_persistent_data = True; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('TH', 4))
 S.render.resolution_x, S.render.resolution_y, S.render.fps = W, H, 30
@@ -96,7 +96,7 @@ if SHOT in ('glass', 'sink', 'shrink'):
             for v in b.verts: v.co *= 1+.55*N.noise(v.co*60+o_)
             me = bpy.data.meshes.new('s'); b.to_mesh(me); b.free(); me.materials.append(random.choice(sm)); o = inst(me); an, r = random.random()*6.28, .035+abs(random.gauss(0, .16)); o.location = (r*math.cos(an), r*math.sin(an), .010); o.rotation_euler = (random.random()*6,)*3
         em, ep = mat('core', (.4, .8, 1), .1, 0., Emission_Strength=1.2); ep.inputs['Emission Color'].default_value = (.25, .7, 1, 1); core = box((.030,)*3, 'core', em, (0, 0, .015), .004)
-        pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 0; pl.color = (.4, .8, 1); pl.shadow_soft_size = .02; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, 0, .05)
+        pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 0; pl.color = (.4, .8, 1); pl.shadow_soft_size = .02; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (0, 0, .05)
     def upd(f):
         for v, b in zip(wt.data.vertices, base):
             if b.z > 1.85: r = math.hypot(b.x, b.y); v.co.z = b.z+.006*math.sin(r*16-f*.35)*(1-ss(f/90) if SHOT != 'glass' else .35)
@@ -193,7 +193,7 @@ if SHOT == 'black':
     table((.02, .02, .022), .28); area((-3, 2.6, 2.4), (0, 0, .7), .6, 260, (.75, .86, 1), 3); area((3.2, 2, 2), (0, 0, .7), .5, 160, (1, .8, .6), 3); area((-1, -4, 5), (0, 0, .6), 1.6, 90)
     m, p = mat('blk', (.004, .004, .006), .07, 0., Coat_Weight=1.); nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 2.1; nz = node(nt, 'ShaderNodeTexNoise', Scale=3., Detail=6.); mxv = nt.nodes.new('ShaderNodeMix'); mxv.data_type = 'VECTOR'; mxv.inputs[0].default_value = .22
     nt.links.new(tc.outputs['Object'], nz.inputs['Vector']); nt.links.new(tc.outputs['Object'], mxv.inputs[4]); nt.links.new(nz.outputs['Color'], mxv.inputs[5]); nt.links.new(mxv.outputs[1], vo.inputs['Vector']); cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position = 0; e[0].color = (1, .30, .03, 1); e[1].position = .045; e[1].color = (0, 0, 0, 1); q = e.new(.014); q.color = (.8, .06, .0, 1); nt.links.new(vo.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p.inputs['Emission Color'])
-    o = box((1.2, 1.2, 1.2), 'cube', m, (0, 0, .605), .05); pl = bpy.data.lights.new('p', 'POINT'); pl.color = (1, .22, .04); po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, -1.2, .12); pl.shadow_soft_size = .5; pl.specular_factor = 0; cd.lens = 66; cd.dof.aperture_fstop = 3
+    o = box((1.2, 1.2, 1.2), 'cube', m, (0, 0, .605), .05); pl = bpy.data.lights.new('p', 'POINT'); pl.color = (1, .22, .04); po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (0, -1.2, .12); pl.shadow_soft_size = .5; pl.specular_factor = 0; cd.lens = 66; cd.dof.aperture_fstop = 3
     def upd(f):
         k = .75+.25*math.sin(f*.21)+.1*math.sin(f*.53); p.inputs['Emission Strength'].default_value = 3.2*k; pl.energy = 26*k; an = math.radians(lerp(-120, -74, f/150)); r = lerp(5.4, 4.2, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, .58), (r*.13*math.cos(an), r*.13*math.sin(an), .6))
 if SHOT == 'anvil':
@@ -204,7 +204,7 @@ if SHOT == 'anvil':
     lm, lp = mat('laser', (.1, 1, .3), .5, 0., Emission_Strength=0.); lp.inputs['Emission Color'].default_value = (.12, 1, .30, 1); LS = []
     for i in range(6):
         an = i/6*6.283+.4; o = lathe([(0, 1.0), (.014, 1.0), (.014, 7), (0, 7)], 'l', lm, 10, close=False); sgn = 1 if i % 2 else -1; o.rotation_euler = (Vector((math.cos(an)*.42, math.sin(an)*.42, sgn)).to_track_quat('Z', 'Y')).to_euler(); LS.append(o)
-    pl = bpy.data.lights.new('p', 'POINT'); po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, -.35, 0); pl.shadow_soft_size = .1; cd.lens = 62; cd.dof.aperture_fstop = 5
+    pl = bpy.data.lights.new('p', 'POINT'); po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (0, -.35, 0); pl.shadow_soft_size = .1; cd.lens = 62; cd.dof.aperture_fstop = 5
     def upd(f):
         F0_ = 60 if CAM else 128; on = 1 if f >= F0_ else 0; k = math.exp(-max(0, f-F0_)/16.)*on; gl = on*(.25+.75*k); lp.inputs['Emission Strength'].default_value = 26*k; [setattr(o, 'hide_render', k < .04) for o in LS]; wp.inputs['Emission Strength'].default_value = 60*gl; pl.energy = 420*gl; pl.color = (.75, .92, 1) if f < F0_+6 else (1, .55, .25)
         an = math.radians(lerp(-112, -80, f/150)); r = lerp(8.0, 4.6, ss(f/130)); look((r*math.cos(an), r*math.sin(an), .62*r/5), (0, 0, 0)); cam.location.x += .02*k*math.sin(f*5)
@@ -219,7 +219,7 @@ if SHOT == 'bact':
             cu = bpy.data.curves.new('f', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .028; sp = cu.splines.new('POLY'); sp.points.add(39); cu.materials.append(m); fo = bpy.data.objects.new('f', cu); C.objects.link(fo); fo.parent = o; fl.append((sp, i*1.25+seed))
         return o, fl, L, R
     B = [bacterium(2.0, .55, (-.6, .2, 0), (0, 1.25, .35), 0), bacterium(1.7, .5, (5.6, 5.2, 1.9), (.5, 1.0, 1.4), 2), bacterium(1.8, .5, (-4.6, 5.2, 1.2), (1.2, .6, .2), 4)]
-    core = box((.80,)*3, 'core', em, (2.1, -.9, .1), .06); pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 60; pl.color = (.35, .75, 1); pl.shadow_soft_size = .4; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (1.4, -1.6, .4); cd.lens = 50; cd.dof.aperture_fstop = 1.4
+    core = box((.80,)*3, 'core', em, (2.1, -.9, .1), .06); pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 60; pl.color = (.35, .75, 1); pl.shadow_soft_size = .4; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (1.4, -1.6, .4); cd.lens = 50; cd.dof.aperture_fstop = 1.4
     def upd(f):
         for k, (o, fl, L, R) in enumerate(B):
             o.location.z += .004*math.sin(f*.13+k); o.rotation_euler.x += .002
@@ -233,7 +233,7 @@ if SHOT == 'block':
         for k in range(5):
             for (px, py, sx, sy) in ((-1.95-1.2+k*.6, -1.505, .34, .03), (-1.95+1.505, -1.2+k*.6, .03, .34)): box((sx, sy, .34), 'w', random.choice(lit)[0], (px, py, .34+fl*.58), 0)
     om, op = mat('oce', (.01, .10, .30), .08, 0., Transmission_Weight=.35, Emission_Strength=1.1); op.inputs['Emission Color'].default_value = (.02, .28, .85, 1); n_ = bump(om, op, 2.2, .6, 5, .12); n_.noise_dimensions = '4D'; cu = box((3, 3, 3), 'oce', om, (1.95, 0, 1.5), .06)
-    pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 260; pl.color = (.1, .45, 1); pl.shadow_soft_size = 1; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (2.4, -3.2, 1.2); area((-6, -7, 8), (0, 0, 1.5), 4, 520, (.55, .7, 1)); area((7, 6, 4), (0, 0, 1.5), 3, 600, (1, .5, .25)); cd.lens = 42; cd.dof.aperture_fstop = 6
+    pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 260; pl.color = (.1, .45, 1); pl.shadow_soft_size = 1; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (2.4, -3.2, 1.2); area((-6, -7, 8), (0, 0, 1.5), 4, 520, (.55, .7, 1)); area((7, 6, 4), (0, 0, 1.5), 3, 600, (1, .5, .25)); cd.lens = 42; cd.dof.aperture_fstop = 6
     tm, tp = mat('tree', (.02, .05, .025), .9, 0.)
     for x, y in ((-4.2, -2.6), (-4.9, -1.2), (-4.4, 1.6), (4.6, 2.4), (.05, 2.8)): o = inst(ball(.42, tm, 2), (x, y, .72)); o.scale = (1, 1, 1.25)
     def upd(f):
@@ -264,11 +264,21 @@ if SHOT == 'diamond':   # rough diamond holding a tiny drop of trapped water-ice
     bmesh.ops.recalc_face_normals(b, faces=b.faces); me = bpy.data.meshes.new('d'); b.to_mesh(me); b.free(); o = obj(me, 'd', dm); [setattr(q, 'use_smooth', True) for q in me.polygons]; me.set_sharp_from_angle(angle=math.radians(25)); bump(dm, dp, 14, .12, 4, .02)
     em, ep = mat('drop', (.2, .6, 1), .1, 0., Emission_Strength=5.); ep.inputs['Emission Color'].default_value = (.10, .50, 1, 1); random.seed(5); D = []
     for i in range(7): q = inst(ball(.055 if i == 0 else random.uniform(.012, .03), em, 3)); q.parent = o; q.location = (0, 0, 0) if i == 0 else [random.gauss(0, .22) for _ in range(3)]; q.scale = (1, .8, 1.15); D.append(q)
-    pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 8; pl.color = (.2, .55, 1); pl.shadow_soft_size = .05; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.location = (0, 0, .15); cd.lens = 62; cd.dof.aperture_fstop = 4
+    pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 8; pl.color = (.2, .55, 1); pl.shadow_soft_size = .05; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (0, 0, .15); cd.lens = 62; cd.dof.aperture_fstop = 4
     def upd(f):
         o.rotation_euler = (.12, .10, .35+f*.0085); r = lerp(8.4, 3.2, ss((f-20)/200)); an = math.radians(-92); look((r*math.cos(an), r*math.sin(an), .22*r), (0, 0, 0)); 
         if CAM: r = lerp(3.4, 1.62, ss(f/130)); look((r*math.cos(an), r*math.sin(an), .10*r), (0, 0, .02))
         ep.inputs['Emission Strength'].default_value = 4+1.6*math.sin(f*.15)
+if SHOT == 'row':   # thumbnail: four shrinking cubes on a wet black floor (black hole is composited later)
+    table((.006, .008, .012), .16); w.node_tree.nodes['Background'].inputs[0].default_value = (.002, .004, .010, 1); area((-6, 5, 3.4), (0, 0, .8), 2, 700, (.35, .65, 1), 5); area((6, 4, 3.4), (0, 0, .8), 2, 500, (1, .55, .25), 5); area((0, -6, 6), (0, 0, .6), 3, 260); area((-1, 7, 1.6), (0, 0, .8), 9, 420, (.06, .22, .60), 2)
+    def nz(m, p, sc, a0, a1, col, lo=.40, hi=.62): nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); n = node(nt, 'ShaderNodeTexNoise', Scale=sc, Detail=9.); nt.links.new(tc.outputs['Object'], n.inputs['Vector']); r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = lo; r.inputs['From Max'].default_value = hi; r.inputs['To Min'].default_value = a0; r.inputs['To Max'].default_value = a1; nt.links.new(n.outputs[0], r.inputs[0]); nt.links.new(r.outputs[0], p.inputs['Emission Strength']); p.inputs['Emission Color'].default_value = (*col, 1)
+    m1, p1 = glassmat('w1', (.55, .84, 1), 1.33); bump(m1, p1, 3.2, .35, 4, .05); nz(m1, p1, 1.8, .02, .30, (.05, .42, 1)); c1 = box((1.75,)*3, 'c1', m1, (-3.55, 0, .885), .12); bm_, bp = glassmat('bub', (1, 1, 1), 1.0); random.seed(3)
+    for i in range(46): inst(ball(random.uniform(.015, .07), bm_, 2), (-3.55+random.uniform(-.75, .75), random.uniform(-.75, .75), .885+random.uniform(-.75, .8)))
+    m2, p2 = mat('w2', (.80, .93, 1), .35, 0., IOR=1.35, Transmission_Weight=.5, Subsurface_Weight=.3); bump(m2, p2, 5, .8, 8, .06); nz(m2, p2, 2.4, .03, .55, (.42, .78, 1)); box((1.42,)*3, 'c2', m2, (-1.30, 0, .715), .09)
+    m3, p3 = mat('blk', (.004, .004, .006), .10, 0., Coat_Weight=1.); nt = m3.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 3.1; n9 = node(nt, 'ShaderNodeTexNoise', Scale=3.4, Detail=6.); mv = nt.nodes.new('ShaderNodeMix'); mv.data_type = 'VECTOR'; mv.inputs[0].default_value = .24
+    nt.links.new(tc.outputs['Object'], n9.inputs['Vector']); nt.links.new(tc.outputs['Object'], mv.inputs[4]); nt.links.new(n9.outputs['Color'], mv.inputs[5]); nt.links.new(mv.outputs[1], vo.inputs['Vector']); cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position = 0; e[0].color = (1, .34, .04, 1); e[1].position = .06; e[1].color = (0, 0, 0, 1); q = e.new(.022); q.color = (.8, .07, .0, 1); nt.links.new(vo.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p3.inputs['Emission Color']); p3.inputs['Emission Strength'].default_value = 4.; box((1.12,)*3, 'c3', m3, (.72, 0, .565), .06)
+    pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 22; pl.color = (1, .25, .05); pl.shadow_soft_size = .4; pl.specular_factor = 0; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (.72, -1.1, .2); cd.lens = 41; cd.dof.use_dof = False
+    def upd(f): look((-.35, -11.2, 2.0), (-.35, 0, 1.50))
 os.makedirs(OUT, exist_ok=True)
 for f in range(F0, F1, ST):
     fn = f'{OUT}/f_{f:04d}.jpg'

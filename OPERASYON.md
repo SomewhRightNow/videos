@@ -952,3 +952,16 @@ Tarama 15.12 (niche_run, 600 video) + son 15 video tutarlılığı. Sahte outlie
 - Müzik: A Volatile Reaction, B Rocket, C Heroic Age (Kevin MacLeod CC BY). Sıradaki kanal4 videosunda başka parça.
 - Kullanılan NASA çekimleri: shorts.py SHOTS sözlüğü (kaynak + saniye).
 - Ders: m2500 356 (kabin) aşırı hızlandırılmış, kareler zıplıyor -> kullanma. Whisper 'brakes' -> 'breaks' yazıyor.
+
+## 27.12 SES: VoxCPM2 (ElevenLabs yerine ücretsiz; kullanıcı 'elevenlabs tadında seslendirme yap, GitHub'dan indir')
+- Model: github.com/OpenBMB/VoxCPM, kod + ağırlık Apache-2.0 (ticari serbest), 48 kHz, 30 dil (TR, AR, HI, ID, PT, ES, DE, FR dahil = kanal4 dublaj dillerinin hepsi). Kurulum: `bash setup_vox.sh` (/dev/shm/vox, konteyner yeniden başlayınca tekrar).
+- CPU'da (AMX bf16) çalışır: tek başına ~2,6x gerçek zaman; aynı anda Blender/ffmpeg çalışırsa 5-10 kat yavaşlar -> tek başına çalıştır ya da taskset ile çekirdek ayır.
+- Bellek: standart yükleyici 15 GB'ı aşıp ölüyor -> vx.py (bf16 katman + mmap).
+- Anlatıcı = kanal4/_voice/narrator_E3.wav (metinle TASARLANDI, gerçek kişi değil): DNSMOS OVR 4,13 (Chatterbox 3,75). 13 aday üretildi; 'clean studio recording, close microphone, no background noise' yazılmazsa arka plan uğultulu çıkıyor. prompt_text ile klonlama 3,8 kelime/sn (çok hızlı) -> sadece reference_wav + '(calm, slow, unhurried documentary narration...)' = ~3 kelime/sn.
+- Komut: python _engine/voice/lines.py ref.wav ref.txt lines.json <çıktı> <dil> [satır no...] (whisper kontrolü + 3 tohum). Kalite ölçümü: mos.py.
+- KULLANILAMAZ (ticari değil): F5-TTS, Fish S2 Pro, XTTS-v2, OmniVoice, ChatTTS, Higgs V3. Yedek: Qwen3-TTS (Apache, Türkçe YOK).
+
+## 27.12 KANAL4 KONU KANITI — 'suyu sonuna kadar sıkıştırmak' (kullanıcı: 'yabancı kanalda patlamış konuyu al, kendin konu uydurma')
+- THINKSIDE (RU, 30 Kas'ta açıldı, 14,1K abone) YbY3Tq3aX1g 3,10M; THEORALIS (EN) z7s7Ftzb7Vc 1,24M; O Mar e Tudo ao Redor (PT) Inot60ybMz8 802K; 3-KoSTW6-xo 708K; Inovar Ciência (PT) 0p2kFcJZaTc 536K; Grandpa Walter (EN) bvw0-VSR12o 516K; Oniverse (FR) zeBld75tkEw 421K; Молекулы (RU) VtSJ18pxLBg 316K; Opa Alberto (DE) 6xeVMaTi0HU 217K; KO z-66pDPBNbo 121K. Zayıf kalanlar da var (Opa Alberto 2. video 20K, AXIOM 4K) -> geç gelen garanti değil.
+- Servis formülü: günlük nesne + 'mutlak sınır' başlığı; kapak siyah zemin + ok ile bağlı 4-5 küp + artan değerler + son küp çerçeveli; kanca yolculuğu vaat eder; değer merdiveni; efsane çürütme; küçük insan hikâyesi; nötron yıldızı/kara delikle biter + soru. Görselleri: NOAA/NASA arşivi + Pexels foto + basit 3D (önizleme karelerinden).
+- Sıradaki kanıtlı konular: Venüs'e neden dönülmedi (ES F99nDVA8qjU 1,80M, İngilizcesi ≤2K); Villa Las Estrellas apandisit şartı (PT wYp1FNJtzQA 3,24M); Kongo Nehri rkzZRefE3bg 2,76M; en hızlı uçak x4yExBamLic 1,53M; lazer kqxg7yRZ1WY 1,16M. Demir konusu (iron1) rafta: sadece RU 284K, EN ~0.
