@@ -33,10 +33,10 @@ for n, ch in enumerate(C):
     if ONLY and n not in ONLY: continue
     if not ONLY and all(os.path.exists(f'{OUT}/{i:02d}.wav') for i in ch): continue
     txt = ' '.join(L[i] for i in ch); nw = len(txt.split()); best = None
-    for k in range(3):
-        t = time.time(); torch.manual_seed(int(os.environ.get('SEED', '11')) + 100 * k + n); a, sr = m.generate_custom_voice(text=txt, language='English', speaker=SPK, instruct=INS, max_new_tokens=int(nw / 1.9 * 12.5) + 40); a = np.asarray(a[0], np.float32); d = len(a) / sr; r, sg = cut(a, sr, ch); wps = nw / d; sc = r - .15 * max(0, 2.35 - wps) - .15 * max(0, wps - 3.7) - (1 if sg is None else 0); print(n, ch, 'match', round(r, 3), 'wps', round(wps, 2), 'try', k + 1, 'sec', round(time.time() - t), flush=True)
+    for k in range(int(os.environ.get('TRIES', '4'))):
+        t = time.time(); torch.manual_seed(int(os.environ.get('SEED', '11')) + 100 * k + n); a, sr = m.generate_custom_voice(text=txt, language='English', speaker=SPK, instruct=INS, max_new_tokens=int(nw / 1.9 * 12.5) + 40); a = np.asarray(a[0], np.float32); d = len(a) / sr; r, sg = cut(a, sr, ch); wps = nw / d; y6 = librosa.resample(a, orig_sr=sr, target_sr=16000); f0 = librosa.yin(y6, fmin=70, fmax=300, sr=16000, frame_length=1024, hop_length=512); rm = librosa.feature.rms(y=y6, frame_length=1024, hop_length=512)[0][:len(f0)]; f0 = float(np.median(f0[rm > rm.max() * .15])); FT = float(os.environ.get('F0', '150')); sc = r - .6 * max(0, abs(np.log2(f0 / FT)) - .17) - .15 * max(0, 2.35 - wps) - .15 * max(0, wps - 3.7) - (1 if sg is None else 0); print(n, ch, 'match', round(r, 3), 'wps', round(wps, 2), 'f0', round(f0), 'try', k + 1, 'sec', round(time.time() - t), flush=True)
         if best is None or sc > best[0]: best = (sc, a, sr, sg)
-        if sc > .93: break
+        if sc > .92: break
     _, a, sr, sg = best; sg = sg or [(len(a) / sr * q / len(ch), len(a) / sr * (q + 1) / len(ch)) for q in range(len(ch))]
     for i, (s, e) in zip(ch, sg):
         x = a[int(s * sr):int(e * sr)]; _, tr = librosa.effects.trim(x, top_db=42, frame_length=1024, hop_length=128); x = x[max(0, tr[0] - int(.03 * sr)):min(len(x), tr[1] + int(.10 * sr))].copy(); x = tight(x, sr); f = int(.012 * sr); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); sf.write(f'{OUT}/{i:02d}.wav', librosa.resample(x, orig_sr=sr, target_sr=48000), 48000)
