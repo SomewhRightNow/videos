@@ -179,7 +179,7 @@ def annotate(im, t):
     elif li == 20: pl('REAL SEAFLOOR DATA', 'real', 160, z=92, dot=ICE, f=.2); pl('EVERY CLIFF IS REALLY THERE', 'cliffs', 330, z=70, f=.5)
     elif li == 21: sl('WHO DID THIS?', 'who', T('look|map', 0, .3) - .1, AMBER, f=.05, z=190); tv = next(t - p['ta'] + p['off'] for p in pieces if p['src'] == 'b_tear'); q = ss((tv - .5) / 6.5); pl('BRAZIL', 'Brazil', int(780 - 60 * q), x=int(470 + 640 * q), z=84, f=.4); pl('AFRICA', 'Africa', 250, x=1640, z=84, f=.5)
     elif li == 22: b('hundred|100', '100+ MILLION', 'YEARS AGO: ONE LAND', None, f=.12, z=150, y=860, till=T('still', 0, .6) - .1); b('fingernails', 'STILL TEARING', 'AS FAST AS YOUR FINGERNAILS GROW', None, f=.8, z=150, y=880, off=-1.6, col=AMBER)
-    elif li == 23: b('nine|900', '900 KM', 'SIDEWAYS', None, f=.55, col=AMBER, till=T('jump', 1, .85) - .1); sl('THIS IS OUR CRACK', 'crack', e, ICE, f=.9, z=160, y=1060)
+    elif li == 23: b('nine|900', '900 KM', 'SIDEWAYS', None, f=.55, col=AMBER, till=T('jump', 1, .85) - .1); sl('THIS IS OUR CRACK', 'crack|craft', e, ICE, f=.9, z=160, y=1060)
     elif li == 24: b('twenty|29|August', '29 AUG 2016', 'MID-ATLANTIC', None, f=.25, z=150, till=T('magnitude', 0, .55) - .05); b('magnitude', 'M 7.1', 'RIGHT HERE', None, f=.55, col=(255, 90, 80))
     elif li == 25: pl('RUPTURE: EAST  →', 'east', 160, z=92, dot=AMBER, f=.35); sl('IT TURNS AROUND', 'turns', e, (255, 90, 80), f=.85, z=190)
     elif li == 26: pl('←  BACK WEST · SAME CRACK', 'back', 160, z=92, dot=AMBER, f=.12); b('fast', 'TOO FAST', 'FASTER THAN ITS OWN SHOCK WAVES', None, f=.55, y=860, z=170, col=(255, 90, 80))
