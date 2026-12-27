@@ -1,5 +1,5 @@
 # scenes.py - all 3D shots of rift1.  test: scenes.py test name u,u,u   | render: scenes.py render name seconds [part/parts]
-import sys, os, math, time; from terra import *
+import sys, os, math, time, json; from terra import *
 _C = {}
 def L(n):
     if n not in _C:
@@ -91,7 +91,8 @@ def quake(cam0, cam1, tg0, tg1, T0, T1, T2, T3, foc=.95):    # T0 bang, T0-T1 ru
             elif bk > E2: tip(bk, 15, (3.0, 2.5, 1.7))
         return tone(im, 1.3, seed=int(t * 30))
     return f
-SC['quake'] = quake((3950, 0, 118), (4130, 0, 96), (4950, 0, -205), (4950, 0, -200), .8, 5.2, 6.0, 8.4)
+QT = json.load(open('qt.json')) if os.path.exists('qt.json') else dict(T0=.8, T1=5.2, B2=.4, B3=5.6)      # quake times taken from the narration (qtime.py)
+SC['quake'] = quake((3950, 0, 118), (4130, 0, 96), (4950, 0, -205), (4950, 0, -200), QT['T0'], QT['T1'], 99., 101.)
 RV = None
 def river(u, t, W, H):
     global RV
@@ -246,7 +247,7 @@ def floc(u, t, W, H):                                         # falling together
     for X, Y, Z, V in D_: y = (Y - t * (.10 + .28 * Z)) % 1.; cv2.circle(lay, (int((X + .012 * math.sin(t + V * 6)) * W * 8), int(y * H * 8)), int((.9 + 2.6 * Z ** 6 * 3) * s * 8), .12 + .30 * V ** 2, -1, cv2.LINE_AA, 3)
     L_ = np.minimum(L_, 1.6); k = np.clip(L_ / 1.1, 0, 1)[..., None]; im += L_[..., None] * (np.array([.62, .50, .34], np.float32) * (1 - k) + np.array([.80, .78, .66], np.float32) * k) + cv2.GaussianBlur(lay, (0, 0), 1.6 * s)[..., None] * np.array([.42, .60, .66], np.float32); return tone(im, 1.2, seed=int(t * 30))
 SC['floc'] = floc
-SC['quake2'] = quake((4400, 0, 52), (4300, 0, 66), (5250, 0, -150), (5150, 0, -175), -6., -1., .4, 5.6)
+SC['quake2'] = quake((4400, 0, 52), (4300, 0, 66), (5250, 0, -150), (5150, 0, -175), -6., -1., QT['B2'], QT['B3'])
 def main():
     m, n = sys.argv[1:3]; f = SC[n]
     if m == 'test':
