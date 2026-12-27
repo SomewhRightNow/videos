@@ -25,12 +25,12 @@ LN = {
        ('l26', 'F26', "And if Stephen Hawking was right, a black hole that small can't survive. It would be gone instantly, with the energy of a five megaton bomb.", None, None)]}[K]
 # shots per line: (clip, first frame | seconds, last frame | None, cut-in word key or None = line start)
 SH = {
- 'A': {'n0': [('black', 0, 105, None)], 'n1': [('glass2', 0, 102, None)], 'l9': [('press2', 0, 150, None), ('lock', 60, 141, 'room')], 'n2': [('anvil', 60, 183, None)],
-       'l16': [('laser', 0, None, None), ('black2', 0, 141, 'black')], 'l17': [('super', 0, 111, None), ('super2', 0, 111, 'flows')], 'n3': [('jup', 0, None, None), ('split', 40, 121, 'stops')]},
- 'B': {'n4': [('glass', 30, 150, None), ('boom', .1, None, 'bomb'), ('press2', 60, 150, 'just')], 'l21': [('wd', 0, None, None), ('shrink', 0, 141, 'whole')], 'l22': [('ns2', 0, None, None)],
-       'l23': [('bact', 0, 141, None), ('glass2', 0, 102, 'weighs')], 'l24': [('ocean', 0, None, None), ('block', 0, 120, 'whole')], 'l25': [('merge', 0, None, None), ('prim', 0, None, 'squeeze'), ('app', 0, None, 'nothing')],
+ 'A': {'n0': [('black', 0, 108, None)], 'n1': [('glass2', 0, 93, None)], 'l9': [('press2', 0, 150, None), ('lock', 60, 141, 'room')], 'n2': [('anvil', 60, 183, None)],
+       'l16': [('anvil2', 34, 76, None), ('black2', 0, 141, 'black')], 'l17': [('super', 0, 111, None), ('super2', 0, 111, 'flows')], 'n3': [('jup', 0, None, None), ('split', 40, 121, 'stops')]},
+ 'B': {'n4': [('glass', 30, 123, None), ('boom', .1, None, 'bomb'), ('press2', 60, 150, 'just')], 'l21': [('wd', 0, None, None), ('shrink', 0, 117, 'whole')], 'l22': [('ns2', 0, None, None)],
+       'l23': [('bact', 0, 123, None), ('glass2', 0, 93, 'weighs')], 'l24': [('ocean', 0, None, None), ('block', 0, 90, 'whole')], 'l25': [('merge', 0, None, None), ('prim', 0, None, 'squeeze'), ('app', 0, None, 'nothing')],
        'l26': [('bare', 0, None, None), ('boom', .9, None, 'gone'), ('redwing', 0, None, 'energy')]}}[K]
-STEP = {'black': 3, 'glass': 3, 'glass2': 3, 'press2': 3, 'lock': 2, 'anvil': 3, 'black2': 3, 'super': 2, 'super2': 2, 'split': 2, 'shrink': 2, 'bact': 3, 'block': 3}
+STEP = {'black': 3, 'glass': 3, 'glass2': 3, 'press2': 3, 'lock': 3, 'anvil': 3, 'anvil2': 3, 'black2': 3, 'super': 2, 'super2': 2, 'split': 3, 'shrink': 3, 'bact': 3, 'block': 3}
 HOOK = {'A': ('THIS IS ICE', '2,000°C', "DON'T TOUCH IT"), 'B': ('ONE GLASS OF WATER', '5 MEGATONS', 'HOW???')}[K]; MUS = {'A': ('Mechanolith', 5.0), 'B': ('Industrial_Cinematic', 30.0)}[K]; TAIL = 1.6
 # ---------- voice + word times
 nrm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower().replace('five', '5').replace('one', '1')); AUD, TM = [], []
@@ -75,12 +75,11 @@ def render_piece(p):
     if os.path.exists(out): return out
     enc = ['-frames:v', str(nf), '-r', '30', '-c:v', 'libx264', '-crf', '13', '-preset', 'veryfast', '-threads', '2', '-pix_fmt', 'yuv420p', out + '.t.mp4']
     if c in STEP:
-        st = STEP[c]; fs = [f'/dev/shm/water1/blv/{c}/f_{k:04d}.jpg' for k in range(a, b, st)]; fs = [f for f in fs if os.path.exists(f)]; av = (len(fs) - 1) * st / 30; sl = max(1., (d + .05) / av)
+        st = STEP[c]; fs = [f'/home/user/Filmler/kanal4/water1/shorts/blv/{c}/f_{k:04d}.jpg' for k in range(a, b, st)]; fs = [f for f in fs if os.path.exists(f)]; av = (len(fs) - 1) * st / 30; sl = max(1., (d + .05) / av)
         if len(fs) < 4: raise RuntimeError(f'{c}: no frames')
         if sl > 1.5: print('SLOW', c, round(sl, 2))
         use = min(len(fs), math.ceil(d * 30 / st / sl) + 3); lst = out + '.txt'; open(lst, 'w').write(''.join(f"file '{f}'\nduration {st * sl / 30:.5f}\n" for f in fs[:use]))
         cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', f"setpts=N*{st * sl / 30:.5f}/TB,fps={30 / (st * sl):.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1440:2560:flags=lanczos,unsharp=5:5:0.4,setsar=1,tpad=stop_mode=clone:stop_duration=1,format=yuv420p"] + enc
-    elif c == 'laser': cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', '1.25', '-i', '/dev/shm/water1/keep/b_anvil2.mp4', '-vf', f"fps=30,crop=810:1440,scale='1440*(1+.10*min(t/{d:.3f},1))':-2:eval=frame:flags=lanczos,crop=1440:2560,setsar=1,format=yuv420p"] + enc
     else: cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', f'/dev/shm/water1/V/{c}.mp4', '-vf', 'tpad=stop_mode=clone:stop_duration=.4,setsar=1'] + enc
     r = subprocess.run(cmd, capture_output=True, text=True); assert r.returncode == 0, (c, r.stderr[-300:]); os.replace(out + '.t.mp4', out); return out
 # ---------- graphics
