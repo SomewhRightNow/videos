@@ -4,7 +4,7 @@ import subprocess, sys, concurrent.futures as cf
 S = '/dev/shm/water1/src'; O = '/dev/shm/water1/V'
 J = {'wd': ('wd', 6.4, 5.4, 608, 1080, .705, .5, 'full'), 'ns2': ('ns2', .3, 3.2, 810, 1440, .345, .5, 'full'), 'merge': ('ns', 31.0, 2.8, 608, 1080, .505, .5, 'full'),
      'prim': ('prim', 0.0, 5.4, 608, 1080, .33, .5, 'full'), 'app': ('app', 1.0, 5.0, 608, 1080, .5, .5, 'full'), 'bare': ('bare', 1.5, 5.0, 608, 1080, .5, .5, 'full'),
-     'boom': ('boom', .3, 2.6, 810, 1440, .53, .5, 'full'), 'redwing': ('redwing', .5, 4.4, 596, 446, 0, 0, 'card'), 'ocean': ('ocean', 7.0, 2.6, 1080, 1080, .5, .5, 'fit'), 'jup': ('jup', 28.5, 3.2, 1080, 1440, .5, .5, 'fit')}
+     'boom': ('boom', .3, 2.6, 810, 1440, .53, .5, 'full'), 'redwing': ('redwing', .5, 4.4, 596, 446, 0, 0, 'card'), 'ocean': ('ocean', 7.0, 4.0, 1440, 1440, .5, .5, 'fit'), 'jup': ('jup', 28.5, 3.2, 810, 1440, .5, .5, 'full')}
 def run(n):
     s, o, d, w, h, cx, cy, m = J[n]; nf = round(d * 30); u = f'min(t/{d},1)'
     if m == 'card':
@@ -16,4 +16,4 @@ def run(n):
     r = subprocess.run(['nice', '-n', '4', 'ffmpeg', '-y', '-v', 'error', '-ss', str(o), '-i', f'{S}/{s}.mp4', '-filter_complex', fc, '-map', '[v]', '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '13', '-preset', 'veryfast', '-threads', '2', f'{O}/{n}.mp4'], capture_output=True, text=True)
     return n, r.stderr[-200:] or 'ok'
 with cf.ThreadPoolExecutor(2) as ex: [print(*r, flush=True) for r in ex.map(run, sys.argv[1:] or list(J))]
-subprocess.run(f"cd {O}; for n in {' '.join(J)}; do ffmpeg -y -v error -ss 1.2 -i $n.mp4 -frames:v 1 -vf scale=288:512 t_$n.jpg; done; ffmpeg -y -v error {' '.join('-i t_%s.jpg' % n for n in J)} -filter_complex 'xstack=inputs=10:layout=" + '|'.join(f'{(i % 5) * 288}_{(i // 5) * 512}' for i in range(10)) + f"' sheet.jpg", shell=True); print('PREP_DONE')
+if not sys.argv[1:]: subprocess.run(f"cd {O}; for n in {' '.join(J)}; do ffmpeg -y -v error -ss 1.2 -i $n.mp4 -frames:v 1 -vf scale=288:512 t_$n.jpg; done; ffmpeg -y -v error {' '.join('-i t_%s.jpg' % n for n in J)} -filter_complex 'xstack=inputs=10:layout=" + '|'.join(f'{(i % 5) * 288}_{(i // 5) * 512}' for i in range(10)) + f"' sheet.jpg", shell=True); print('PREP_DONE')

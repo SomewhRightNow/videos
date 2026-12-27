@@ -80,7 +80,7 @@ def render_piece(p):
         if sl > 1.5: print('SLOW', c, round(sl, 2))
         use = min(len(fs), math.ceil(d * 30 / st / sl) + 3); lst = out + '.txt'; open(lst, 'w').write(''.join(f"file '{f}'\nduration {st * sl / 30:.5f}\n" for f in fs[:use]))
         cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', f"setpts=N*{st * sl / 30:.5f}/TB,fps={30 / (st * sl):.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1440:2560:flags=lanczos,unsharp=5:5:0.4,setsar=1,tpad=stop_mode=clone:stop_duration=1,format=yuv420p"] + enc
-    else: cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', f'/dev/shm/water1/V/{c}.mp4', '-vf', 'tpad=stop_mode=clone:stop_duration=.4,setsar=1'] + enc
+    else: cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', f'/dev/shm/water1/V/{c}.mp4', '-vf', 'tpad=stop_mode=clone:stop_duration=0.4,setsar=1'] + enc
     r = subprocess.run(cmd, capture_output=True, text=True); assert r.returncode == 0, (c, r.stderr[-300:]); os.replace(out + '.t.mp4', out); return out
 # ---------- graphics
 def cput(im, o, y, a=1., pop=0.):
@@ -116,8 +116,7 @@ def annotate(im, t):
         elif K == 'B': cput(im, C('crush', lambda: three('YOU JUST HAVE TO', 'CRUSH IT', '', ICE)), 300, ease((t - e) / .2), 1)
         return
     if t >= END - TAIL + .1:
-        cput(im, C('end', lambda: three('WHAT IT BECOMES?' if K == 'A' else 'ALL 10 LEVELS', 'FULL VIDEO', 'ON THE CHANNEL')), 480 if K == 'A' else 300, ease((t - END + TAIL - .1) / .25), 1)
-        if K == 'A': meter(im, t)
+        cput(im, C('end', lambda: three('WHAT DOES IT BECOME?' if K == 'A' else 'ALL 10 LEVELS', 'FULL VIDEO', 'ON THE CHANNEL')), 300, ease((t - END + TAIL - .1) / .25), 1)
         return
     if K == 'A':
         meter(im, t); Y = 590
