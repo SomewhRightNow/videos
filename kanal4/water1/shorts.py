@@ -80,7 +80,7 @@ def render_piece(p):
         if sl > 1.5: print('SLOW', c, round(sl, 2))
         use = min(len(fs), math.ceil(d * 30 / st / sl) + 3); lst = out + '.txt'; open(lst, 'w').write(''.join(f"file '{f}'\nduration {st * sl / 30:.5f}\n" for f in fs[:use]))
         cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', f"setpts=N*{st * sl / 30:.5f}/TB,fps={30 / (st * sl):.5f},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1440:2560:flags=lanczos,unsharp=5:5:0.4,setsar=1,tpad=stop_mode=clone:stop_duration=1,format=yuv420p"] + enc
-    elif c == 'laser': cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', '1.25', '-i', '/dev/shm/water1/src/b_anvil2.mp4', '-vf', f"fps=30,crop=810:1440,scale='1440*(1+.10*min(t/{d:.3f},1))':-2:eval=frame:flags=lanczos,crop=1440:2560,setsar=1,format=yuv420p"] + enc
+    elif c == 'laser': cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', '1.25', '-i', '/dev/shm/water1/keep/b_anvil2.mp4', '-vf', f"fps=30,crop=810:1440,scale='1440*(1+.10*min(t/{d:.3f},1))':-2:eval=frame:flags=lanczos,crop=1440:2560,setsar=1,format=yuv420p"] + enc
     else: cmd = ['ffmpeg', '-y', '-v', 'error', '-ss', str(a), '-i', f'/dev/shm/water1/V/{c}.mp4', '-vf', 'tpad=stop_mode=clone:stop_duration=.4,setsar=1'] + enc
     r = subprocess.run(cmd, capture_output=True, text=True); assert r.returncode == 0, (c, r.stderr[-300:]); os.replace(out + '.t.mp4', out); return out
 # ---------- graphics
