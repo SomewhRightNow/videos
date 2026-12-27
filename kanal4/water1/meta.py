@@ -34,11 +34,12 @@ M = {
 HT = {'en': '#water #pressure #blackhole #space #science', 'tr': '#su #basınç #karadelik #uzay #bilim', 'pt': '#água #pressão #buraconegro #espaço #ciência', 'es': '#agua #presión #agujeronegro #espacio #ciencia', 'de': '#wasser #druck #schwarzesloch #weltraum #wissenschaft', 'fr': '#eau #pression #trounoir #espace #science', 'id': '#air #tekanan #lubanghitam #luarangkasa #sains', 'hi': '#पानी #दबाव #ब्लैकहोल #अंतरिक्ष #विज्ञान', 'ar': '#ماء #ضغط #ثقب_أسود #فضاء #علوم'}
 TAGS = "compress water, what happens if you compress water, water under pressure, black ice, superionic ice, ice VII, mariana trench pressure, neutron star, black hole, water limit, science documentary, água comprimida, comprimir el agua, suyu sıkıştırmak, сжатие воды, wasser zusammendrücken, comprimer l'eau, tekanan air, पानी पर दबाव, ضغط الماء, the world amazes"
 LOC = {'pt': 'pt-BR'}; loc = {LOC.get(k, k): dict(title=t, description=f'{a}\n\n{b}\n\n{HT[k]}\n\n{CR}') for k, (t, a, b) in M.items()}
+for a_, b_ in (('es', 'es-US'), ('de', 'de-DE'), ('fr', 'fr-FR')): loc[b_] = dict(loc[a_])     # YouTube's auto-dub rows use these codes; without ours it writes its own title cut with '...'
 for k, v in loc.items(): assert len(v['title']) <= 100 and len(v['description']) < 4900, (k, len(v['title']))
 assert len(TAGS) <= 480, len(TAGS)
 json.dump(dict(loc=loc, tags=[x.strip() for x in TAGS.split(',')], cat='28'), open(f'{O}/meta.json', 'w'), ensure_ascii=False, indent=1)
 alt = ["They Told You Water Can't Be Compressed. What Happens If You Never Stop Squeezing It?", "Squeezed Hard Enough, Water Turns Into Black Ice. What Happens at Its Absolute Limit?"]
 txt = f"BAŞLIK (EN)\n{loc['en']['title']}\n\nAlternatif 1: {alt[0]}\nAlternatif 2: {alt[1]}\n\nAÇIKLAMA (EN)\n{loc['en']['description']}\n\nEtiketler (YouTube tags):\n{TAGS}\n\nKategori: 28 (Bilim ve Teknoloji)   Dil: İngilizce   Çocuklara özel: Hayır\n\n" + '=' * 60 + '\n'
 for k, v in loc.items():
-    if k != 'en': txt += f"\n[{k}] BAŞLIK\n{v['title']}\n\n[{k}] AÇIKLAMA\n{v['description']}\n\n" + '-' * 60 + '\n'
+    if k != 'en' and k not in ('es-US', 'de-DE', 'fr-FR'): txt += f"\n[{k}] BAŞLIK\n{v['title']}\n\n[{k}] AÇIKLAMA\n{v['description']}\n\n" + '-' * 60 + '\n'
 open(f'{O}/KUNYE_water1.txt', 'w').write(txt); print({k: len(v['title']) for k, v in loc.items()}, len(TAGS))
