@@ -8,7 +8,13 @@ C = []                                              # chunks: same section, up t
 for i, s in enumerate(L):
     if C and S[C[-1][0]] == S[i] and sum(len(L[k].split()) for k in C[-1]) + len(s.split()) <= int(os.environ.get('MAXW', '62')): C[-1].append(i)
     else: C.append([i])
-norm = lambda s: re.findall(r"[a-z0-9']+", s.lower().replace('-', ' ').replace('’', "'"))
+ON = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(); TE = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def num(n): return ON[n] if n < 20 else (TE[n // 10] + (' ' + ON[n % 10] if n % 10 else '')) if n < 100 else (ON[n // 100] + ' hundred' + (' ' + num(n % 100) if n % 100 else '')) if n < 1000 else (num(n // 1000) + ' thousand' + (' ' + num(n % 1000) if n % 1000 else '')) if n < 10 ** 6 else str(n)
+US = (('metres', 'meters'), ('metre', 'meter'), ('colour', 'color'), ('ninth', 'nine'), (' and ', ' '))   # same word, two spellings: do not count as a reading mistake
+def norm(s):
+    s = ' ' + s.lower().replace('-', ' ').replace('’', "'") + ' '; s = re.sub(r'(?<=\d),(?=\d{3})', '', s); s = re.sub(r'(\d+)(?:st|nd|rd|th)\b', r'\1', s); s = re.sub(r'(\d)\.(\d)', r'\1 point \2', s); s = re.sub(r'\d+', lambda m: num(int(m[0])), s)
+    for a, b in US: s = s.replace(a, b)
+    return [w for w in re.findall(r"[a-z0-9']+", s) if w != 'and']
 m = Qwen3TTSModel.from_pretrained('/dev/shm/qw/model', device_map='cpu', dtype=torch.bfloat16, attn_implementation='sdpa', low_cpu_mem_usage=True); w = WhisperModel('small.en', compute_type='int8', cpu_threads=int(os.environ.get('TH', '2'))); print('chunks', C, flush=True)
 def cut(a, sr, ch):
     y = librosa.resample(a, orig_sr=sr, target_sr=16000); ws = [(norm(x.word), x.start, x.end) for s in w.transcribe(y, word_timestamps=True, beam_size=2)[0] for x in s.words]; hy = [(t, s, e) for ts, s, e in ws for t in ts]; ref = [(t, i) for i in ch for t in norm(L[i])]

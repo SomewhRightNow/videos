@@ -38,7 +38,7 @@ def bil(A, x, y):
     return (A[j, i] * (1 - u) + A[j, i + 1] * u) * (1 - v) + (A[j + 1, i] * (1 - u) + A[j + 1, i + 1] * u) * v
 @njit(fastmath=True, inline='always')
 def wrap(A, x, y):
-    n = A.shape[0]; i = int(math.floor(x)); j = int(math.floor(y)); u = x - i; v = y - j; i0 = i % n; j0 = j % n; i1 = (i0 + 1) % n; j1 = (j0 + 1) % n
+    n = A.shape[0]; i = int(math.floor(x)); j = int(math.floor(y)); u = x - i; v = y - j; n -= 1; i0 = i & n; j0 = j & n; i1 = (i0 + 1) & n; j1 = (j0 + 1) & n   # tile size is a power of two
     return (A[j0, i0] * (1 - u) + A[j0, i1] * u) * (1 - v) + (A[j1, i0] * (1 - u) + A[j1, i1] * u) * v
 @njit(fastmath=True, inline='always')
 def lev(HM, x, y, l):
@@ -47,9 +47,29 @@ def lev(HM, x, y, l):
     if l == 2: return bil(HM[2], (x - 1.5) * .25, (y - 1.5) * .25)
     if l == 3: return bil(HM[3], (x - 3.5) * .125, (y - 3.5) * .125)
     return bil(HM[4], (x - 7.5) * .0625, (y - 7.5) * .0625)
+@njit(fastmath=True, cache=True)
+def pre_row(j, HM, cam, F, R, U, foc, W, Hh, P, T, q8, TP, qp):       # cone march per block: stop well before anything can be touched
+    wl, R2, zmax, tmax, kstep, sea = P[0], P[2], P[3], P[4], P[14], P[17]; pix = 1. / (foc * W); gh, gw = HM[0].shape
+    for i in range(T.shape[1]):
+        a = ((i + .5) * q8 - W / 2) * pix; b = (Hh / 2 - (j + .5) * q8) * pix; dx = F[0] + a * R[0] + b * U[0]; dy = F[1] + a * R[1] + b * U[1]; dz = F[2] + a * R[2] + b * U[2]; q = 1 / math.sqrt(dx * dx + dy * dy + dz * dz); dx *= q; dy *= q; dz *= q; hh = math.sqrt(dx * dx + dy * dy); cone = pix * q8 * 1.5; t = .02; ok = .02
+        if qp > 0:                                             # second level starts where the coarse one stopped
+            ci = int((i + .5) * q8) // qp; cj = int((j + .5) * q8) // qp; ts = 1e9
+            for k in range(max(0, cj - 1), min(TP.shape[0], cj + 2)):
+                for m in range(max(0, ci - 1), min(TP.shape[1], ci + 2)): ts = min(ts, TP[k, m])
+            t = max(t, ts * .985); ok = t
+        for _ in range(420):
+            x = cam[0] + dx * t; y = cam[1] + dy * t; z = cam[2] + dz * t + (hh * t) ** 2 / (2 * R2); r = t * cone
+            if t > tmax: ok = tmax; break
+            if x < 0 or y < 0 or x > gw - 1 or y > gh - 1:
+                if (x < -r and dx < 0) or (y < -r and dy < 0) or (x > gw - 1 + r and dx > 0) or (y > gh - 1 + r and dy > 0): ok = t; break
+            c = z - lev(HM, x, y, int(math.log2(max(1., t * pix * 1.3)))) - r * 1.6
+            if sea > 0 and R2 < 1e8: c = min(c, z - wl - r)
+            if c < .05: break
+            ok = t; t += max(.12 + t * pix * .7, c * kstep)
+        T[j, i] = ok
 # P: parameter vector, see pack()
 @njit(fastmath=True, cache=True)
-def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep):
+def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep, T0, q8):
     wl, dens, R2, zmax, tmax, amb, key, tm, mode, e0, e1, e2, e3, wclear, kstep, sunny, clo, sea, under, shaft = P[0], P[1], P[2], P[3], P[4], P[5], P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13], P[14], P[15], P[16], P[17], P[18], P[19]
     fl = P[20:23]; fh = P[23:26]; lt = P[26:29]; lcol = P[29:32]; zlo = P[32]; bump = P[33]; pix = 1. / (foc * W)
     H0 = HM[0]; gh, gw = H0.shape
@@ -61,7 +81,10 @@ def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, de
             if sea > 0 and R2 > 1e8 and abs(dz) > 1e-6:      # flat sea plane crossing
                 q = (wl - cam[2]) / dz
                 if q > 0: tw = q
-            pt = t; x = y = z = 0.
+            ci = i // q8; cj = j // q8; ts = 1e9
+            for k in range(max(0, cj - 1), min(T0.shape[0], cj + 2)):
+                for m in range(max(0, ci - 1), min(T0.shape[1], ci + 2)): ts = min(ts, T0[k, m])
+            t = max(t, ts * .985); pt = t * .97; x = y = z = 0.
             for _ in range(420):
                 x = cam[0] + dx * t; y = cam[1] + dy * t; z = cam[2] + dz * t + (hh * t) ** 2 / (2 * R2); 
                 if t > tmax or (z > zmax and dz > 0 and R2 > 1e8): break
@@ -129,7 +152,11 @@ def row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, de
             o = out[j, i]; o[0] = cr * (1 - f) + fr * f + er * (1 - f * .75); o[1] = cg * (1 - f) + fg * f + eg * (1 - f * .75); o[2] = cb * (1 - f) + fb * f + eb * (1 - f * .75); dep[j, i] = tt
 @njit(parallel=True, fastmath=True, cache=True)
 def render(HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep):
-    for j in prange(Hh): row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep)
+    T1 = np.zeros((Hh // 12 + 1, W // 12 + 1), np.float32)
+    for j in prange(T1.shape[0]): pre_row(j, HM, cam, F, R, U, foc, W, Hh, P, T1, 12, T1, 0)
+    q8 = 3; T0 = np.zeros((Hh // q8 + 1, W // q8 + 1), np.float32)
+    for j in prange(T0.shape[0]): pre_row(j, HM, cam, F, R, U, foc, W, Hh, P, T0, q8, T1, 12)
+    for j in prange(Hh): row(j, HM, SH, AO, COL, ST, NT, NZ, cam, F, R, U, foc, W, Hh, P, LP, out, dep, T0, q8)
 def pack(wl=0., dens=.002, R2=1e12, zmax=10., tmax=4000., amb=1., key=1., tm=0., mode=0, e=(0, 0, 0, 1), wclear=.1, kstep=.45, sunny=0., clo=.5, sea=0., under=1, shaft=0., fl=(.002, .006, .018), fh=(.012, .055, .12), lt=(-.62, .60, .50), lcol=(.55, .85, 1.1), zlo=-10., bump=0.):
     l = np.array(lt, float); l /= np.linalg.norm(l); return np.array([wl, dens, R2, zmax, tmax, amb, key, tm, mode, *e, wclear, kstep, sunny, clo, sea, under, shaft, *fl, *fh, *l, *lcol, zlo, bump], np.float64)
 def look(cam, tgt, roll=0.):
