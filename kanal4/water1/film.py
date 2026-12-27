@@ -222,7 +222,9 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(4) as ex: list(ex.map(one, [float(x) for x in PREV.split(',')]))
         sys.exit()
     vo_full(); NF = round(END * FPS); J = 4; pids = []; seg = [(NF * j // J, NF * (j + 1) // J) for j in range(J)]; ladder(Image.new('RGBA', (VW, VH)), 0)
+    ONLY = [int(x) for x in os.environ.get('SEG', '0,1,2,3').split(',')]      # SEG=1 re-renders one killed quarter only
     for j, (a_, b_) in enumerate(seg):
+        if j not in ONLY: continue
         pid = os.fork()
         if pid == 0:
             dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(0, (a_ - 0.5) / FPS):.4f}', '-i', f'{B}/base.mp4', '-frames:v', str(b_ - a_), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
