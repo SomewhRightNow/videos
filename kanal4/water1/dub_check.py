@@ -4,7 +4,9 @@ src = open('/home/user/Filmler/_engine/voice/dub_vo.py').read(); ns = {}; exec('
 from faster_whisper import WhisperModel
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 R = json.load(open(f'/dev/shm/water1/L/vo_{lg}.json')); L = json.load(open(f'{W}/lines_{lg}2.json')); w = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2); tot = []; low = []
+P = int(sys.argv[2]) if len(sys.argv) > 2 else None
 for i, (s, e, k) in enumerate(R):
+    if P is not None and i % 2 != P: continue
     h = ' '.join(x.text for x in w.transcribe(a[int(max(0, s - .15) * 16000):int((e + .25) * 16000)], language=lg, beam_size=1, temperature=0.0, condition_on_previous_text=False)[0]); r = score(L[i], h)[0]; tot.append(r)
     if r < .85: low.append((i, round(r, 2), h[:160]))
 lu = re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]
