@@ -61,7 +61,7 @@ def lathe(prof, name, m, seg=96, smooth=True, close=True):
     return o
 def box(size, name, m, loc=(0, 0, 0), bev=.02):
     b = bmesh.new(); bmesh.ops.create_cube(b, size=1); [setattr(v, 'co', Vector((v.co.x*size[0], v.co.y*size[1], v.co.z*size[2]))) for v in b.verts]
-    if bev: bmesh.ops.bevel(b, geom=b.edges[:], offset=bev, segments=3, affect='EDGES')
+    if bev: bmesh.ops.bevel(b, geom=b.edges[:]+b.verts[:], offset=bev, segments=4, profile=.5, affect='EDGES', clamp_overlap=False)
     me = bpy.data.meshes.new(name); b.to_mesh(me); b.free(); return obj(me, name, m, loc)
 def ball(r, m, sub=3):
     b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=sub, radius=r); me = bpy.data.meshes.new('b'); b.to_mesh(me); b.free(); me.materials.append(m); [setattr(q, 'use_smooth', True) for q in me.polygons]; return me
@@ -134,18 +134,18 @@ if SHOT == 'press':
             an = math.radians(lerp(-62, -88, f/150)); r = lerp(5.6, 4.7, ss(f/150)); look((r*math.cos(an), r*math.sin(an), 1.75), (0, 0, 1.12)); cd.dof.aperture_fstop = 3
 if SHOT == 'jet':
     table((.02, .022, .026), .5); st, sp = mat('steel', (.42, .43, .45), .30, 1.); bump(st, sp, 50, .06); br, _ = mat('brass', (.78, .50, .18), .25, 1.); dk, _ = mat('dk', (.004, .004, .005), .8, 0.)
-    area((-4, -2, 4), (0, 0, .5), 1.2, 420, (.8, .9, 1), 3); area((4, 3, 3), (0, 0, .5), 1., 520, (1, .88, .7), 3); area((0, 6, 2), (0, 0, .6), 5, 260, (.12, .3, .7), 2)
+    area((-4, -2, 4), (0, 0, .5), 1.2, 420, (.8, .9, 1), 3); area((4, 3, 3), (0, 0, .5), 1., 520, (1, .88, .7), 3); area((0, 6, 2), (0, 0, .6), 5, 85, (.12, .3, .7), 2)
     pA = box((5, 1.9, .34), 'pa', st, (0, -.965, .55)); pB = box((5, 1.9, .34), 'pb', st, (0, .965, .55)); fill = box((5, .032, .336), 'fill', st, (0, 0, .55), 0)
     jm, jp = mat('jet', (.9, .97, 1), .15, 0., Emission_Strength=1.6); jp.inputs['Emission Color'].default_value = (.75, .9, 1, 1)
     nz = lathe([(0, 1.02), (.03, 1.02), (.10, 1.12), (.10, 1.5), (.17, 1.58), (.17, 2.0), (.26, 2.05), (.26, 2.5), (.17, 2.55), (.17, 5), (0, 5)], 'nz', st, 48, close=False); cl = lathe([(.175, 1.62), (.23, 1.62), (.23, 1.9), (.175, 1.9)], 'cl', br, 6, False); jt = lathe([(0, .72), (.013, .72), (.011, 1.03), (0, 1.03)], 'jt', jm, 16, close=False); j2 = lathe([(0, .0), (.05, .0), (.014, .4), (0, .4)], 'j2', jm, 16, close=False)
-    random.seed(8); dm = ball(1, jm, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.5, 3.4), random.uniform(.6, 3.4), random.uniform(.0014, .0048)) for _ in range(2200)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
+    random.seed(8); dm = ball(1, jm, 1); dr_, drp = mat('drop', (.72, .88, 1), .08, 0., Emission_Strength=.55); drp.inputs['Emission Color'].default_value = (.55, .8, 1, 1); drp.inputs['Alpha'].default_value = .62; dm = ball(1, dr_, 1); DR = [(inst(dm), random.random(), random.random()*6.283, random.uniform(.3, 3.6)*(1 if random.random() < .55 else .45), random.uniform(.3, 3.0), .00055+.0016*random.random()**3) for _ in range(5200)]; mm, mp = mat('mist', (.8, .9, 1), 1, 0., Emission_Strength=.35); mp.inputs['Emission Color'].default_value = (.7, .85, 1, 1); mp.inputs['Alpha'].default_value = .035
     MS = [(inst(ball(1, mm, 2)), random.random(), random.random()*6.28) for _ in range(0)]; cd.lens = 62; cd.dof.aperture_fstop = 3.2
     def upd(f):
         x = lerp(-.9, .75, f/130)
         for o in (nz, cl, jt, j2): o.location.x = x
         fill.location.x = x+2.5+.015
         for o, ph, an, vr, vz, r in DR:
-            u = ((f/30*2.2+ph) % 1)*.42; o.location = (x+vr*u*math.cos(an)*(.8), vr*u*math.sin(an), .73+vz*u-6.5*u*u); s = r*(1 if o.location.z > .725 else 0); o.scale = (s, s, s*7); o.rotation_euler = Vector((vr*math.cos(an)*.8, vr*math.sin(an), vz-13*u)).to_track_quat('Z', 'Y').to_euler()
+            u = ((f/30*2.2+ph) % 1)*.42; o.location = (x+vr*u*math.cos(an)*(.8), vr*u*math.sin(an), .73+vz*u-6.5*u*u); s = r*(1 if o.location.z > .725 else 0); o.scale = (s, s, s*17); o.rotation_euler = Vector((vr*math.cos(an)*.8, vr*math.sin(an), vz-13*u)).to_track_quat('Z', 'Y').to_euler()
         for o, ph, an in MS:
             u = (f/30*.9+ph) % 1; o.location = (x+.55*u*math.cos(an), .55*u*math.sin(an), .75+.35*u); o.scale = (.05+.24*u,)*3
         an = math.radians(lerp(-118, -96, f/130)); r = 4.9; look((x*.6+r*math.cos(an), r*math.sin(an), 2.0), (x*.75, 0, .95), (x, 0, .8))

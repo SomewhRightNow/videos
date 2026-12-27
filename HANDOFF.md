@@ -1,3 +1,5 @@
+## 27.12 SÜRÜYOR: kanal4/water1 (suyu sonuna kadar sıkıştırmak, 16:9, ~4 dk) — bulut oturumu. Blender kareleri /dev/shm/water1/bl (bl/queue.sh, kaldığı yerden devam eder), kaynak klipler get_src.py, kurgu film.py (VO=<ses klasörü>), sonra encode_bl.py -> film.py -> sfx.py -> vo_mix -> subs.py/meta.py/thumb.py. SES SEÇİMİ KULLANICIDA (Qwen Ryan = ses-1, Aiden = ses-2). Yükleme sadece 'yükle' ile.
+
 ## 20.12 flight1 TESLİM: v4 etiketsiz (up-flight1v4) + Shorts A/B/C etiketsiz + 6 dil dublaj m4a (es pt de fr tr hi) gönderildi. Yükleme sadece "yükle" ile.
 ## 20.12 GPU İŞİ HAZIR: gpu-flight1dub (~1 sa 55 dk, 11:00-12:55, Chatterbox Multilingual GPU) — dub/es pt de fr tr hi: her biri 27 satır (NN.wav 24 kHz + qc_NN.json). AR YOK (kullanıcı 20.12: "arapçaya gerek yok"); id Chatterbox'ta yok. Satır içi 0.45 sn üstü sessizlikler kısaltıldı (47 dosya). out/LOW.txt: 01. satır tüm dillerde düşük skor ama içerik doğru (whisper 15.300/18,5 sayıyla yazıyor); hi/01 telaffuzu en zayıf satır. out/times.txt, out/gen_scores.txt.
 
