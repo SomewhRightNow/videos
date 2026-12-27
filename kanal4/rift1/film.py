@@ -62,7 +62,7 @@ def render_piece(p):
     if k > 1.02: print('STRETCH', p['src'], round(k, 3))
     if sl - p['off'] < d - .05 and k == 1.0: print('SHORT', p['src'], p['off'], round(sl - p['off'], 2), '<', round(d, 2))
     slow = f"setpts={k:.4f}*PTS," if k > 1.001 else ''; tr = TRIM.get(p['src']); tr = '' if not tr else 'crop=iw*{0}:ih*{0}:iw*{1}:ih*{2},'.format(*tr.split(':'))
-    cx, cy = f'(iw-{VW})/2', f'(ih-{VH})/2'; own = p['src'].startswith('b_'); gr = {'drift': 'eq=saturation=.75:contrast=1.05,', 'pig': 'eq=contrast=1.08:brightness=.02,'}.get(p['src'], '')
+    cx, cy = f'(iw-{VW})/2', f'(ih-{VH})/2'; own = p['src'].startswith('b_'); gr = {'b_bottom': 'eq=gamma=1.55:gamma_b=1.12:saturation=1.25,', 'pig': 'eq=contrast=1.08:brightness=.02,'}.get(p['src'], '')
     fc = f"[0:v]{slow}fps={FPS},{tr}{gr}scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},setsar=1," + ('' if mv == 'n' else f"scale='{VW}*{z}':-2:eval=frame:flags=lanczos,crop={VW}:{VH}:'{cx}':'{cy}',") + ('' if own else 'unsharp=5:5:0.6,') + 'format=yuv420p[v]'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-threads', '2', '-ss', f"{p['off']:.3f}", '-i', src, '-filter_complex', fc, '-map', '[v]', '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-threads', '2', '-pix_fmt', 'yuv420p', out], check=True); return out
 # ---------------- graphics
