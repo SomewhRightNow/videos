@@ -1,5 +1,6 @@
 # unplanned cuts in base.mp4: scene peaks away from planned piece boundaries (flash frames = very close to a boundary)
-import subprocess, re, io, contextlib
+import os, subprocess, re, io, contextlib
+os.environ.setdefault('VO', 'voF')
 from concurrent.futures import ThreadPoolExecutor
 with contextlib.redirect_stdout(io.StringIO()): import film as G
 cuts = [p['ta'] for p in G.pieces] + [G.END]
