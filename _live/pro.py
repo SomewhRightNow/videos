@@ -53,7 +53,9 @@ if not os.path.exists(src):
         if subprocess.run(['yt-dlp', '-q', '--no-warnings', '--no-playlist', '-f', 'best[ext=mp4]/best', '-o', src, A.url]).returncode or not os.path.exists(src):
             subprocess.run(['python3', f'{R}/_engine/tools/x_find.py', D, m.group(1)], check=True); os.rename(f'{D}/{m.group(1)}.mp4', src)
     else:
-        subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'mp4/best', '-o', src, A.url], check=True)
+        # YouTube (27.12): girişsiz çoğu zaman iner; 'not a bot' çıkarsa AŞMA -> kullanıcıdan X/TikTok linki iste. 'mp4/best' YouTube'da 360p verirdi.
+        yt = re.search(r'youtu\.?be', A.url); fmt = ['-f', 'bv*[height<=2560]+ba/b', '--merge-output-format', 'mp4'] if yt else ['-f', 'mp4/best']
+        if subprocess.run(['yt-dlp', '-q', '--no-warnings', '--no-playlist', *fmt, '-o', src, A.url]).returncode: sys.exit('İNDİRİLEMEDİ' + (' (YouTube bot kontrolü): aynı klibin X/TikTok linkini iste' if yt else ''))
 pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
 w0, h0 = pr['width'], pr['height']; W, H = 1440, 2560
 rot = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream_side_data=rotation', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip()
