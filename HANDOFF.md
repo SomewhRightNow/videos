@@ -1,6 +1,9 @@
-## 27.12 KANAL4 rift1 (950 km yarık) — YAPIM SÜRÜYOR (22:18 UTC)
-- VO tamam (vo/00-45.wav, Aiden), kapaklar hazır (thumb.py), künye + 9 dil altyazı hazır (meta.py, subs.py). 3D sahneler /dev/shm/rift/src'de; kalan: quake, quake2, sub1, ever, rise, snowfall, plunge -> sonra film.py (PIECES=only, tam çizim), sfx.py, finish.sh, cutcheck.py. Konteyner sıfırlanırsa /dev/shm gider: bake.py + worker.sh ile yeniden çizilir.
-- Yükleme SADECE kullanıcı 'yükle' deyince (önce videoyu göstermeyi istedi). Film sonu kartı: WATCH NEXT = water1 (DqtMUcoBfDY).
+## 27.12 KANAL4 rift1 (950 km Romanche yarığı) — BİTTİ, KULLANICIYA GÖNDERİLDİ, 'yükle' BEKLİYOR (23:25 UTC)
+- 6:01, 2560x1440, dal up-rift1 (rift1.mp4 LFS 1,2 GB + kapak A/B + KUNYE_rift1.txt + meta.json 9 dil + 9 SRT). Medya URL: https://media.githubusercontent.com/media/SomewhRightNow/videos/up-rift1/rift1.mp4
+- Başlık: There's a 950 km Crack Between Brazil and Africa. What Did the Robot Find Inside? | Kapak A 'IT SHOULDN'T BE HERE' (ana), B 'THEN THE ROBOT STOPPED'.
+- Denetim: whisper_match 0.981, -14.1 LUFS, durağan 0/361 sn, siyah/donma yok, check.py 0 hata. Telif DÜŞÜK (NOAA kamu malı + kendi 3D + Kevin MacLeod CC BY), topluluk riski yok.
+- Yükleme: Zapier (The World Amazes), kategori 28, altyazılar + çeviriler meta.json'dan; sonra kapak A ve bitiş ekranı 'WATCH NEXT' = water1 (DqtMUcoBfDY).
+
 ## 27.12 09:20 UTC water1 YAYINDA: https://www.youtube.com/watch?v=DqtMUcoBfDY. AÇIK İŞLER: (1) 8 dilde ses dosyası (TR önce) hazırlanıyor: kanal4/water1/voD/<dil>/, durum dubs_status.sh, bitince dub.py <dil>; kullanıcı Studio'dan yükleyecek. (2) 2 dikey Short: kanal4/water1/shorts.py A|B; dikey Blender kareleri bl/queue_v.sh (sesler bitince devam). (3) Başlık önerisi kullanıcı onayı bekliyor: 'At Some Point, Water Stops Being Water. What Does It Become?'.
 ## 27.12 kanal4/water1 (suyu sonuna kadar sıkıştırmak, 16:9, 4:29) — bulut oturumu. SES: kullanıcı 'ses 2 iyi' = Qwen3-TTS Aiden (kanal4 anlatıcısı; setup_qwen_tts.sh + _engine/voice/qwen_vo.py, ayarlar OPERASYON 27.12). Kurgu: VO=voF film.py (PIECES=only -> PREVIEW -> PIECES=0), sfx.py, finish.sh, cutcheck.py, subs.py, meta.py, thumb.py. Çıktı /dev/shm/water1/out + up-water1 dalı. Yükleme SADECE 'yükle' ile.
 - Dublaj: YouTube otomatik dublaj kanalda ÇALIŞIYOR (20 dil), Türkçe yok; kullanıcı Gelişmiş özellikleri açınca TR .m4a hazırlanacak (setup_vox.sh + water1/dub.py tr).
