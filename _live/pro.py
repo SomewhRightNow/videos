@@ -8,7 +8,7 @@ import sys, os, re, json, subprocess, argparse, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ap = argparse.ArgumentParser(); ap.add_argument('url'); ap.add_argument('name')
 ap.add_argument('--league', default='eng.1'); ap.add_argument('--home', required=True); ap.add_argument('--away', required=True)
-ap.add_argument('--goal', action='append', required=True, help="start_sec|SCORER|MIN|H-A")
+ap.add_argument('--goal', action='append', required=True, help="start_sec|SCORER|MIN|H-A[|ASSIST]")
 ap.add_argument('--label', default='GOAL'); ap.add_argument('--promise', default='NEVER MISS A GOAL'); ap.add_argument('--plate-y', type=int, default=0)
 ap.add_argument('--plate-ext', type=int, default=0, help='extra plate height (px) to cover a tall source overlay')
 ap.add_argument('--letterbox', help="'S|x|y|w|h': from S sec the vertical source is letterboxed 16:9 footage at that source rect -> crop it, lay plate+video out as a centred block")
@@ -87,7 +87,7 @@ def crest(p, size):
     c = Image.open(p).convert('RGBA'); c.thumbnail((size, size), Image.LANCZOS)
     out = Image.new('RGBA', (size, size)); out.paste(c, ((size - c.width) // 2, (size - c.height) // 2), c); return out
 
-def overlay(scorer, minute, score, path):
+def overlay(scorer, minute, score, path, assist=None):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
     # plate with soft shadow
     sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rounded_rectangle([X0, Y0 + 10, X1, Y1 + 14], 30, fill=(0, 0, 0, 150))
@@ -105,8 +105,8 @@ def overlay(scorer, minute, score, path):
     d.ellipse([X0 + 56, Y0 + 52, X0 + 74, Y0 + 70], fill=WHITE)
     d.text((X0 + 88, Y0 + 61), lab, font=fl, fill=WHITE, anchor='lm')
     d.text((X1 - 40, Y0 + 61), LEAGUES.get(A.league, A.league.upper()), font=fO(32), fill=GREY, anchor='rm')
-    if A.assist:
-        fa = fO(30); at = 'ASSIST  ' + A.assist.upper()
+    if assist:
+        fa = fO(30); at = 'ASSIST  ' + assist.upper()
         d.text((W / 2, Y0 + 61), at, font=fa, fill=(245, 200, 66), anchor='mm')
     d.line([X0 + 36, Y0 + 116, X1 - 36, Y0 + 116], fill=(255, 255, 255, 34), width=2)
     # scoreboard: crest + name | score box | crest + name
@@ -155,7 +155,7 @@ for i, g in enumerate(goals):
     a, b = starts[i], (starts[i + 1] if i + 1 < len(goals) else 1e9)
     parts = [(a, b, BASE_Y0)] if not LB or b <= LB['s'] else ([(a, b, LB['Y0'])] if a >= LB['s'] else [(a, LB['s'], BASE_Y0), (LB['s'], b, LB['Y0'])])
     for j, (pa, pb, py) in enumerate(parts):
-        Y0, Y1 = py, py + 500 + E; pth = f'{D}/ov{i}{"abc"[j]}.png'; overlay(g[1].upper(), g[2], g[3], pth); segs.append((pa, pb, pth))
+        Y0, Y1 = py, py + 500 + E; pth = f'{D}/ov{i}{"abc"[j]}.png'; overlay(g[1].upper(), g[2], g[3], pth, g[4] if len(g) > 4 else (A.assist if len(goals) == 1 else None)); segs.append((pa, pb, pth))
 trim = (['-ss', A.ss] if A.ss else []) + (['-to', A.to] if A.to else [])
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout)
 ain = [*trim, '-i', src] if not A.music else ['-ss', A.music_ss, '-t', str(dur), '-i', A.music]
