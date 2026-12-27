@@ -5,8 +5,8 @@ a = sys.argv[sys.argv.index('--')+1:]
 SHOT, OUT, W, H, SPP, F0, F1, ST = a[0], a[1], int(a[2]), int(a[3]), int(a[4]), int(a[5]), int(a[6]), int(a[7])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; C = S.collection
-S.render.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
-cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 10; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 10
+S.render.engine = 'CYCLES'; cy = S.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.12
+cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = int(os.environ.get("MB", 7)); cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = int(os.environ.get("MB", 7))
 cy.caustics_reflective = False; cy.caustics_refractive = False; cy.sample_clamp_indirect = 4
 S.render.use_persistent_data = True; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('TH', 4))
 S.render.resolution_x, S.render.resolution_y, S.render.fps = W, H, 30
