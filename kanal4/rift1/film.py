@@ -236,7 +236,8 @@ def compose(fr, t):
     return np.asarray(im.convert('RGB'))
 def vo_full():
     sr = 48000; vo = np.zeros(int(END * sr) + sr, np.float32)
-    for i in range(N): a_, _ = sf.read(f'{VO}/{i:02d}.wav', dtype='float32'); k = int(start[i] * sr); vo[k:k + len(a_)] += a_
+    for i in range(N):                                        # lines come from separate takes: bring each one to the same speaking level
+        a_, _ = sf.read(f'{VO}/{i:02d}.wav', dtype='float32'); act = a_[np.abs(a_) > .02]; g = 10 ** (max(-3.5, min(3.5, -17.8 - 20 * math.log10(math.sqrt(float((act ** 2).mean()))))) / 20); g = min(g, .97 / float(np.abs(a_).max())); k = int(start[i] * sr); vo[k:k + len(a_)] += a_ * g
     sf.write(f'{B}/vo_full.wav', vo[:int(END * sr)], sr)
 if __name__ == '__main__':
     PREV = os.environ.get('PREVIEW'); from concurrent.futures import ThreadPoolExecutor
