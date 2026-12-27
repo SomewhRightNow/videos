@@ -19,7 +19,7 @@ for i, (_, text) in enumerate(L):
     for k in range(4):
         torch.manual_seed(100 + i * 13 + k * 1000)
         a = m.generate(text).squeeze(0).numpy()
-        raw = f'/dev/shm/vo_{i}_{k}.wav'; sf.write(raw, a, m.sr)
+        raw = f'/dev/shm/w/vo_{i}_{k}.wav'; sf.write(raw, a, m.sr)
         a16 = np.interp(np.arange(0, len(a), m.sr / 16000), np.arange(len(a)), a).astype(np.float32)
         hyp = ' '.join(s.text for s in w.transcribe(a16, language='en')[0])
         r = difflib.SequenceMatcher(None, norm(text).split(), norm(hyp).split()).ratio()
