@@ -21,7 +21,7 @@ for i,l in enumerate(L):
         wps=len(text.split())/(len(a)/sr)
         sc=r-max(0,wps-3.5)*.15-max(0,2.1-wps)*.3
         if sc>best[0]: best=(sc,a,h,wps)
-        if sc>=.95: break
+        if sc>=float(os.environ.get('ACC','.95')): break
     a=best[1]; e=np.convolve(np.abs(a),np.ones(480)/480,'same'); idx=np.where(e>.012*max(1e-3,e.max()/.3))[0]; a=a[max(0,idx[0]-int(.04*sr)):idx[-1]+int(.12*sr)]
     sf.write('/dev/shm/vox/tmp/l_%s_%02d.wav'%(lang,i),a,sr); subprocess.run(['ffmpeg','-y','-v','error','-i','/dev/shm/vox/tmp/l_%s_%02d.wav'%(lang,i),'-af','highpass=f=60','-ar','48000','-ac','1',o],check=True)
     R[i]=[round(best[0],3),round(best[3],2),best[2]]; json.dump(R,open(f'{out}/check_{os.getpid()}.json','w'),indent=1,ensure_ascii=False); print(i,round(best[0],3),'wps',round(best[3],2),'try',k+1,'sec',round(time.time()-t),flush=True)
