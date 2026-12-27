@@ -11,5 +11,5 @@ def run(s):
     if r.returncode: return s, r.stderr[-200:]
     os.rename(o + '.p.mp4', o); return s, 'ok'
 if __name__ == '__main__':
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get("J", "4"))) as ex:
         for r in ex.map(run, sys.argv[1:] or list(J)): print(*r, flush=True)
