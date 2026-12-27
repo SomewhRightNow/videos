@@ -1,0 +1,3 @@
+  PASS loudness     -14.6 LUFS  (expected -14 ± 2 LUFS)
+  12 checks, 0 failed, 1 warnings
+OUT /home/user/Filmler/live/pr1/pr1.mp4
