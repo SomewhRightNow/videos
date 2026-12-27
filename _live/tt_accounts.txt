@@ -3,9 +3,9 @@ liverpoolfc
 everton
 realmadrid
 fcbarcelona
-manchesterunited
 arsenal
 chelseafc
+manutd
 mancity
 spursofficial
 juventus
@@ -17,7 +17,7 @@ bvb
 galatasaray
 fenerbahce
 besiktas
-alnassrfc
+alnassr
 intermiamicf
 # Tribün / taraftar çekimi hesapları
 footballfromthestands19
