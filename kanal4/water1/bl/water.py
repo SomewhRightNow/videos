@@ -279,6 +279,7 @@ if SHOT == 'row':   # thumbnail: four shrinking cubes on a wet black floor (blac
     nt.links.new(tc.outputs['Object'], n9.inputs['Vector']); nt.links.new(tc.outputs['Object'], mv.inputs[4]); nt.links.new(n9.outputs['Color'], mv.inputs[5]); nt.links.new(mv.outputs[1], vo.inputs['Vector']); cr = nt.nodes.new('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position = 0; e[0].color = (1, .34, .04, 1); e[1].position = .06; e[1].color = (0, 0, 0, 1); q = e.new(.022); q.color = (.8, .07, .0, 1); nt.links.new(vo.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], p3.inputs['Emission Color']); p3.inputs['Emission Strength'].default_value = 4.; box((1.12,)*3, 'c3', m3, (.72, 0, .565), .06)
     pl = bpy.data.lights.new('p', 'POINT'); pl.energy = 22; pl.color = (1, .25, .05); pl.shadow_soft_size = .4; pl.specular_factor = 0; po = bpy.data.objects.new('p', pl); C.objects.link(po); po.visible_camera = False; po.visible_glossy = False; po.location = (.72, -1.1, .2); cd.lens = 41; cd.dof.use_dof = False
     def upd(f): look((-.35, -11.2, 2.0), (-.35, 0, 1.50))
+cd.lens *= float(os.environ.get('LENS', 1)); SHX, SHY = float(os.environ.get('SHX', 0)), float(os.environ.get('SHY', 0)); cd.shift_x += SHX; cd.shift_y += SHY      # vertical (Shorts) framing
 os.makedirs(OUT, exist_ok=True)
 for f in range(F0, F1, ST):
     fn = f'{OUT}/f_{f:04d}.jpg'
