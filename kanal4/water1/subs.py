@@ -12,7 +12,7 @@ def split(s, m=76):
         while len(p) > m + 14: k = p.rfind(' ', 0, m); res.append(p[:k]); p = p[k + 1:]
         res.append(p)
     return res
-f = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, t % 60, round(t % 1 * 1000) % 1000)
+def f(t): m = round(t * 1000); return '%02d:%02d:%02d,%03d' % (m // 3600000, m // 60000 % 60, m // 1000 % 60, m % 1000)   # whole milliseconds first: x.9996 s must carry into the next second
 def wrap(s): 
     if len(s) <= 42: return s
     k = min((abs(i - len(s) / 2), i) for i, c in enumerate(s) if c == ' ')[1]; return s[:k] + '\n' + s[k + 1:]
