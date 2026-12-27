@@ -33,7 +33,7 @@ def wt(i, key, nth=0, frac=0.3):
     return start[i] + dur[i] * frac
 # ---------------- shots: line -> [(src, offset|cont, move, weight | "word" = the cut lands on that word)]
 SH = {int(k): v for k, v in json.load(open('shots.json')).items()}
-TRIM = {'helm': '.80:.17:.14', 'mid': '.84:.08:0', 'bigred': '.86:.14:.12', 'pig': '.56:.215:.06', 'csq': '.9:.1:.08', 'high': '.86:.14:.13', 'atolla': '.9:.1:0', 'gsq': '.84:.08:.13', 'trawl': '.94:.03:.03'}   # keep-size : x : y (fractions)
+TRIM = {'ctd': '.985:0:.007', 'helm': '.80:.17:.14', 'mid': '.84:.08:0', 'bigred': '.86:.14:.12', 'pig': '.56:.215:.06', 'csq': '.9:.1:.08', 'high': '.86:.14:.13', 'atolla': '.9:.1:0', 'gsq': '.84:.08:.13', 'trawl': '.94:.03:.03'}   # keep-size : x : y (fractions)
 LINEOF = {}; pieces = []; last = {}
 for i in range(N):
     a0 = 0.0 if i == 0 else start[i] - GAP / 2; b0 = start[i + 1] - GAP / 2 if i < N - 1 else END; sh = SH[i]; T_ = [a0] + [None] * (len(sh) - 1) + [b0]
@@ -62,7 +62,7 @@ def render_piece(p):
     if k > 1.02: print('STRETCH', p['src'], round(k, 3))
     if sl - p['off'] < d - .05 and k == 1.0: print('SHORT', p['src'], p['off'], round(sl - p['off'], 2), '<', round(d, 2))
     slow = f"setpts={k:.4f}*PTS," if k > 1.001 else ''; tr = TRIM.get(p['src']); tr = '' if not tr else 'crop=iw*{0}:ih*{0}:iw*{1}:ih*{2},'.format(*tr.split(':'))
-    cx, cy = f'(iw-{VW})/2', f'(ih-{VH})/2'; own = p['src'].startswith('b_'); gr = {'b_bottom': 'eq=gamma=1.55:gamma_b=1.12:saturation=1.25,', 'pig': 'eq=contrast=1.08:brightness=.02,'}.get(p['src'], '')
+    cx, cy = f'(iw-{VW})/2', f'(ih-{VH})/2'; own = p['src'].startswith('b_'); gr = {'b_bottom': "curves=all='0/0 .06/.06 .12/.19 .25/.52 .45/.85 1/1',colorbalance=rm=-.10:bm=.12:rs=-.03:bs=.05,", 'pig': 'eq=contrast=1.08:brightness=.02,'}.get(p['src'], '')
     fc = f"[0:v]{slow}fps={FPS},{tr}{gr}scale={VW}:{VH}:force_original_aspect_ratio=increase:flags=lanczos,crop={VW}:{VH},setsar=1," + ('' if mv == 'n' else f"scale='{VW}*{z}':-2:eval=frame:flags=lanczos,crop={VW}:{VH}:'{cx}':'{cy}',") + ('' if own else 'unsharp=5:5:0.6,') + 'format=yuv420p[v]'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-threads', '2', '-ss', f"{p['off']:.3f}", '-i', src, '-filter_complex', fc, '-map', '[v]', '-frames:v', str(nf), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-threads', '2', '-pix_fmt', 'yuv420p', out], check=True); return out
 # ---------------- graphics
