@@ -10,14 +10,18 @@ for link in sys.argv[1:]:
     m = re.search(r'/status/(\d+)', link)
     if not m: print('SKIP (no status id):', link); continue
     tid = m.group(1); mp4 = os.path.join(out, f'{tid}.mp4')
-    r = subprocess.run(['yt-dlp', '--no-playlist', '-f', 'best[ext=mp4]/best', '--merge-output-format', 'mp4', '-o', mp4,
+    r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--no-playlist', '-f', 'best[ext=mp4]/best', '--merge-output-format', 'mp4', '-o', mp4,
                         '--print-to-file', '%(uploader)s | %(upload_date)s | %(description)s', os.path.join(out, f'{tid}.txt'),
-                        '--no-simulate', link], capture_output=True, text=True)
+                        '--no-simulate', link], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if not os.path.exists(mp4):
         print('yt-dlp failed:', (r.stderr or '').strip()[-300:])
         subprocess.run([sys.executable, os.path.join(R, '_engine', 'tools', 'x_find.py'), out, tid])
     if os.path.exists(mp4): ids.append(tid); print('OK', tid, os.path.getsize(mp4) // 1024, 'KB')
-    else: print('FAILED', tid, '-> tarayıcıdan indirip videoyu sohbete yükle')
+    else:   # push the error text too, so the cloud side (x_al.py) knows at once instead of waiting
+        print('FAILED', tid, '-> tarayıcıdan indirip videoyu sohbete yükle'); ids.append(tid)
+        for f in os.listdir(out):
+            if f.startswith(tid): os.remove(os.path.join(out, f))
+        open(os.path.join(out, f'{tid}.err'), 'w', encoding='utf-8').write((r.stderr or 'bilinmeyen hata').strip()[-600:])
 if not ids: sys.exit(1)
 br = f'xin-{ids[0]}'; wt = os.path.dirname(out)
 url = subprocess.run(['git', '-C', R, 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()

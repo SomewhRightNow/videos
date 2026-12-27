@@ -20,7 +20,7 @@ ap.add_argument('--home-name'); ap.add_argument('--away-name')  # display-name o
 A = ap.parse_args()
 R = '/home/user/Filmler'; D = f'{R}/live/{A.name}'; os.makedirs(D, exist_ok=True); src = f'{D}/src.mp4'
 CR = f'{R}/_live/crests'; os.makedirs(CR, exist_ok=True)
-LEAGUES = {'eng.1': 'PREMIER LEAGUE', 'esp.1': 'LALIGA', 'ita.1': 'SERIE A', 'ger.1': 'BUNDESLIGA', 'fra.1': 'LIGUE 1', 'tur.1': 'SÜPER LIG',
+LEAGUES = {'afc.champions': 'AFC CHAMPIONS LEAGUE ELITE', 'eng.1': 'PREMIER LEAGUE', 'esp.1': 'LALIGA', 'ita.1': 'SERIE A', 'ger.1': 'BUNDESLIGA', 'fra.1': 'LIGUE 1', 'tur.1': 'SÜPER LIG',
            'uefa.champions': 'CHAMPIONS LEAGUE', 'uefa.europa': 'EUROPA LEAGUE', 'uefa.europa.conf': 'CONFERENCE LEAGUE', 'ksa.1': 'SAUDI PRO LEAGUE',
            'por.1': 'LIGA PORTUGAL', 'ned.1': 'EREDIVISIE', 'eng.fa': 'FA CUP', 'eng.league_cup': 'CARABAO CUP', 'fifa.world': 'WORLD CUP'}
 
@@ -49,7 +49,9 @@ for t, o in ((H_, A.home_name), (A_, A.away_name)): t['name'] = (o or FIX.get(t[
 if not os.path.exists(src):
     m = re.search(r'(?:x|twitter)\.com/.+/status/(\d+)', A.url)
     if m:
-        subprocess.run(['python3', f'{R}/_engine/tools/x_find.py', D, m.group(1)], check=True); os.rename(f'{D}/{m.group(1)}.mp4', src)
+        # 27.12: yt-dlp (girişsiz) X'i yeniden indiriyor (8/8 link); eski syndication yolu 19.12'den beri 403. İkisi de olmazsa: _live/x_al.py (ev bilgisayarı)
+        if subprocess.run(['yt-dlp', '-q', '--no-warnings', '--no-playlist', '-f', 'best[ext=mp4]/best', '-o', src, A.url]).returncode or not os.path.exists(src):
+            subprocess.run(['python3', f'{R}/_engine/tools/x_find.py', D, m.group(1)], check=True); os.rename(f'{D}/{m.group(1)}.mp4', src)
     else:
         subprocess.run(['yt-dlp', '-q', '--no-warnings', '-f', 'mp4/best', '-o', src, A.url], check=True)
 pr = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src], capture_output=True, text=True).stdout)['streams'][0]
@@ -112,9 +114,13 @@ def overlay(scorer, minute, score, path):
         fn = fit(t['name'], fO, 38 + E // 30, 360, d); d.text((cx, cy + 82 + E // 8), t['name'], font=fn, fill=WHITE, anchor='mm')
     bw, bh = 330, 156; bx0 = W / 2 - bw / 2; by0 = cy - bh / 2 - 6
     d.rounded_rectangle([bx0, by0, bx0 + bw, by0 + bh], 24, fill=WHITE)
-    hs, as_ = score.split('-'); fs = fB(138); my = by0 + bh / 2 + 2
-    d.text((W / 2 - 78, my), hs.strip(), font=fs, fill=INK, anchor='mm'); d.text((W / 2 + 78, my), as_.strip(), font=fs, fill=INK, anchor='mm')
-    d.rounded_rectangle([W / 2 - 16, my - 6, W / 2 + 16, my + 6], 3, fill=RED)
+    fs = fB(138); my = by0 + bh / 2 + 2
+    if score.strip().upper() == 'VS':   # skill clip: score at that moment unknown -> no invented score
+        d.text((W / 2, my), 'VS', font=fs, fill=RED, anchor='mm')
+    else:
+        hs, as_ = score.split('-')
+        d.text((W / 2 - 78, my), hs.strip(), font=fs, fill=INK, anchor='mm'); d.text((W / 2 + 78, my), as_.strip(), font=fs, fill=INK, anchor='mm')
+        d.rounded_rectangle([W / 2 - 16, my - 6, W / 2 + 16, my + 6], 3, fill=RED)
     # goal row: ball icon + scorer + red minute chip
     gy0, gy1 = Y1 - 128, Y1 - 34
     d.rounded_rectangle([X0 + 36, gy0, X1 - 36, gy1], 22, fill=(25, 28, 40))
