@@ -1,0 +1,76 @@
+1
+00:00:00,100 --> 00:00:01,217
+Ceci est de la glace.
+
+2
+00:00:01,237 --> 00:00:03,382
+Et si tu la touchais, elle te brûlerait.
+
+3
+00:00:03,442 --> 00:00:06,368
+Tu prends un verre d'eau et tu continues de le comprimer.
+
+4
+00:00:06,428 --> 00:00:08,130
+Vers dix mille atmosphères,
+
+5
+00:00:08,150 --> 00:00:10,808
+il se passe une chose étrange. L'eau gèle.
+
+6
+00:00:10,828 --> 00:00:12,275
+À température ambiante.
+
+7
+00:00:12,295 --> 00:00:13,933
+Personne ne l'a refroidie.
+
+8
+00:00:13,993 --> 00:00:16,013
+Puis des scientifiques l'ont frappée avec
+
+9
+00:00:16,033 --> 00:00:16,909
+des lasers géants.
+
+10
+00:00:16,929 --> 00:00:18,501
+Plus d'un million d'atmosphères.
+
+11
+00:00:18,561 --> 00:00:21,592
+Et elle est devenue de la glace noire.
+
+12
+00:00:21,612 --> 00:00:23,679
+Plus de deux mille degrés,
+
+13
+00:00:23,699 --> 00:00:25,204
+et toujours solide.
+
+14
+00:00:25,264 --> 00:00:27,210
+L'oxygène reste immobile,
+
+15
+00:00:27,230 --> 00:00:30,278
+pendant que l'hydrogène coule à travers
+
+16
+00:00:30,298 --> 00:00:31,930
+lui comme un liquide.
+
+17
+00:00:31,950 --> 00:00:34,604
+C'est solide et liquide à la fois.
+
+18
+00:00:34,664 --> 00:00:37,004
+Mais continue, et un niveau plus loin,
+
+19
+00:00:37,024 --> 00:00:38,929
+ce n'est plus de l'eau du tout.
+
