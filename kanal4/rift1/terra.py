@@ -161,6 +161,6 @@ class Snow:                                                 # drifting marine sn
             if 0 <= X < w and 0 <= Y < h and A > .01: cv2.circle(lay, (int(X * 8), int(Y * 8)), int(rr * 8), float(A * min(1, 1.6 / rr)), -1, cv2.LINE_AA, 3)
         lay = cv2.GaussianBlur(lay, (0, 0), w / 1600); img += lay[..., None] * np.array(col, np.float32)
 class Out:
-    def __init__(s, path, w, h, fps=30, vw=2560, vh=1440): s.path = path; s.p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-vf', f'scale={vw}:{vh}:flags=lanczos:out_color_matrix=bt709,unsharp=5:5:0.35', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-threads', '2', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path + '.part.mp4'], stdin=subprocess.PIPE)
+    def __init__(s, path, w, h, fps=30, vw=2560, vh=1440): s.path = path; s.p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-vf', f'scale={vw}:{vh}:flags=lanczos:out_color_matrix=bt709,unsharp=5:5:0.35', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-rc-lookahead', '10', '-threads', '2', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path + '.part.mp4'], stdin=subprocess.PIPE)
     def w(s, f): s.p.stdin.write(f.tobytes())
     def close(s): s.p.stdin.close(); s.p.wait(); os.replace(s.path + '.part.mp4', s.path)

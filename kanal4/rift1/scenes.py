@@ -189,7 +189,7 @@ def tear(u, t, W, H):                                        # today -> back tog
     pl = 1.; im = G.draw(cam, W, H, f, 1., pl, th, sun=(-38, 22)); g = smooth((u - .60) / .04)
     if g > 0:
         M = G.rot(-30.6, 44., -G.SGN * th / 2)
-        for p in ridgeP(): G.line3(im, (p @ M.T) * 1.001, cam, W, H, f, (1.5, .50, .10), 2.4 + 2 * math.exp(-abs(u - .63) * 30), g * (1 + .25 * math.sin(t * 6)))
+        G.line3(im, [(p @ M.T) * 1.001 for p in ridgeP()], cam, W, H, f, (1.5, .50, .10), 2.4 + 2 * math.exp(-abs(u - .63) * 30), g * (1 + .25 * math.sin(t * 6)))
     return tone(im, 1.25, seed=int(t * 30))
 SC['tear'] = tear
 def spl(P, n=400): P = np.array(P, float); q = np.linspace(0, len(P) - 1, n); from scipy.interpolate import CubicSpline; return CubicSpline(np.arange(len(P)), P)(q)
@@ -201,7 +201,7 @@ def abw(u, t, W, H):                                         # cold water from A
     xa, ya, za, fr = G.proj(P(s), cam, W, H, f); xb, yb, _, _ = G.proj(P(np.maximum(0, s - .010)), cam, W, H, f); l2 = np.zeros((H, W), np.uint8)
     for i in np.nonzero(fr)[0]: cv2.line(l2, (int(xa[i] * 8), int(ya[i] * 8)), (int(xb[i] * 8), int(yb[i] * 8)), 235, max(1, int(2.2 * W / 1600)), cv2.LINE_AA, 3)
     lay = l2.astype(np.float32) / 255; q = W / 1600; im += (lay * .9 + cv2.GaussianBlur(lay, (0, 0), 6 * q) * 1.0 + cv2.GaussianBlur(lay, (0, 0), 24 * q) * 1.2)[..., None] * np.array([.12, .75, 1.15], np.float32)
-    for p in ridgeP(): G.line3(im, p * 1.001, cam, W, H, f, (1.2, .42, .10), 1.6, .55)
+    G.line3(im, [p * 1.001 for p in ridgeP()], cam, W, H, f, (1.2, .42, .10), 1.6, .55)
     return tone(im, 1.25, seed=int(t * 30))
 SC['abw'] = abw
 def dot(u, t, W, H):                                         # everything humans have seen of the deep sea floor = one Rhode Island

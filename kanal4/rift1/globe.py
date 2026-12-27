@@ -72,9 +72,11 @@ def draw(cam, W, H, foc=1.0, wet=0., plates=0., theta=0., dim=0., dot=(-71.5, 41
 SGN = -1.
 def proj(P, cam, W, H, foc):
     c, f, r, u = cam; v = P - c; z = v @ f; x = W / 2 + (v @ r) / z * foc * W; y = H / 2 - (v @ u) / z * foc * W; front = (P * (c / np.linalg.norm(c))).sum(-1) > 1 / np.linalg.norm(c) + .004; return x, y, z, front
-def line3(im, P, cam, W, H, foc, col, r, a=1.):
-    lay = np.zeros((H, W), np.float32); x, y, z, fr = proj(P, cam, W, H, foc)
-    for k in range(len(P) - 1):
-        if fr[k] and fr[k + 1] and abs(x[k]) < 9e3 and abs(x[k + 1]) < 9e3: cv2.line(lay, (int(x[k] * 8), int(y[k] * 8)), (int(x[k + 1] * 8), int(y[k + 1] * 8)), 1., max(1, int(r * W / 1600)), cv2.LINE_AA, 3)
-    s = W / 1600; im += (lay + cv2.GaussianBlur(lay, (0, 0), 5 * s) * 1.1 + cv2.GaussianBlur(lay, (0, 0), 18 * s) * 1.2)[..., None] * np.array(col, np.float32) * a
+def line3(im, PS, cam, W, H, foc, col, r, a=1.):           # one or many polylines in one glow layer (blurred at half size: same look, 5x faster)
+    lay = np.zeros((H, W), np.uint8)
+    for P in (PS if isinstance(PS, list) else [PS]):
+        x, y, z, fr = proj(P, cam, W, H, foc)
+        for k in range(len(P) - 1):
+            if fr[k] and fr[k + 1] and abs(x[k]) < 9e3 and abs(x[k + 1]) < 9e3: cv2.line(lay, (int(x[k] * 8), int(y[k] * 8)), (int(x[k + 1] * 8), int(y[k + 1] * 8)), 255, max(1, int(r * W / 1600)), cv2.LINE_AA, 3)
+    lay = lay.astype(np.float32) / 255; s = W / 1600; h = cv2.resize(lay, (W // 2, H // 2), interpolation=cv2.INTER_AREA); g = cv2.resize(cv2.GaussianBlur(h, (0, 0), 2.5 * s) * 1.1 + cv2.GaussianBlur(h, (0, 0), 9 * s) * 1.2, (W, H)); im += ((lay + g) * a)[..., None] * np.array(col, np.float32)
 if __name__ == '__main__': bake()
