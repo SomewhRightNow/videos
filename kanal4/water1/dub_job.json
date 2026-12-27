@@ -33,14 +33,7 @@
   9.998
  ],
  "langs": {
-  "tr": "/home/user/Filmler/kanal4/water1/lines_tr2.json",
-  "es": "/home/user/Filmler/kanal4/water1/lines_es2.json",
-  "pt": "/home/user/Filmler/kanal4/water1/lines_pt2.json",
-  "hi": "/home/user/Filmler/kanal4/water1/lines_hi2.json",
-  "id": "/home/user/Filmler/kanal4/water1/lines_id2.json",
-  "ar": "/home/user/Filmler/kanal4/water1/lines_ar2.json",
-  "de": "/home/user/Filmler/kanal4/water1/lines_de2.json",
-  "fr": "/home/user/Filmler/kanal4/water1/lines_fr2.json"
+  "tr": "/home/user/Filmler/kanal4/water1/lines_tr2.json"
  },
  "start": [
   0.5,
