@@ -350,3 +350,8 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 27.12 17:40 UTC GOL NÖBETİ KALDIRILDI (kullanıcı 'bu işi kaldır'); kullanıcı link atacak, biz şablonlayacağız.
 
 ## 27.12 AÇIK: YouTube taraması bitti (OPERASYON '27.12 PATLAYAN KÜÇÜK KANAL TARAMASI'). Öneri: The World Amazes için 12-15 dk 'Romanche yarığı' videosu, ardından Amazon'un altı (seri). Kullanıcı onayı bekleniyor, üretim başlamadı.
+
+## 28.12 GECE TARAMASI + EKİPSİZ FİLM ARAÇLARI
+- Tarama aracı _niche/gece.py; görev 'Gece niş taraması' her sabah 07:12 TR (trig_0128QjLLP6BQ2cyVqi134WBY). Sonuç ve öneri: OPERASYON.md 'GECE TARAMASI 2026-12-28'.
+- KULLANICIDAN ONAY BEKLİYOR: kanal4'ün sıradaki uzun videosu = futbol topu 'son dikişi kim atıyor?' (8-12 dk + 2-3 dikey kesit, YouTube + Instagram). Onay gelmeden üretime başlama.
+- 4 yeni araç gömüldü (REFS.md '28.12 EKİPSİZ FİLM ARAÇLARI', setup_film12.sh).
