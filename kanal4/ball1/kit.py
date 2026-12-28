@@ -2,7 +2,7 @@
 import bpy, math, random, sys, os
 import numpy as np
 from mathutils import Vector as V, Matrix as M
-PH='/dev/shm/ball/ph'; RF=8
+PH='/dev/shm/ball/ph'; RF=int(os.environ.get('RF','8'))
 def basla(hdri,guc=1.,rot=0.,zemin=None,arka=1.):
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.fps=RF
     w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']
@@ -197,5 +197,5 @@ def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=
     O=f'/dev/shm/ball/s/{ad}'; os.makedirs(O,exist_ok=True); a=time.time(); n0=0
     for f in range(0,int(math.ceil(T*RF))+1):
         if os.path.exists(f'{O}/{f:04d}.exr'): continue
-        s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGB'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
+        s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGB'; g.color_depth='8'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
     print('BITTI',ad,n0,'kare',round((time.time()-a)/max(1,n0),2),'sn/kare',flush=True)
