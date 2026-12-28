@@ -225,9 +225,10 @@ def t7():                                                       # iceriden: diki
     spot((-1.8,-2.4,-3.2),(0,0,-.9),420,40,(1,.80,.56),.2); alan((2,1.6,-2.6),(0,0,-.8),40,.8,(.5,.72,1)); toz(90,kutu=((-1.6,1.6),(-2.2,.6),(-2.2,-.7)),r=.003,T=T,tohum=5); kamera([(0,(1.7,-2.4,-2.1)),(T,(-.3,-1.5,-1.55))],[(0,(0,0,-.75)),(T,(0,0,-.98))],42,4.,T=T)
 exec(open('/home/user/Filmler/kanal4/ball1/sahne2.py').read())
 import re
-SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bc]?|k[1-4]b?',k)}
+SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bc]?|k[1-4]b?|kap[AB]',k)}
 if AD in SAH:
     SAH[AD]()
     if DEN and os.environ.get('PROVA'): ciz('pr_'+AD,T,384,216,S=3,sic=2,tek=[T*.06,T*.36,T*.66,T*.95])
+    elif DEN and AD[:3]=='kap': ciz(AD,T,*[int(x) for x in os.environ.get('BOY','960,540,12').split(',')][:2],S=int(os.environ.get('BOY','960,540,12').split(',')[2]),sic=4,tek=TEK,th=int(os.environ.get('TH','0')))
     elif DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
     else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))

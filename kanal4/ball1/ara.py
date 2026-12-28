@@ -1,6 +1,6 @@
 # ara.py <ad> [sure] : RF kare/sn cizimi (PNG + EXR vektor) -> 24 fps, gercek hareket vektoruyle iki yonlu carpitma + 180 derece hareket bulanikligi. Cikti /dev/shm/ball/s/<ad>.mp4
 import sys,glob,os,ctypes,numpy as np,cv2,OpenEXR,subprocess
-ad=sys.argv[1]; RF=int(os.environ.get('RF','8')); T=float(sys.argv[2]); D=f'/dev/shm/ball/s/{ad}'; cv2.setNumThreads(2); N=int(os.environ.get('MB','5'))
+ad=sys.argv[1]; RF=int(os.environ.get('RF','8')); T=float(sys.argv[2]); D=f'/dev/shm/ball/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; cv2.setNumThreads(2); N=int(os.environ.get('MB','5'))
 def vek(f):
     g={}
     for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:

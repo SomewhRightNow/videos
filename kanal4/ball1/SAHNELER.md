@@ -71,12 +71,12 @@ Kullanılmayan: moge_move (foto yok, hepsi 3D/gerçek video), depth_parallax (ay
 | 404.2-408.7 | h6b | 10 | His own invention. At his own club. In front of his own to | Blender kiti + Poly Haven ışık/doku |
 | 408.7-411.8 | h7 | 12 | And the story goes... they lost. Three one. | Blender kiti + Poly Haven ışık/doku |
 | 411.8-417.6 | h8 | 4 | But the ball did fine. By 1937, Argentina had made it offi | Blender kiti + Poly Haven ışık/doku |
-| 417.6-422.9 | 4262 | 24 | But the ball did fine. By 1937, Argentina had made it offi | Mixkit gerçek görüntü |
+| 417.6-422.9 | h8b | 8 | But the ball did fine. By 1937, Argentina had made it offi | bağcıksız top yuvarlanıp bağcıklıyı kadrajdan iter (kendi Blender kiti) |
 | 422.9-427.0 | 51012 | 24 | So today it's all done by machines, right? That's what I t | Mixkit gerçek görüntü |
 | 427.0-430.6 | 32428 | 24 | A sewing machine needs to reach both sides of the leather. | Mixkit gerçek görüntü |
 | 430.6-434.9 | e5 | 8 | A sewing machine needs to reach both sides of the leather. | Blender kiti + Poly Haven ışık/doku |
 | 434.9-439.4 | 12522 | 24 | The Danish ball maker Select says it on its own website. E | Mixkit gerçek görüntü |
-| 439.4-443.7 | 32433 | 24 | The Danish ball maker Select says it on its own website. E | Mixkit gerçek görüntü |
+| 439.4-443.7 | t8 | 8 | The Danish ball maker Select says it on its own website. E | iğne-iplik makrosu: son ilmek elle (kendi Blender kiti) |
 | 443.7-449.7 | h9 | 6 | Think about that. The machine does the easy part. And then | Blender kiti + Poly Haven ışık/doku |
 | 449.7-456.0 | h10 | 6 | A lot of those people are in one city. Sialkot, in Pakista | Blender kiti + Poly Haven ışık/doku |
 | 456.0-461.4 | h10b | 4 | A lot of those people are in one city. Sialkot, in Pakista | Blender kiti + Poly Haven ışık/doku |
@@ -88,3 +88,8 @@ Kullanılmayan: moge_move (foto yok, hepsi 3D/gerçek video), depth_parallax (ay
 | 496.4-503.1 | k3 | 6 | And behind it, there's a little knot that somebody tied, a | Blender kiti + Poly Haven ışık/doku |
 | 503.1-505.3 | k2b | 4 | And you didn't. Until today. | Poly Haven eski top + garaj |
 | 505.3-517.0 | k4 | 4 | So here's my question. What else is sitting in your house  | Poly Haven ev eşyaları |
+
+## 28.12 ek
+- Yazılar: HyperFrames (yazi.py, 21 başlık, saydam PNG). Toz: film.py içinde 2B (3D toz ara kare hesabında yırtılıyordu). Ses: ses.py + vo_mix (whisper 0.991).
+- Kapak: sahne2.kapA/kapB (Blender) + thumb.py. Dikey kısalar: dik.py (720x1280 dikey ÇİZİM, kırpma değil) + kisa.py (kelime altyazı).
+- Kapak A 'NO WAY BACK IN' (sıralı dizilim + ???), B 'NOW SEW IT SHUT'.

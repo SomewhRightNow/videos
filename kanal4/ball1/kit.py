@@ -189,6 +189,7 @@ def kamera(yol,bak,mm=50,f=2.,odak=None,sars=.35,T=10,tohum=0,yumusak=True):
     return o
 def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=None,cam=0,th=0):
     """tek=[sn,...] -> deneme kareleri PNG; yoksa RF fps EXR(vektor)+PNG dizisi"""
+    if os.environ.get('DIK'): W,H=H,W; bpy.context.scene.camera.data.lens*=float(os.environ.get('LENS','1'))   # dikey cizim (kisa videolar)
     s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=sic; c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=cam or 2; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=os.environ.get('LT','0')=='1'; c.sample_clamp_indirect=4; c.sample_clamp_direct=0; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     if th: r.threads_mode='FIXED'; r.threads=th
     s.view_settings.view_transform='AgX'; s.view_settings.look=bak; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; s.frame_start=0; s.frame_end=int(T*RF)+1
@@ -196,8 +197,8 @@ def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=
     if tek:
         for t in tek: s.frame_set(round(t*RF)); a=time.time(); r.image_settings.file_format='PNG'; r.filepath=f'/dev/shm/ball/k/{ad}_{(tek.index(t) if os.environ.get("PROVA") else t):g}.png'; bpy.ops.render.render(write_still=True); print('KARE',ad,t,round(time.time()-a,1),flush=True)
         return
-    O=f'/dev/shm/ball/s/{ad}'; os.makedirs(O,exist_ok=True); a=time.time(); n0=0
-    for f in range(0,int(math.ceil(T*RF))+1):
+    O=f'/dev/shm/ball/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); a=time.time(); n0=0
+    for f in range(0,int(math.ceil(min(T,float(os.environ.get('KES','999')))*RF))+1):
         if os.path.exists(f'{O}/{f:04d}.exr'): continue
         s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGB'; g.color_depth='8'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
     print('BITTI',ad,n0,'kare',round((time.time()-a)/max(1,n0),2),'sn/kare',flush=True)

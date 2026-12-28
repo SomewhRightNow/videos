@@ -1,0 +1,47 @@
+# ball1 kunye: 9 dil -> /dev/shm/ball/cikti/meta.json + KUNYE_ball1.txt
+import json,os
+O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True)
+CR=('3D scenes: The World Amazes. Room and workshop light, wood and leather textures: Poly Haven (CC0). Real footage: Mixkit. How Polo, Tossolini and Valbonesi closed their first ball in 1931 is not documented; the closing shown here is how ball makers do it by hand today. '
+    'Music: "Comfortable Mystery", "Mesmerize", "Tango de Manzana", "Perspectives", "Immersed" and "Touching Moments One - Pulse" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Narration uses an AI-generated voice.')
+M={
+'en':("A Football Is Sewn Inside Out. So How Do They Close the Last Hole?",
+"Pick up an old football, the kind that was sewn by hand, and look for the place where it ends. No knot. No loose thread. Nothing. That should bother you, because a ball like this is sewn from the inside, with 690 double stitches, and at some point somebody had one last hole left and both hands on the wrong side of it. ⚽",
+"We'll follow the thread from a leather ball hidden behind a castle wall in the 1540s, to the lace that players had to head in the rain, to a small town in Argentina where an electrician, a carpenter and a man from a shop asked a question nobody else was asking. What if there was no door at all? And right at the end, we go back to your ball, because the answer is still inside it. 🧵"),
+'tr':("Futbol Topu Ters Yüz Dikilir. Peki Son Delik Nasıl Kapanıyor?",
+"Eski bir futbol topu al, elde dikilenlerden, ve nerede bittiğini ara. Düğüm yok. Sarkan ip yok. Hiçbir şey. Bu seni rahatsız etmeli, çünkü böyle bir top 690 çift dikişle içeriden dikilir ve bir noktada birinin önünde son bir delik, iki eli de yanlış tarafta kalmıştır. ⚽",
+"İpi takip ediyoruz: 1540'larda bir kale duvarının arkasına saklanan deri toptan, yağmurda kafa atılan bağcığa, oradan Arjantin'de küçük bir kasabaya. Bir elektrikçi, bir marangoz ve dükkânda çalışan bir adam kimsenin sormadığı soruyu soruyor: Ya hiç kapı olmasaydı? En sonda senin topuna dönüyoruz, çünkü cevap hâlâ onun içinde. 🧵"),
+'pt':("A Bola de Futebol É Costurada do Avesso. Como Fecham o Último Buraco?",
+"Pegue uma bola antiga, daquelas costuradas à mão, e procure o lugar onde ela termina. Nenhum nó. Nenhum fio solto. Nada. Isso deveria incomodar, porque uma bola dessas é costurada por dentro, com 690 pontos duplos, e em algum momento alguém ficou com um último buraco e as duas mãos do lado errado. ⚽",
+"Vamos seguir a linha: de uma bola de couro escondida atrás da parede de um castelo nos anos 1540, ao cadarço que os jogadores cabeceavam na chuva, até uma cidadezinha da Argentina onde um eletricista, um carpinteiro e um homem do comércio fizeram a pergunta que ninguém fazia. E se não houvesse porta nenhuma? No fim, voltamos à sua bola, porque a resposta ainda está dentro dela. 🧵"),
+'es':("El Balón de Fútbol Se Cose del Revés. ¿Cómo Cierran el Último Agujero?",
+"Coge un balón viejo, de los que se cosían a mano, y busca el lugar donde termina. Ningún nudo. Ningún hilo suelto. Nada. Debería inquietarte, porque un balón así se cose por dentro, con 690 puntadas dobles, y en algún momento a alguien le quedó un último agujero y las dos manos en el lado equivocado. ⚽",
+"Seguiremos el hilo: de una pelota de cuero escondida tras la pared de un castillo hacia 1540, al cordón que los jugadores cabeceaban bajo la lluvia, hasta una pequeña ciudad argentina donde un electricista, un carpintero y un empleado de comercio hicieron la pregunta que nadie hacía. ¿Y si no hubiera ninguna puerta? Al final volvemos a tu balón, porque la respuesta sigue dentro. 🧵"),
+'de':("Ein Fußball Wird auf Links Genäht. Wie Schließt Man das Letzte Loch?",
+"Nimm einen alten, handgenähten Fußball und such die Stelle, an der er endet. Kein Knoten. Kein loser Faden. Nichts. Das sollte dich stutzig machen, denn so ein Ball wird von innen genäht, mit 690 Doppelstichen, und irgendwann hatte jemand noch ein letztes Loch und beide Hände auf der falschen Seite. ⚽",
+"Wir folgen dem Faden: von einem Lederball, der um 1540 hinter der Wand einer Burg verschwand, über die Schnürung, die Spieler im Regen köpfen mussten, bis in eine kleine Stadt in Argentinien, wo ein Elektriker, ein Tischler und ein Ladenangestellter die Frage stellten, die sonst niemand stellte. Was, wenn es gar keine Tür gäbe? Am Ende kommen wir zu deinem Ball zurück, denn die Antwort steckt noch darin. 🧵"),
+'fr':("Un Ballon de Foot Se Coud à l'Envers. Comment Ferme-t-on le Dernier Trou ?",
+"Prends un vieux ballon cousu à la main et cherche l'endroit où il se termine. Aucun nœud. Aucun fil qui dépasse. Rien. Ça devrait t'intriguer, car un ballon comme ça se coud de l'intérieur, avec 690 points doubles, et à un moment quelqu'un s'est retrouvé avec un dernier trou et les deux mains du mauvais côté. ⚽",
+"On suit le fil : d'un ballon de cuir caché derrière le mur d'un château vers 1540, au lacet que les joueurs prenaient sur le front sous la pluie, jusqu'à une petite ville d'Argentine où un électricien, un menuisier et un employé de magasin ont posé la question que personne ne posait. Et s'il n'y avait pas de porte du tout ? À la fin, on revient à ton ballon, parce que la réponse est toujours dedans. 🧵"),
+'id':("Bola Sepak Dijahit Terbalik. Lalu Bagaimana Lubang Terakhirnya Ditutup?",
+"Ambil bola tua yang dijahit tangan, lalu cari di mana ujungnya. Tidak ada simpul. Tidak ada benang lepas. Tidak ada apa-apa. Itu seharusnya mengganggumu, karena bola seperti ini dijahit dari dalam dengan 690 jahitan ganda, dan pada satu titik seseorang punya satu lubang terakhir dengan kedua tangan di sisi yang salah. ⚽",
+"Kita ikuti benangnya: dari bola kulit yang tersembunyi di balik dinding kastel sekitar tahun 1540-an, ke tali yang harus disundul pemain di tengah hujan, sampai ke kota kecil di Argentina tempat seorang tukang listrik, tukang kayu, dan pegawai toko mengajukan pertanyaan yang tidak diajukan siapa pun. Bagaimana kalau tidak ada pintu sama sekali? Di akhir, kita kembali ke bolamu, karena jawabannya masih ada di dalamnya. 🧵"),
+'hi':("फ़ुटबॉल उल्टी सिली जाती है। तो आख़िरी छेद कैसे बंद करते हैं?",
+"हाथ से सिली एक पुरानी फ़ुटबॉल उठाइए और वह जगह ढूँढिए जहाँ वह ख़त्म होती है। कोई गाँठ नहीं। कोई ढीला धागा नहीं। कुछ नहीं। यह अजीब लगना चाहिए, क्योंकि ऐसी गेंद 690 दोहरे टाँकों से अंदर से सिली जाती है, और किसी मोड़ पर किसी के सामने एक आख़िरी छेद बचा था और दोनों हाथ ग़लत तरफ़ थे। ⚽",
+"हम धागे के पीछे चलेंगे: 1540 के दशक में क़िले की दीवार के पीछे छिपी चमड़े की गेंद से, बारिश में माथे पर लगने वाले फ़ीते तक, और फिर अर्जेंटीना के एक छोटे क़स्बे तक, जहाँ एक बिजली मिस्त्री, एक बढ़ई और दुकान के एक कर्मचारी ने वह सवाल पूछा जो कोई नहीं पूछ रहा था। अगर दरवाज़ा हो ही नहीं तो? अंत में हम आपकी गेंद पर लौटेंगे, क्योंकि जवाब अब भी उसके अंदर है। 🧵"),
+'ar':("كرة القدم تُخاط مقلوبة. فكيف يُغلقون الثقب الأخير؟",
+"خذ كرة قديمة مخيطة باليد وابحث عن المكان الذي تنتهي فيه. لا عقدة. لا خيط سائب. لا شيء. هذا يجب أن يثير فضولك، لأن كرة كهذه تُخاط من الداخل بـ690 غرزة مزدوجة، وفي لحظة ما بقي أمام أحدهم ثقب أخير ويداه في الجهة الخطأ. ⚽",
+"سنتبع الخيط: من كرة جلدية مخبأة خلف جدار قلعة في أربعينيات القرن السادس عشر، إلى الرباط الذي كان اللاعبون يضربونه برؤوسهم تحت المطر، إلى بلدة صغيرة في الأرجنتين حيث طرح كهربائي ونجار وعامل متجر سؤالًا لم يطرحه أحد. ماذا لو لم يكن هناك باب أصلًا؟ وفي النهاية نعود إلى كرتك، لأن الجواب ما زال في داخلها. 🧵"),
+}
+HT={'en':'#football #howitsmade #soccer #history #documentary','tr':'#futbol #nasılyapılır #top #tarih #belgesel','pt':'#futebol #comoéfeito #bola #história #documentário','es':'#fútbol #cómosehace #balón #historia #documental','de':'#fußball #wiewirddasgemacht #ball #geschichte #doku','fr':'#football #commentcestfait #ballon #histoire #documentaire','id':'#sepakbola #caramembuat #bola #sejarah #dokumenter','hi':'#फ़ुटबॉल #कैसेबनताहै #गेंद #इतिहास #डॉक्यूमेंट्री','ar':'#كرة_القدم #كيف_يصنع #كرة #تاريخ #وثائقي'}
+TAGS="how footballs are made, how soccer balls are made, last stitch, hand stitched football, hidden knot, ladder stitch, football history, superball 1931, bell ville, laced football, 1930 world cup ball, oldest football, sialkot, como é feita a bola, cómo se hace un balón, futbol topu nasıl yapılır, wie wird ein fußball gemacht, how it's made"
+LOC={'pt':'pt-BR'}; loc={LOC.get(k,k):dict(title=t,description=f'{a}\n\n{b}\n\n{HT[k]}\n\n{CR}') for k,(t,a,b) in M.items()}
+for a_,b_ in (('es','es-US'),('de','de-DE'),('fr','fr-FR')): loc[b_]=dict(loc[a_])
+for k,v in loc.items(): assert len(v['title'])<=100 and len(v['description'].encode())<4900,(k,len(v['title']),len(v['description'].encode()))
+assert len(TAGS)<=480,len(TAGS)
+json.dump(dict(loc=loc,tags=[x.strip() for x in TAGS.split(',')],cat='28'),open(f'{O}/meta.json','w'),ensure_ascii=False,indent=1)
+alt=["Every Hand-Sewn Football Hides a Knot. Where Did It Go?","Three Friends Asked One Strange Question in 1931. How Did It Change Every Football?"]
+for a in alt: assert len(a)<=100
+txt=f"BAŞLIK (EN)\n{loc['en']['title']}\n\nAlternatif 1: {alt[0]}\nAlternatif 2: {alt[1]}\n\nAÇIKLAMA (EN)\n{loc['en']['description']}\n\nEtiketler (YouTube tags):\n{TAGS}\n\nKategori: 28 (Bilim ve Teknoloji)   Dil: İngilizce   Çocuklara özel: Hayır\n\n"+'='*60+'\n'
+for k,v in loc.items():
+    if k not in ('en','es-US','de-DE','fr-FR'): txt+=f"\n[{k}] BAŞLIK\n{v['title']}\n\n[{k}] AÇIKLAMA\n{v['description']}\n\n"+'-'*60+'\n'
+open(f'{O}/KUNYE_ball1.txt','w').write(txt); print({k:len(v['title']) for k,v in loc.items()},len(TAGS))

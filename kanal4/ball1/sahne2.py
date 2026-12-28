@@ -326,3 +326,14 @@ def b3b():                                                      # bagcik cozuk, 
     masa_isik('old_room',200,.7,.5,ana=1000,tex='wood_table'); R=bos(); k,i,l=kahve(); serit_top(R,k,i,ip=l); R.rotation_euler=rad(10,-4,-100); kamera([(0,(1.7,-2.0,1.05)),(T,(.5,-1.65,.60))],[(0,(.1,-.85,.18)),(T,(-.1,-.95,.14))],50,3.,T=T)
 def e1b():                                                      # acik deligin kenari: iplerin girdigi yer
     masa_isik(ana=1150); R=bos(); acik_top(R,aci=58); kf(R,'rotation_euler',[(0,rad(0,0,-10)),(T,rad(0,0,12))],'LINEAR'); kamera([(0,(-1.4,-2.0,1.25)),(T,(.9,-1.95,.95))],[(0,(-.05,-.78,.35)),(T,(.05,-.80,.32))],46,3.,T=T)
+def kapA():                                                     # KAPAK 1: duz parcalar -> ters top -> delikli top (sag taraf ??? kutusuna bos)
+    s=basla('carpentry_shop_02',.55,140,arka=.45); masa('wood_table_worn'); spot((-5,-6,7),(-.8,0,-.3),6200,50,(1,.84,.64),.5); alan((5,3,3),(0,0,0),620,2.,(.45,.68,1)); alan((-6,3,2.5),(-3,0,-.5),300,2.,(.5,.72,1))
+    B,S,I,IP=deriler(); H=[i for i,f in enumerate(YUZ) if len(f)==6][:5]; P5=[i for i,f in enumerate(YUZ) if len(f)==5][:3]
+    for i,x,y,z,a,m,eg in ((H[0],-3.75,.50,.00,10,B,0),(H[1],-2.95,.62,.00,40,B,0),(P5[0],-3.30,-.02,.05,5,S,3),(H[2],-3.95,-.42,.03,25,B,-3),(H[3],-2.80,-.35,.04,52,B,4),(P5[1],-3.80,-1.05,.0,30,S,0),(H[4],-3.22,-.62,.09,20,B,-6),(P5[2],-2.55,.95,.0,60,S,0)):
+        o=panel(i,m,I,K=18,duzluk=1.,derin=.02); C=merkez(YUZ[i]); o.matrix_basis=M.Translation((x,y,-.96+z))@M.Rotation(math.radians(eg),4,'X')@M.Rotation(math.radians(a),4,'Z')@C.rotation_difference(V((0,0,1))).to_matrix().to_4x4()@M.Translation(-C*.97)
+    R=bos('ters',(-1.12,0,0)); [panel(i,I,B,par=R,derin=.02) for i in range(32)]; dikisler(IP,I,R,1); R.rotation_euler=rad(24,8,40)
+    Q=bos('delik',(1.12,0,0)); acik_top(Q,aci=66,balon=False); Q.rotation_euler=rad(-8,0,16)
+    kamera([(0,(0,-11.9,3.0)),(T,(0,-11.9,3.0))],[(0,(0,0,.62)),(T,(0,0,.62))],50,9.,T=T,sars=0,odak=[(0,11.7),(T,11.7)])
+def kapB():                                                     # KAPAK 2: kocaman delik, icinden turuncu isik
+    masa_isik(ana=1250); R=bos(yer=(.0,0,0)); op=yon_yuz((0,-1,.42)); O,(B,S,I,IP)=siyahbeyaz(R,atla=[op],K=40); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); alan(C*-.35+V((.25,0,.2)),-C,7,.35,(1,.40,.10)); R.rotation_mode='QUATERNION'; R.rotation_quaternion=C.rotation_difference(V((-.10,-1,.30)).normalized())
+    kamera([(0,(.0,-3.7,1.0)),(T,(.0,-3.7,1.0))],[(0,(.0,0,.32)),(T,(.0,0,.32))],44,6.,T=T,sars=0,odak=[(0,2.75),(T,2.75)])
