@@ -109,7 +109,7 @@ def g1():                                                       # ters yuz: top 
     for o in L: P0=[v.co.copy() for v in o.data.vertices]; anahtar(o,alma(P0),N,T2-T1,T1)
     kf(R,'rotation_euler',[(0,rad(0,0,-10)),(T,rad(0,0,34))],'LINEAR'); kamera([(0,(.9,-5.2,1.9)),(T,(-.5,-5.0,1.35))],[(0,(0,0,-.05)),(T*.5,(0,0,.15)),(T,(0,0,0))],46,2.2,T=T,odak=[(0,4.5),(T,4.1)])
 # ---- parcalarin ag gibi acilip topa donusmesi
-def ag(R,w_t,L):
+def ag(R,w_t,L,dis=False):
     """w_t: [(t,w)] w=0 duz ag, 1 top. panel merkezleri alt panele gore kutupsal acilir"""
     al=yon_yuz((0,0,-1)); a=merkez(YUZ[al]); Q=a.rotation_difference(V((0,0,-1))); n=int(T*RF)+2
     from bisect import bisect
@@ -123,12 +123,12 @@ def ag(R,w_t,L):
     for fr in range(n):
         w=W(fr/RF); kap=max(w,1e-4); ro=1/kap
         for i,o in L.items():
-            th,f=D[i]; t2=th/ro; e=V((math.cos(f),math.sin(f),0)); ax=V((math.sin(f),-math.cos(f),0)); ps=V((e.x*ro*math.sin(t2)*1.0,e.y*ro*math.sin(t2),ro*(1-math.cos(t2))-1)); rt=M.Rotation(th-t2,4,ax); base=M.Translation(ps)@rt@M.Translation(-V((e.x*math.sin(th),e.y*math.sin(th),-math.cos(th)))); m=base@Q.to_matrix().to_4x4(); o.location=m.translation; o.rotation_quaternion=m.to_quaternion(); o.keyframe_insert('location',frame=fr); o.keyframe_insert('rotation_quaternion',frame=fr)
+            th,f=D[i]; t2=th/ro; e=V((math.cos(f),math.sin(f),0)); ax=V((math.sin(f),-math.cos(f),0)); ps=V((e.x*ro*math.sin(t2)*1.0,e.y*ro*math.sin(t2),ro*(1-math.cos(t2))-1)); rt=M.Rotation(t2-th,4,ax); base=M.Translation(ps)@rt@M.Translation(-V((e.x*math.sin(th),e.y*math.sin(th),-math.cos(th)))); m=base@Q.to_matrix().to_4x4(); m=(M.Translation(ps)@M.Rotation(math.pi,4,e)@M.Translation(-ps)@m if dis else m); o.location=m.translation; o.rotation_quaternion=m.to_quaternion(); o.keyframe_insert('location',frame=fr); o.keyframe_insert('rotation_quaternion',frame=fr)
 def d1():                                                       # 32 parca masaya dizilir
-    masa_isik(ana=1500,arka=.9); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=18,duzluk=.75); ag(R,[(0,0),(T,.02)],L)
+    masa_isik(ana=1500,arka=.9); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=18,duzluk=.75); ag(R,[(0,0),(T,.0)],L,dis=True)
     for k,(i,o) in enumerate(sorted(L.items(),key=lambda q:(len(YUZ[q[0]])==5,q[0]))):
         d=o.parent; e=bos(f'e{i}'); e.parent=R; o.parent=e; t0=.5+5.3*k/20 if k<20 else 6.5+1.9*(k-20)/12; R_=random.Random(i); kf(e,'location',[(0,(R_.uniform(-1,1),R_.uniform(-1,1),5.5)),(t0,(R_.uniform(-.6,.6),R_.uniform(-.6,.6),5.5)),(t0+.42,(0,0,0))],'QUAD' if 0 else 'BEZIER')
-    kamera([(0,(1.2,-5.6,4.2)),(T,(-.8,-4.6,5.6))],[(0,(0,-.1,-1)),(T,(0,.1,-1))],34,4,T=T)
+    kamera([(0,(1.2,-5.6,4.2)),(T,(-.7,-4.8,6.1))],[(0,(0,-.1,-1)),(T,(0,-.15,-1))],31,4,T=T)
 def d3():                                                       # ag kapanip top olur
     masa_isik(ana=1200); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=20,duzluk=0); ag(R,[(0,.0),(T*.12,.0),(T*.82,1),(T,1)],L); kamera([(0,(2.6,-6.6,3.6)),(T*.8,(-.6,-4.9,1.3)),(T,(-.8,-4.5,1.1))],[(0,(0,0,-.8)),(T,(0,0,0))],42,2.8,T=T); kf(R,'rotation_euler',[(0,rad(0,0,0)),(T,rad(0,0,30))],'LINEAR')
 def d2():                                                       # altigen karo sonsuz zemin

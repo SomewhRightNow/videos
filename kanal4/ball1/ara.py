@@ -1,6 +1,6 @@
 # ara.py <ad> [sure] : RF kare/sn cizimi (PNG + EXR vektor) -> 24 fps, gercek hareket vektoruyle iki yonlu carpitma + 180 derece hareket bulanikligi. Cikti /dev/shm/ball/s/<ad>.mp4
 import sys,glob,os,ctypes,numpy as np,cv2,OpenEXR,subprocess
-ad=sys.argv[1]; RF=int(os.environ.get('RF','8')); T=float(sys.argv[2]); D=f'/dev/shm/ball/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; cv2.setNumThreads(2); N=int(os.environ.get('MB','5'))
+ad=sys.argv[1]; RF=int(os.environ.get('RF','8')); T=float(sys.argv[2]); D=f'/dev/shm/ball/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; cv2.setNumThreads(1); N=int(os.environ.get('MB','5'))
 def vek(f):
     g={}
     for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:
@@ -14,7 +14,7 @@ def al(f):
         im[f]=cv2.imread(f'{D}/{f:04d}.png').astype(np.float32); ve[f]=vek(f)
         if f==F[0]: ve[f]=(-ve[f][1],)+ve[f][1:]
         if f==F[-1]: ve[f]=(ve[f][0],-ve[f][0],ve[f][2])
-        for k in [k for k in im if k<f-2]: im.pop(k); ve.pop(k)
+        for k in [k for k in im if k<f-3]: im.pop(k); ve.pop(k)
     return im[f],ve[f]
 H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
 C=ctypes.CDLL('/dev/shm/ball/splat3.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float
@@ -30,7 +30,12 @@ def kare(t):
             if not m.any(): break
             g=(1-m).astype(np.float32)
     return o
+from concurrent.futures import ThreadPoolExecutor; HV=ThreadPoolExecutor(2); hz={}
 n=int(round(T*24)); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
 for i in range(n):
-    s=sum(kare(i/24+(j/(N-1)-.5)*.5/24 if N>1 else i/24) for j in range(N))/N; o.stdin.write(np.clip(s+.5,0,255).astype(np.uint8).tobytes())
+    k=int(min(i/24*RF,F[-1]-1e-4)); al(k)                       # hareket azsa daha az alt kare (gorunur fark yok, 2-3 kat hizli)
+    if k not in hz: hz[k]=float(np.percentile(np.maximum(np.abs(ve[k][0]).max(-1),np.abs(ve[k][1]).max(-1))[::3,::3],99.6))*RF/24*.5
+    q=1 if N<2 or hz[k]<.35 else 3 if hz[k]<2.2 else 5 if hz[k]<4 else min(15,2*int(hz[k]*.65)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
+    for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
+    s=sum(HV.map(kare,ts))/q; o.stdin.write(np.clip(s+.5,0,255).astype(np.uint8).tobytes())
 o.stdin.close(); o.wait(); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare',flush=True)
