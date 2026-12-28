@@ -16,3 +16,12 @@ void splat(const float*im,const float*p,const float*n,const float*z,int H,int W,
 // iki yonu birlestir: agirlik + derinlik (yakin olan kazanir); bosluk = maske
 void birles(const float*a,const float*wa,const float*za,const float*b,const float*wb,const float*zb,const float*ea,const float*eb,int N,float u,float*out,unsigned char*bos){
   for(int i=0;i<N;i++){float A=fminf(1,wa[i]*1.6f)*(1-u),B=fminf(1,wb[i]*1.6f)*u; if(wa[i]<.12f)A=0; if(wb[i]<.12f)B=0; if(A>0&&B>0){ A*=.004f+ea[i]; B*=.004f+eb[i]; if(za[i]<zb[i]*.95f)B*=.02f; else if(zb[i]<za[i]*.95f)A*=.02f; } float s=A+B; bos[i]=s<=1e-6f; if(!bos[i]){A/=s;B/=s; for(int c=0;c<3;c++)out[3*i+c]=A*a[3*i+c]+B*b[3*i+c];} else for(int c=0;c<3;c++)out[3*i+c]=0;}}
+// tek tuk leke temizligi: 8 komsusundan en cok 'az' tanesine benzeyen piksel -> 5x5 komsuluktaki parlaklik ortancasi olan piksel. o yerinde degisir, donus = degisen piksel
+int leke(float*o,const unsigned char*bant,int H,int W,float esik,int az,int tur){
+  int N=H*W,top=0; float*c=malloc(N*12); 
+  for(int g=0;g<tur;g++){ memcpy(c,o,N*12);
+    for(int y=2;y<H-2;y++)for(int x=2;x<W-2;x++){ if(!bant[y*W+x])continue; const float*p=c+3*(y*W+x); int s=0;
+      for(int b=-1;b<=1&&s<=az;b++)for(int a=-1;a<=1;a++){ if(!a&&!b)continue; const float*q=p+3*(b*W+a); if(fabsf(p[0]-q[0])<esik&&fabsf(p[1]-q[1])<esik&&fabsf(p[2]-q[2])<esik)s++; }
+      if(s>az)continue; float L[25]; int I[25],n=0; for(int b=-2;b<=2;b++)for(int a=-2;a<=2;a++){ const float*q=p+3*(b*W+a); float l=.11f*q[0]+.59f*q[1]+.30f*q[2]; int k=n++; while(k>0&&L[k-1]>l){L[k]=L[k-1];I[k]=I[k-1];k--;} L[k]=l; I[k]=(int)(q-c); }
+      float*t=o+3*(y*W+x); t[0]=c[I[12]];t[1]=c[I[12]+1];t[2]=c[I[12]+2]; top++; } }
+  free(c); return top; }

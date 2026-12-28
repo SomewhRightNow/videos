@@ -17,7 +17,7 @@ def al(f):
         for k in [k for k in im if k<f-3]: im.pop(k); ve.pop(k)
     return im[f],ve[f]
 H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
-C=ctypes.CDLL('/dev/shm/ball/splat3.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float
+C=ctypes.CDLL('/dev/shm/ball/splat5.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8)
 def sac(I,v,u): o=np.empty((H,W,3),np.float32); w=np.empty((H,W),np.float32); z=np.empty((H,W),np.float32); e=np.empty((H,W),np.float32); C.splat(fp(I),fp(v[0]),fp(v[1]),fp(v[2]),H,W,fl(u),fp(o),fp(w),fp(z),fp(e)); return o,w,z,e
 def kare(t):
     p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k)
@@ -29,6 +29,8 @@ def kare(t):
             s=cv2.blur(g,(r,r)); d=cv2.blur(o*(g[...,None]),(r,r)); q=(m>0)&(s>.02); o[q]=(d[q]/s[q][:,None]); m[q]=0
             if not m.any(): break
             g=(1-m).astype(np.float32)
+    if os.environ.get('LEKE','1')!='0':                         # on/arka sinirinda kalan tek tuk nokta lekeleri (yalniz derinlik sicramasi cevresinde)
+        z=np.minimum(np.minimum(a[2],b[2]),1e5); j=((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8); j=cv2.dilate(j,K9); C.leke(fp(o),j.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)),H,W,fl(14),2,2)
     return o
 from concurrent.futures import ThreadPoolExecutor; HV=ThreadPoolExecutor(2); hz={}
 n=int(round(T*24)); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
