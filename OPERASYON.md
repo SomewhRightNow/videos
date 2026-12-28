@@ -1035,3 +1035,9 @@ Müzik: Impact Prelude + Echoes of Time v2 (Kevin MacLeod CC BY 4.0). Ses: Qwen3
 - YouTube resmi metni 28.12 tekrar okundu (support.google.com/youtube/answer/1311392 ve 14328491): yapay ses yasağı YOK; reddedilen 'AI-generated content made with generic or unoriginal templates giving the impression of mass production'; 'Disclosing AI content alone won't limit a video's audience or impact its eligibility to earn money'. ElevenLabs de yapay zekâdır; %100 yapay zekâsız ses = sadece insan kaydı.
 - MİNİ DİZİ (kullanıcı sordu 28.12): taramada 3.123 satırın 67'si bölüm/part başlıklı, çoğu Hintçe/Vietnamca/Endonezce dram-korku-sohbet; İngilizce yapay zekâ mini dizi aramaları bu ay 130-15 bin. Tutan biçim: her bölümü tek başına izlenen aynı kalıp (You Restored It 'Don't X This Train. Y…' 1,02M / 124B / 109B). Öneri: numaralı dizi değil, aynı soru kalıbında bağımsız bölümler; dikey 3 bölümlük pilot ayrıca denenebilir.
 - KANAL4 ANLATICI SESİ GÜNCEL (kullanıcı 28.12, 4 örnekten seçti: '2 iyi'): ZONOS3 WYATT (Amerikan erkek, rate 15). Aiden'ın yerine geçer.
+
+## 28.12 ball1 (kanal4 uzun: futbol topunun son deliği) — KULLANILAN KLİP + MÜZİK
+- Mixkit (tekrar kullanma): 42355, 12524, 12528, 2925, 736, 24638, 43488, 2923, 51012, 32428, 12522, 48151, 42541.
+- Müzik (Kevin MacLeod CC BY): Comfortable Mystery, Mesmerize, Tango de Manzana, Perspectives, Immersed, Touching Moments One - Pulse.
+- Ses: Zonos3 WYATT rate 15; vo_mix whisper 0.991, -14 LUFS. 9 dil altyazı: kanal4/ball1/tr.py + alt.py. Künye meta.py, kısalar kisa_meta.py, kapak thumb.py.
+- ARA KARE DERSİ: 3D toz (küçük parlak küre) hareket vektörüyle yırtılıp beyaz leke oluyor -> tozu 3D sahneye koyma, film.py içinde 2B ekle. Kenar bandı: iki kare kenarda yumuşak devredilir (splat.c 'eb').
