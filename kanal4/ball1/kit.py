@@ -3,13 +3,14 @@ import bpy, math, random, sys, os
 import numpy as np
 from mathutils import Vector as V, Matrix as M
 PH='/dev/shm/ball/ph'; RF=int(os.environ.get('RF','8'))
-def basla(hdri,guc=1.,rot=0.,zemin=None,arka=1.):
+def basla(hdri,guc=1.,rot=0.,zemin=None,arka=1.,doy=1.):
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.fps=RF
     w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']
     if hdri:
         e=nt.nodes.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(f'{PH}/{hdri}.hdr'); tc=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,math.radians(rot)); nt.links.new(tc.outputs['Generated'],mp.inputs[0]); nt.links.new(mp.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=guc
+        if doy!=1.: hs=nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=doy; nt.links.new(e.outputs[0],hs.inputs['Color']); mu=nt.nodes.new('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1.; nt.links.new(hs.outputs[0],mu.inputs[6]); mu.inputs[7].default_value=(1.12,.97,.78,1); nt.links.new(mu.outputs[2],bg.inputs[0])
         if arka!=1.:                                          # kameranin gordugu arka plan isiktan ayri karartilir
-            b2=nt.nodes.new('ShaderNodeBackground'); nt.links.new(e.outputs[0],b2.inputs[0]); b2.inputs[1].default_value=guc*arka; lp=nt.nodes.new('ShaderNodeLightPath'); mx=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); nt.links.new(bg.outputs[0],mx.inputs[1]); nt.links.new(b2.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],nt.nodes['World Output'].inputs[0])
+            b2=nt.nodes.new('ShaderNodeBackground'); nt.links.new(bg.inputs[0].links[0].from_socket,b2.inputs[0]); b2.inputs[1].default_value=guc*arka; lp=nt.nodes.new('ShaderNodeLightPath'); mx=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); nt.links.new(bg.outputs[0],mx.inputs[1]); nt.links.new(b2.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],nt.nodes['World Output'].inputs[0])
     else: bg.inputs[0].default_value=(*(zemin or (.004,.006,.010)),1); bg.inputs[1].default_value=guc
     return s
 def bs(m): return next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED')

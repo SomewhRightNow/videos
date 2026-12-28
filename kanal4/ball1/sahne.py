@@ -216,7 +216,9 @@ def t6():                                                       # biz dugumu ice
 def t7():                                                       # iceriden: dikisin arkasi ve sarkan dugum
     m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']
     spot((-1.8,-2.4,-3.2),(0,0,-.9),420,40,(1,.80,.56),.2); alan((2,1.6,-2.6),(0,0,-.8),40,.8,(.5,.72,1)); toz(90,kutu=((-1.6,1.6),(-2.2,.6),(-2.2,-.7)),r=.003,T=T,tohum=5); kamera([(0,(1.7,-2.4,-2.1)),(T,(-.3,-1.5,-1.55))],[(0,(0,0,-.75)),(T,(0,0,-.98))],42,4.,T=T)
-SAH={k:v for k,v in list(globals().items()) if callable(v) and k[0] in 'abcdefghklmtv' and k[1:].isdigit()}
+exec(open('/home/user/Filmler/kanal4/ball1/sahne2.py').read())
+import re
+SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bc]?|k[1-4]b?',k)}
 if AD in SAH:
     SAH[AD]()
     if DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
