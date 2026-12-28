@@ -103,24 +103,25 @@ def topla(ad,L,mat,par=None):
     vs=[];fs=[]
     for v,f in L: b=len(vs); vs+=v; fs+=[tuple(x+b for x in q) for q in f]
     return mesh(ad,vs,fs,[mat],par=par)
-def dikisler(ip,flap,par=None,disari=1,n=7,boy=.055,atla=(),kir=.0):
+def dikisler(ip,flap,par=None,disari=1,n=7,boy=.055,atla=(),kir=.0,ayri=None):
     """dikis payi (iki deri dudak) + kenar basina 7 cift dikis + kose dikisi. disari=1: ters cevrilmis top (dikis disarida), -1: topun ici"""
-    T=[];fv=[];ff=[]
-    for p,q,yz in KEN:
+    T=[];fv=[];ff=[];AY=[]; tab=0. if disari>0 else .055
+    for ke,(p,q,yz) in enumerate(KEN):
         if set(yz)&set(atla): continue
         mid=((p+q)/2).normalized(); side=mid.cross(q-p).normalized(); S=14
         for sg in (-1,1):
             b=len(fv)
             for s in range(S+1):
                 u=s/S; x=p.lerp(q,u).normalized(); w=.004*math.sin(u*17+sg)+.003*random.random(); uc=min(1,min(u,1-u)*9+.35)
-                for h,o in ((0,.030),(.45,.013),(1,.010+.010*random.random()),(1,-.0)): fv.append(x*(1+disari*boy*h*uc)+side*sg*(o+w*h+(.006 if h==1 and o<=0 else 0)))
+                for h,o in ((0,.030),(.45,.013),(1,.010+.010*random.random()),(1,-.0)): fv.append(x*(1-tab+disari*boy*h*uc)+side*sg*(o+w*h+(.006 if h==1 and o<=0 else 0)))
             for s in range(S):
                 for k in range(3): a=b+s*4+k; ff.append((a,a+1,a+5,a+4) if sg>0 else (a,a+4,a+5,a+1))
         for j in range(n):
-            u=(j+.62)/(n+.24); x=p.lerp(q,u).normalized(); d=(q-p).normalized(); h=1+disari*boy*.55
+            u=(j+.62)/(n+.24); x=p.lerp(q,u).normalized(); d=(q-p).normalized(); h=1-tab+disari*boy*.55; T0=len(T)
             for z in (-.0105,.0105): a=x*h+d*z; T.append(boru(egri([a-side*.017,a-side*.019+x*disari*.004,a+x*disari*boy*.62,a+side*.019+x*disari*.004,a+side*.017],5),.0036,6))
             T.append(boru(egri([x*h-side*.019-d*.0105,x*h-side*.0215,x*h-side*.019+d*.0105],4),.0036,6)); T.append(boru(egri([x*h+side*.019-d*.0105,x*h+side*.0215,x*h+side*.019+d*.0105],4),.0036,6))
-    a=mesh('pay',fv,ff,[flap],[(v.x*2.2+v.z,v.y*2.2-v.z) for v in fv],par=par); so=a.modifiers.new('k','SOLIDIFY'); so.thickness=.007; return a,topla('ipler',T,ip,par)
+            if ayri and ke in ayri: AY.append((ke,j,T[T0:])); del T[T0:]
+    a=mesh('pay',fv,ff,[flap],[(v.x*2.2+v.z,v.y*2.2-v.z) for v in fv],par=par); so=a.modifiers.new('k','SOLIDIFY'); so.thickness=.007; r=topla('ipler',T,ip,par); return (a,r,AY) if ayri else (a,r)
 def alan(yer,hedef,guc,boy,renk):
     l=bpy.data.lights.new('l','AREA'); l.energy=guc; l.size=boy; l.color=renk; o=bpy.data.objects.new('l',l); o.location=yer; o.rotation_euler=(V(hedef)-V(yer)).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.collection.objects.link(o); return o
 def spot(yer,hedef,guc,aci,renk,boy=.15):
