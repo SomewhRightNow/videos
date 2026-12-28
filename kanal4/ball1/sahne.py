@@ -233,4 +233,4 @@ if AD in SAH:
     if DEN and os.environ.get('PROVA'): ciz('pr_'+AD,T,384,216,S=3,sic=2,tek=[T*.06,T*.36,T*.66,T*.95])
     elif DEN and AD[:3]=='kap': ciz(AD,T,*[int(x) for x in os.environ.get('BOY','960,540,12').split(',')][:2],S=int(os.environ.get('BOY','960,540,12').split(',')[2]),sic=4,tek=TEK,th=int(os.environ.get('TH','0')))
     elif DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
-    else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))
+    else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=8 if AD=='h3' else 4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))
