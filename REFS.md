@@ -126,3 +126,8 @@ GÖMÜLEN 6: three.js (MIT, motor) · postprocessing (zlib, ışıma + alan deri
 Araç: `_engine/tools/web3d/render.js` (sahne.js -> mp4/png, kare kare, çok işçili). Beceri: threejs-video. ÖLÇÜM (4 çekirdek, GPU yok): ışık huzmesi 720p 0,93 sn/kare, tarama 1,2 sn/kare, ışık+alan derinliği sahnesi 720p 0,43 · 1080p 0,96. Splat dosyalarının LİSANSI ayrıca kontrol edilir (sparkjs örnekleri videoya konmaz).
 Blender Cycles hız bulgusu: 8 örnek + OIDN + use_persistent_data = 720p ~6 sn/kare (36 örnek 27 sn idi), görüntü temiz.
 ALINMAYAN 4: mcp-for-blender (açık Blender penceresi ister; bulutta doğrudan bpy kullanıyoruz) · react-three-fiber + drei (web sayfası için React katmanı; cartoon-3d-short zaten Remotion ile kullanıyor) · model-viewer (web sayfasında ürün gösterme).
+
+## 28.12 OYUN STÜDYOSU LİSTESİ (X @Ainne_Queen 2137288856588165269, 14 depo) — asıl kazanç: GÖRSEL ÇITA kuralı (CLAUDE.md)
+Zaten bizde: mcp-for-blender (bpy doğrudan), ACE-Step 1.5 (setup_music.sh), Kokoro, HyperFrames (setup_film12.sh), infinigen (not).
+KULLANILMAZ: HunyuanVideo-Foley + HY-Motion 1.0 -> lisans çıktının AB/İngiltere/G. Kore'de gösterilmesini YASAKLIYOR ('Output … outside the Territory'), YouTube küresel olduğu için uygun değil. TRELLIS.2 (MIT, fotoğraftan 3D) en az 24 GB NVIDIA ister; UniRig (MIT, otomatik iskelet) CUDA ister -> bulutta çalışmaz; iskelet için MPFB2/Rigify, nesne için elle Blender. Unity MCP, Mirror, LLMUnity, Claude-Code-Game-Studios, ramenvr/autopilot sadece oyun motoru için.
+Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak takip kamerası, bulanıklık), uçuşan parça/duman, tek baskın renk + sıcak-soğuk karşıtlık, birinci şahıs/omuz üstü bakış.
