@@ -1,4 +1,4 @@
-## 27.12 KANAL4 rift1 (950 km Romanche yarığı) — BİTTİ, KULLANICIYA GÖNDERİLDİ, 'yükle' BEKLİYOR (23:25 UTC)
+## 28.12 KANAL4 rift1 (950 km Romanche yarığı) — YAYINDA: https://www.youtube.com/watch?v=MCPldA9X1yI (The World Amazes, 28.12 ~13:02 UTC, Zapier; kapak A, 12 dil başlık/açıklama, 9 altyazı). Elle kalan: bitiş ekranına DqtMUcoBfDY videosu. SIRADA: dikey Short (batık ada, kanal4/rift1/short.py), yükleme 'yükle' bekler.
 - 6:01, 2560x1440, dal up-rift1 (rift1.mp4 LFS 1,2 GB + kapak A/B + KUNYE_rift1.txt + meta.json 9 dil + 9 SRT). Medya URL: https://media.githubusercontent.com/media/SomewhRightNow/videos/up-rift1/rift1.mp4
 - Başlık: There's a 950 km Crack Between Brazil and Africa. What Did the Robot Find Inside? | Kapak A 'IT SHOULDN'T BE HERE' (ana), B 'THEN THE ROBOT STOPPED'.
 - Denetim: whisper_match 0.981, -14.1 LUFS, durağan 0/361 sn, siyah/donma yok, check.py 0 hata. Telif DÜŞÜK (NOAA kamu malı + kendi 3D + Kevin MacLeod CC BY), topluluk riski yok.
