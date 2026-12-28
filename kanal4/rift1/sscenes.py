@@ -139,6 +139,12 @@ SC['opens'] = _w(S.SC['opens'], 1.35); SC['plunge'] = _w(S.SC['plunge'], 1.35); 
 def hang(u, t, W, H):                                        # the robot stops, the drop goes on below it
     d = L('crack'); x = 4120 + 26 * u; f = S.flo(4300); y = np.mean([yc(x + k) for k in (-60, 0, 60)]); z = f + 104 - 10 * u; q = [x + 80, y + 3 * math.sin(t * .7), z - 9 + 2 * math.sin(t * .9)]; im, dep, c = frame(d, [x, y, z], [x + 190, y, z - 74], 1.0, W, H, pack(tm=t, **{**DEEP, 'dens': .0062, 'key': .42, 'amb': .32}), np.array([[*q, 15., 60., 1., .93, .74]])); lamp(im, q, c, W, H, .75); SN.draw(im, c[0], *c[1:], t, .4); X_, Y_, _ = project(q, *c, W, H); POS['bot'] = (X_ / W, Y_ / H); return tone(im, 1.35, seed=int(t * 30))
 SC['hang'] = hang
+def alive(u, t, W, H):                                       # a light comes on over the dead coral: colour
+    a = .35 + .16 * u; on = smooth((t - .15) / .5); cam = pol(a, 214 - 16 * u, 34 - 4 * u); tg = pol(a + .14, 84, -9); q = pol(a + .16, 170, 15 + math.sin(t)); im, dep, c = under(cam, tg, 1., t, W, H, 1.15, .0030, bot(q, 7. * on, 46.), snow=.4); lamp(im, q, c, W, H, 1.2 * on); return tone(im, 1.0 + .45 * on, seed=int(t * 30))
+SC['alive'] = alive
+def sink(u, t, W, H):                                        # past the robot, further down, out of the light
+    d = L('crack'); x = 4210 + 60 * u; f = S.flo(4300); e = smooth(u); y = np.mean([yc(x + k) for k in (-60, 0, 60)]); z = f + 82 - 58 * e; im, dep, c = frame(d, [x, y, z], [x + 190, y, z - 46 + 10 * e], 1.0, W, H, pack(tm=t, **{**DEEP, 'dens': .0062 + .003 * e, 'key': 1.5 - .9 * e, 'amb': 1.05 - .65 * e}), NOLP); SN.draw(im, c[0], *c[1:], t, .5); return tone(im, 1.45 - .5 * e, seed=int(t * 30))
+SC['sink'] = sink
 if __name__ == '__main__':
     m, n = sys.argv[1:3]; f = SC[n]
     if m == 'test':
