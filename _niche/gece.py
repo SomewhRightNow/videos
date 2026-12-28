@@ -2,6 +2,7 @@
 """GECE TARAMASI (kullanıcı 28.12: 'gecelik rutin niş taramasını yap, az aboneli + patlayan videoları tespit et, bizi uyar').
 python3 gece.py ara    -> 19 dil, BU HAFTA + izlenme sırası (patlayan.py sorgularının verimli olanları + futbol); ham: /dev/shm/gece/ham.jsonl (kaldığı yerden sürer)
 python3 gece.py kanal  -> 80B+ videoların kanalları; <=100B abone, izlenme/abone >= 5; bu kanalların + dün izlenenlerin son videoları
+python3 gece.py hizli | genc -> okunur listeler
 python3 gece.py rapor  -> yeni patlayanlar (günlük hız), dünden bugüne artış; gece/<tarih>.json + gece/son.json.gz (yarının karşılaştırması)
 Çalışan sonraki adım İngilizce boşluğu: python3 gece.py bosluk "sorgu 1|sorgu 2"  (tüm zamanlar, izlenme sırası, İngilizce)
 YouTube 403/bot uyarısı verirse zorlamaz: art arda 12 başarısızlıkta durur."""
@@ -9,7 +10,7 @@ import json, os, sys, time, gzip, glob, datetime, collections, statistics as st,
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import panel_scan as P, patlayan as X
 T = '/dev/shm/gece'; G = f'{D}/gece'; os.makedirs(T, exist_ok=True); os.makedirs(G, exist_ok=True); RAW = f'{T}/ham.jsonl'
-WEEK = 'CAMSBAgDEAE'; W = 5
+MONTH = 'CAMSBAgEEAE'; WEEK = 'CAMSBAgDEAE'; W = 5
 SEC = 'nasılyapılır neden nasılyaşar vucut antik uzay sirket derindeniz hayvan felaket megaproje'.split(); SEC2 = 'neden2 icinde yasam okyanus tarih'.split()
 F = {'en': 'football story|footballer explained|why football', 'es': 'historia fútbol|por qué futbolista|jugador que', 'pt': 'história futebol|por que jogador|jogador que', 'tr': 'futbol hikaye|futbolcu neden|futbol belgesel',
      'fr': 'histoire football|pourquoi footballeur', 'it': 'storia calcio|perché calciatore', 'de': 'fußball geschichte|warum fußballer', 'ar': 'قصة لاعب|لماذا كرة القدم', 'id': 'kisah pemain bola|kenapa sepak bola', 'ru': 'история футболист|почему футбол', 'ja': 'サッカー なぜ|サッカー 解説', 'ko': '축구 이유|축구 선수 이야기'}
@@ -83,7 +84,19 @@ def rapor():
     json.dump({'zaman': now, 'gun_farki': dt, 'satir': R}, open(f'{T}/rapor.json', 'w'), ensure_ascii=False, indent=0); json.dump([r for r in R][:250], open(f'{G}/{g}.json', 'w'), ensure_ascii=False, indent=0)
     json.dump({'zaman': now, 'liste': {**{c: v for c, v in PL.items() if c not in L and any((x.get('ts') or 0) > now - 21 * 86400 for x in v)}, **{c: v for c, v in L.items() if v}}, 'kanal': K}, gzip.open(f'{T}/son_yeni.json.gz', 'wt'), ensure_ascii=False)
     print('RAPOR', len(R), 'video; dünden beri', round(dt, 2), 'gün ->', f'{G}/{g}.json', '| onaylayınca: cp', f'{T}/son_yeni.json.gz {G}/son.json.gz')
-def bosluk(s):
-    for q in s.split('|'):
-        r = P.search(q, 'CAMSAhAB', 8) or []; print('\n##', q); [print(e['id'], e.get('view_count'), e.get('channel'), e.get('duration'), (e['title'] or '')[:90]) for e in r[:6]]
-if __name__ == '__main__': {'ara': ara, 'kanal': kanal, 'rapor': rapor, 'bosluk': lambda: bosluk(sys.argv[2])}[sys.argv[1]]()
+def genc():  # 60 günden genç kanallar: kaçıncı videoda patladı, süre, konu (kazananlara bakar -> hayatta kalan yanlılığı var, notta belirt)
+    import re
+    d = json.load(open(f'{T}/rapor.json'))['satir']; L = json.load(open(f'{T}/liste.json')); K = json.load(open(f'{T}/kanal.json')); bad = re.compile(r'drama|teater|movie|novel|tổng tài|chủ tịch|ngôn tình|CEO|mafia', re.I); out = []
+    for c in {r['cid'] for r in d if (r['kyas'] or 999) <= 60 and r['subs'] <= 60000}:
+        v = sorted([x for x in L.get(c, []) if not x['s'] and x.get('ts')], key=lambda x: x['ts']); h = [i for i, x in enumerate(v) if x['v'] >= 300000]; r = next(r for r in d if r['cid'] == c)
+        if h: t = max(v, key=lambda x: x['v']); out.append((t['v'], r['kyas'], (K.get(c) or {}).get('subs'), h[0] + 1, len(v), round((t['d'] or 0) / 60, 1), r['l'], r['kanal'], t['id'], t['t'])) if not bad.search(t['t'] or '') and (t['d'] or 0) < 2700 else None
+    out.sort(key=lambda t: -t[0]); print('genç kanal', len(out), '| ilk patlama ortanca', st.median(x[3] for x in out), '. video | süre ortanca', st.median(x[5] for x in out), 'dk | 8 dk+', sum(x[5] >= 8 for x in out), '| <5 dk', sum(x[5] < 5 for x in out))
+    for x in out[:70]: print(f'{x[0]/1e6:.2f}M|{x[1]} günlük|{x[2]} abone|{x[3]}./{x[4]}|{x[5]} dk|{x[6]}|{(x[7] or "")[:22]}|{x[8]}|{(x[9] or "")[:90]}')
+def hizli():  # son 8 günün küçük kanal patlamaları, günlük hıza göre
+    R = [r for r in json.load(open(f'{T}/rapor.json'))['satir'] if r['subs'] <= 60000 and (r['gun'] or 99) <= 8]; R.sort(key=lambda r: -max(r['hiz'] or 0, r['art24'] or 0))
+    for r in R[:90]: print(f"{r['v']/1e3:.0f}B|{r['gun']} gün|hız {(r['hiz'] or 0)/1e3:.0f}B/gün|24s {'yeni' if r['art24'] is None else str(round(r['art24']/1e3))+'B'}|{r['subs']} abone|kanal {r['kyas']} gün|{(r['d'] or 0)//60} dk|{r['l']}|{r['c']}|{r['kanal'][:22]}|{r['id']}|{(r['t'] or '')[:90]}")
+def bosluk(s):  # İngilizce rekabet: tüm zamanlar + bu ay (kopyalar tutuyor mu ölüyor mu?)
+    with cf.ThreadPoolExecutor(4) as ex:
+        for q, R in ex.map(lambda q: (q, [(a, P.search(q, b, 7) or []) for a, b in (('TÜM', 'CAMSAhAB'), ('AY', MONTH))]), s.split('|')):
+            print('\n##', q); [print(' ', a, e['id'], f"{(e.get('view_count') or 0):,}", e.get('channel'), e.get('duration'), (e['title'] or '')[:85]) for a, r in R for e in r[:5]]
+if __name__ == '__main__': {'ara': ara, 'kanal': kanal, 'rapor': rapor, 'genc': genc, 'hizli': hizli, 'bosluk': lambda: bosluk(sys.argv[2])}[sys.argv[1]]()
