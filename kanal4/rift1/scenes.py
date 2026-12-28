@@ -7,8 +7,9 @@ def L(n):
     return _C[n]
 ROCK = np.zeros((2, 1, 3), np.float32); ROCK[0, 0] = (.095, .10, .108); ROCK[1, 0] = (.215, .215, .205)       # cliff / mud
 Z1 = np.zeros((1, 1), np.float32); NOLP = np.zeros((1, 8)); NZ = fbm(1024, 9, 1.5, 3); SN = Snow(1500, 60.)
+FK = 1.                                                       # portrait scenes narrow the lens (sscenes.py)
 def frame(d, cam, tgt, foc, W, H, P, lp=NOLP, roll=0., col=None):
-    F, R, U = look(cam, tgt, roll); out = np.zeros((H, W, 3), np.float32); dep = np.zeros((H, W), np.float32)
+    foc = foc * FK; F, R, U = look(cam, tgt, roll); out = np.zeros((H, W, 3), np.float32); dep = np.zeros((H, W), np.float32)
     render(d['HM'], d['S'], d['A'], d.get('COL', ROCK) if col is None else col, d.get('ST', Z1), d.get('NT', Z1), NZ, np.array(cam, float), F, R, U, foc, W, H, P, lp, out, dep); return out, dep, (np.array(cam, float), F, R, U, foc)
 def lx(lon): return (lon + 22.8) * 960
 def ly(lat): return (1.0 - lat) * 960
@@ -61,9 +62,9 @@ def crackline():                                             # the real crack, r
     for lo, la in np.load(f'{D}/trace.npy'): X, YY = ax(lo), ay(la); o.append((X, YY, H[int(YY) - 2:int(YY) + 3, int(X) - 1:int(X) + 2].max() + .8))
     return o
 def orbit(cam0, cam1, tg0, tg1, wl0, wl1, u0=.12, u1=.85, foc=1.0, lines=False, ln0=.42, ex=1.35, **kw):
-    d = L('atl'); K = {}
+    K = {}
     def f(u, t, W, H):
-        e = smooth(u); k = min(1., max(0., (u - u0) / (u1 - u0))); wl = wl0 + (wl1 - wl0) * smooth(k) ** .9; cam = mix(cam0, cam1, e); tg = mix(tg0, tg1, e)
+        d = L('atl'); e = smooth(u); k = min(1., max(0., (u - u0) / (u1 - u0))); wl = wl0 + (wl1 - wl0) * smooth(k) ** .9; cam = mix(cam0, cam1, e); tg = mix(tg0, tg1, e)
         im, dep, c = frame(d, cam, tg, foc, W, H, pack(tm=t, wl=wl, R2=2758., zmax=45., tmax=3600., dens=.00016, amb=.55, key=2.3, lcol=(1.05, 1., .92), sunny=1., sea=.35, wclear=.16, clo=.0, kstep=.40, lt=(-.6, -.55, .58)))
         if lines:
             if not K: K['c'] = crackline(); HH = d['HM'][0]; K['r'] = [[(ax(a), ay(b), HH[int(np.clip(ay(b), 0, 2879)), int(np.clip(ax(a), 0, 4031))] + 1.) for a, b in zip(np.interp(np.linspace(0, len(p) - 1, len(p) * 6), range(len(p)), p[:, 0]), np.interp(np.linspace(0, len(p) - 1, len(p) * 6), range(len(p)), p[:, 1]))] for n, p in bounds() if p[:, 0].min() > -60 and p[:, 0].max() < 20 and p[:, 1].min() > -31 and p[:, 1].max() < 27]
