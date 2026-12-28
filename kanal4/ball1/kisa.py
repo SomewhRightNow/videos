@@ -13,13 +13,17 @@ def cizelge():
         for ad,tur,g,n in dik.parcalar(a,b): o.append([t,t+n,ad,g,tur]); t+=n
     o[-1][1]=tot; return o
 CZ=cizelge()
+from leke import sil
 def kaynak_oku(ad,ss,n,tur):
+    w,h=(720,1280) if tur=='s' else (W,H)
     if tur=='s': f=f'/dev/shm/ball/sd/{ad}.mp4'; vf=''
     else: g=MK[ad]; f=f'{V}/{ad}.mp4'; ss+=g[0]; vf=f"crop=ih*9/16:ih:(iw-ih*9/16)*{g[1]}:0,eq=gamma={g[4]}:saturation={g[5]},"
-    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-i',f,'-an','-vf',vf+f'fps={F},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.55:5:5:0,format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=W*H*3); s=None
+    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-i',f,'-an','-vf',vf+f'fps={F},scale={w}:{h}:flags=lanczos,format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); s=None
     for i in range(n):
-        b=p.stdout.read(W*H*3)
-        if len(b)==W*H*3: s=np.frombuffer(b,np.uint8).reshape(H,W,3)
+        b=p.stdout.read(w*h*3)
+        if len(b)==w*h*3:
+            s=np.frombuffer(b,np.uint8).reshape(h,w,3)
+            if tur=='s': s=cv2.resize(sil(s,18),(W,H),interpolation=cv2.INTER_LANCZOS4); s=cv2.addWeighted(s,1.55,cv2.GaussianBlur(s,(5,5),0),-.55,0)
         if s is None: raise SystemExit(f'KARE YOK {ad}')
         yield s
     p.stdout.close(); p.wait()

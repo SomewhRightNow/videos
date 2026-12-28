@@ -1,6 +1,8 @@
 # ara.py <ad> [sure] : RF kare/sn cizimi (PNG + EXR vektor) -> 24 fps, gercek hareket vektoruyle iki yonlu carpitma + 180 derece hareket bulanikligi. Cikti /dev/shm/ball/s/<ad>.mp4
 import sys,glob,os,ctypes,numpy as np,cv2,OpenEXR,subprocess
 ad=sys.argv[1]; RF=int(os.environ.get('RF','8')); T=float(sys.argv[2]); D=f'/dev/shm/ball/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; cv2.setNumThreads(1); N=int(os.environ.get('MB','5'))
+if RF>=24:                                                      # gercek 24 kare/sn cizim: yalniz video yap
+    n=int(round(T*24)); subprocess.run(['ffmpeg','-v','error','-y','-framerate','24','-i',f'{D}/%04d.png','-frames:v',str(n),'-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],check=True); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare (24)',flush=True); sys.exit()
 def vek(f):
     g={}
     for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:

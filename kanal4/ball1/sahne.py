@@ -124,11 +124,13 @@ def ag(R,w_t,L,dis=False):
         w=W(fr/RF); kap=max(w,1e-4); ro=1/kap
         for i,o in L.items():
             th,f=D[i]; t2=th/ro; e=V((math.cos(f),math.sin(f),0)); ax=V((math.sin(f),-math.cos(f),0)); ps=V((e.x*ro*math.sin(t2)*1.0,e.y*ro*math.sin(t2),ro*(1-math.cos(t2))-1)); rt=M.Rotation(t2-th,4,ax); base=M.Translation(ps)@rt@M.Translation(-V((e.x*math.sin(th),e.y*math.sin(th),-math.cos(th)))); m=base@Q.to_matrix().to_4x4(); m=(M.Translation(ps)@M.Rotation(math.pi,4,e)@M.Translation(-ps)@m if dis else m); o.location=m.translation; o.rotation_quaternion=m.to_quaternion(); o.keyframe_insert('location',frame=fr); o.keyframe_insert('rotation_quaternion',frame=fr)
+def kaydir(x):                                                  # nesneyi yazinin yanina kaydir (x<0: nesne saga); dikeyde kapali
+    if not os.environ.get('DIK'): bpy.context.scene.camera.data.shift_x=x
 def d1():                                                       # 32 parca masaya dizilir
     masa_isik(ana=1500,arka=.9); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=18,duzluk=.75); ag(R,[(0,0),(T,.0)],L,dis=True)
     for k,(i,o) in enumerate(sorted(L.items(),key=lambda q:(len(YUZ[q[0]])==5,q[0]))):
         d=o.parent; e=bos(f'e{i}'); e.parent=R; o.parent=e; t0=.5+5.3*k/20 if k<20 else 6.5+1.9*(k-20)/12; R_=random.Random(i); kf(e,'location',[(0,(R_.uniform(-1,1),R_.uniform(-1,1),5.5)),(t0,(R_.uniform(-.6,.6),R_.uniform(-.6,.6),5.5)),(t0+.42,(0,0,0))],'QUAD' if 0 else 'BEZIER')
-    kamera([(0,(1.2,-5.6,4.2)),(T,(-.7,-4.8,6.1))],[(0,(0,-.1,-1)),(T,(0,-.15,-1))],31,4,T=T)
+    kamera([(0,(1.2,-5.6,4.2)),(T,(-.7,-4.8,6.1))],[(0,(0,-.1,-1)),(T,(0,-.15,-1))],31,4,T=T); kaydir(-.12)
 def d3():                                                       # ag kapanip top olur
     masa_isik(ana=1200); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=20,duzluk=0); ag(R,[(0,.0),(T*.12,.0),(T*.82,1),(T,1)],L); kamera([(0,(2.6,-6.6,3.6)),(T*.8,(-.6,-4.9,1.3)),(T,(-.8,-4.5,1.1))],[(0,(0,0,-.8)),(T,(0,0,0))],42,2.8,T=T); kf(R,'rotation_euler',[(0,rad(0,0,0)),(T,rad(0,0,30))],'LINEAR')
 def d2():                                                       # altigen karo sonsuz zemin
@@ -151,11 +153,11 @@ def d5():                                                       # patlamis top: 
         for x in (p,q): K_.add(tuple(round(c,4) for c in x))
     for k,x in enumerate(sorted(K_,key=lambda v:-v[2])):
         o=mesh('n',*kure(.030,16,10),[ks],par=R); o.location=V(x)*1.02; t0=T*.66+T*.16*k/60; kf(o,'scale',[(0,(0,0,0)),(t0,(0,0,0)),(t0+.15,(1.5,1.5,1.5)),(t0+.4,(1,1,1))])
-    kf(R,'rotation_euler',[(0,rad(8,0,0)),(T,rad(14,0,100))],'LINEAR'); toz(120,T=T,r=.004); kamera([(0,(0,-5.6,.9)),(T,(0,-6.6,1.2))],[(0,(0,0,0)),(T,(0,0,0))],46,2.8,T=T,odak=[(0,4.7),(T,5.4)])
+    kf(R,'rotation_euler',[(0,rad(8,0,0)),(T,rad(14,0,100))],'LINEAR'); toz(120,T=T,r=.004); kamera([(0,(0,-5.6,.9)),(T,(0,-6.6,1.2))],[(0,(0,0,0)),(T,(0,0,0))],46,2.8,T=T,odak=[(0,4.7),(T,5.4)]); kaydir(-.13)
 def d6():                                                       # dikisler tek tek gelir
     masa_isik(ana=1100); R=bos(); B,S,I,IP=deriler(); [panel(i,I,B,par=R,derin=.02) for i in range(32)]; hd=V((0,-1,.15)).normalized(); se=sorted(range(90),key=lambda k:-((KEN[k][0]+KEN[k][1])/2).normalized().dot(hd))[:9]; _,_,AY=dikisler(IP,I,R,1,ayri=set(se)); AY.sort(key=lambda a:(se.index(a[0]),a[1])); n=len(AY)
     for k,(ke,j,L) in enumerate(AY):
-        o=topla('d',L,IP,R); c=sum((v.co for v in o.data.vertices),V())/len(o.data.vertices); o.data.transform(M.Translation(-c)); t0=T*.02+T*.66*(k/n)**.75; kf(o,'location',[(0,c*1.35),(t0,c*1.35),(t0+.22,c)]); kf(o,'scale',[(0,(0,0,0)),(max(0,t0-.01),(0,0,0)),(t0+.12,(1,1,1))],'LINEAR')
+        o=topla('d',L,IP,R); c=sum((v.co for v in o.data.vertices),V())/len(o.data.vertices); o.data.transform(M.Translation(-c)); t0=T*.02+T*.66*(k/n)**.75; kf(o,'location',[(0,c*1.05),(t0,c*1.05),(t0+.25,c)]); kf(o,'scale',[(0,(0,0,0)),(max(0,t0-.01),(0,0,0)),(t0+.12,(1,1,1))],'LINEAR')
     kf(R,'rotation_euler',[(0,rad(0,0,-10)),(T,rad(6,0,14))],'LINEAR'); kamera([(0,(.35,-1.75,.50)),(T,(-.5,-2.9,.75))],[(0,(0,-.95,.14)),(T,(0,-.8,.08))],46,2.8,T=T,odak=[(0,.92),(T,2.0)])
 # ================= DIKIS MAKROSU =================
 class Makro:
