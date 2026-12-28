@@ -77,8 +77,8 @@ def wall(u, t, W, H):                                        # the coral cap nex
         xs = np.arange(150, 300); ys_ = []; zs = []
         for x in xs: col = H0[int(C - .18 * x) - 30:int(C - .18 * x) + 31, int(C + x)]; j = int(np.argmax(cv2.GaussianBlur(col[:, None], (1, 9), 2)[:, 0])); ys_.append(C - .18 * x - 30 + j); zs.append(float(col[j]))
         zs = np.array(zs); i = next((k for k in range(len(xs)) if zs[k] < zs[:20].max() - 19.5), 80) + 7; WL.update(fx=C + xs[i], fy=ys_[i], fz=zs[i] - .6, top=zs[:20].max()); e_ = int(np.nonzero(zs > WL['top'] - 3.5)[0].max()); WL.update(rx=C + xs[e_] + 1, ry=ys_[e_])
-    fx, fy, gz, rx, ry, zt = (WL[k] for k in ('fx', 'fy', 'fz', 'rx', 'ry', 'top')); mx = (fx + rx) / 2 - 2; e = smooth(u); cam = [mx + 16 - 14 * e, fy + 86 - 10 * e, zt + 3 + 3 * e]; tg = [mx, fy, zt - 12.5]; q = [rx - 6 + 3 * math.sin(t * .5), ry + 9, zt + 5 + .6 * math.sin(t)]
-    im, dep, c = under(cam, tg, 1., t, W, H, 1.75, .0036, bot(q, 1.9, 34.), snow=.3); lamp(im, q, c, W, H, .45); k1 = smooth((t - w0) / .6); k2 = smooth((t - w1) / .8); yy = ry + 14; bx = rx - 9
+    fx, fy, gz, rx, ry, zt = (WL[k] for k in ('fx', 'fy', 'fz', 'rx', 'ry', 'top')); bx = fx - 17; mx = fx - 9; e = smooth(u); cam = [mx + 14 - 12 * e, fy + 104 - 12 * e, zt + 5 + 3 * e]; tg = [mx, fy, zt - 15]; q = [rx - 6 + 3 * math.sin(t * .5), ry + 9, zt + 5 + .6 * math.sin(t)]
+    im, dep, c = under(cam, tg, 1., t, W, H, 1.75, .0036, bot(q, 1.9, 34.), snow=.3); lamp(im, q, c, W, H, .45); k1 = smooth((t - w0) / .6); k2 = smooth((t - w1) / .8); yy = fy + 6
     if k1 > 0: wire(im, c, [((bx, yy, zt - 20), (bx, yy, zt - 20 + 20 * k1)), ((bx - 2, yy, zt - 20), (bx + 2, yy, zt - 20))] + ([((bx - 2, yy, zt), (bx + 2, yy, zt))] if k1 > .97 else []), W, H, dep * 0 + 1e9, (.25, 1.0, 1.35), 7)
     if k2 > 0: sg = eiffel((fx, fy + 4, gz), h); wire(im, c, [s for s in sg if (s[0][2] - gz) / h <= k2], W, H, dep * 0 + 1e9, (1.35, .80, .26), 2.4, .95)
     for n_, p in (('ruler', (bx, yy, zt - 10)), ('tower', (fx, fy + 4, gz + h)), ('foot', (fx, fy + 4, gz))): x_, y_, z_ = project(p, *c, W, H); POS[n_] = (x_ / W, y_ / H) if x_ is not None else None
@@ -99,6 +99,9 @@ SC['beach'] = beach
 def lost(u, t, W, H):                                        # the island drops away below us
     e = u ** 1.5; a = 1.2 + .25 * u; cam = pol(a, 150 + 60 * e, 165 + 330 * e); tg = [C, C, -10]; k = smooth(u * 1.15); im, dep, c = under(cam, tg, .35 + .65 * k, t, W, H, 1.0, .0016 + .0026 * k, live=0., snow=.35); return tone(im, 1.1 + .3 * k, seed=int(t * 30))
 SC['lost'] = lost
+def gloom(u, t, W, H):                                       # no lamp: the island as it is, almost nothing to see
+    a = .9 + .30 * u; cam = pol(a, 250 - 40 * u, 150 - 30 * u); im, dep, c = under(cam, [C, C, -12], .9, t, W, H, 1.0, .0026, snow=.6); return tone(im, .95 - .35 * u, seed=int(t * 30))
+SC['gloom'] = gloom
 KN = None
 def cut(u, t, W, H):                                         # cross-section: mountain sinks, coral grows, then loses (drawn, not to scale)
     global KN
