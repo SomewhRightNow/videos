@@ -62,8 +62,13 @@ def acik_top(R,ip_gevsek=True,aci=56,balon=True,igne=True,yon=(0,-1,.42)):
 # ================= SAHNELER =================
 def a1():                                                       # kapali top: "Pick up an old football"
     masa_isik(); R=bos(); siyahbeyaz(R); kf(R,'rotation_euler',[(0,rad(12,8,20)),(T,rad(22,2,62))],'LINEAR'); kamera([(0,(2.0,-5.2,1.3)),(T,(.7,-3.5,.55))],[(0,(-.15,0,-.05)),(T,(.05,0,.05))],50,1.8,T=T,odak=[(0,4.6),(T,2.62)])
-def a2():                                                       # dikis boyunca makro ucus: dugum yok
-    masa_isik(ana=1100); R=bos(); siyahbeyaz(R,K=44); R.rotation_euler=rad(8,-14,0); kf(R,'rotation_euler',[(0,rad(8,-14,-52)),(T,rad(26,-8,-6))],'LINEAR'); kamera([(0,(.50,-1.62,.42)),(T,(-.28,-1.52,.22))],[(0,(.05,-.95,.20)),(T,(-.02,-.97,.10))],58,3.2,T=T,odak=[(0,.80),(T,.62)])
+def a2():                                                       # kamera dikisi parmak gibi izler: kenardan kenara
+    masa_isik(ana=1100); R=bos(); siyahbeyaz(R,K=40); G_={}; ky=lambda v:tuple(round(c,3) for c in v)
+    for x,y,_ in KEN: G_.setdefault(ky(x),[]).append(V(y)); G_.setdefault(ky(y),[]).append(V(x))
+    v=min((V(k) for k in G_),key=lambda k:(k-V((-.72,-.66,.22)).normalized()).length); yol=[v]; gor={ky(v)}
+    while len(yol)<5: n=max((q for q in G_[ky(yol[-1])] if ky(q) not in gor),key=lambda q:(q-yol[-1]).normalized().dot(V((1,.0,.12 if len(yol)%2 else -.05)))); yol.append(n); gor.add(ky(n))
+    Y=[a.lerp(b,k/8).normalized() for a,b in zip(yol,yol[1:]) for k in range(8)]+[yol[-1]]; Y=[sum(Y[max(0,k-3):k+4],V())/len(Y[max(0,k-3):k+4]) for k in range(len(Y))]; m=len(Y)-1; at=lambda u:(lambda z,k:Y[k].lerp(Y[min(m,k+1)],z-k))(min(m-1e-4,max(0,u)*m),int(min(m-1e-4,max(0,u)*m)))
+    N=20; kamera([(T*k/N,tuple(at(k/N*.94-.02)*1.98+V((-.10,0,.24)))) for k in range(N+1)],[(T*k/N,tuple(at(k/N*.94+.05)*.97)) for k in range(N+1)],42,3.,T=T,yumusak=False)
 def a3():                                                       # topun ICI: dikisler icerde, acik delikten isik
     s=basla('carpentry_shop_02',1.3,60,arka=1.); R=bos(); op=yon_yuz((.2,1,.25)); siyahbeyaz(R,atla=[op]); B,S,I,IP=deriler(); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); q=C.to_track_quat('X','Z')
     spot(C*3.2+V((.5,0,.9)),-C*.6,2600,34,(1,.86,.66),.25); alan((-.05,-.72,.30),(0,.6,-.1),15,.35,(1,.66,.40)); alan((.45,.1,-.55),(-.3,.5,.4),2.6,.3,(.55,.72,1)); toz(110,kutu=((-.6,.6),(-.5,.8),(-.5,.6)),r=.0016,sur=.06,T=T,guc=1.2)
@@ -122,7 +127,7 @@ def ag(R,w_t,L):
 def d1():                                                       # 32 parca masaya dizilir
     masa_isik(ana=1500,arka=.9); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=18,duzluk=.75); ag(R,[(0,0),(T,.02)],L)
     for k,(i,o) in enumerate(sorted(L.items(),key=lambda q:(len(YUZ[q[0]])==5,q[0]))):
-        d=o.parent; e=bos(f'e{i}'); e.parent=R; o.parent=e; t0=T*.04+T*.62*k/32; R_=random.Random(i); kf(e,'location',[(0,(R_.uniform(-1,1),R_.uniform(-1,1),5.5)),(t0,(R_.uniform(-.6,.6),R_.uniform(-.6,.6),5.5)),(t0+.42,(0,0,0))],'QUAD' if 0 else 'BEZIER')
+        d=o.parent; e=bos(f'e{i}'); e.parent=R; o.parent=e; t0=.5+5.3*k/20 if k<20 else 6.5+1.9*(k-20)/12; R_=random.Random(i); kf(e,'location',[(0,(R_.uniform(-1,1),R_.uniform(-1,1),5.5)),(t0,(R_.uniform(-.6,.6),R_.uniform(-.6,.6),5.5)),(t0+.42,(0,0,0))],'QUAD' if 0 else 'BEZIER')
     kamera([(0,(1.2,-5.6,4.2)),(T,(-.8,-4.6,5.6))],[(0,(0,-.1,-1)),(T,(0,.1,-1))],34,4,T=T)
 def d3():                                                       # ag kapanip top olur
     masa_isik(ana=1200); R=bos(yer=(0,0,.03)); L,_=siyahbeyaz(R,K=20,duzluk=0); ag(R,[(0,.0),(T*.12,.0),(T*.82,1),(T,1)],L); kamera([(0,(2.6,-6.6,3.6)),(T*.8,(-.6,-4.9,1.3)),(T,(-.8,-4.5,1.1))],[(0,(0,0,-.8)),(T,(0,0,0))],42,2.8,T=T); kf(R,'rotation_euler',[(0,rad(0,0,0)),(T,rad(0,0,30))],'LINEAR')
@@ -150,7 +155,7 @@ def d5():                                                       # patlamis top: 
 def d6():                                                       # dikisler tek tek gelir
     masa_isik(ana=1100); R=bos(); B,S,I,IP=deriler(); [panel(i,I,B,par=R,derin=.02) for i in range(32)]; hd=V((0,-1,.15)).normalized(); se=sorted(range(90),key=lambda k:-((KEN[k][0]+KEN[k][1])/2).normalized().dot(hd))[:9]; _,_,AY=dikisler(IP,I,R,1,ayri=set(se)); AY.sort(key=lambda a:(se.index(a[0]),a[1])); n=len(AY)
     for k,(ke,j,L) in enumerate(AY):
-        o=topla('d',L,IP,R); c=sum((v.co for v in o.data.vertices),V())/len(o.data.vertices); o.data.transform(M.Translation(-c)); t0=T*.02+T*.85*(k/n)**.75; kf(o,'location',[(0,c*1.35),(t0,c*1.35),(t0+.22,c)]); kf(o,'scale',[(0,(0,0,0)),(max(0,t0-.01),(0,0,0)),(t0+.12,(1,1,1))],'LINEAR')
+        o=topla('d',L,IP,R); c=sum((v.co for v in o.data.vertices),V())/len(o.data.vertices); o.data.transform(M.Translation(-c)); t0=T*.02+T*.66*(k/n)**.75; kf(o,'location',[(0,c*1.35),(t0,c*1.35),(t0+.22,c)]); kf(o,'scale',[(0,(0,0,0)),(max(0,t0-.01),(0,0,0)),(t0+.12,(1,1,1))],'LINEAR')
     kf(R,'rotation_euler',[(0,rad(0,0,-10)),(T,rad(6,0,14))],'LINEAR'); kamera([(0,(.35,-1.75,.50)),(T,(-.5,-2.9,.75))],[(0,(0,-.95,.14)),(T,(0,-.8,.08))],46,2.8,T=T,odak=[(0,.92),(T,2.0)])
 # ================= DIKIS MAKROSU =================
 class Makro:
@@ -188,16 +193,15 @@ def t1():                                                       # ip ve iki igne
     kamera([(0,(2.1,-3.0,1.7)),(T,(.9,-2.5,1.35))],[(0,(.3,0,0)),(T,(-.2,0,0))],50,3.2,T=T)
 def t2():                                                       # igne kenardan kenara gecer
     xs=[-1.9,-1.56,-1.22,-.88,-.54,-.2]; a,b=.14,.48; m=Makro(lambda x,u:.72,lambda x,u:.12,n=0,rung=xs,uz=1.15 if 0 else 2.2)
-    t1_=T*.08; d=T*.40
-    m.igne(lambda u:((a,-.55+2.9*sm(u),-.44),(0,1,.02)),18,t1_,d); m.iplik(lambda u:[(-.2,-.36-.1,-.5),(-.08,-.60,-.55),(.06,-.62,-.52),(a,-.45,-.46),(a,-.30+min(.55,2.9*sm(u)*.5),-.44+.30*sm(u)*(1-abs(2*sm(u)-1)*0)),(a,max(-.40,min(.36,-1.9+2.9*sm(u))),-.45),(a,-1.9+2.9*sm(u) if 1 else 0,-.44)],18,t1_,d)
-    t2_=T*.54; m.igne(lambda u:((b,.55-2.9*sm(u),-.44),(0,-1,.02)),18,t2_,d); m.iplik(lambda u:[(a,.46,-.5),(a+.1,.60,-.55),(b-.1,.62,-.52),(b,.45,-.46),(b,.30-min(.55,2.9*sm(u)*.5),-.44+.30*sm(u)),(b,min(.40,max(-.36,1.9-2.9*sm(u))),-.45),(b,1.9-2.9*sm(u),-.44)],18,t2_,d)
+    t1_=4.4; d=4.9
+    m.igne(lambda u:((a,-.55+2.9*sm(u),-.44),(0,1,.02)),30,t1_,d); m.iplik(lambda u:[(-.2,-.36-.1,-.5),(-.08,-.60,-.55),(.06,-.62,-.52),(a,-.45,-.46),(a,-.30+min(.55,2.9*sm(u)*.5),-.44+.30*sm(u)*(1-abs(2*sm(u)-1)*0)),(a,max(-.40,min(.36,-1.9+2.9*sm(u))),-.45),(a,-1.9+2.9*sm(u) if 1 else 0,-.44)],30,t1_,d)
     kamera([(0,(2.9,-.75,.95)),(T,(2.2,.55,.62))],[(0,(.1,0,-.35)),(T,(.2,0,-.35))],46,4.,T=T,odak=[(0,2.9),(T,2.1)])
 def t3():                                                       # ip merdiveni: basamaklarin altindan/ustunden gecis
     m=Makro(lambda x,u:.86,lambda x,u:.05*math.sin(u*9+x),n=12,uz=3.4); kamera([(0,(-3.0,-.55,.75)),(T*.5,(-.8,.25,.42)),(T,(1.2,.5,.95))],[(0,(-.9,0,-.30)),(T,(3.0,0,-.35))],28,4.,T=T,odak=[(0,1.8),(T,1.6)])
 def dalga(u,x,uz=3.3): return sm((-uz-1.0+u*(2*uz+2.4)-x)/1.1)
 def t4():                                                       # CEKIS: dalga halinde kapanir, ipler kaybolur
-    m=Makro(lambda x,u:.86-.852*dalga(u,x),lambda x,u:dalga(u*1.0,x-.95),n=40,t0=T*.10,sure=T*.72,uz=3.3)
-    m.iplik(lambda u:[(2.94,.43*(1-dalga(u,2.94)),-.46),(3.1,.2,-.1+.1*u),(3.3,0,.35+.2*u),(3.6,-.1,.8+.3*u),(4.0,-.1,1.2+.5*u),(4.5,0,1.7+.7*u),(5.2,0,2.4+1.0*u)],24,T*.10,T*.72)
+    m=Makro(lambda x,u:.86-.852*dalga(u,x),lambda x,u:dalga(u*1.0,x-.95),n=40,t0=1.2,sure=T*.70,uz=3.3)
+    m.iplik(lambda u:[(2.94,.43*(1-dalga(u,2.94)),-.46),(3.1,.2,-.1+.1*u),(3.3,0,.35+.2*u),(3.6,-.1,.8+.3*u),(4.0,-.1,1.2+.5*u),(4.5,0,1.7+.7*u),(5.2,0,2.4+1.0*u)],24,1.2,T*.70)
     kamera([(0,(-2.4,-2.6,1.9)),(T*.8,(1.7,-2.5,1.45)),(T,(1.2,-2.2,1.2))],[(0,(-1.2,0,-.1)),(T*.8,(1.0,0,-.05)),(T,(.7,0,0))],40,4.,T=T)
 def dugum(o_,b,uc,r=.021):                                       # basit dugum (yonca) + iki uc; b=ilmek boyu, uc=uc uzunlugu
     P=[]
@@ -209,9 +213,9 @@ def t5():                                                       # dugum sikisir,
     bic=mesh('bicak',[(-.9,-.008,0),(.9,-.008,0),(.9,-.008,.8),(-.9,-.008,.8),(-.9,.008,0),(.9,.008,0),(.9,.008,.8),(-.9,.008,.8),(-.9,0,-.05),(.9,0,-.05)],[(0,3,2,1),(4,5,6,7),(0,1,9,8),(5,4,8,9),(3,7,6,2)],[duz('celik2',(.8,.8,.83),.18,Metallic=1.)],smooth=False); k=t1_+T*.80*.80; kf(bic,'location',[(0,(3.4,.6,1.9)),(k-.55,(3.0,.5,1.5)),(k,(.10,.02,.30)),(k+.12,(-.35,-.08,.26)),(k+.8,(-3.6,-.8,1.7))]); bic.rotation_euler=rad(62,8,24)
     kamera([(0,(1.3,-2.6,1.5)),(T,(.45,-1.45,.85))],[(0,(0,0,.18)),(T,(0,0,.08))],50,4.,T=T)
 def t6():                                                       # biz dugumu iceri iter, yer kaybolur
-    H=lambda u:sm(u/.30)*(1-sm((u-.62)/.26)); m=Makro(lambda x,u:.010+.26*H(u)*math.exp(-(x/.24)**2),lambda x,u:1.,n=40,t0=T*.10,sure=T*.78,rung=[]); n=len(dugum((0,0,0),1,1)); zd=lambda u:.06-1.7*sm((u-.16)/.40); m.iplik(lambda u:dugum((0,0,zd(u)),.085,.17),36,T*.10,T*.78,m=n,ad=3)
+    H=lambda u:sm(u/.30)*(1-sm((u-.62)/.26)); m=Makro(lambda x,u:.010+.26*H(u)*math.exp(-(x/.24)**2),lambda x,u:1.,n=40,t0=T*.22,sure=T*.72,rung=[]); n=len(dugum((0,0,0),1,1)); zd=lambda u:.06-1.7*sm((u-.16)/.40); m.iplik(lambda u:dugum((0,0,zd(u)),.085,.17),36,T*.22,T*.72,m=n,ad=3)
     uc=lambda u:max(.16,1.5-1.36*sm(u/.16)) if u<.16 else (.14-1.62*sm((u-.16)/.40) if u<.56 else -1.48+3.8*sm((u-.56)/.34)); st=duz('celik3',(.80,.80,.84),.15,Metallic=1.); ah=pbr('sap','wood_table',.6,(1.25,.8,.5),uv='obj'); e=bos('biz'); g=mesh('biz',*boru([V((0,0,1.9*k/20)) for k in range(21)],lambda t:.012+.050*t**.8,16),[st],par=e); mesh('sap',*boru([V((0,0,1.86+.95*k/20)) for k in range(21)],lambda t:.10+.085*math.sin(min(1,t*1.1)*math.pi)**.7,20),[ah],par=e); mesh('yuzuk',*boru([(0,0,1.80),(0,0,1.93)],.085,20),[duz('prc',(.7,.45,.15),.25,Metallic=1.)],par=e)
-    kf(e,'location',[(T*.10+T*.78*k/40,(0.,.0,uc(k/40))) for k in range(41)],'LINEAR'); e.rotation_euler=rad(3,9,0)
+    kf(e,'location',[(T*.22+T*.72*k/40,(0.,.0,uc(k/40))) for k in range(41)],'LINEAR'); e.rotation_euler=rad(3,9,0)
     kamera([(0,(1.5,-2.3,1.25)),(T*.6,(.9,-1.7,.95)),(T,(-.5,-1.75,.80))],[(0,(0,0,.25)),(T*.6,(0,0,.0)),(T,(0,0,0))],46,4.,T=T)
 def t7():                                                       # iceriden: dikisin arkasi ve sarkan dugum
     m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']
@@ -221,5 +225,6 @@ import re
 SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bc]?|k[1-4]b?',k)}
 if AD in SAH:
     SAH[AD]()
-    if DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
+    if DEN and os.environ.get('PROVA'): ciz('pr_'+AD,T,384,216,S=3,sic=2,tek=[T*.06,T*.36,T*.66,T*.95])
+    elif DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
     else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))

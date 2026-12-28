@@ -4,7 +4,7 @@ sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan import cekim
 S='/dev/shm/ball/s'; os.makedirs(S,exist_ok=True); H=[c for c in cekim() if c['tur']=='s']; no=sys.argv[1]; TH=os.environ.get('TH','2')
 if len(sys.argv)>2: H=sorted([c for c in H if c['ad'] in sys.argv[2:]],key=lambda c:sys.argv.index(c['ad']))
 for c in H:
-    ad=c['ad']; T=round(c['b']-c['a']+.12,2); k=f'{S}/{ad}.kilit'
+    ad=c['ad']; c=next(x for x in json.loads(subprocess.run([sys.executable,'-c','import json,sys;sys.path.insert(0,"/home/user/Filmler/kanal4/ball1");from plan import cekim;print(json.dumps(cekim()))'],capture_output=True,text=True).stdout) if x['ad']==ad); T=round(c['b']-c['a']+.12,2); k=f'{S}/{ad}.kilit'
     if os.path.exists(f'{S}/{ad}.mp4'): continue
     try: os.mkdir(k)
     except FileExistsError: continue

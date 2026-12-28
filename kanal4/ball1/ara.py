@@ -25,7 +25,7 @@ def kare(t):
     B,vb=al(k+1); a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
     if m.any():                                                 # kalan bosluk: buyuyen komsu ortalamasi
         g=(1-m).astype(np.float32)
-        for r in (5,15,45,135):
+        for r in (3,5,9,21,61,181):
             s=cv2.blur(g,(r,r)); d=cv2.blur(o*(g[...,None]),(r,r)); q=(m>0)&(s>.02); o[q]=(d[q]/s[q][:,None]); m[q]=0
             if not m.any(): break
             g=(1-m).astype(np.float32)

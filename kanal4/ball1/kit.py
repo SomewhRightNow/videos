@@ -171,14 +171,14 @@ def anahtar(o,F,n,T,t0=0.):
             for cb in st.channelbags:
                 for fc in cb.fcurves:
                     for q in fc.keyframe_points: q.interpolation='LINEAR'
-def kamera(yol,bak,mm=50,f=2.,odak=None,sars=.35,T=10,tohum=0):
+def kamera(yol,bak,mm=50,f=2.,odak=None,sars=.35,T=10,tohum=0,yumusak=True):
     """yol/bak: [(t,(x,y,z))]; odak: [(t,mesafe)] ya da None (bakilan nokta). elde cekim titremesi eklenir"""
     s=bpy.context.scene; c=bpy.data.cameras.new('c'); o=bpy.data.objects.new('c',c); s.collection.objects.link(o); s.camera=o; c.lens=mm; c.clip_start=.002; c.dof.use_dof=f is not None
     if f: c.dof.aperture_fstop=f
     def ara(L,t):
         if t<=L[0][0]: return V(L[0][1]) if hasattr(L[0][1],'__len__') else L[0][1]
         for (a,x),(b,y) in zip(L,L[1:]):
-            if t<=b: u=(t-a)/(b-a); u=u*u*(3-2*u) if len(L)>1 else u; return V(x).lerp(V(y),u) if hasattr(x,'__len__') else x+(y-x)*u
+            if t<=b: u=(t-a)/(b-a); u=u*u*(3-2*u) if yumusak else u; return V(x).lerp(V(y),u) if hasattr(x,'__len__') else x+(y-x)*u
         return V(L[-1][1]) if hasattr(L[-1][1],'__len__') else L[-1][1]
     n=int(T*RF)+2; sh=[[sum(a*math.sin(2*math.pi*fr*t/RF+ph+tohum*1.7+e*2.1) for a,fr,ph in ((.5,.31,0),(.3,.73,1.3),(.12,1.7,2.2))) for e in range(3)] for t in range(-1,n)]; onc=None
     for i,t in enumerate(range(-1,n)):
@@ -193,7 +193,7 @@ def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=
     s.view_settings.view_transform='AgX'; s.view_settings.look=bak; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; s.frame_start=0; s.frame_end=int(T*RF)+1
     import time
     if tek:
-        for t in tek: s.frame_set(round(t*RF)); a=time.time(); r.image_settings.file_format='PNG'; r.filepath=f'/dev/shm/ball/k/{ad}_{t:g}.png'; bpy.ops.render.render(write_still=True); print('KARE',ad,t,round(time.time()-a,1),flush=True)
+        for t in tek: s.frame_set(round(t*RF)); a=time.time(); r.image_settings.file_format='PNG'; r.filepath=f'/dev/shm/ball/k/{ad}_{(tek.index(t) if os.environ.get("PROVA") else t):g}.png'; bpy.ops.render.render(write_still=True); print('KARE',ad,t,round(time.time()-a,1),flush=True)
         return
     O=f'/dev/shm/ball/s/{ad}'; os.makedirs(O,exist_ok=True); a=time.time(); n0=0
     for f in range(0,int(math.ceil(T*RF))+1):
