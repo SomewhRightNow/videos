@@ -1,7 +1,7 @@
 # film.py : ball1 kurgu (2560x1440, 24 kare/sn). film.py parca i n -> /dev/shm/ball/f/p<i>.mp4 ; film.py birlestir ; film.py kare t1,t2,... (deneme kareleri /dev/shm/ball/k/film_<t>.jpg)
 # 3D sahne (720p, Blender) buyutme + hafif keskinlik; gercek goruntu kendi hizinda; yazilar HyperFrames PNG; film_finish son gecis
 import sys,os,subprocess,json,numpy as np,cv2
-sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from plan import cekim; from yazi import Y; from film_finish import chain
+sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from plan import cekim; from yazi import Y; from film_finish import chain; from leke import sil
 cv2.setNumThreads(1); W,H,F=2560,1440,24; S='/dev/shm/ball/s'; V='/dev/shm/ball/mk/v'; C=cekim(); SON=C[-1]['b']; TEMIZ=os.environ.get('TEMIZ')
 #        giris sn, kirpma (merkez x,y 0..1 ; oran), renk (gama, doygunluk)
 MK={42355:(2.0,.5,.5,1.,1.45,1.),12524:(5.5,.55,.5,1.,1.,.85),12528:(9.0,.45,.45,1.,1.,.9),2925:(1.2,.5,.5,1.,1.1,.95),736:(3.4,.5,.55,1.,1.,.95),24638:(2.6,.42,.55,.92,1.,.30),43488:(8.5,.5,.45,1.,1.08,.95),2923:(7.6,.5,.24,1.,1.35,1.),51012:(.3,.5,.5,1.,1.,.75),32428:(4.0,.5,.5,1.,1.05,.95),12522:(2.0,.5,.5,1.,1.,.9),48151:(.6,.45,.5,1.,1.1,.95),42541:(2.0,.5,.72,1.,1.05,.95)}
@@ -11,10 +11,13 @@ def kaynak(c):
     g=MK[c['ad']]; f=f"{V}/{c['ad']}.mp4"; w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().split(',')[:2])
     cw=min(w,h*16/9)*g[3]; ch=cw*9/16; x=min(max(0,g[1]*w-cw/2),w-cw); y=min(max(0,g[2]*h-ch/2),h-ch); return f,g[0],f'crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},eq=gamma={g[4]}:saturation={g[5]},'
 def oku(c,ilk,n):
-    f,ss,vf=kaynak(c); p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss+ilk/F:.4f}','-i',f,'-an','-vf',f'{vf}fps={F},scale={W}:{H}:flags=lanczos,'+('unsharp=5:5:0.55:5:5:0,' if c['tur']=='s' else '')+'format=bgr24','-frames:v',str(n),'-threads','2','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=W*H*3); son=None
+    f,ss,vf=kaynak(c); s3=c['tur']=='s'; w,h=(1280,720) if s3 else (W,H)
+    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss+ilk/F:.4f}','-i',f,'-an','-vf',f'{vf}fps={F},scale={w}:{h}:flags=lanczos,format=bgr24','-frames:v',str(n),'-threads','2','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); son=None
     for i in range(n):
-        b=p.stdout.read(W*H*3)
-        if len(b)==W*H*3: son=np.frombuffer(b,np.uint8).reshape(H,W,3)
+        b=p.stdout.read(w*h*3)
+        if len(b)==w*h*3:
+            son=np.frombuffer(b,np.uint8).reshape(h,w,3)
+            if s3: son=cv2.resize(sil(son,18),(W,H),interpolation=cv2.INTER_LANCZOS4); son=cv2.addWeighted(son,1.55,cv2.GaussianBlur(son,(5,5),0),-.55,0)   # nokta temizligi, buyutme, keskinlik
         elif i<n-3: print('KISA',c['ad'],i,n,flush=True)
         if son is None: raise SystemExit(f"KARE YOK {c['ad']} {ilk}")
         yield son
