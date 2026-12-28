@@ -50,8 +50,18 @@ def b1c():                                                      # ahsap duvar ka
     [kutu('y',(-9,-.12,z),(9,.0,z+.22),m,pah=.04) if z>2 or z<-2 else None for z in (-2.5,2.6)]
     e=bos('kapak',(-w/2+.02,0,0)); kutu('l0',(0.01,0,-2.3),(w-.04,.16,2.58),m,par=e,pah=.03); kf(e,'rotation_euler',[(0,rad(0,0,0)),(T*.12,rad(0,0,0)),(T*.55,rad(0,0,-104)),(T,rad(0,0,-112))]); duvar('castle_brick_07',2.6,z=-2.6,ton=(.7,.62,.55)); kutu('raf',(-3,.3,-1.05),(3,2.5,-.80),pbr('raf','old_planks_02',1.,(.7,.58,.46))); R=bos(yer=(0,1.15,-.02)); stirling(R); R.rotation_euler=rad(18,4,30)
     spot((1.7,-5.4,2.6),(0,1.1,-.1),3600,22,(1,.83,.58),.12); alan((-4,-3,2),(0,0,0),45,2,(.45,.62,1)); toz(170,kutu=((-1.6,1.8),(-3,1.0),(-1.2,1.6)),r=.0032,T=T,sur=.2); kamera([(0,(.9,-6.4,.7)),(T,(.10,-2.4,.25))],[(0,(0,0,0)),(T,(0,1.1,-.05))],46,2.4,T=T,odak=[(0,6.3),(T*.5,4.6),(T,2.9)])
+def ince_cam(o):                                                 # cift duvarli cam 2 sicramada kara cikar -> saydam + yuzey parlamasi
+    for x in [o]+list(o.children_recursive):
+        for sl in getattr(x,'material_slots',[]):
+            m=sl.material
+            if not m or not m.node_tree: continue
+            b=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None); g=any(n.type=='BSDF_GLASS' for n in m.node_tree.nodes)
+            print('MAT',x.name,m.name,b and round(b.inputs['Transmission Weight'].default_value,2),b and b.inputs['Transmission Weight'].is_linked,b and b.inputs['Alpha'].is_linked,g)
+            if not (g or 'glass' in m.name.lower() or (b and (b.inputs['Transmission Weight'].default_value>.3))): continue
+            nt=m.node_tree; nt.nodes.clear(); a=nt.nodes.new('ShaderNodeOutputMaterial'); mx=nt.nodes.new('ShaderNodeMixShader'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.97,.97,.95,1); gl=nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.05; fr=nt.nodes.new('ShaderNodeLayerWeight'); fr.inputs['Blend'].default_value=.22
+            nt.links.new(fr.outputs['Fresnel'],mx.inputs[0]); nt.links.new(tr.outputs[0],mx.inputs[1]); nt.links.new(gl.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],a.inputs[0])
 def ampul(par,yer,guc=60,yan=None):
-    e=model('lightbulb_01',(0,0,0),G*1.5,(180,0,0)); e.parent=par; e.location=yer; fl=isikli('filaman',(1,.55,.18),guc); P=[V((.10*math.sin(k*1.3),.0+.02*math.cos(k*2.6),-.55-.10*math.cos(k*2.1)*(k%2))) for k in range(12)]; P=[V((-.12+.24*k/14,.03*math.sin(k*1.57),-.62+(.07 if k%2 else 0))) for k in range(15)]; t=mesh('fil',*boru(egri(P,4),.008,6),[fl],par=par); t.location=yer; l=bpy.data.lights.new('am','POINT'); l.energy=guc*6; l.color=(1,.66,.32); l.shadow_soft_size=.18; o=bpy.data.objects.new('am',l); bpy.context.scene.collection.objects.link(o); o.parent=par; o.location=V(yer)+V((0,0,-.6))
+    e=model('lightbulb_01',(0,0,0),G*1.5,(180,0,0)); ince_cam(e); e.parent=par; e.location=yer; fl=isikli('filaman',(1,.55,.18),guc); P=[V((.10*math.sin(k*1.3),.0+.02*math.cos(k*2.6),-.55-.10*math.cos(k*2.1)*(k%2))) for k in range(12)]; P=[V((-.12+.24*k/14,.03*math.sin(k*1.57),-.62+(.07 if k%2 else 0))) for k in range(15)]; t=mesh('fil',*boru(egri(P,4),.008,6),[fl],par=par); t.location=yer; l=bpy.data.lights.new('am','POINT'); l.energy=guc*6; l.color=(1,.66,.32); l.shadow_soft_size=.18; o=bpy.data.objects.new('am',l); bpy.context.scene.collection.objects.link(o); o.parent=par; o.location=V(yer)+V((0,0,-.6))
     if yan:
         for t_,v in yan: bs(fl).inputs['Emission Strength'].default_value=guc*v; bs(fl).inputs['Emission Strength'].keyframe_insert('default_value',frame=t_*RF); l.energy=guc*6*v; l.keyframe_insert('energy',frame=t_*RF)
     return e,l
@@ -127,7 +137,7 @@ def b5():                                                       # islak top gokt
 def b6():                                                       # doner: duz yuz / bagcik yuzu
     k,i,l=yagmurlu(); R=bos(); serit_top(R,k,i,ip=l); kf(R,'rotation_euler',[(0,rad(6,-12,60)),(T,rad(6,-20,-420))],'LINEAR'); yagmur(T=T,hiz=-3.2); kamera([(0,(.2,-3.3,-.35)),(T,(-.1,-2.6,-.1))],[(0,(0,0,.0)),(T,(0,0,.02))],50,2.4,T=T,odak=[(0,2.4),(T,1.7)])
 def b8():                                                       # bagcik kameraya carpar
-    k,i,l=yagmurlu(); R=bos(); serit_top(R,k,i,ip=l); kf(R,'location',[(0,(.6,9.5,2.6)),(T*.92,(0,-1.92,0)),(T,(0,-2.1,0))],'LINEAR'); kf(R,'rotation_euler',[(0,rad(20,-10,60)),(T,rad(2,-6,-92))],'LINEAR'); yagmur(T=T,hiz=-3.2); kamera([(0,(0,-3.4,-.1)),(T,(0,-3.4,0))],[(0,(.4,6,1.6)),(T*.8,(0,0,.1)),(T,(0,0,0))],34,2.6,T=T,odak=[(0,10.),(T*.75,2.4),(T,.55)])
+    k,i,l=yagmurlu(); R=bos(); serit_top(R,k,i,ip=l); kf(R,'location',[(0,(.6,9.5,2.6)),(T*.92,(0,-1.92,0)),(T,(0,-2.1,0))],'LINEAR'); kf(R,'rotation_euler',[(0,rad(20,-10,60)),(T,rad(2,-6,-92))],'LINEAR'); alan((-1.4,-3.6,1.6),(0,-1.9,0),70,.8,(1,.86,.68)); alan((1.6,-3.6,.6),(0,-1.9,0),40,.8,(.7,.84,1)); yagmur(T=T,hiz=-3.2); kamera([(0,(0,-3.4,-.1)),(T,(0,-3.4,0))],[(0,(.4,6,1.6)),(T*.8,(0,0,.1)),(T,(0,0,0))],34,2.6,T=T,odak=[(0,10.),(T*.75,2.4),(T,.55)])
 def saha(hdri='suburban_football_field',rot=0,guc=1.,arka=1.,gunes=(1,.72,.42),yer=(-6,5,3.2),ot=(.10,.19,.035),doy=1.):
     basla(hdri,guc,rot,arka=arka,doy=doy); zemin(ton=(.35,.42,.25)); cim(bosluk=(0,0,1.0),renk=ot); spot(yer,(0,0,0),5200,40,gunes,.35); spot((-4.5,-6.5,4.6),(0,0,0),2600,34,(1,.84,.62),.5)
 def b7():                                                       # 1930: bagcikli top cimde
@@ -155,7 +165,7 @@ def h4():                                                       # bagcik kaybolu
             for t_,g in ((0,ilk),(h,not ilk)): o.hide_render=not g; o.keyframe_insert('hide_render',frame=round(t_*RF))
     kamera([(0,(-.4,-3.4,.9)),(T,(.2,-2.9,.55))],[(0,(0,0,.08)),(T,(0,0,.06))],50,2.4,T=T,odak=[(0,2.6),(T,2.1)])
 def f4():                                                       # sibop kesiti
-    basla('carpentry_shop_02',.35,140,arka=.15); X=6.; dr=pbr('dk','brown_leather',.5,(1.25,.95,.68),uv='obj',nor=1.6); kes=pbr('kes','scuba_suede',1.2,(1.4,1.05,.70),gri=True,uv='obj',nor=2.); bz=pbr('bez','fabric_leather_02',.9,(1.7,1.6,1.4),gri=True,uv='obj'); ka=duz('kau',(.26,.045,.025),.42,Subsurface_Weight=.1); kb=duz('kau2',(.10,.10,.11),.42,Coat_Weight=.2); dl=.20
+    basla('carpentry_shop_02',.45,140,arka=.9); X=6.; dr=pbr('dk','brown_leather',.5,(1.25,.95,.68),uv='obj',nor=1.6); kes=pbr('kes','scuba_suede',1.2,(1.4,1.05,.70),gri=True,uv='obj',nor=2.); bz=pbr('bez','fabric_leather_02',.9,(1.7,1.6,1.4),gri=True,uv='obj'); ka=duz('kau',(.26,.045,.025),.42,Subsurface_Weight=.1); kb=duz('kau2',(.10,.10,.11),.42,Coat_Weight=.2); dl=.20
     def kat(z0,z1,m,mk,r=dl):
         for a,b in ((-X,-r),(r,X)): kutu('k',(a,0,z0),(b,4,z1),mk,pah=.012,uvo=.4); kutu('ku',(a,.01,z1-.03),(b,4,z1+.012),m,pah=0,uvo=.4)
     kat(.10,.62,dr,kes); kat(.02,.10,bz,bz); kat(-.16,.02,ka,ka,.52)
@@ -188,6 +198,15 @@ def h6(yan=0):                                                  # koy sahasi 193
     if not yan: kf(R,'rotation_euler',[(0,rad(8,20,10)),(T,rad(8,20,18))],'LINEAR'); kamera([(0,(-2.4,-5.2,.0)),(T,(1.0,-4.4,.7))],[(0,(.2,2,.5)),(T,(0,1,.35))],36,1.3,T=T,odak=[(0,5.0),(T,4.0)])
     else: kf(R,'location',[(0,(-7.5,4.6,0)),(T*.8,(0,0,0)),(T,(.25,-.1,0))]); kf(R,'rotation_euler',[(0,rad(0,-500,-30)),(T*.8,rad(0,0,-30)),(T,rad(0,14,-30))]); kamera([(0,(1.7,-4.4,-.35)),(T,(.9,-3.9,-.20))],[(0,(-3.4,2.6,.1)),(T*.8,(0,0,.1)),(T,(0,0,.1))],40,1.4,T=T)
 def h6b(): h6(1)
+def h8b():                                                      # bagciksiz top yuvarlanir, bagcikliyi kadrajdan iter
+    saha('stadium_01',150,.8,.9,doy=.30,ot=(.07,.17,.03)); k,i,l=kahve(); A=bos(); serit_top(A,k,i,ip=l); k2=pbr('yeni','leather_white',1.6,(1.0,.70,.38),gri=True,nor=1.4,kir=.25); i2=pbr('kic','scuba_suede',2.,(.8,.6,.42),gri=True); R=bos(); serit_top(R,k2,i2,bagcik=False)
+    tc=T*.52; X=lambda t:-9.5+7.6*(1-(1-min(1,t/tc))**1.25) if t<tc else -1.9+1.75*(1-math.exp(-(t-tc)*1.5)); Y=lambda t:0 if t<tc else 6.2*(1-math.exp(-(t-tc)*.75)); n=60
+    kf(R,'location',[(T*q/n,(X(T*q/n),0,0)) for q in range(n+1)],'LINEAR'); kf(R,'rotation_euler',[(T*q/n,(math.radians(14),X(T*q/n)*1.0,.2)) for q in range(n+1)],'LINEAR'); kf(A,'location',[(T*q/n,(.1+Y(T*q/n),.05*Y(T*q/n),0)) for q in range(n+1)],'LINEAR'); kf(A,'rotation_euler',[(T*q/n,(math.radians(8),Y(T*q/n)*1.0+.25,math.radians(-100))) for q in range(n+1)],'LINEAR')
+    toz(130,kutu=((-4,4),(-3,6),(-.6,3)),r=.004,T=T,guc=2.5); kamera([(0,(1.2,-5.6,.35)),(T,(-.7,-5.0,.15))],[(0,(-.3,0,.15)),(T,(.2,0,.1))],38,2.4,T=T,odak=[(0,5.0),(T,4.3)])
+def t8():                                                       # makinenin birakti yer: elle dikilen son ilmek, deligin icinden bakis
+    xs=[-2.6,-2.26,-1.92,-1.58,-1.24,-.90,-.56,-.22]; a=.14; m=Makro(lambda x,u:.80,lambda x,u:.08,n=0,rung=xs,uz=3.2); t1_=.25; d=T*.80
+    m.igne(lambda u:((a,-.55+2.9*sm(u),-.44),(0,1,.02)),30,t1_,d); m.iplik(lambda u:(lambda yt:(lambda y2:(lambda h:[(-.22,-.50,-.5),(-.08,-.64,-.55),(.06,-.66,-.52),(a,-.49,-.46),(a,-.46+(y2+.46)*.3,-.45+h),(a+.02,-.46+(y2+.46)*.7,-.45+h),(a,y2,-.45),(a,max(y2,yt),-.44)])(.03*(y2+.46)+.42*sm((yt-.15)/.85)))(max(-.46,min(.50,yt))))(-1.9+2.9*sm(u)),30,t1_,d,m=8)
+    kamera([(0,(-1.9,-1.9,1.55)),(T,(1.7,-1.5,1.25))],[(0,(-.35,.1,-.35)),(T,(.1,.05,-.30))],40,4.,T=T)
 def h7():                                                       # ahsap skor tabelasi 3-1
     basla('suburban_football_field',.75,30,arka=.9); m=pbr('th','old_planks_02',.5,(.55,.52,.45),uv='obj'); [kutu('t',(-6,.3,z),(6,.5,z+.96),m,pah=.03) for z in (-3,-2,-1,0,1,2)]; sy=pbr('lv','old_planks_02',.6,(.16,.16,.15),uv='obj'); bz=pbr('bz','painted_plaster_wall',.3,(1.5,1.46,1.35),uv='obj')
     for x,s,t0 in ((-2.1,'3',0),(2.1,'1',0)):
@@ -239,13 +258,19 @@ def k2(yan=0):                                                  # garajdaki eski
     else: kamera([(0,(-3.0,-6.4,2.4)),(T,(.9,-4.0,.6))],[(0,(0,.3,-.2)),(T,(0,0,.02))],38,2.4,T=T,odak=[(0,7.),(T,3.3)])
 def k2b(): k2(1)
 def k3():                                                       # dikisin ustunden arkasina: dugum
-    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=240,arka=.4,uz=1.5); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.4*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((.55,-.02,-1.18),.10,.24)],16,0,T,m=n,ad=3); m.iplik(lambda u:[(.55,0,-.30),(.56,0,-.5),(.55,-.01,-.75),(.55,-.02,-.95),(.55,-.02,-1.12)],2,0,T,m=5,r=.018); spot((3.6,-2.6,-2.6),(.6,0,-.9),700,40,(1,.78,.52),.2); alan((3.4,2.0,-1.4),(.6,0,-.8),60,.8,(.5,.72,1)); kamera([(0,(.5,-2.1,1.5)),(T*.35,(2.1,-1.7,1.0)),(T*.68,(3.4,-.9,-.5)),(T,(2.6,-1.35,-1.35))],[(0,(0,0,.0)),(T*.35,(.7,0,-.1)),(T*.68,(.9,0,-.55)),(T,(.62,0,-1.02))],38,4.,T=T)
+    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=240,arka=.4,uz=1.5); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; ic_kubbe(); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.4*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((.55,-.02,-1.18),.10,.24)],16,0,T,m=n,ad=3); m.iplik(lambda u:[(.55,0,-.30),(.56,0,-.5),(.55,-.01,-.75),(.55,-.02,-.95),(.55,-.02,-1.12)],2,0,T,m=5,r=.018); spot((3.6,-2.6,-2.6),(.6,0,-.9),700,40,(1,.78,.52),.2); alan((3.4,2.0,-1.4),(.6,0,-.8),60,.8,(.5,.72,1)); kamera([(0,(.5,-2.1,1.5)),(T*.35,(2.1,-1.7,1.0)),(T*.68,(3.4,-.9,-.5)),(T,(2.6,-1.35,-1.35))],[(0,(0,0,.0)),(T*.35,(.7,0,-.1)),(T*.68,(.9,0,-.55)),(T,(.62,0,-1.02))],38,4.,T=T)
 def t5c():                                                      # iki uc hala disarida
     m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,rung=[]); 
     for s in (-1,1): m.iplik(lambda u,s=s:[(s*.03,0,-.4),(s*.03,0,-.1),(s*.05,s*-.02,.10),(s*(.20+.03*math.sin(u*6)),-.05,.42),(s*(.50+.05*math.sin(u*6+1)),-.12*s,.72),(s*(.95+.06*math.sin(u*5+2)),-.2*s,.80),(s*1.5,-.2*s,.62+.05*math.sin(u*6)),(s*2.2,-.1*s,.30),(s*3.2,.1*s,.12)],24,0,T,m=9)
     kamera([(0,(-1.9,-2.3,1.3)),(T*.5,(0,-2.4,.95)),(T,(1.3,-1.5,.75))],[(0,(0,0,.25)),(T,(0,0,.18))],46,3.6,T=T)
-def t0():                                                       # kapali dikis boyunca suzulme
-    m=Makro(lambda x,u:.010,lambda x,u:1.,n=0,rung=[],uz=5.); kamera([(0,(-2.6,-1.3,.62)),(T,(1.7,-1.05,.40))],[(0,(-1.3,0,.0)),(T,(3.0,.05,.0))],34,3.4,T=T,odak=[(0,1.7),(T,1.5)])
+def t0():                                                       # el feneri dikislerde iz arar: dugum yok, ip ucu yok
+    basla('carpentry_shop_02',.10,140,arka=.5); masa('wood_table_worn',z=-1.); R=bos(); siyahbeyaz(R,K=40); kf(R,'rotation_euler',[(0,rad(8,-14,30)),(T,rad(-10,10,-34))],'LINEAR'); alan((3.5,2,2),(0,0,0),70,1.5,(.45,.65,1))
+    f=spot((.9,-4.6,1.5),(0,0,0),1500,13,(1,.90,.72),.35); Yl=[(0,(-1.5,-.7,-.5)),(T*.22,(-.45,-.85,.45)),(T*.45,(.35,-.9,.35)),(T*.62,(.45,-.9,-.35)),(T*.80,(-.25,-.95,-.30)),(T,(.05,-1,.12))]; f.rotation_mode='QUATERNION'; onc=None; n=int(T*RF)+2
+    for q in range(n):
+        t=min(T,q/RF); k=max(z for z in range(len(Yl)-1) if Yl[z][0]<=t+1e-6); a,b=Yl[k],Yl[k+1]; u=sm((t-a[0])/(b[0]-a[0])); h=V(a[1]).lerp(V(b[1]),u); z=(h-f.location).to_track_quat('-Z','Y')
+        if onc: z.make_compatible(onc)
+        onc=z; f.rotation_quaternion=z; f.keyframe_insert('rotation_quaternion',frame=q)
+    kamera([(0,(-.7,-3.5,.7)),(T,(.45,-2.55,.35))],[(0,(-.10,0,.02)),(T,(.05,-.2,.0))],46,2.,T=T)
 def t2b():                                                      # ust uste gevsek ilmekler (yukaridan)
     xs=[-1.9,-1.56,-1.22,-.88,-.54,-.2]; a,b,c=.14,.48,.82; ks=[a,b,c]; m=Makro(lambda x,u:.72,lambda x,u:.05,n=0,rung=xs,uz=2.6)
     for k,x in enumerate(ks):
@@ -282,18 +307,18 @@ def d4b(): d4(1)
 def h3():                                                       # uc ortak: pencere onunde siluetler, masada top (insan.py / MPFB2 mankenleri + ceket + kasket)
     from insan import insan
     basla('old_room',.10,200,arka=.2); masa('wood_table_worn',ton=(.8,.7,.6),boy=5.); duvar('painted_plaster_wall',13,z=-8,ton=(.30,.27,.23),yuk=26); cm=isikli('cam',(1,.70,.40),1.6); ck=duz('cer',(.05,.035,.025),.7); [mesh('cam',[(x,12.8,-3),(x+3.9,12.8,-3),(x+3.9,12.8,11),(x,12.8,11)],[(0,1,2,3)],[cm]) for x in (-14.2,-10.1,-6,-1.95,2.1,6.2,10.3)]; [kutu('ce',(-15,12.5,z),(15,12.75,z+.16),ck,pah=0) for z in (-3.1,.4,3.9,7.4,10.9)]; k,i,l=kahve(); R=bos(); serit_top(R,k,i,ip=l); kf(R,'rotation_euler',[(0,rad(4,-16,-110)),(T,rad(4,-16,-88))],'LINEAR'); ku=duz('kumas',(.035,.03,.028),.95); kk=duz('kasket',(.05,.045,.04),.95)
-    for n,(x,y,a,bz,ys) in enumerate(((-5.4,6.6,24,8.9,.55),(.35,8.2,0,9.3,.62),(5.6,6.8,-24,9.0,.5))):
+    for n,(x,y,a,bz,ys) in enumerate(((-8.6,9.4,34,8.9,.55),(-.6,10.4,-14,9.3,.62),(7.8,9.4,-36,9.0,.5))):
         h,ar=insan(1.,ys,.55,.55,(0,0,0),(.05,.045,.04)); bpy.context.view_layer.update()
         for pb in ar.pose.bones:
             if pb.name in('upperarm01.L','upperarm01.R','lowerarm01.L','lowerarm01.R'): sg=1 if pb.name.endswith('L') else -1; q=V(pb.head); pb.matrix=M.Translation(q)@M.Rotation(math.radians(sg*(42 if 'upper' in pb.name else -4)),4,'Y')@M.Translation(-q)@pb.matrix; bpy.context.view_layer.update()
         ze=max((h.matrix_world@V(c)).z for c in h.bound_box); s_=9.1*1.02*(bz/9.1)*1.72/ze; e=bos('a%d'%n,(x,y,-8.)); ar.parent=e; ar.scale=(s_,)*3; H=ze*s_; kf(e,'rotation_euler',[(0,rad(0,0,a)),(T*.5,rad(0,1.2*(1-n),a+3)),(T,rad(0,-.6*(1-n),a-2))])
-        P=[(H*.36,.150),(H*.50,.140),(H*.62,.128),(H*.72,.142),(H*.79,.150),(H*.835,.115),(H*.85,.060)]; vs=[];fs=[]; m=40
+        P=[(H*.36,.128),(H*.50,.120),(H*.62,.114),(H*.72,.126),(H*.785,.136),(H*.825,.098),(H*.85,.050)]; vs=[];fs=[]; m=40
         for z,w in P:
             for q in range(m): t=2*math.pi*q/m; vs.append((H*w*math.cos(t)*(1+.03*math.sin(5*t+z)),H*w*.66*math.sin(t),z))
         for r_ in range(len(P)-1):
             for q in range(m): fs.append((r_*m+q,r_*m+(q+1)%m,(r_+1)*m+(q+1)%m,(r_+1)*m+q))
-        c=mesh('ceket',vs,fs,[ku],par=e); u=c.modifiers.new('s','SUBSURF'); u.levels=u.render_levels=2; ks=mesh('kasket',*boru([(0,.0,H*.955),(0,.0,H*.985),(0,0,H*1.005),(0,0,H*1.012)],lambda t:H*(.066 if t<.2 else .080*(1-.5*max(0,t-.6))),28),[kk],par=e); mesh('siper',[(H*.07*math.cos(t),-H*.03-H*.060*math.sin(t),H*.957-.01*math.sin(t)) for t in [math.pi*q/16 for q in range(17)]]+[(H*.066*math.cos(t),-H*.02,H*.965) for t in [math.pi*q/16 for q in range(17)]],[(q,q+1,q+18,q+17) for q in range(16)],[kk],par=e)
-    lm=duz('sap',(.06,.10,.08),.4,Metallic=.6); mesh('abj',*boru([(0,.8,5.2),(0,.8,4.4),(0,.8,3.9)],lambda t:.12+1.1*t**1.6,40,False),[lm]); mesh('kb',*boru([(0,.8,5.2),(0,.8,14)],.04,8),[ck]); spot((0,.8,4.4),(0,0,-1),1500,80,(1,.74,.44),.15); alan((0,11.5,6),(0,0,0),420,5,(1,.70,.42)); toz(180,kutu=((-3,3),(-2.4,5),(-.6,4)),r=.0045,T=T); kamera([(0,(-2.0,-7.6,.9)),(T,(1.2,-6.6,.4))],[(0,(0,3,1.7)),(T,(0,3,1.5))],24,1.6,T=T,odak=[(0,6.7),(T,5.6)])
+        c=mesh('ceket',vs,fs,[ku],par=e); u=c.modifiers.new('s','SUBSURF'); u.levels=u.render_levels=2; ks=mesh('kasket',*boru([(0,.0,H*.955),(0,.0,H*.985),(0,0,H*1.005),(0,0,H*1.012)],lambda t:H*(.055 if t<.2 else .064*(1-.5*max(0,t-.6))),28),[kk],par=e); mesh('siper',[(H*.052*math.cos(t),-H*.025-H*.045*math.sin(t),H*.957-.01*math.sin(t)) for t in [math.pi*q/16 for q in range(17)]]+[(H*.052*math.cos(t),-H*.015,H*.965) for t in [math.pi*q/16 for q in range(17)]],[(q,q+1,q+18,q+17) for q in range(16)],[kk],par=e)
+    lm=duz('sap',(.06,.10,.08),.4,Metallic=.6); mesh('abj',*boru([(0,-1.2,11.2),(0,-1.2,10.4),(0,-1.2,9.9)],lambda t:.12+1.1*t**1.6,40,False),[lm]); mesh('kb',*boru([(0,-1.2,11.2),(0,-1.2,20)],.04,8),[ck]); spot((0,-1.2,6.4),(0,0,-1),1500,80,(1,.74,.44),.15); alan((0,11.5,6),(0,0,0),420,5,(1,.70,.42)); toz(180,kutu=((-3,3),(-2.4,5),(-.6,4)),r=.0045,T=T); kamera([(0,(-2.2,-7.8,.9)),(T,(1.2,-6.8,.5))],[(0,(0,3,3.0)),(T,(0,3,2.7))],24,.55,T=T,odak=[(0,6.9),(T,5.8)])
 def k4():                                                       # son: evdeki esyalar + top; sag taraf son ekran icin sakin
     basla('garage',.7,150,arka=.4); masa('old_planks_02',z=-1.,ton=(.6,.52,.45),olcek=.09); duvar('painted_plaster_wall',6.5,ton=(.33,.33,.32)); model('metal_toolbox',(-5.3,1.4,-1),G*.85,(0,0,20)); model('vintage_oil_lamp',(-2.9,1.8,-1),G*.55); model('standing_picture_frame_01',(2.6,1.6,-1),G*.9,(0,0,-70)); model('tire_pump',(4.9,1.7,-1),G*.75,(0,0,-30)); R=bos(yer=(0,.2,0)); siyahbeyaz(R); kf(R,'rotation_euler',[(0,rad(12,8,-20)),(T,rad(20,2,70))],'LINEAR'); e=bos('a',(-1.6,1.4,0)); spot((-2.6,-3,5),(0,0,0),3200,40,(1,.80,.55),.2); alan((4,-1,3),(1,1,0),500,2,(.45,.62,1)); toz(150,kutu=((-5,5),(-2.6,2),(-.8,2.6)),r=.0035,T=T); kamera([(0,(-3.8,-5.2,1.5)),(T,(1.2,-6.0,1.1))],[(0,(-1.6,.5,-.1)),(T,(.9,.5,.2))],38,2.4,T=T,odak=[(0,5.2),(T,5.9)])
 

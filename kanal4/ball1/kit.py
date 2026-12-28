@@ -135,7 +135,8 @@ def model(ad,yer=(0,0,0),olcek=1.,rot=(0,0,0)):
         if o.parent is None: o.parent=e
     e.location=yer; e.scale=(olcek,)*3; e.rotation_euler=[math.radians(a) for a in rot]; return e
 def toz(n=160,kutu=((-3,3),(-4,2),(-1,2)),r=.0045,sur=.10,guc=1.6,renk=(1,.86,.66),T=10,tohum=1):
-    """havada suzulen toz: kucuk isiyan kureler, cok yavas suzulur"""
+    """havada suzulen toz: kucuk isiyan kureler. Film icin KAPALI: ara kare hesabinda yirtiliyor -> toz film.py icinde 2B parcacik olarak eklenir (TOZ=1 acar)"""
+    if os.environ.get('TOZ')!='1': return
     R=random.Random(tohum); m=duz('toz',renk,1.,Emission_Strength=guc); bs(m).inputs['Emission Color'].default_value=(*renk,1); m.cycles.emission_sampling='NONE'; me=mesh('tz',*kure(r,6,4),[m]).data; bpy.data.objects.remove(bpy.data.objects['tz'])
     for i in range(n):
         o=bpy.data.objects.new('t',me); bpy.context.scene.collection.objects.link(o); a=V([R.uniform(*k) for k in kutu]); d=V((R.uniform(-1,1),R.uniform(-1,1),R.uniform(-.5,.9)))*sur*T/10; o.scale=(R.uniform(.4,1.5),)*3; kf(o,'location',[(0,a),(T,a+d)],'LINEAR')
