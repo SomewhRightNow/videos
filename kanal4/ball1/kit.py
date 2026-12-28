@@ -29,7 +29,7 @@ def pbr(ad,tex,olcek=1.,ton=(1,1,1),kar=1.,nor=1.,puruz=None,kir=0.,uv='uv',gri=
     if gri: h=N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=0.; L(src,h.inputs['Color']); src=h.outputs[0]
     mu=N('ShaderNodeMix'); mu.data_type='RGBA'; mu.blend_type='MULTIPLY'; mu.inputs[0].default_value=1.; L(src,mu.inputs[6]); mu.inputs[7].default_value=(*ton,1); src=mu.outputs[2]
     if kir:
-        no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=3.1; no.inputs['Detail'].default_value=9; no.inputs['Roughness'].default_value=.62; L(tc.outputs['Object'],no.inputs['Vector']); r=N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.62; r.color_ramp.elements[0].color=(1-kir,1-kir*1.12,1-kir*1.3,1); r.color_ramp.elements[1].color=(1,1,1,1); L(no.outputs[0],r.inputs[0]); m2=N('ShaderNodeMix'); m2.data_type='RGBA'; m2.blend_type='MULTIPLY'; m2.inputs[0].default_value=1.; L(src,m2.inputs[6]); L(r.outputs[0],m2.inputs[7]); src=m2.outputs[2]
+        no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=3.1; no.inputs['Detail'].default_value=4; no.inputs['Roughness'].default_value=.62; L(tc.outputs['Object'],no.inputs['Vector']); r=N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[1].position=.62; r.color_ramp.elements[0].color=(1-kir,1-kir*1.12,1-kir*1.3,1); r.color_ramp.elements[1].color=(1,1,1,1); L(no.outputs[0],r.inputs[0]); m2=N('ShaderNodeMix'); m2.data_type='RGBA'; m2.blend_type='MULTIPLY'; m2.inputs[0].default_value=1.; L(src,m2.inputs[6]); L(r.outputs[0],m2.inputs[7]); src=m2.outputs[2]
     L(src,b.inputs['Base Color']); nm=N('ShaderNodeNormalMap'); nm.inputs[0].default_value=nor; n=im('normal',0); L(n.outputs[0],nm.inputs[1]); L(nm.outputs[0],b.inputs['Normal'])
     if puruz is None: L(im('puruz',0).outputs[0],b.inputs['Roughness'])
     else: b.inputs['Roughness'].default_value=puruz
@@ -136,7 +136,7 @@ def model(ad,yer=(0,0,0),olcek=1.,rot=(0,0,0)):
     e.location=yer; e.scale=(olcek,)*3; e.rotation_euler=[math.radians(a) for a in rot]; return e
 def toz(n=160,kutu=((-3,3),(-4,2),(-1,2)),r=.0045,sur=.10,guc=1.6,renk=(1,.86,.66),T=10,tohum=1):
     """havada suzulen toz: kucuk isiyan kureler, cok yavas suzulur"""
-    R=random.Random(tohum); m=duz('toz',renk,1.,Emission_Strength=guc); bs(m).inputs['Emission Color'].default_value=(*renk,1); me=mesh('tz',*kure(r,6,4),[m]).data; bpy.data.objects.remove(bpy.data.objects['tz'])
+    R=random.Random(tohum); m=duz('toz',renk,1.,Emission_Strength=guc); bs(m).inputs['Emission Color'].default_value=(*renk,1); m.cycles.emission_sampling='NONE'; me=mesh('tz',*kure(r,6,4),[m]).data; bpy.data.objects.remove(bpy.data.objects['tz'])
     for i in range(n):
         o=bpy.data.objects.new('t',me); bpy.context.scene.collection.objects.link(o); a=V([R.uniform(*k) for k in kutu]); d=V((R.uniform(-1,1),R.uniform(-1,1),R.uniform(-.5,.9)))*sur*T/10; o.scale=(R.uniform(.4,1.5),)*3; kf(o,'location',[(0,a),(T,a+d)],'LINEAR')
 def kure(r=1,a=32,b=16):
@@ -188,7 +188,7 @@ def kamera(yol,bak,mm=50,f=2.,odak=None,sars=.35,T=10,tohum=0):
     return o
 def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=None,cam=0,th=0):
     """tek=[sn,...] -> deneme kareleri PNG; yoksa RF fps EXR(vektor)+PNG dizisi"""
-    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=sic; c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=cam or 2; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.sample_clamp_indirect=4; c.sample_clamp_direct=0; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
+    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=sic; c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=cam or 2; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=os.environ.get('LT','0')=='1'; c.sample_clamp_indirect=4; c.sample_clamp_direct=0; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     if th: r.threads_mode='FIXED'; r.threads=th
     s.view_settings.view_transform='AgX'; s.view_settings.look=bak; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; s.frame_start=0; s.frame_end=int(T*RF)+1
     import time

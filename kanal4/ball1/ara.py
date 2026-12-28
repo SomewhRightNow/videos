@@ -30,7 +30,7 @@ def kare(t):
             if not m.any(): break
             g=(1-m).astype(np.float32)
     return o
-n=int(round(T*24)); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.mp4'],stdin=subprocess.PIPE)
+n=int(round(T*24)); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-crf','10','-preset','veryfast','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
 for i in range(n):
     s=sum(kare(i/24+(j/(N-1)-.5)*.5/24 if N>1 else i/24) for j in range(N))/N; o.stdin.write(np.clip(s+.5,0,255).astype(np.uint8).tobytes())
-o.stdin.close(); o.wait(); print('ARA',ad,n,'kare',flush=True)
+o.stdin.close(); o.wait(); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare',flush=True)

@@ -131,3 +131,10 @@ ALINMAYAN 4: mcp-for-blender (açık Blender penceresi ister; bulutta doğrudan 
 Zaten bizde: mcp-for-blender (bpy doğrudan), ACE-Step 1.5 (setup_music.sh), Kokoro, HyperFrames (setup_film12.sh), infinigen (not).
 KULLANILMAZ: HunyuanVideo-Foley + HY-Motion 1.0 -> lisans çıktının AB/İngiltere/G. Kore'de gösterilmesini YASAKLIYOR ('Output … outside the Territory'), YouTube küresel olduğu için uygun değil. TRELLIS.2 (MIT, fotoğraftan 3D) en az 24 GB NVIDIA ister; UniRig (MIT, otomatik iskelet) CUDA ister -> bulutta çalışmaz; iskelet için MPFB2/Rigify, nesne için elle Blender. Unity MCP, Mirror, LLMUnity, Claude-Code-Game-Studios, ramenvr/autopilot sadece oyun motoru için.
 Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak takip kamerası, bulanıklık), uçuşan parça/duman, tek baskın renk + sıcak-soğuk karşıtlık, birinci şahıs/omuz üstü bakış.
+
+## 28.12 GERÇEKÇİ 3D HATTI (ball1; ekran kartı yok)
+- `_engine/tools/polyhaven.py <klasör> hdri:ad:4k tex:ad:2k model:ad:1k`: Poly Haven CC0 ışık (HDRI), doku, eşya indirir. Gerçekçi ortamın ana kaynağı; önce api.polyhaven.com/assets?t=models|textures ile ad ara.
+- `kanal4/ball1/kit.py`: basla(HDRI) / pbr(doku+ton+kir) / masa / spot / alan / toz / kamera (el titremesi+odak) / anahtar (şekil dönüşümü) / ciz. `sahne2.py`: cim() gerçek ot, lamba(), yagmur(), insan siluetleri, kale ağı.
+- `kanal4/ball1/ara.py` + `splat.c`: Blender 3-12 kare/sn + Vector+Z geçişi -> 24 kare/sn gerçek hareket + hareket bulanıklığı (derinlik testli ileri saçılım). Çizim süresini 3-6 kat azaltır, yüz/nesne esnetmez.
+- AYAR: 1280x720, 3 örnek + OIDN, 2 sıçrama, ışık ağacı kapalı, toz ışıması emission_sampling NONE = ~3,3 sn/kare (4 çekirdek). 5 örnekle gözle fark yok.
+- `isci.py`: kilitli, kaldığı yerden devam eden çizim işçisi.

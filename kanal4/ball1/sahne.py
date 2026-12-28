@@ -63,7 +63,7 @@ def acik_top(R,ip_gevsek=True,aci=56,balon=True,igne=True,yon=(0,-1,.42)):
 def a1():                                                       # kapali top: "Pick up an old football"
     masa_isik(); R=bos(); siyahbeyaz(R); kf(R,'rotation_euler',[(0,rad(12,8,20)),(T,rad(22,2,62))],'LINEAR'); kamera([(0,(2.0,-5.2,1.3)),(T,(.7,-3.5,.55))],[(0,(-.15,0,-.05)),(T,(.05,0,.05))],50,1.8,T=T,odak=[(0,4.6),(T,2.62)])
 def a2():                                                       # dikis boyunca makro ucus: dugum yok
-    masa_isik(ana=1100); R=bos(); siyahbeyaz(R,K=44); R.rotation_euler=rad(8,-14,0); kf(R,'rotation_euler',[(0,rad(8,-14,-26)),(T,rad(30,-8,24))],'LINEAR'); kamera([(0,(.50,-1.62,.42)),(T,(-.28,-1.52,.22))],[(0,(.05,-.95,.20)),(T,(-.02,-.97,.10))],58,3.2,T=T,odak=[(0,.80),(T,.62)])
+    masa_isik(ana=1100); R=bos(); siyahbeyaz(R,K=44); R.rotation_euler=rad(8,-14,0); kf(R,'rotation_euler',[(0,rad(8,-14,-52)),(T,rad(26,-8,-6))],'LINEAR'); kamera([(0,(.50,-1.62,.42)),(T,(-.28,-1.52,.22))],[(0,(.05,-.95,.20)),(T,(-.02,-.97,.10))],58,3.2,T=T,odak=[(0,.80),(T,.62)])
 def a3():                                                       # topun ICI: dikisler icerde, acik delikten isik
     s=basla('carpentry_shop_02',1.3,60,arka=1.); R=bos(); op=yon_yuz((.2,1,.25)); siyahbeyaz(R,atla=[op]); B,S,I,IP=deriler(); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); q=C.to_track_quat('X','Z')
     spot(C*3.2+V((.5,0,.9)),-C*.6,2600,34,(1,.86,.66),.25); alan((-.05,-.72,.30),(0,.6,-.1),15,.35,(1,.66,.40)); alan((.45,.1,-.55),(-.3,.5,.4),2.6,.3,(.55,.72,1)); toz(110,kutu=((-.6,.6),(-.5,.8),(-.5,.6)),r=.0016,sur=.06,T=T,guc=1.2)
@@ -156,10 +156,10 @@ def d6():                                                       # dikisler tek t
 class Makro:
     """x boyunca dikis. ga(x,u) aralik, si(x,u) ip gerginligi(0 gevsek 1 gergin); u 0..1 -> t0..t0+sure"""
     def __init__(s,ga,si,n=24,t0=0.,sure=None,uz=3.,rung=None,seyrek=.34,hdri='carpentry_shop_02',rot=140,ana=260,arka=.55):
-        s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(2.6+r-.0,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(1,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz
+        s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(8.,0.),(4.5,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(0,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz
         for sg,mt in ((-1,B),(1,S)):
             def F(u,sg=sg): return [(x,sg*(ga(x,u)/2+y),z-.05*math.exp(-(y/.5)**2)*(1-min(1,ga(x,u)/.3))+.012*math.sin(x*5+sg)*math.sin(y*4)) for x in [-uz+2*uz*i/X for i in range(X+1)] for y,z in PR]
-            m=len(PR); fs=[(i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1) if sg<0 else (i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j) for i in range(X) for j in range(m-1)]; vs=F(0); o=mesh('deri',vs,fs,[mt,I],[(v[0]*.95,v[1]*.95-v[2]*.95) for v in vs]); q=o.modifiers.new('k','SOLIDIFY'); q.thickness=.085; q.offset=-1; q.material_offset=1; q.material_offset_rim=1
+            m=len(PR); fs=[(i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1) if sg<0 else (i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j) for i in range(X) for j in range(m-1)]; vs=F(0); o=mesh('deri',vs,fs,[mt,I],[(v[0]*1.5,v[1]*1.5-v[2]*1.5) for v in vs]); q=o.modifiers.new('k','SOLIDIFY'); q.thickness=.085; q.offset=-1; q.material_offset=1; q.material_offset_rim=1
             if n: anahtar(o,F,n,sure,t0)
         s.xk=[x for x in (rung if rung is not None else [-uz+.3+seyrek*k for k in range(int((2*uz-.5)/seyrek)+1)])]
         def FR(u):
@@ -222,4 +222,4 @@ SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-
 if AD in SAH:
     SAH[AD]()
     if DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
-    else: ciz(AD,T,1280,720,S=5,sic=3)
+    else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))
