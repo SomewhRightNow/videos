@@ -78,8 +78,8 @@ p.data.materials.append(m)
 def area(loc,to,e,sz,col):
     l=bpy.data.lights.new('l','AREA'); l.energy=e; l.size=sz; l.color=col; q=bpy.data.objects.new('l',l); q.location=loc; q.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); s.collection.objects.link(q)
 area((-3.2,-3.6,3.6),(0,0,0),330,1.5,(1,.86,.68)); area((3.8,2.2,2.4),(0,0,0),420,1.6,(.45,.68,1)); area((2.6,-4,.6),(0,0,0),45,2.5,(1,.92,.85))
-w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.010,.024,.032,1)
-c=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',c); s.collection.objects.link(co); s.camera=co; c.lens=62; tx=-1.02 if W>H else 0; co.location=(tx,-6.6,1.15); co.rotation_euler=(Vector((tx,0,.10))-co.location).to_track_quat('-Z','Y').to_euler(); c.dof.use_dof=True; c.dof.focus_distance=5.7; c.dof.aperture_fstop=.9
+w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.005,.013,.018,1)
+c=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',c); s.collection.objects.link(co); s.camera=co; c.lens=62; tx=-.86 if W>H else 0; co.location=(tx,-7.7,1.25); co.rotation_euler=(Vector((tx,0,.10))-co.location).to_track_quat('-Z','Y').to_euler(); c.dof.use_dof=True; c.dof.focus_distance=6.75; c.dof.aperture_fstop=.9
 s.render.engine='CYCLES'; s.cycles.samples=S; s.cycles.use_denoising=True; s.cycles.max_bounces=5; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.04
 s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.5
 s.render.resolution_x=W; s.render.resolution_y=H; s.render.filepath=a[0]; bpy.ops.render.render(write_still=True)
