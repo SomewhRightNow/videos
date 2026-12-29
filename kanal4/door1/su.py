@@ -32,7 +32,7 @@ class Fiskiye:
     def __init__(s,yer,hiz,yay=1.,n=120000,omur=1.4,boy=(.2,.2,.2),r=(.004,.02),zem=None,tb=0.,sek=.25,tohum=4,g=9.81,dalga=1.,demet=0.,n_demet=70):
         R=np.random.default_rng(tohum); s.p=np.array(yer)+(R.random((n,3))-.5)*np.array(boy); s.v=np.array(hiz)*(.75+.5*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.f=R.random(n); s.r=r[0]+(r[1]-r[0])*R.random(n)**5; s.om=omur; s.zem=zem; s.tb=tb; s.sek=sek; s.q=R.random((n,3))-.5; s.g=g
         if demet:                                                # patlama: dalga dalga cikan, parmak parmak ayrilan su demetleri
-            kd=R.integers(0,n_demet,n); m=R.random((n_demet,3))-.5; o=np.clip(R.gamma(2.,.5,n_demet),.25,2.2); s.f=(1-dalga*(.55*R.random(n)**1.6+.45*R.random(n_demet)[kd]*.6))%1 if dalga<1 else s.f; s.p=np.array(yer)+(m[kd]+.10*R.normal(0,1,(n,3)))*np.array(boy); u=np.array(hiz)*(.55+.75*R.random((n_demet,1)))+R.normal(0,demet,(n_demet,3)); s.v=u[kd]*(.82+.30*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.dm=o[kd].astype(np.float32); return
+            kd=R.integers(0,n_demet,n); s.kd=kd; m=R.random((n_demet,3))-.5; o=np.clip(R.gamma(2.,.5,n_demet),.25,2.2); s.f=(1-dalga*(.55*R.random(n)**1.6+.45*R.random(n_demet)[kd]*.6))%1 if dalga<1 else s.f; s.p=np.array(yer)+(m[kd]+.10*R.normal(0,1,(n,3)))*np.array(boy); u=np.array(hiz)*(.55+.75*R.random((n_demet,1)))+R.normal(0,demet,(n_demet,3)); s.v=u[kd]*(.82+.30*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.dm=o[kd].astype(np.float32); return
         kd=np.floor((s.p[:,0]-s.p[:,0].min())/.9).astype(int)*7+np.floor(s.f*5).astype(int); s.dm=np.clip(R.gamma(1.3,.62,kd.max()+1),.12,2.2)[kd].astype(np.float32)
     def sis(s,t): a=(s.f+t/s.om)%1; return (s.dm*(.05+.80*np.clip(a/.75,0,1)**1.6)).astype(np.float32)      # yeni cikan su damla, yaslanan su sis; demet demet
     def yer(s,t):
@@ -47,27 +47,32 @@ class Kamera:
 def yum(c):
     for ek in range(3): c=np.moveaxis((lambda q:cv2.blur(q.reshape(q.shape[0],-1),(1,5)).reshape(q.shape))(np.ascontiguousarray(np.moveaxis(c,ek,0))),0,ek)
     return c
-def golge(P,yon,gz=(1.1,1.1,1.1)):
+def golge(P,yon,gz=(1.1,1.1,1.1),kal=1.):
     """bulut icinde isigin ne kadar gectigi: 3B yogunluk izgarasi + isik yonunde birikim"""
-    mn=P.min(0)-1; n=np.minimum(((P.max(0)-mn)/np.array(gz)).astype(int)+2,90); J=np.random.default_rng(3).random(P.shape)-.5; q=np.clip(((P-mn)/((P.max(0)+1-mn)/n)+J*1.6).astype(int),0,n-1); g=np.bincount(q[:,0]*n[1]*n[2]+q[:,1]*n[2]+q[:,2],minlength=n.prod()).reshape(n).astype(np.float32); o=[]
-    for ek,isa in yon: h=np.flip(g,ek) if isa>0 else g; c=np.cumsum(h,ek)-h*.5; c=np.flip(c,ek) if isa>0 else c; c=yum(c); o.append(np.exp(-c[q[:,0],q[:,1],q[:,2]]*KAL/max(1,len(P)/1000)))
+    mn=P.min(0)-1; n=np.minimum(((P.max(0)-mn)/np.array(gz)).astype(int)+2,90 if gz[0]>.9 else 150); J=np.random.default_rng(3).random(P.shape)-.5; q=np.clip(((P-mn)/((P.max(0)+1-mn)/n)+J*1.6).astype(int),0,n-1); g=np.bincount(q[:,0]*n[1]*n[2]+q[:,1]*n[2]+q[:,2],minlength=n.prod()).reshape(n).astype(np.float32); o=[]
+    for ek,isa in yon: h=np.flip(g,ek) if isa>0 else g; c=np.cumsum(h,ek)-h*.5; c=np.flip(c,ek) if isa>0 else c; c=yum(c); o.append(np.exp(-c[q[:,0],q[:,1],q[:,2]]*KAL*kal/max(1,len(P)/1000)))
     return o
-def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.29,.40,.47),kapi=None,fdof=0.,K=6,dam=1.):
+def parlak(o,n):
+    """damla basina (ve demet basina) sabit parlaklik: kopuklu suyun benekli, seritli gorunusu"""
+    if not hasattr(o,'_pr'): R=np.random.default_rng(991); kd=getattr(o,'kd',None); o._pr=(.30+2.1*R.random(n)**2.6)*(1. if kd is None else (.45+1.1*R.random(int(kd.max())+1))[kd])
+    return o._pr
+def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.29,.40,.47),kapi=None,fdof=0.,K=6,dam=1.,sisr=1.,asi=0.,gf=1.,par=0.,gz=1.1,kal=1.):
     """uret: [(nesne, zaman)]; kare BGR float32 0..255; Z ayni boyda derinlik"""
-    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*max(W,H); A=[];B=[];r=[];sk=[];er=[]
-    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); er.append(np.full(int(q.sum()),o.asin(tt) if hasattr(o,'asin') else 0.,np.float32)); sk.append(o.sis(tt)[q].astype(np.float32) if hasattr(o,'sis') else np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
+    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*max(W,H); A=[];B=[];r=[];sk=[];er=[];pr=[]
+    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); pr.append(parlak(o,len(a))[q]); er.append(np.full(int(q.sum()),o.asin(tt) if hasattr(o,'asin') else 0.,np.float32)); sk.append(o.sis(tt)[q].astype(np.float32) if hasattr(o,'sis') else np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
     A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk); er=np.concatenate(er)
     if len(A)<50: return np.array(kare,np.float32,order='C')             # henuz su yok
-    tr=golge(A,((2,1),(1,-1),(1,1)))
+    tr=golge(A,((2,1),(1,-1),(1,1)),(gz,)*3,kal)
     def iz(P): c=(P-L)@R; d=-c[:,2]; m=np.maximum(d,.05); return np.stack([W/2+F*c[:,0]/m,H/2-F*c[:,1]/m],1),d
     a,d=iz(A); b,_=iz(B); I=np.array(amb)[None]+np.array(ust)[None]*tr[0][:,None]+np.array(on)[None]*tr[1][:,None]*.8+np.array(arka)[None]*tr[2][:,None]
     if kapi: g=np.array(kapi[0]); q=((A-g)**2).sum(1); I=I+np.array([1.,.55,.22])[None]*(kapi[1]/(q+2.)**1.45*(A[:,1]<-4))[:,None]
+    if par: I=I*((1-par)+par*np.concatenate(pr))[:,None]
     I=(1-np.exp(-I*poz*1.05))*250; I=I[:,::-1]; ok=(d>.6)&(a[:,0]>-60)&(a[:,0]<W+60)&(a[:,1]>-60)&(a[:,1]<H+60)
     if ok.sum()<50: return np.array(kare,np.float32,order='C')
     # sis (1/8 cozunurluk, derinlik dilimleri)
     if sisg>0:
-        s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*F/d[s]/8,1.5,60).astype(np.float32); al=sisg*sk[s]*.045*np.clip(d[s]/9,0,1); es=er[s]; gk=1.
-        if es.max()>.01: g_=gurultu(A[s]*np.float32([1.,1.,.55])/(.75+.55*es)[:,None]); k_=np.clip((g_-(.18+.36*es))/.16,0,1); k_=k_*k_*(3-2*k_); al=al*(1-es*(1-k_)*1.)*(1-.30*es); R_=(R_*(1-.38*es)).astype(np.float32); gk=(1+np.clip(es*3,0,1)*1.9*(g_-.5))[:,None]
+        s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*sisr*F/d[s]/8,1.5,60).astype(np.float32); al=sisg*sk[s]*.045*np.clip(d[s]/9,0,1); es=np.maximum(er[s],asi); gk=1.
+        if es.max()>.01: g_=gurultu(A[s]*gf*np.float32([1.,1.,.55])/(.75+.55*es)[:,None]-(np.float32([0,0,-1.6*gf*t]) if asi else 0)); k_=np.clip((g_-(.18+.36*es))/.16,0,1); k_=k_*k_*(3-2*k_); al=al*(1-es*(1-k_)*1.)*(1-.30*es); R_=(R_*(1-.38*es)).astype(np.float32); gk=(1+np.clip(es*3,0,1)*1.9*(g_-.5))[:,None]
         al=np.clip(al,0,1).astype(np.float32)
         C.sis(fp(c_((a[s]/8).astype(np.float32))),fp(R_),fp(al),fp(c_(np.clip(I[s]*.86*gk,0,250).astype(np.float32))),ip(c_(dl)),len(s),fp(o),h,w)
         kare=np.array(kare,np.float32,order='C'); u=c_(np.stack([cv2.resize(o[k],(W//2,H//2),interpolation=cv2.INTER_CUBIC) for k in range(K)])); md=c_(((e[:-1]+e[1:])/2).astype(np.float32)); ge=c_((1/np.maximum(1.2,(e[1:]-e[:-1])*.5)).astype(np.float32)); Zs=c_(cv2.GaussianBlur(cv2.resize(np.minimum(Z[::2,::2],500).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR),(3,3),0)); C.sisbin(fp(u),fp(md),fp(ge),K,H//2,W//2,fp(kare),fp(Zs),H,W)

@@ -10,6 +10,7 @@ def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     O=f'{K}/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); n=int(math.ceil(T*RF))+1; s.frame_start=0; s.frame_end=n; k=dict(rf=RF,yer=[],bak=[],mm=[],odak=[],T=T)
     for f in range(n+1):
         s.frame_set(f); m=s.camera.matrix_world; k['yer'].append(list(m.translation)); k['bak'].append([list(x) for x in m.to_3x3()]); k['mm'].append(s.camera.data.lens); k['odak'].append(s.camera.data.dof.focus_distance)
+        if 'heli' in bpy.data.objects: k.setdefault('heli',[]).append([list(x) for x in bpy.data.objects['heli'].matrix_world])
     c_=s.camera; k['y24']=[];k['b24']=[]; fc={}
     if c_.animation_data and c_.animation_data.action:
         for la in c_.animation_data.action.layers:
@@ -50,14 +51,12 @@ def helikopter(yer,rot,T,olcek=1.,isik=True):
             F_.append((i*n_+j,i*n_+(j+1)%n_,(i+1)*n_+(j+1)%n_,(i+1)*n_+j))
     F_+=[tuple(range(n_))[::-1],tuple((len(ys)-1)*n_+j for j in range(n_))]; g=duz('hg',(.62,.65,.67),.30,Coat_Weight=.4); kz_=duz('hs',(.30,.02,.015),.35); hb=duz('hb',(1,1,1),.30,Coat_Weight=.5); nt=hb.node_tree; tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load('/dev/shm/door/heli.png'); tx.image.alpha_mode='CHANNEL_PACKED'; tx.extension='EXTEND'; uvn=nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map='uv'; nt.links.new(uvn.outputs[0],tx.inputs[0]); nt.links.new(tx.outputs[0],bs(hb).inputs['Base Color']); mr=nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=.34; mr.inputs['To Max'].default_value=.05; nt.links.new(tx.outputs[1],mr.inputs[0]); nt.links.new(mr.outputs[0],bs(hb).inputs['Roughness'])
     o=mesh('govde',V_,F_,[hb],np.array([((p[1]+2.7)/10.1,(p[2]+1.1)/2.3) for p in V_])); L.append(o)
-    v,f=kure(1,24,14)[:2]; o=mesh('motorkap',[(us(x)*.44,us(y)*1.05+.75,us(z)*.36+1.14) for x,y,z in v],f,[g]); L.append(o); L.append(kutu(0,7.15,1.55,.07,.62,1.35,kz_,pah=.03)); L.append(kutu(0,5.9,.78,1.9,.42,.05,g,pah=.02)); L.append(kutu(0,0,1.42,.16,.16,.5,k)); tk_=halka([(.05,0),(.72,0),(.72,.015),(.05,.015)],28,0,duz('kd2',(.05,.05,.06),.6,Alpha=.22),'krot',kapak=False); tk_.location=(.14,7.25,1.0); tk_.rotation_euler=(0,math.pi/2,0); L.append(tk_)
+    v,f=kure(1,24,14)[:2]; o=mesh('motorkap',[(us(x)*.44,us(y)*1.05+.75,us(z)*.36+1.14) for x,y,z in v],f,[g]); L.append(o); L.append(kutu(0,7.15,1.55,.07,.62,1.35,kz_,pah=.03)); L.append(kutu(0,5.9,.78,1.9,.42,.05,g,pah=.02)); L.append(kutu(0,0,1.42,.16,.16,.5,k));
     for x in (-.95,.95):
         P,F=boru([(x,-2.,-1.25),(x,1.6,-1.25)],.05,8); L.append(mesh('kizak',P,F,[k]))
         for y in (-1.1,.8): P,F=boru([(x*.6,y,-.7),(x,y,-1.25)],.04,8); L.append(mesh('ayak',P,F,[k]))
     r=bpy.data.objects.new('pal',None); s.link(r); r.location=(0,0,1.6); L.append(r)
-    pm=duz('palm',(.03,.03,.035),.5,Alpha=.30); dm=duz('palk',(.05,.055,.06),.6,Alpha=.10); D_=halka([(.3,.0),(5.35,.0),(5.35,.02),(.3,.02)],48,0,dm,'disk',kapak=False); D_.parent=r; D_.visible_shadow=False   # hizli donen pervane: yari saydam disk + soluk palalar
-    for i in range(3): p=kutu(2.65,0,.01,5.3,.62,.03,pm); q=bpy.data.objects.new('q',None); s.link(q); q.parent=r; q.rotation_euler=(0,0,i*2.0944); p.parent=q
-    r.rotation_euler=(0,0,0); r.keyframe_insert('rotation_euler',frame=0); r.rotation_euler=(0,0,T*1.1); r.keyframe_insert('rotation_euler',frame=T*RF); dogrusal(r)
+    # ana pervane + kuyruk pervanesi: pervane.py (24 fps katman)
     for o in L: o.parent=e
     if isik: q=mesh('far',*kure(.085,14,10)[:2],[parla('fr',(1,.95,.85),60.)]); q.location=(0,-2.16,-.73); q.parent=e
     e.location=yer; e.rotation_euler=(0,0,math.radians(rot)); e.scale=(olcek,)*3; return e
