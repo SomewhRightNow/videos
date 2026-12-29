@@ -1,7 +1,7 @@
 # ses.py : efekt + muzik yatagi -> /dev/shm/ball/yatak.wav (konusma ayri; vo_mix.py ikisini karistirir). Efektler CC0 sfx-kit + kendi sentez (yagmur, ip, hava, deri)
 import json,os,sys,subprocess,numpy as np,soundfile as sf
 sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan import cekim
-sr=48000; SON=517.; N=int(SON*sr); out=np.zeros(N+4*sr,np.float32); K='/home/user/Filmler/_sfx/sfx-kit/sounds'; Z={z['i']:z for z in json.load(open('/dev/shm/ball/zaman.json'))['sat']}
+sr=48000; SON=517.; N=int(SON*sr); out=np.zeros(N+4*sr,np.float32); K='/home/user/Filmler/_sfx/sfx-kit/sounds'; Z={z['i']:z for z in json.load(open('/dev/shm/ball/zaman2.json'))['sat']}
 def w(i,k,n=0):
     h=[a for q,a,b in Z[i]['w'] if k in q]; return h[n]
 def ek(ad,t,g=.4,d=None,hiz=1.):
@@ -21,10 +21,11 @@ C=cekim()
 for p,c in zip(C,C[1:]):                                          # kesme gecisleri: cok hafif, her kesmede degil
     if c['tur']!=p['tur']: ek('whooshes/whoosh-fast-soft',c['a']-.10,.10)
 B={c['ad']:(c['a'],c['b']) for c in C}
-# acilis
-gurultu(0,15,30,140,.30,1.,1.5,3); deri(.2,1.2,.5,4); ek('foley/foley-plastic-slide',.1,.25,hiz=.6); ek('reverse-whooshes/reverse-whoosh-short-strong',w(0,'place')-.4,.22); ek('booms-and-bass/boom-hit-soft',w(0,'ends'),.42); ek('booms-and-bass/boom-hit-soft',w(1,'knot'),.24); ek('booms-and-bass/boom-hit-soft',w(1,'thread'),.24); ek('booms-and-bass/bass-sub-drop-short',w(1,'nothing'),.42)
-ek('risers-and-fallers/riser-2s-soft',w(2,'inside')-1.9,.26); ek('cinematic-hits/cinematic-drum-big',w(2,'inside'),.32); deri(15.2,1.6,.45,5); ek('booms-and-bass/boom-drop-soft',w(3,'wrong'),.40); ek('impacts/impact-deep-soft',B['b1'][0]+.05,.3)
-ek('mechanical/mechanical-switch-light',w(5,'electrician'),.42); ek('mechanical/mechanical-latch-heavy',w(5,'carpenter'),.34); ek('everyday-props/props-shop-bell',w(5,'shop'),.22)
+# acilis: topun ici (bogul, deri gicirtisi) -> disari -> iceri -> kapali top -> iz arama -> hile -> karanliga dalis
+gurultu(0,4.6,40,260,.55,.5,.12,3); gurultu(0,30,30,140,.26,1.,1.5,4); deri(.3,1.6,.5,5); deri(2.4,1.2,.4,6); ek('booms-and-bass/boom-hit-soft',w(0,'hole'),.38); ek('reverse-whooshes/reverse-whoosh-short-strong',B['a4'][0]-.45,.24); ek('impacts/impact-deep-soft',B['a4'][0],.34); ek('booms-and-bass/boom-hit-soft',w(0,'shut'),.40)
+ek('whooshes/whoosh-fast-soft',B['a3b'][0]-.1,.20); gurultu(*B['a3b'],40,260,.50,.08,.1,7); ip(B['a3b'][0]+.3,1.5,.42,8); ek('cinematic-hits/cinematic-drum-big',w(1,'inside'),.28); ek('whooshes/whoosh-fast-soft',B['a4#'][0]-.1,.20); ek('booms-and-bass/boom-drop-soft',w(1,'wrong'),.42)
+ek('mechanical/mechanical-latch-light',w(2,'closed'),.30,hiz=.7); ek('risers-and-fallers/riser-2s-soft',w(2,'never')-1.9,.22); ek('booms-and-bass/bass-sub-drop-short',w(2,'place'),.44); ek('foley/foley-plastic-slide',B['t0'][0]+.1,.24,hiz=.6); ek('mechanical/mechanical-switch-light',B['t0'][0]+.02,.34)
+ek('booms-and-bass/boom-hit-soft',w(3,'knot'),.28); ek('booms-and-bass/boom-hit-soft',w(3,'thread'),.28); ek('booms-and-bass/bass-sub-drop-short',w(3,'end'),.44); ek('impacts/impact-deep-soft',B['b1'][0]+.05,.30); ek('impacts/impact-medium-firm',w(4,'cheat'),.34); ek('risers-and-fallers/riser-2s-soft',w(4,'hiding')-1.6,.24); gurultu(B['a4d'][0],B['a4d'][1],30,180,.60,1.6,.5,9); ek('booms-and-bass/boom-drop-soft',w(4,'inside')+.35,.40)
 # yapim
 for k in range(20): ek('foley/foley-card-touch',B['d1'][0]+.5+5.3*k/20+.42,.24,hiz=.8+.02*(k%5))
 for k in range(12): ek('foley/foley-card-touch',B['d1'][0]+6.5+1.9*k/12+.40,.28,hiz=.7)
@@ -57,7 +58,7 @@ gurultu(*B['t3'],40,180,.30,.8,.6,48); ek('risers-and-fallers/riser-2s-strong',w
 deri(B['a6'][0]+.8,3.4,.6,51); ek('impacts/impact-deep-hard',B['a6'][0]+6.9*.72,.50); ek('booms-and-bass/bass-sub-drop-medium',B['a6'][0]+6.9*.72,.4); ek('booms-and-bass/boom-hit-soft',w(50,'knot'),.34); ip(B['t5'][0]+.5,1.6,.7,52); ip(B['t5'][0]+2.2,.8,.8,53); ek('everyday-props/props-scissors',w(51,'cut')+.1,.42)
 a=B['t6'][0]; ek('mechanical/mechanical-slider-light',w(52,'pointy')-.2,.24); deri(w(52,'push'),1.3,.8,54); ek('pops/pop-large-in',w(52,'gone')-.35,.40); ek('booms-and-bass/bass-sub-drop-short',w(52,'gone'),.36); ek('everyday-props/props-drip',w(52,'ball'),.24); gurultu(*B['t7'],35,160,.34,.6,.8,55); gurultu(*B['t7'],35,160,.01)
 # sonrasi
-ek('shimmers/shimmer-long-soft',B['h5'][0]+2.4,.18); gurultu(B['h6'][0],B['h7'][0],200,1300,.34,1.2,.6,56,lambda s:.8+.2*np.sin(2*np.pi*.4*s)); gurultu(B['h6b'][0]+.6,B['h6b'][1],200,1400,.36,1.4,.2,57); ek('impacts/impact-heavy-hard',B['h7'][0]+2.45,.42); ek('impacts/impact-heavy-hard',B['h7'][0]+2.80,.46); gurultu(B['h8'][0],B['h8b'][1],250,1500,.42,1.,1.,58); ek('impacts/impact-heavy-soft',B['h8b'][0]+(B['h8b'][1]-B['h8b'][0]+.1)*.52,.5)
+ek('shimmers/shimmer-long-soft',B['h5'][0]+2.4,.18); deri(B['h5b'][0]+.5,1.6,.34,56); ek('risers-and-fallers/riser-2s-soft',w(54,'match')-1.9,.22); gurultu(*B['h6'],200,1300,.34,.4,.3,56,lambda s:.8+.2*np.sin(2*np.pi*.4*s)); ek('booms-and-bass/boom-hit-soft',w(54,'match'),.34); gurultu(B['h6b'][0],B['h7'][0]+1.2,200,1400,.40,.5,.3,57); ek('impacts/impact-heavy-hard',B['h7'][0]+2.45,.42); ek('impacts/impact-heavy-hard',B['h7'][0]+2.80,.46); gurultu(B['h8b'][0]-.2,B['h8b'][1],250,1500,.42,.5,1.,58); ek('impacts/impact-heavy-soft',B['h8b'][0]+(B['h8b'][1]-B['h8b'][0]+.1)*.52,.5)
 def makine(a,b,hz=13,g=.34,s=60): gurultu(a,b,250,4200,g,.1,.15,s,lambda q:(.15+.85*(np.sin(2*np.pi*hz*q)>.45))); gurultu(a,b,60,260,g*.8,.1,.15,s+1)
 makine(*B[51012],14,.32); makine(*B[32428],11,.30,62); makine(B['e5'][0],B['e5'][0]+2.2,9,.30,64); makine(B[12522][0],438.2,12,.28,66); igne(B['t8'][0]+.9,.6); ip(B['t8'][0]+1.6,1.8,.6,68)
 a,b=B['h9']; gurultu(a,b,60,420,.30,.4,.5,70); ek('mechanical/mechanical-ratchet-heavy',a+.3,.16); ek('whooshes/whoosh-slow-soft',B['h10'][0],.26); [ek('impacts/impact-light-soft',w(62,'two',k),.34) for k in (0,1)]; deri(461.8,1.4,.3,71)
@@ -76,6 +77,6 @@ def yukle(ad,ss,d,db):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(d),'-i',f'/dev/shm/ball/muz/{ad}.mp3','-ac','1','-ar',str(sr),'-af','acompressor=threshold=-26dB:ratio=2.2:attack=30:release=400','-f','f32le','-'],capture_output=True).stdout,np.float32).copy(); return a/(np.sqrt((a**2).mean())+1e-9)*.10*10**(db/20)
 for ad,a,b,ss,db in M:
     x=yukle(ad,ss,b-a,db); m=len(x); e=np.minimum(1,np.arange(m)/(1.6*sr))*np.minimum(1,(m-np.arange(m))/(2.0*sr)); k=int(a*sr); q=min(m,N-k); mus[k:k+q]+=(x*e)[:q]
-for t,d in ((w(48,'then')+.3,1.3),(w(31,'head')-.1,1.1),(163.0,4.2)):                            # sessizlik anlari: muzik bir an cekilir
+for t,d in ((w(48,'then')+.3,1.3),(w(54,'match')+.1,.8),(w(31,'head')-.1,1.1),(163.0,4.2)):                            # sessizlik anlari: muzik bir an cekilir
     t=yeni(t); a,b=int(t*sr),int((t+d)*sr); r=int(.25*sr); g=np.ones(N,np.float32); g[a:b]=.18; g[a-r:a]=np.linspace(1,.18,r); g[b:b+r]=np.linspace(.18,1,r); mus*=g
 mus[-int(2.5*sr):]*=np.linspace(1,0,int(2.5*sr)); y=mus+fx*.85; y/=max(1.,np.abs(y).max()/.95); sf.write('/dev/shm/ball/yatak_k.wav',y,sr); print('yatak',round(len(y)/sr,1),'fx tepe',round(float(np.abs(fx).max()),2))

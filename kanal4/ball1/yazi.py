@@ -2,7 +2,7 @@
 import json,sys,os,subprocess,shutil
 D='/dev/shm/ball/yazi'; HF='/dev/shm/film12/hf'
 # tur: num(sayac) | alt(alt bant) | soz(alinti) | buyuk(tek satir) ; t: giris, b: cikis (sn, film saati)
-Y=[dict(ad='son',t=4.75,b=6.0,tur='buyuk',m='WHERE DOES IT END?'),
+Y=[dict(ad='bul',t=15.1,b=18.9,tur='buyuk',m='FIND THE LAST STITCH'),
  dict(ad='p32',t=45.2,b=52.9,tur='liste',o=[(45.25,32,'PIECES'),(47.1,20,'HEXAGONS'),(48.45,12,'PENTAGONS')]),
  dict(ad='on2',t=66.35,b=69.9,tur='uclu',o=[(66.4,'12',1),(68.2,'11',0),(69.2,'13',0)],m='PENTAGONS'),
  dict(ad='pet',t=80.4,b=83.6,tur='num',n=22536,m='SIGNATURES',k='UK PARLIAMENT PETITION, 2017'),
@@ -12,10 +12,10 @@ Y=[dict(ad='son',t=4.75,b=6.0,tur='buyuk',m='WHERE DOES IT END?'),
  dict(ad='stir',t=175.3,b=181.6,tur='alt',m='STIRLING CASTLE, SCOTLAND',k='THE OLDEST KNOWN FOOTBALL, AROUND 1540'),
  dict(ad='rug',t=190.0,b=194.4,tur='alt',m='RUGBY, ENGLAND',k='RICHARD AND REBECCA LINDON'),
  dict(ad='final',t=247.4,b=252.0,tur='alt',m='1930',k='THE FIRST WORLD CUP FINAL'),
- dict(ad='polo',t=265.0,b=270.9,tur='alt',m='ROMANO LUIS POLO',k='ELECTRICIAN. STRIKER AT THE WEEKEND'),
+ dict(ad='polo',t=265.5,b=271.2,tur='alt',m='ROMANO LUIS POLO',k='ELECTRICIAN. STRIKER AT THE WEEKEND'),
  dict(ad='toss',t=284.2,b=287.9,tur='alt',m='ANTONIO TOSSOLINI',k='CARPENTER'),
  dict(ad='valb',t=288.3,b=291.0,tur='alt',m='JUAN VALBONESI',k='SHOP WORKER'),
- dict(ad='sup',t=395.8,b=400.6,tur='alt',m='1931: THE SUPERBALL',k='PATENTED IN BELL VILLE, ARGENTINA'),
+ dict(ad='sup',t=399.1,b=403.2,tur='alt',m='1931: THE SUPERBALL',k='PATENTED IN BELL VILLE, ARGENTINA'),
  dict(ad='y37',t=414.2,b=417.4,tur='alt',m='1937',k='OFFICIAL IN ARGENTINA'),
  dict(ad='y50',t=418.2,b=422.6,tur='alt',m='1950',k='THE FIRST WORLD CUP WITHOUT A LACE'),
  dict(ad='sel',t=438.4,b=443.5,tur='soz',m='“The finishing stitching is always done by hand.”',k='SELECT, BALL MAKER, DENMARK'),

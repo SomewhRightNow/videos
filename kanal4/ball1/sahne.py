@@ -62,13 +62,21 @@ def acik_top(R,ip_gevsek=True,aci=56,balon=True,igne=True,yon=(0,-1,.42)):
 # ================= SAHNELER =================
 def a1():                                                       # kapali top: "Pick up an old football"
     masa_isik(); R=bos(); siyahbeyaz(R); kf(R,'rotation_euler',[(0,rad(12,8,20)),(T,rad(22,2,62))],'LINEAR'); kamera([(0,(2.0,-5.2,1.3)),(T,(.7,-3.5,.55))],[(0,(-.15,0,-.05)),(T,(.05,0,.05))],50,1.8,T=T,odak=[(0,4.6),(T,2.62)])
-def a2():                                                       # kamera dikisi parmak gibi izler: kenardan kenara
-    masa_isik(ana=1100); R=bos(); siyahbeyaz(R,K=40); G_={}; ky=lambda v:tuple(round(c,3) for c in v)
+def a2(b=0):                                                     # kamera dikisi parmak gibi izler: kenardan kenara
+    masa_isik(ana=260 if b else 1100); R=bos(); siyahbeyaz(R,K=40); G_={}; b and alan((-2.6,-1.9,.5),(0,-.6,.1),330,.5,(1,.80,.55)); ky=lambda v:tuple(round(c,3) for c in v)
     for x,y,_ in KEN: G_.setdefault(ky(x),[]).append(V(y)); G_.setdefault(ky(y),[]).append(V(x))
-    v=min((V(k) for k in G_),key=lambda k:(k-V((-.72,-.66,.22)).normalized()).length); yol=[v]; gor={ky(v)}
-    while len(yol)<5: n=max((q for q in G_[ky(yol[-1])] if ky(q) not in gor),key=lambda q:(q-yol[-1]).normalized().dot(V((1,.0,.12 if len(yol)%2 else -.05)))); yol.append(n); gor.add(ky(n))
+    v=min((V(k) for k in G_),key=lambda k:(k-V((.62,-.60,.50) if b else (-.72,-.66,.22)).normalized()).length); yol=[v]; gor={ky(v)}
+    while len(yol)<5: n=max((q for q in G_[ky(yol[-1])] if ky(q) not in gor),key=lambda q:(q-yol[-1]).normalized().dot(V((-.55,-.1,-.8) if b else (1,.0,.12 if len(yol)%2 else -.05)))); yol.append(n); gor.add(ky(n))
     Y=[a.lerp(b,k/8).normalized() for a,b in zip(yol,yol[1:]) for k in range(8)]+[yol[-1]]; Y=[sum(Y[max(0,k-3):k+4],V())/len(Y[max(0,k-3):k+4]) for k in range(len(Y))]; m=len(Y)-1; at=lambda u:(lambda z,k:Y[k].lerp(Y[min(m,k+1)],z-k))(min(m-1e-4,max(0,u)*m),int(min(m-1e-4,max(0,u)*m)))
-    N=20; kamera([(T*k/N,tuple(at(k/N*.94-.02)*1.98+V((-.10,0,.24)))) for k in range(N+1)],[(T*k/N,tuple(at(k/N*.94+.05)*.97)) for k in range(N+1)],42,3.,T=T,yumusak=False)
+    N=20; kamera([(T*k/N,tuple(at(k/N*(.60 if b else .94)-.02)*(1.72 if b else 1.98)+V((-.10,0,.24)))) for k in range(N+1)],[(T*k/N,tuple(at(k/N*(.60 if b else .94)+.05)*.97)) for k in range(N+1)],42,3.,T=T,yumusak=False)
+def a2b(): a2(1)                                                # yandan isik: dugum yok, sarkan ip yok
+def a3b():                                                      # ICERIDEN: dikis hattini deligin kenarina kadar izle
+    s=basla('carpentry_shop_02',1.3,60,arka=1.); R=bos(); op=yon_yuz((.2,1,.25)); siyahbeyaz(R,atla=[op]); B,S,I,IP=deriler(); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); ky=lambda v:tuple(round(c,3) for c in v); O_={ky(p) for p in YUZ[op]}
+    x,y=min(((V(x),V(y)) if ky(x) in O_ else (V(y),V(x)) for x,y,_ in KEN if (ky(x) in O_)!=(ky(y) in O_)),key=lambda e:e[1].z*1.2-e[1].x); y2=y+(y-x)*.9; p=lambda u:y2.lerp(x,u).normalized()
+    spot(C*3.2+V((.5,0,.9)),-C*.6,2600,34,(1,.86,.66),.25); alan((-.05,-.72,.30),(0,.6,-.1),13,.35,(1,.66,.40)); alan((.45,.1,-.55),(-.3,.5,.4),4.,.3,(.55,.72,1)); toz(110,kutu=((-.6,.6),(-.5,.8),(-.5,.6)),r=.0016,sur=.06,T=T,guc=1.2)
+    kamera([(0,tuple(p(0)*.42+V((0,-.10,.16)))),(T,tuple(p(1)*.46+V((0,-.12,.14))))],[(0,tuple(p(.35)*.96)),(T,tuple(p(1.)*.96+C*.05))],24,4.,T=T,odak=[(0,.62),(T,.58)])
+def a4d():                                                      # kamera acik delikten karanliga dalar: "cevap hala topun icinde"
+    masa_isik(ana=1000); R=bos(); acik_top(R); kf(R,'rotation_euler',[(0,rad(0,0,4)),(T,rad(0,0,-3))],'LINEAR'); kamera([(0,(.55,-2.9,.55)),(T,(-.16,-1.50,.26))],[(0,(-.05,-.6,.25)),(T,(-.30,-.55,.10))],38,2.6,T=T)
 def a3():                                                       # topun ICI: dikisler icerde, acik delikten isik
     s=basla('carpentry_shop_02',1.3,60,arka=1.); R=bos(); op=yon_yuz((.2,1,.25)); siyahbeyaz(R,atla=[op]); B,S,I,IP=deriler(); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); q=C.to_track_quat('X','Z')
     spot(C*3.2+V((.5,0,.9)),-C*.6,2600,34,(1,.86,.66),.25); alan((-.05,-.72,.30),(0,.6,-.1),15,.35,(1,.66,.40)); alan((.45,.1,-.55),(-.3,.5,.4),2.6,.3,(.55,.72,1)); toz(110,kutu=((-.6,.6),(-.5,.8),(-.5,.6)),r=.0016,sur=.06,T=T,guc=1.2)
@@ -241,10 +249,10 @@ def t7():                                                       # iceriden: diki
     spot((-1.8,-2.4,-3.2),(0,0,-.9),420,40,(1,.80,.56),.2); alan((2,1.6,-2.6),(0,0,-.8),40,.8,(.5,.72,1)); toz(90,kutu=((-1.6,1.6),(-2.2,.6),(-2.2,-.7)),r=.003,T=T,tohum=5); kamera([(0,(1.7,-2.4,-2.1)),(T,(-.3,-1.5,-1.55))],[(0,(0,0,-.75)),(T,(0,0,-.98))],42,4.,T=T)
 exec(open('/home/user/Filmler/kanal4/ball1/sahne2.py').read())
 import re
-SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bc]?|k[1-4]b?|kap[AB]',k)}
+SAH={k:v for k,v in list(globals().items()) if callable(v) and re.fullmatch('[a-ht][0-9]+[bcd]?|k[1-4]b?|kap[AB]',k)}
 if AD in SAH:
     SAH[AD]()
     if DEN and os.environ.get('PROVA'): ciz('pr_'+AD,T,384,216,S=3,sic=2,tek=[T*.06,T*.36,T*.66,T*.95])
     elif DEN and AD[:3]=='kap': ciz(AD,T,*[int(x) for x in os.environ.get('BOY','960,540,12').split(',')][:2],S=int(os.environ.get('BOY','960,540,12').split(',')[2]),sic=4,tek=TEK,th=int(os.environ.get('TH','0')))
     elif DEN: ciz(AD,T,640,360,S=8,sic=3,tek=TEK)
-    else: K_=AD in('a3','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=8 if AD=='h3' else 4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))
+    else: K_=AD in('a3','a3b','a6','e3','e4','f1','k3','t7','t3','h3','b1c'); ciz(AD,T,1280,720,S=8 if AD=='h3' else 4 if K_ else 3,sic=3 if K_ else 2,th=int(os.environ.get('TH','0')))

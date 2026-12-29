@@ -1,6 +1,6 @@
 # dik.py : dikey kisa videolar. dik.py ciz <no> -> dikey sahneleri cizer (kilitli) ; dik.py prova ad.. ; kisa listesi = ana filmin zaman araliklari
 import subprocess,os,sys,glob,time,shutil
-sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan import cekim
+sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan_kisa import cekim
 KISA={'dugum':[(.30,6.0),(6.0,10.35),(15.05,21.75),(325.25,331.0),(331.25,335.05),(348.5,352.42),(352.48,362.3),(366.2,370.15),(378.9,392.8)],
       'tabela':[(71.62,78.85),(53.45,64.3),(64.4,70.3),(79.0,91.6)]}
 TEK=dict(a4=6.95,t1=5.95,d2=11.3,d3=6.3,d4b=8.75)                 # ana filmden biraz uzun cizilen sahneler (kesit sonu sese gore)

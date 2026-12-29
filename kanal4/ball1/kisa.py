@@ -2,8 +2,8 @@
 # kisa.py <dugum|tabela> ses | kare t1,t2 | yap | kapak   -> /dev/shm/ball/cikti/kisa_<ad>.mp4
 import sys,os,re,json,difflib,subprocess,numpy as np,soundfile as sf,cv2
 sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from PIL import Image,ImageDraw,ImageFont,ImageFilter; from functools import lru_cache
-from plan import cekim; from script import L; import dik; from film import MK,V
-cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); Z=json.load(open('/dev/shm/ball/zaman.json'))['sat']
+from plan_kisa import cekim; L=json.load(open('/home/user/Filmler/kanal4/ball1/lines_kisa.json')); import dik; from film import MK,V
+cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); Z=json.load(open('/dev/shm/ball/zaman_kisa.json'))['sat']
 BAS={'dugum':(('FIND WHERE','IT ENDS'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('THIS BALL','CAN\'T EXIST'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
 SONY={'dugum':'FULL STORY ON THE CHANNEL','tabela':'FULL STORY ON THE CHANNEL'}; KUY=.9
 AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim(); tot=sum(b-a for a,b in R)+KUY; N=round(tot*F)

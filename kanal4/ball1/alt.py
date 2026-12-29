@@ -1,7 +1,7 @@
 # 9 dil SRT -> /dev/shm/ball/cikti/srt/ball1.<dil>.srt (Ingilizce kelime zamanli; digerleri satir zamani karakter oraniyla)
 import json,os,re,sys
-sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from script import L; from tr import T; from kurgu import SON,ATILAN
-Z=json.load(open('/dev/shm/ball/zaman_k.json'))['sat']; O='/dev/shm/ball/cikti/srt'; os.makedirs(O,exist_ok=True); T=dict(T,en=[l[1] for l in L]); LOC={'pt':'pt-BR'}
+sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from metin2 import TM; from kurgu import SON,ATILAN
+Z=json.load(open('/dev/shm/ball/zaman_k.json'))['sat']; O='/dev/shm/ball/cikti/srt'; os.makedirs(O,exist_ok=True); T={k:[s for i,s in enumerate(v) if i not in ATILAN] for k,v in TM.items()}; LOC={'pt':'pt-BR'}
 def bol(s,m=74):
     out=[]
     for p in [p for p in re.split(r'(?<=[.!?؟।:,،])\s+',s) if p]:
