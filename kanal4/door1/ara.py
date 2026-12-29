@@ -2,7 +2,7 @@
 import sys,glob,os,ctypes,json,numpy as np,cv2,OpenEXR,subprocess
 sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from concurrent.futures import ThreadPoolExecutor
 ad=sys.argv[1]; T=float(sys.argv[2]); D=f'/dev/shm/door/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; RF=json.load(open(D+'/kam.json'))['rf']; cv2.setNumThreads(1); KR=[float(x) for x in os.environ['KR'].split(',')] if os.environ.get('KR') else None
-import sulu; SU=sulu.SU.get(ad.rstrip('_')); PS=sulu.PUS.get(ad.rstrip('_')); import su as sm
+import sulu; SU=sulu.SU.get(ad.rstrip('_')); PS=sulu.PUS.get(ad.rstrip('_')); import su as sm,civa; DM=civa.KUR.get(ad.rstrip('_')); DM=DM and DM(T)
 def vek(f):
     g={}
     for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:
@@ -60,14 +60,15 @@ def tek(i,HV):
     for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
     R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
     if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_
-    if SU:
-        Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{}))
+    if SU or DM:
+        Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=civa.ciz(b,Z,kam,t,DM) if DM else sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{}))
     return np.clip(s+.5,0,255).astype(np.uint8)
-if SU: kam=sm.Kamera(D+'/kam.json'); uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
+if SU or DM: kam=sm.Kamera(D+'/kam.json')
+if SU: uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
 HV=ThreadPoolExecutor(2)
 if KR:
     for t in KR: cv2.imwrite(f'/dev/shm/door/k/{ad}_{t:g}.png',tek(round(t*24),HV))
     print('KARELER',ad,KR); sys.exit()
-n=int(round(T*24)); k=2 if SU else 1; o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
+n=int(round(T*24)); k=2 if SU or DM else 1; o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
 for i in range(n): o.stdin.write(tek(i,HV).tobytes())
 o.stdin.close(); o.wait(); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare',flush=True)

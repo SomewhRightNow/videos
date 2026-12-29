@@ -150,7 +150,7 @@ def e3(yakin=False):                                                       # civ
     def F(t):
         am=.062 if yakin else .008+.012*min(1,max(0,(t-T*.6)/(T*.3))); P=np.empty(((n+1)*(k+1),3)); a=np.linspace(0,2*np.pi,n+1)[:,None]; r=np.linspace(.605,1.035,k+1)[None]; z=-.235+am*(np.sin(a-t*5.2)*(r-.55)*1.5+.35*np.sin(3*a+t*7)*np.cos(r*9)+.25*np.sin(7*a-t*9+r*12)); P[:,0]=(r*np.cos(a)).ravel(); P[:,1]=(r*np.sin(a)).ravel(); P[:,2]=np.broadcast_to(z,(n+1,k+1)).ravel(); return P
     o=mesh('civa',[tuple(x) for x in F(0)],[(i*(k+1)+j,(i+1)*(k+1)+j,(i+1)*(k+1)+j+1,i*(k+1)+j+1) for i in range(n) for j in range(k)],[h]); N_=int(T*RF)+2; anahtar(o,lambda u:F(u*N_/RF),N_,N_/RF); R=random.Random(6); D=mesh('dam',*kure(1,16,12)[:2],[h]); D.location=(0,0,-9)
-    for i in range(120):
+    for i in range(0):                                          # damlalar civa.py'de (24 fps) cizilir
         q=D.copy(); bpy.context.scene.collection.objects.link(q); s=R.uniform(.006,.026); q.scale=(s,s,s*.8); a=R.uniform(-2.4,-.7); t0=(T*.05+R.random()*T*.8) if yakin else (T*.80+R.random()*T*.3); vx=R.uniform(.35,1.0); vz=R.uniform(.5,1.5)
         for f in range(0,int(T*RF)+3):
             t=f/RF-t0; r=1.05+vx*max(0,t)*.8; z=-.17+vz*max(0,t)-4.9*max(0,t)**2; z=max(z,-.975); q.location=(r*math.cos(a),r*math.sin(a),z if t>0 else -9); q.keyframe_insert('location',frame=f)
@@ -162,8 +162,8 @@ def e3(yakin=False):                                                       # civ
         for o_ in [kutu(0,0,0,.92,.03,1.5,pen)]+[kutu(x_,-.05,z_,b_,.07,h_,cer,pah=.008) for x_,z_,b_,h_ in ((0,0,.05,1.5),(0,.2,.92,.05),(-.48,0,.09,1.62),(.48,0,.09,1.62),(0,.78,1.05,.09),(0,-.78,1.12,.12))]: o_.parent=w_
     nokta(-2.1,1.6,.9,34,(1,.58,.26),.08); nokta(2.0,1.2,.3,26,(1,.58,.26),.08); koy('Lantern_01',-2.1,1.6,-1.,.42)
     e.rotation_euler=(0,0,0)
-    for f in range(0,int(T*RF)+3): t=f/RF; k_=1. if yakin else .0; e.rotation_euler=(.018*k_*math.sin(t*23),.018*k_*math.sin(t*19+1),t*.9); e.keyframe_insert('rotation_euler',frame=f)
-    nokta(0,0,1.15,120,(1,.66,.34),.10); alan((-1.9,-1.7,2.3),(0,0,0),150,1.1,(.55,.72,1.)); alan((1.8,1.5,1.9),(0,0,0),110,1.,(.6,.78,1.)); cam([(0,(-.9,-1.75,.42)),(T,(-.2,-1.9,.34))],[(0,(-.1,-.7,-.2)),(T,(.05,-.8,-.26))],mm=30,f=3.6,sars=5.) if yakin else cam([(0,(1.35,-2.72,1.42)),(T*.4,(.8,-2.3,.75)),(T,(.35,-1.85,.42))],[(0,(0,0,.9)),(T*.4,(.1,-.4,.1)),(T,(.08,-.75,-.22))],mm=32,f=4.,sars=3.2); bitir(.8)
+    for f in range(0,int(T*RF)+3): t=f/RF; k_=1. if yakin else .0; e.rotation_euler=(.018*k_*math.sin(t*23),.018*k_*math.sin(t*19+1),t*(.9 if yakin else .32)); e.keyframe_insert('rotation_euler',frame=f)
+    nokta(0,0,1.15,120,(1,.66,.34),.10); alan((-1.9,-1.7,2.3),(0,0,0),150,1.1,(.55,.72,1.)); alan((1.8,1.5,1.9),(0,0,0),110,1.,(.6,.78,1.)); cam([(0,(-1.05,-2.25,.62)),(T,(-.25,-2.45,.50))],[(0,(-.05,-.95,-.36)),(T,(.12,-1.05,-.46))],mm=26,f=4.,sars=5.) if yakin else cam([(0,(1.35,-2.72,1.42)),(T*.4,(.8,-2.3,.75)),(T,(.35,-1.85,.42))],[(0,(0,0,.9)),(T*.4,(.1,-.4,.1)),(T,(.08,-.75,-.22))],mm=32,f=4.,sars=3.2); bitir(.8)
 def e4():                                                       # fener odasinin cami patlar (agir cekim)
     basla(None); gok((.012,.02,.035),(.10,.15,.20),.8); L=mercek(); [setattr(o.location,'z',o.location.z+.2) for o in L]; g=duz('dik',(.16,.03,.02),.4,Metallic=.4); c=duz('cm2',(.80,.93,.97),.06,Transmission_Weight=.45,IOR=1.45); r=2.1; n=12; R=random.Random(4); t0=T*.18
     for i in range(n):
@@ -179,19 +179,26 @@ def e4():                                                       # fener odasinin
             for fr in range(0,int(T*RF)+3): t=max(0,fr/RF-t0-d*.10)*.15; o.location=tuple(p0+v0*t+np.array([0,0,-4.9*t*t*.7])); o.rotation_euler=tuple(x*t for x in w0); o.keyframe_insert('location',frame=fr); o.keyframe_insert('rotation_euler',frame=fr)
             dogrusal(o)
     nokta(0,0,1.35,160,(1,.62,.30),.12); alan((0,6,3),(0,0,1.4),1300,4,(.55,.75,1.)).visible_camera=False; alan((-3,-4,3.5),(0,0,1),60,1.5,(.6,.78,1.)); cam([(0,(-1.7,-3.4,1.5)),(T,(-.9,-3.0,1.2))],[(0,(0,.6,1.45)),(T,(0,.5,1.35))],mm=24,sars=2.2); bitir(.5)
-def e5():                                                       # dipte catlak
-    firtina(kesik=None,dalga=False,ic=False,kapi=False,su_=False,on=0.,arka=0.); R=random.Random(12); m=duz('ctl',(.004,.004,.005),.9); zz=-Rd(10)*math.cos(math.pi/8); t0=T*.10
-    def dal(x,z,a,n,kal,t1,sur):
-        P=[(x,z)]
-        for i in range(n): a+=R.gauss(0,.42); a=max(-.9,min(.9,a)) ; x+=math.sin(a)*.09; z+=math.cos(a)*.09; P.append((x,z))
-        cu=bpy.data.curves.new('c','CURVE'); cu.dimensions='3D'; cu.bevel_depth=kal; cu.bevel_resolution=1; s=cu.splines.new('POLY'); s.points.add(len(P)-1)
-        for i,(px,pz) in enumerate(P): s.points[i].co=(px,zz-(pz-9.8)*-.0465*1.0+.004,pz,1); s.points[i].radius=max(.12,1-i/len(P))
-        cu.materials.append(m); o=bpy.data.objects.new('c',cu); bpy.context.scene.collection.objects.link(o)
-        for t,v in ((0,0.),(t1,0.),(t1+sur,1.)): cu.bevel_factor_end=v; cu.keyframe_insert('bevel_factor_end',frame=t*RF)
-        return P
-    A_=dal(-.2,9.02,.15,38,.055,t0,T*.55); 
-    for k,sg in ((7,1),(12,-1),(17,1),(22,-1),(27,1)): dal(*A_[k],sg*.85,R.randint(9,16),.028,t0+T*.55*k/34,T*.25)
-    alan((-5,-8.4,12.5),(0,-4,10),620,.8,(.72,.85,1.)); alan((4.5,-6,9.4),(0,-4,10),70,.5,(1,.62,.35)); cam([(0,(1.3,-6.6,9.5)),(T,(-.7,-7.8,10.3))],[(0,(-.1,-4.2,9.7)),(T,(0,-4.2,10.5))],mm=36,sars=1.6); bitir(.9)
+def e5():                                                       # dipte catlak: tasin icine giren ince, koseli yarik (serit: kirik kenar + siyah ic)
+    firtina(kesik=None,dalga=False,ic=False,kapi=False,su_=False,on=0.,arka=0.); R=random.Random(21); ic_=duz('ctl',(.0015,.0015,.002),1.); ke=pbr('ctk','seaside_rock',.12,(.95,.92,.88),nor=1.2,uv='obj',puruz=.95); zz=-Rd(10)*math.cos(math.pi/8); t0=T*.10
+    ck=math.cos(math.pi/8); yuz=lambda px,pz,o:(px,-(Rd(9)+(Rd(12)-Rd(9))*(pz-9)/3)*ck-o,pz)      # duvarin gercek yuzu (9-12 m arasi duz)
+    def dal(x,z,a,n,gen,t1,sur):
+        P=[(x,z)]; a0=a
+        for i in range(n):
+            a=.45*a+.55*a0+R.choice((-1,1))*R.uniform(.25,.95); a=max(-1.35,min(1.35,a)); l=R.uniform(.035,.115); x+=math.sin(a)*l; z+=math.cos(a)*l; P.append((x,z))
+        m=len(P); W_=[gen*(1-i/(m-1))**.7*R.uniform(.55,1.35) for i in range(m)]; J=[[R.uniform(.5,1.6) for _ in range(m)] for _ in range(4)]
+        def serit(ad,mat,ek,o_,ja,jb):
+            def F(u):
+                t=u*N_/RF; L=[]
+                for i,(px,pz) in enumerate(P):
+                    p0,p1=P[max(i-1,0)],P[min(i+1,m-1)]; dx,dz=p1[0]-p0[0],p1[1]-p0[1]; h=math.hypot(dx,dz) or 1; nx,nz=dz/h,-dx/h; k=min(1,max(0,(t-t1-sur*i/m)/.28)); k=k*k*(3-2*k); w=W_[i]*k; e_=ek*k*(1-i/m*.7)
+                    a_=w*.5+e_*J[ja][i]; b_=w*.5+e_*J[jb][i]; L+=[yuz(px-nx*a_,pz-nz*a_,o_),yuz(px+nx*b_,pz+nz*b_,o_)]
+                return np.array(L)
+            o=mesh(ad,[tuple(v) for v in F(1)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(m-1)],[mat]); anahtar(o,F,N_,N_/RF)
+        serit('kenar',ke,.013 if gen>.03 else .0045,.004,0,1); serit('yarik',ic_,0.,.008,2,3); return P
+    N_=int(T*RF)+2; A_=dal(-.30,9.0,.16,32,.044,t0,T*.6)
+    for k,sg in ((6,1),(13,-1),(21,1)): dal(*A_[k],sg*1.05,R.randint(7,12),.014,t0+T*.6*k/32,T*.22)
+    alan((-5,-8.4,12.5),(0,-4,10),620,.8,(.72,.85,1.)); alan((4.5,-6,9.4),(0,-4,10),110,.5,(1,.62,.35)); cam([(0,(1.3,-6.6,9.5)),(T,(-.7,-7.3,10.0))],[(0,(-.1,-4.2,9.6)),(T,(.05,-4.2,10.0))],mm=36,sars=1.6); bitir(.9)
 def e6():                                                       # ayak genisler + beton halka
     insaat(su_=False); yukselen([(0,40.),(T,40.)],ust=False); [o.__setattr__('hide_render',False) for o in bpy.data.objects if o.name.split('.')[0] in ('kor','sac','fo1','fo2','fo3','lamba')]; ayak(L=[(0,.62),(T*.12,.62),(T*.50,1.),(T,1.)]); b=pbr('btn','concrete_floor_worn_001',.35,(.95,.93,.86),nor=.9,uv='obj',puruz=.8,kir=.4); h=halka([(5.4,8.9),(5.4,13.2),(5.0,13.5),(4.2,13.5)],8,math.pi/8,b,'bhalka'); t1=T*.60; k=[(0,.02),(t1,.02),(t1+T*.22,1.),(T,1.)]
     for t,s in k: h.scale=(1,1,s); h.location.z=8.9*(1-s); h.keyframe_insert('scale',frame=t*RF); h.keyframe_insert('location',frame=t*RF)
