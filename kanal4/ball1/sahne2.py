@@ -315,7 +315,7 @@ def a4c():
 def d4(yan=0):                                                  # Ingiliz yol tabelasi
     basla('suburban_football_field',.95,200,arka=1.); e=bos('tb',(0,0,2.2)); m=resim('tb',DK+'/tabela.png',.35,Coat_Weight=.3); mesh('tb',[(-2.4,0,-1.5),(2.4,0,-1.5),(2.4,0,1.5),(-2.4,0,1.5)],[(0,1,2,3)],[m],[(0,0),(1,0),(1,1),(0,1)],par=e); g=duz('gl',(.45,.46,.47),.4,Metallic=1.); kutu('ar',(-2.42,.01,-1.52),(2.42,.08,1.52),g,par=e); [mesh('dr',*boru([(x,.16,-8),(x,.16,1.4)],.09,16),[g],par=e) for x in (-1.5,1.5)]; zemin(z=-5,ton=(.4,.5,.3)); cim(60000,(-14,14),(-6,26),-5,1.7,bosluk=None); spot((-7,-8,8),(0,0,2),4200,30,(1,.80,.54),.4); kf(e,'rotation_euler',[(0,rad(0,0,-1)),(T*.3,rad(.5,0,.6)),(T*.6,rad(-.4,0,-.5)),(T,rad(.3,0,.4))]); toz(90,kutu=((-4,4),(-6,-1),(-1,4)),r=.006,T=T,guc=2.)
     if yan: kamera([(0,(-3.4,-3.0,1.2)),(T,(-1.6,-2.4,2.3))],[(0,(-1.0,0,2.2)),(T,(-1.0,0,2.15))],40,3.,T=T)
-    else: kamera([(0,(3.6,-10.5,-1.8)),(T,(-.6,-6.4,1.6))],[(0,(0,0,1.6)),(T,(-.2,0,2.1))],38,3.2,T=T)
+    else: kamera([(0,(2.5,-7.9,-.7) if os.environ.get('DIK') else (3.6,-10.5,-1.8)),(T,(-.6,-6.4,1.6))],[(0,(0,0,1.6)),(T,(-.2,0,2.1))],38,3.2,T=T)
 def d4b(): d4(1)
 def kirlicam(g=1.2):                                            # arkadan isikli, tozlu atolye cami: yukarisi parlak, asagisi koyu, lekeli
     m=bpy.data.materials.new('cam'); m.use_nodes=True; t=m.node_tree; N=t.nodes; N.clear(); L=t.links; o=N.new('ShaderNodeOutputMaterial'); e=N.new('ShaderNodeEmission'); L.new(e.outputs[0],o.inputs[0]); k=N.new('ShaderNodeTexCoord'); a=N.new('ShaderNodeSeparateXYZ'); L.new(k.outputs['Object'],a.inputs[0])

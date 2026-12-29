@@ -1,8 +1,8 @@
 # dik.py : dikey kisa videolar. dik.py ciz <no> -> dikey sahneleri cizer (kilitli) ; dik.py prova ad.. ; kisa listesi = ana filmin zaman araliklari
 import subprocess,os,sys,glob,time,shutil
 sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan_kisa import cekim
-KISA={'dugum':[(.30,6.0),(6.0,10.35),(15.05,21.75),(325.25,331.0),(331.25,335.05),(348.5,352.42),(352.48,362.3),(366.2,370.15),(378.9,392.8)],
-      'tabela':[(71.62,78.85),(53.45,64.3),(64.4,70.3),(79.0,91.6)]}
+KISA={'tabela':[(71.62, 78.85), (53.45, 64.3), (64.4, 70.3), (79.0, 91.6)],
+      'dugum':[(0.3, 6.0), (6.0, 10.35), (15.05, 21.75), (325.25, 331.0), (331.25, 335.05), (348.5, 352.42), (352.48, 362.3), (366.2, 370.15), (378.9, 392.8)]}
 TEK=dict(a4=6.95,t1=5.95,d2=11.3,d3=6.3,d4b=8.75)                 # ana filmden biraz uzun cizilen sahneler (kesit sonu sese gore)
 def parcalar(a,b):                                              # [a,b] film araligi -> [(ad,tur,giris,sure)] ; .6 sn alti kirinti komsuya katilir
     o=[[c['ad'],c['tur'],max(a,c['a']),min(b,c['b']),c['a']] for c in cekim() if min(b,c['b'])-max(a,c['a'])>1e-3]; k=0
@@ -24,6 +24,13 @@ def sahneler():
     return o
 if __name__=='__main__':
     m=sys.argv[1]; assert m in('ciz','prova'); H=sahneler(); TH=os.environ.get('TH','2')
+    if m=='ciz':                                               # ayni anda en cok 2 cizici (bellek)
+        import fcntl
+        for y in (1,2):
+            KL=open(f'/dev/shm/ball/dik_yuva{y}','w')
+            try: fcntl.flock(KL,fcntl.LOCK_EX|fcntl.LOCK_NB); break
+            except OSError: KL=None
+        if KL is None: print('IKI CIZICI ZATEN CALISIYOR'); sys.exit()
     if m=='prova': H={k:v for k,v in H.items() if k in sys.argv[2:] or len(sys.argv)<3}
     for ad,(T,rf,kes) in H.items():
         e=dict(os.environ,DIK='1',LENS=str(LENS.get(ad,1)),KES=str(kes),RF=str(rf),TH=TH,OMP_NUM_THREADS=TH,MB='3' if rf<=4 else '5',BLENDER_USER_RESOURCES='/dev/shm/film12/bl')
