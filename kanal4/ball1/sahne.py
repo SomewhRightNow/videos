@@ -163,7 +163,7 @@ def d6():                                                       # dikisler tek t
 class Makro:
     """x boyunca dikis. ga(x,u) aralik, si(x,u) ip gerginligi(0 gevsek 1 gergin); u 0..1 -> t0..t0+sure"""
     def __init__(s,ga,si,n=24,t0=0.,sure=None,uz=3.,rung=None,seyrek=.34,hdri='carpentry_shop_02',rot=140,ana=260,arka=.55):
-        s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(8.,0.),(4.5,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(0,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz
+        s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); gren(B,guc=1.,uzak=.008,leke=.025); gren(S,guc=.6,leke=.06); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(8.,0.),(4.5,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(0,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz
         for sg,mt in ((-1,B),(1,S)):
             def F(u,sg=sg): return [(x,sg*(ga(x,u)/2+y),z-.05*math.exp(-(y/.5)**2)*(1-min(1,ga(x,u)/.3))+.012*math.sin(x*5+sg)*math.sin(y*4)) for x in [-uz+2*uz*i/X for i in range(X+1)] for y,z in PR]
             m=len(PR); fs=[(i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1) if sg<0 else (i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j) for i in range(X) for j in range(m-1)]; vs=F(0); o=mesh('deri',vs,fs,[mt,I],[(v[0]*1.5,v[1]*1.5-v[2]*1.5) for v in vs]); q=o.modifiers.new('k','SOLIDIFY'); q.thickness=.085; q.offset=-1; q.material_offset=1; q.material_offset_rim=1
