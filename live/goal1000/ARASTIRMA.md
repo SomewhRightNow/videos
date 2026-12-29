@@ -21,3 +21,7 @@ Ana soru: iki kişi 1.000. golünü zaten kutladı, Ronaldo neden yine de "ilk" 
 - Brasil de Fato + ESPN Brasil (13258285) okundu: 14.11.1969 hazırlık maçı, João Pessoa; penaltıyla 999; Jair Estevão yere düştü; bilerek yedek kalecisiz çıkmışlar; Pelé son 15 dk kalede; stat yuhaladı (Aguinaldo Moreira); plan (Jair: Júlio Mazzei'nin planı; Pelé: 'mas foi para não sair o milésimo, né?').
 - 19.11.1969 Maracanã Vasco, penaltı, maç ~20 dk durdu. Folha 1995: unutulan gol = ordu takımı, 1959 Güney Amerika Şampiyonası, Paraguay maçı.
 - Farklı ayrıntı: Aguinaldo'ya göre numara 'rakip kolaylık gösterirse' yapılacaktı; Jair'e göre amaç golün Maracanã'da olmasıydı. Videoda Jair'in sözü 'that goalkeeper said' diye geçer.
+
+## 29.12 liste doğrulaması (p13/p14 ekrandaki daktilo listesi)
+- Brasil de Fato: Ekim başı 989; Portuguesa 6-2 (4 gol) -> 993; Coritiba 3-1 (2) -> 995; Flamengo 4-1 (1) -> 996; Santa Cruz 4-0 (2) -> 998; Botafogo-PB pen. -> 999; Vasco -> 1.000. Ekrandaki liste bununla aynı. Netvasco/O Globo: Santa Cruz sonrası 998, Botafogo-PB 999 aynı; Portuguesa sonrası '990' yazıyor (kendi içinde tutarsız).
+- YENİ: Placar (1999) 1960 Polonya maçında bir golün aslında Coutinho'nun olduğunu söyledi (sayı bir düşer). Bu yüzden '999 aslında 1.000' SADECE Folha 1995 sayımına göre -> videoda 'BY THE 1995 RECOUNT' etiketi, açıklamada not. 1959 ordu maçının rakibi kaynaklarda çelişik (Paraguay / Uruguay) -> söylenmez.

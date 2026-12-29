@@ -3,7 +3,7 @@ import sys,os,re,json,subprocess,numpy as np,soundfile as sf,cv2
 H0='/home/user/Filmler/'; sys.path[:0]=[H0+'live/goal1000',H0+'kanal4/ball1',H0+'_engine/tools']; from PIL import Image,ImageDraw,ImageFont,ImageFilter; from functools import lru_cache
 from plan import C,TOT; from leke import sil; import cagri; cv2.setNumThreads(2); W,H,F=1440,2560,24; G='/dev/shm/g1000'; O=G+'/cikti'; FD=H0+'fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); IG=os.environ.get('IG')=='1'; N=round(TOT*F); ZM=json.load(open(H0+'live/goal1000/zaman.json')); [x.__setitem__(1,63.6) for x in ZM if x[3]==7 and x[0]=='was']; SA=(255,196,40,255)
 DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}; CAG=[(50.2,3.5,'MORE STORIES LIKE THIS')]; KAP=75.95                       # soru en acikken + kapanis
-ETI=[(13.1,2.3,'JOÃO PESSOA · NOV 14, 1969'),(40.65,3.3,'MARACANÃ · NOV 19, 1969')]; VUR=[(16.3,1.65,'999'),(47.35,1.55,'1,000')]   # tarih etiketi ; dev sayi
+ETI=[(13.1,2.3,'JOÃO PESSOA · NOV 14, 1969'),(40.65,3.3,'MARACANÃ · NOV 19, 1969'),(61.6,3.6,'BY THE 1995 RECOUNT')]; VUR=[(16.3,1.65,'999'),(47.35,1.55,'1,000')]   # tarih etiketi ; dev sayi
 def oku(ad,ss,n,tur):
     if tur=='s': f=f'/dev/shm/ball/sd/{ad}.mp4'; vf=''; w,h=720,1280
     else: f=f'{G}/mk/{ad}.mp4'; w,h=W,H; vf='crop=ih*9/16:ih:0:0,eq=saturation=.42:contrast=1.06:gamma=.92,colorbalance=rm=.06:bm=-.07:rs=.03:bs=-.04,'
