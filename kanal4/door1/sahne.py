@@ -118,4 +118,5 @@ if __name__=='__main__':
         exec(open('/home/user/Filmler/kanal4/door1/sahne4.py').read())
         if ad not in globals(): exec(open('/home/user/Filmler/kanal4/door1/sahne4.py').read())
     if ad not in globals(): exec(open('/home/user/Filmler/kanal4/door1/sahne5.py').read())
+    if ad in ('b1','b3'): exec(open('/home/user/Filmler/kanal4/door1/sahne6.py').read())
     globals()[ad]()

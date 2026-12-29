@@ -18,7 +18,7 @@ def al(f):
         if f==F[-1]: ve[f]=(ve[f][0],-ve[f][0],ve[f][2])
         for k in [k for k in im if k<f-3]: im.pop(k); ve.pop(k)
     return im[f],ve[f]
-H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; C=ctypes.CDLL('/dev/shm/door/splat.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8)
+H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; C=ctypes.CDLL('/dev/shm/door/splat.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8); K5=np.ones((7,7),np.uint8); KNR=ad.rstrip('_') in ('c0','c3','c4','i6a')   # calisma odasi: odak disi kenarlarda tirtik -> dar bantta ortanca
 def sac(I,v,u): o=np.empty((H,W,3),np.float32); w=np.empty((H,W),np.float32); z=np.empty((H,W),np.float32); e=np.empty((H,W),np.float32); C.splat(fp(I),fp(v[0]),fp(v[1]),fp(v[2]),H,W,fl(u),fp(o),fp(w),fp(z),fp(e)); return o,w,z,e
 def kare(t):
     p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k)
@@ -30,7 +30,9 @@ def kare(t):
             s=cv2.blur(g,(r,r)); d=cv2.blur(o*(g[...,None]),(r,r)); q=(m>0)&(s>.02); o[q]=(d[q]/s[q][:,None]); m[q]=0
             if not m.any(): break
             g=(1-m).astype(np.float32)
-    zz=np.minimum(a[2],b[2]); z=np.minimum(zz,1e5); j=((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8); j=cv2.dilate(j,K9); C.leke(fp(o),j.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)),H,W,fl(14),2,2); q=zz>1e8
+    zz=np.minimum(a[2],b[2]); z=np.minimum(zz,1e5); j=((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8); j=cv2.dilate(j,K9); C.leke(fp(o),j.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)),H,W,fl(14),2,2)
+    if KNR: e3=cv2.dilate(((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8),K5)>0; o[e3]=cv2.GaussianBlur(cv2.medianBlur(o,5),(3,3),0)[e3]
+    q=zz>1e8
     if q.any(): zz=np.where(q,cv2.erode(np.where(q,1e9,zz).astype(np.float32),K9),zz)
     return o,np.minimum(zz,1e6)
 KJ=json.load(open(D+'/kam.json')); GER=bool(KJ.get('y24')) and not os.environ.get('ESKI')

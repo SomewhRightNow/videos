@@ -1,7 +1,7 @@
 # door1 kunye: 9 dil (+3 bolge kopyasi) -> /dev/shm/door/cikti/meta.json + KUNYE_door1.txt
 import json,os
 O='/dev/shm/door/cikti'; os.makedirs(O,exist_ok=True)
-CR=('3D scenes: The World Amazes. The storm, the tower and the keeper are our own 3D recreation; the original 1989 photograph by Jean Guichard is not shown. Textures and furniture: Poly Haven (CC0). Real footage: Mixkit. '
+CR=('3D scenes: The World Amazes. The storm, the tower and the keeper are our own 3D recreation; the original 1989 photograph by Jean Guichard is not shown. Map imagery: Sentinel-2 cloudless (s2maps.eu) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016, CC BY 4.0. Textures and furniture: Poly Haven (CC0). Real footage: Mixkit. '
     'Sources include French heritage records (Mérimée, DRAC Bretagne), the 2019 studies of La Jument by Denarié, Fady, Filipot and colleagues, and interviews with former keepers. Accounts differ on why the keeper came down; the film tells both. '
     'Music: "Interloper", "Lost Frontier", "Rising Tide", "With the Sea", "Oppressive Gloom", "Ossuary 7 - Resolve", "Anxiety", "Stormfront", "The Dread" and "Heart of Nowhere" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Narration uses an AI-generated voice.')
 M={
