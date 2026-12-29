@@ -42,7 +42,7 @@ def baslik(S,z0=330,k2=1):
     for k,s in enumerate(S): z=boy(s,f,1270,z0); d.text((W/2,y),s,font=f(z),fill=(255,255,255,255) if k<k2 else (255,196,40,255),anchor='ma',stroke_width=16,stroke_fill=(6,6,8,255)); y+=int(z*.92)
     return np.asarray(goz(im,28,.85))
 @lru_cache(1)
-def etiket(): f=fn('Outfit-Bold.ttf',40); im=Image.new('RGBA',(W,110),(0,0,0,0)); d=ImageDraw.Draw(im); s=' '.join('3D RECREATION'.replace(' ','  ')); d.text((W/2,50),'3D RECREATION',font=f,fill=(255,255,255,235),anchor='mm',stroke_width=4,stroke_fill=(8,8,10,220)); return np.asarray(goz(im,14,.7))
+def etiket(): f=fn('Outfit-Bold.ttf',52); im=Image.new('RGBA',(W,110),(0,0,0,0)); d=ImageDraw.Draw(im); d.text((W/2,50),'3D RECREATION',font=f,fill=(255,255,255,235),anchor='mm',stroke_width=4,stroke_fill=(8,8,10,220)); return np.asarray(goz(im,14,.7))
 def koy(k,o,y,al=1.,dy=0): y=int(y+dy); q=k[y:y+o.shape[0]]; o=o[:q.shape[0]]; a=o[...,3:].astype(np.float32)/255*al; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
 ez=lambda x:1-(1-min(1,max(0,x)))**3
 T0={}                                                          # soz icindeki buyuk rakam/etiket: (bas,bit,satirlar)
@@ -55,12 +55,12 @@ def kare(k,f):
         if a-.05<=t<b: u=min(ez((t-a+.05)/.18),ez((b-t)/.15)); koy(f,baslik(S,300,1),300,u,(1-u)*30)
     for i,(c,e) in enumerate(KP):
         if c[0][1]-.03<=t<e and t>=1.95: v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),1640,min(1,.4+u),(1-u)*26); break
-    if 2.15<=t<6.2: u=min(1,(t-2.15)/.3,(6.2-t)/.3); koy(f,etiket(),1815,.85*u)
+    if 2.15<=t<6.2: u=min(1,(t-2.15)/.3,(6.2-t)/.3); koy(f,etiket(),330,.9*u)
     s,n=CAG
     if t>=s: g=cagri.gir(t-s,n); koy(f,np.asarray(cagri.ciz(W,UST,t-s,**DUG)),300,g,(1-g)*-70)
     return f
 def oku(ad,ss,n):
-    f=f'/dev/shm/door/sd/{ad}.mp4'; en=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(',')); w,h=(en,en*16//9); p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss:.4f}','-i',f,'-an','-vf',f'fps={F},format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); s=None
+    f=f"{os.environ.get('SD','/dev/shm/door/sd')}/{ad}.mp4"; en=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(',')); w,h=(en,en*16//9); p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss:.4f}','-i',f,'-an','-vf',f'fps={F},format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); s=None
     for i in range(n):
         b=p.stdout.read(w*h*3)
         if len(b)==w*h*3:
