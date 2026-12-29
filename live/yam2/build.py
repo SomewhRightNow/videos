@@ -38,9 +38,9 @@ pw, ph = 900, 160; sx = (W - pw) / 2; sy = 2370; d.rounded_rectangle([sx, sy, sx
 g1, g3 = fB(76), fB(48); tw = d.textlength('SUBSCRIBE', font=g1); bx = sx + (pw - tw - 80) / 2; by = sy + 24; pr = 'NEVER MISS A GOAL'
 d.ellipse([bx, by + 6, bx + 48, by + 54], fill=WHITE); d.rectangle([bx + 3, by + 31, bx + 45, by + 54], fill=WHITE); d.rectangle([bx - 5, by + 50, bx + 53, by + 58], fill=WHITE); d.ellipse([bx + 17, by + 56, bx + 31, by + 68], fill=WHITE)
 d.text((bx + 80, sy + 6), 'SUBSCRIBE', font=g1, fill=WHITE); d.text((W / 2, sy + 122), pr, font=g3, fill=WHITE, anchor='mm'); im.save(f'{T}/ov.png')
-VF = (f"[0:v]deblock=filter=weak:block=4,nlmeans=s=1.4:p=5:r=9,scale={W}:{VH}:flags=lanczos,setsar=1,cas=0.55,eq=contrast=1.03:saturation=1.06[v];color=c=0x0b0c10:s={W}x{H}:r=30[bg];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]")
+VF = (f"[0:v]setpts=PTS-STARTPTS,deblock=filter=weak:block=4,nlmeans=s=1.4:p=5:r=9,scale={W}:{VH}:flags=lanczos,setsar=1,cas=0.55,eq=contrast=1.03:saturation=1.06[v];color=c=0x0b0c10:s={W}x{H}:r=30[bg];[bg][v]overlay=0:{VY}:shortest=1[b];[b][1:v]overlay=0:0,format=yuv420p[o]")
 if 'onizleme' in sys.argv:
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '3', '-i', 'src.mp4', '-i', f'{T}/ov.png', '-filter_complex', VF, '-map', '[o]', '-frames:v', '1', f'{T}/on.png'], check=True); sys.exit()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '4.6', '-i', 'src.mp4', '-i', f'{T}/ov.png', '-filter_complex', VF, '-map', '[o]', '-frames:v', '1', f'{T}/on.png'], check=True); sys.exit()
 lj = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'src.mp4', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; q = json.loads(lj[lj.rfind('{'):lj.rfind('}') + 1])
 AF = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={q['input_i']}:measured_TP={q['input_tp']}:measured_LRA={q['input_lra']}:measured_thresh={q['input_thresh']}:offset={q['target_offset']}:linear=true,aresample=48000"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'src.mp4', '-loop', '1', '-i', f'{T}/ov.png', '-filter_complex', VF, '-map', '[o]', '-map', '0:a', '-af', AF, '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '45M', '-bufsize', '90M', '-pix_fmt', 'yuv420p',
