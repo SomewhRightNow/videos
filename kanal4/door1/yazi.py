@@ -13,7 +13,7 @@ Y=[dict(ad='rec1',t=.25,b=15.9,tur='etiket',m='3D RECREATION'),
  dict(ad='f400',t=140.9,b=145.2,tur='num',n=400000,m='FRANCS',k='LEFT IN HIS WILL, 1904'),
  dict(ad='yil7',t=157.4,b=161.8,tur='num',n=7,m='YEARS TO FINISH IT',k='OR THE MONEY GOES TO SOMEBODY ELSE'),
  dict(ad='s17',t=171.0,b=177.9,tur='liste',o=[(171.1,17,'LANDINGS'),(176.4,52,'HOURS OF WORK')]),
- dict(ad='p6',t=184.8,b=189.4,tur='liste',o=[(184.85,59,'LANDINGS'),(187.8,6,'% OF THE STONE')]),
+ dict(ad='p6',t=184.8,b=189.4,tur='liste',o=[(184.85,59,'LANDINGS'),(187.8,6,'OF THE STONEWORK','%')]),
  dict(ad='g85',t=196.2,b=201.6,tur='num',n=85,m='DAYS OF WORK',k='IN SEVEN YEARS'),
  dict(ad='o15',t=221.4,b=226.0,tur='alt',m='OCTOBER 15, 1911',k='THE LAMP IS LIT, HALF A YEAR LATE'),
  dict(ad='t1000',t=305.6,b=309.4,tur='num',n=1000,m='TONNES',k='OF PULL, PLANNED FOR EACH CABLE'),
@@ -31,12 +31,12 @@ Y=[dict(ad='rec1',t=.25,b=15.9,tur='etiket',m='3D RECREATION'),
  dict(ad='yarim',t=603.4,b=605.9,tur='metin',n='0.5–1',m='SECOND',k='FROM BREAKING TO THE TOP OF THE TOWER'),
  dict(ad='t18',t=614.9,b=618.5,tur='num',n=18,m='TONNES',k='ON EVERY SQUARE METRE'),
  dict(ad='rec3',t=618.6,b=634.9,tur='etiket',m='3D RECREATION'),
- dict(ad='deniz',t=636.6,b=643.6,tur='soz',m='“A little further out, and I wouldn’t have made it back inside.”',k='THÉODORE MALGORN, IN HIS OWN WORDS, SHORTENED'),
+ dict(ad='deniz',t=636.6,b=643.6,tur='soz',m='“If I’d been a little further out, I wouldn’t have made it back inside.”',k='THÉODORE MALGORN, KEEPER'),
  dict(ad='sor2',t=647.6,b=653.9,tur='sorular',o=[(647.6,'WAS THIS HIS LAST SECOND?',1),(647.8,'WHY OPEN THE DOOR?',1),(649.4,'WHY WAS THE TOWER STILL STANDING?',2)]),
  dict(ad='w18',t=661.0,b=665.3,tur='alt',m='WINTER 2018',k='SENSORS INSIDE LA JUMENT'),
  dict(ad='m19',t=673.3,b=677.1,tur='num',n=19,m='METRE WAVE',k='JANUARY 3, 2018'),
  dict(ad='mm35',t=680.3,b=684.7,tur='metin',n='3.5',m='MILLIMETRES',k='ABOUT FOUR CREDIT CARDS'),
- dict(ad='t3',t=706.9,b=710.6,tur='liste',o=[(707.4,3000,'TONNES PLANNED'),(709.9,1000,'TONNES, ROUGHLY')]),
+ dict(ad='t3',t=707.3,b=713.0,tur='liste',o=[(707.4,3000,'TONNES PLANNED'),(709.9,1000,'TONNES, ROUGHLY')]),
  dict(ad='t5',t=730.9,b=735.4,tur='alt',m='NEARLY 5,000 TONNES',k='OF STONE, ON A FOOT THEY KEPT WIDENING'),
  dict(ad='s91',t=742.2,b=747.4,tur='alt',m='JULY 26, 1991',k='THE LAST KEEPERS LEAVE'),
  dict(ad='f3',t=753.7,b=757.2,tur='alt',m='3 RED FLASHES',k='EVERY 15 SECONDS'),
@@ -56,12 +56,12 @@ def govde(y):
     yuk=lambda s,z,d=.62: J.append(f"tl.fromTo('{s}',{{yPercent:46,opacity:0,filter:'blur(18px)'}},{{yPercent:0,opacity:1,filter:'blur(0px)',duration:{d},ease:'power4.out'}},{z:.3f});")
     gel=lambda s,z,d=.5: J.append(f"tl.fromTo('{s}',{{opacity:0,letterSpacing:'.34em'}},{{opacity:1,letterSpacing:'.14em',duration:{d},ease:'power3.out'}},{z:.3f});")
     ciz=lambda s,z: J.append(f"tl.fromTo('{s}',{{scaleX:0}},{{scaleX:1,duration:.55,ease:'power3.inOut'}},{z:.3f});")
-    say=lambda s,z,n,d=.75: J.append(f"(()=>{{const e=document.querySelector('{s}'),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{n},duration:{d},ease:'power3.out',onUpdate:()=>e.textContent=Math.round(o.v).toLocaleString('en-US')}},{z:.3f});tl.fromTo(e,{{opacity:0,filter:'blur(22px)',scale:1.25}},{{opacity:1,filter:'blur(0px)',scale:1,duration:.45,ease:'power3.out',transformOrigin:'0 100%'}},{z:.3f});}})();")
+    say=lambda s,z,n,d=.75,ek='': J.append(f"(()=>{{const e=document.querySelector('{s}'),o={{v:0}};tl.fromTo(o,{{v:0}},{{v:{n},duration:{d},ease:'power3.out',onUpdate:()=>e.textContent=Math.round(o.v).toLocaleString('en-US')+'{ek}'}},{z:.3f});tl.fromTo(e,{{opacity:0,filter:'blur(22px)',scale:1.25}},{{opacity:1,filter:'blur(0px)',scale:1,duration:.45,ease:'power3.out',transformOrigin:'0 100%'}},{z:.3f});}})();")
     if u=='buyuk': H=f'<div class="c"></div><div class="m"><div class="b" style="font-size:132px">{y["m"]}</div></div>'; ciz(f'{g} .c',t); yuk(f'{g} .b',t+.10)
     if u=='alt': H=f'<div class="m"><div class="b">{y["m"]}</div></div><div class="c"></div><div class="k">{y["k"]}</div>'; yuk(f'{g} .b',t); ciz(f'{g} .c',t+.12); gel(f'{g} .k',t+.32)
     if u=='num': H=f'<div class="n" style="margin-bottom:{40 if y["n"]>999 else 0}px">0</div><div class="b">{y["m"]}</div><div class="c"></div><div class="k">{y["k"]}</div>'; say(f'{g} .n',t,y['n'],1.15 if y['n']>99 else .5); gel(f'{g} .k',t+.6); ciz(f'{g} .c',t+.4); J.append(f"tl.fromTo('{g} .b',{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.5,ease:'power3.out'}},{t+.25:.3f});")
     if u=='liste':
-        for q,(z,n,m) in enumerate(y['o']): H+=f'<div class="r" id="{a}{q}"><div class="n">0</div><div class="u">{m}</div></div>'; say(f'#{a}{q} .n',z,n,.6); J.append(f"tl.fromTo('#{a}{q} .u',{{opacity:0,x:-46}},{{opacity:1,x:0,duration:.5,ease:'power3.out'}},{z+.12:.3f});")
+        for q,(z,n,m,*ek) in enumerate(y['o']): H+=f'<div class="r" id="{a}{q}"><div class="n">0</div><div class="u">{m}</div></div>'; say(f'#{a}{q} .n',z,n,.6,ek[0] if ek else ''); J.append(f"tl.fromTo('#{a}{q} .u',{{opacity:0,x:-46}},{{opacity:1,x:0,duration:.5,ease:'power3.out'}},{z+.12:.3f});")
     if u=='uclu':
         H='<div style="display:flex;gap:90px;align-items:flex-end">'+''.join(f'<div class="x n" id="{a}{q}" style="font-size:{430 if iy else 250}px;{"" if iy else "color:#CFC7BA"}">{n}{"" if iy else "<i></i>"}</div>' for q,(z,n,iy) in enumerate(y['o']))+f'</div><div class="b">{y["m"]}</div>'
         for q,(z,n,iy) in enumerate(y['o']):
