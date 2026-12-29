@@ -196,7 +196,7 @@ def a6():                                                       # ICERIDEN: son 
     basla('carpentry_shop_02',1.3,60,arka=1.); R=bos(); op=yon_yuz((.2,1,.25)); O,(B,S,I,IP)=siyahbeyaz(R,atla=[op]); dikisler(IP,I,R,-1,atla=[op]); P=YUZ[op]; C=merkez(P); o=panel(op,B,I,par=R); a,b=max(((P[i],P[(i+1)%6]) for i in range(6)),key=lambda q:(q[0]+q[1]).z); ax=(b-a).normalized(); e=bos('m'); e.rotation_mode='QUATERNION'; o.parent=e; sg=max((1,-1),key=lambda q:((M.Translation(a*.985)@M.Rotation(q*.5,4,ax)@M.Translation(-a*.985))@C).length)
     for f in range(int(T*RF)+2): u=1-sm((f/RF-T*.12)/(T*.60)); m=M.Translation(a*.985)@M.Rotation(sg*math.radians(74)*u,4,ax)@M.Translation(-a*.985); e.location=m.translation; e.rotation_quaternion=m.to_quaternion(); e.keyframe_insert('location',frame=f); e.keyframe_insert('rotation_quaternion',frame=f)
     spot(C*3.4+V((.5,0,-.6)),C*.2,3800,34,(1,.86,.66),.25); l=alan((-.05,-.72,.30),(0,.6,-.1),13,.35,(1,.66,.40)); 
-    for t_,g in ((0,13),(T*.3,13),(T*.75,2.6),(T,2.2)): l.data.energy=g; l.data.keyframe_insert('energy',frame=t_*RF)
+    for t_,g in ((0,13),(T*.3,13),(T*.72,5.5),(T*.80,6.5),(T,14)): l.data.energy=g; l.data.keyframe_insert('energy',frame=t_*RF)
     toz(110,kutu=((-.6,.6),(-.5,.8),(-.5,.6)),r=.0016,sur=.06,T=T,guc=.9); kamera([(0,(.15,-.55,-.25)),(T,(-.05,-.30,-.08))],[(0,(C.x*.95,C.y*.95,C.z*.95)),(T,(C.x*.95,C.y*.95,C.z*.95))],22,5.6,T=T)
 def h5b(): h5(1)                                                # yakindan: girisi olmayan top
 def h5(yan=0):                                                  # Superball: yeni, bagciksiz
