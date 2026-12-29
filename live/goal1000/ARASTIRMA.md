@@ -11,8 +11,9 @@ Ana soru: iki kişi 1.000. golünü zaten kutladı, Ronaldo neden yine de "ilk" 
 - ROMÁRIO: 20.05.2007 Vasco 3-1 Sport, 48. dk penaltı, 16 dk kutlama. Sayımına altyapı, hazırlık ve yardım maçları dahil; FIFA 760 resmî gol sayıyor (goal.com, Dawn/Reuters).
 - RSSSF (rsssf.org/players/prolific.html, 19.07.2026): resmî maç ölçütü rezerv + genç/olimpik milli maçları da sayıyor -> Ronaldo o gün 994 (1.366 maç). Tüm maçlar listesinde 1.057.
 ## Bizim çıkarımımız (videoda "by that count" diye, hesap olarak söylenir)
-- Standart sayım temmuzdan bugüne 992'ye çıktı; aradaki goller RSSSF'in 994'üne eklenince o ölçüte göre 1.000 çoktan geçildi. (temmuz standart sayısı aşağıda)
+- Standart sayım 06.07.2026'da 976 idi (worldsoccertalk), bugün 992: aradaki 16 gol. RSSSF 19.07.2026'da 994 yazıyordu -> 994+16 = ~1.010: o geniş ölçüte göre Ronaldo 1.000'i ÇOKTAN GEÇTİ. DİKKAT: bu bizim toplamamız, tek kaynaklı liste + hesap; 6-19 Temmuz arası gol olmadığı ayrıca kontrol edilmeli, videoda 'by one historian's wider count' diye söylenir, kesin rekor diye SÖYLENMEZ.
 ## Başlık fikirleri
 - They Put Pelé in Goal to Stop His 1,000th. He'd Already Scored It.
 - Two Men Already Scored 1,000 Goals. So Why Will Ronaldo Be the First?
 ## Görsel: yayın görüntüsü YOK; 3D (1969 deri topu, eski saha, kale ağları, defter/daktilo listesi, eksik satır, sayaç 992), insan silüeti (insan.py), gerçek kişi için sadece silüet/temsil.
+- ESPN Brasil (13258285): Pelé'nin kendisi de yıllar sonra Esporte Espetacular'a 'Teknik direktör Pelé kaleye geçsin dedi. Ama 1.000. gol çıkmasın diyeydi, değil mi?' demiş; yedek kaleci Aguinaldo Moreira da 'ayarlanmıştı' diyor. Yani numara için 3 tanık (Jair, Aguinaldo, Pelé).
