@@ -360,7 +360,7 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 - 28.12 ball1 DURUM (22:10 UTC): 3D sahneler bulutta çiziliyor (isci.py 1-2, sonra bekle.sh ile 3-4, sonra bekle2.sh ile dikey dik.py). Hazır: ses karışımı, altyazılar, künyeler, 2 kapak, kısa video betiği (kisa.py dugum|tabela). Sıra: sahneler bitince film.py parca (6 parça) -> birlestir -> ses ekle -> denetim -> kullanıcıya göster; yükleme sadece 'yükle' ile. Çizimler /dev/shm'de: konteyner kapanırsa 'python3 isci.py 1 & python3 isci.py 2' yeniden (kaldığı yerden değil, baştan).
 
-## 29.12 BALL1 İZLEME KOPYASI GÖNDERİLDİ (kanal4, 7:41) — YÜKLENMEDİ, kullanıcı onayı bekleniyor
+## 29.12 BALL1 İZLEME KOPYASI GÖNDERİLDİ (kanal4, 7:41) — YÜKLENDİ 29.12 17:52 TR (HTZLtN93cSw)
 - 10:20 TR'de 1080p izleme kopyası + 2 kapak kullanıcıya gönderildi. check.py 0 hata, hareket denetimi durağan %0, whisper 0.993, -14 LUFS.
 - Yükleme sürümü için 4 çekim yeniden çiziliyor: e4, a4b, a2 (24 kare; ara kare hesabı top kenarını tüylendiriyordu) + a6 (326-328. sn fazla karanlıktı, ışık açıldı). Zincir: /dev/shm/ball/film_yap6.sh -> parça 0,2,5 -> mux -> denet -> dikey sahneler (dik.py). Sonra kisa.py dugum/tabela, IG kapakları.
 - Disk kotası doldu: /home/user/models/zimg (Z-Image + Qwen, 6 GB) silindi; gerekirse setup_anim.sh yeniden indirir. Biten film parçaları /home/user/ball_tmp (geçici).
@@ -374,4 +374,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 ## 29.12 16:31 TR 1.000 GOL KISASI TESLİM (futbol kanalı) — kullanıcı elle yükleyecek
 - live/goal1000: 78.7 sn, 1440x2560, check.py 0 hata, -13.8 LUFS, whisper 0.98, donuk kare 0. Video + kapak A/B gönderildi, künye sohbette ve live/goal1000/KUNYE.txt'te. IG kopyası (1080x1920, FOLLOW) 16:39 TR gönderildi. Bütün teslim tamam.
-- AÇIK: ball1 uzun film (kanal4) + 'levha' kısası hâlâ kullanıcının 'yükle' demesini bekliyor. Yayındaki NMiYZqegs1M kısası 'tam film bugün kanalda' diyor -> önce uzun film.
+- 29.12 17:52 TR YÜKLENDİ (The World Amazes, kullanıcı 'yaptığımız top videosunu paylaş uzun olanı diğer dillerde de'): ball1 UZUN FİLM 7:41 1440p -> https://www.youtube.com/watch?v=HTZLtN93cSw , herkese açık, kategori 28, 12 dil başlık/açıklama (en tr pt-BR es es-US de de-DE fr fr-FR id hi ar), 9 altyazı, kapak A 'NO WAY BACK IN'. Dal up-ball1. Başlık: 'This Is How a Football Is Made. So Where Does the Last Stitch Go?'. 48 saat sonra (31.12 akşam) tıklama oranı + izlenme süresine bak. STUDIO'DA ELLE: NMiYZqegs1M kısasında 'İlgili video' = bu film; bitiş ekranı.
+- AÇIK: 'levha' kısası (/home/user/ball_tmp/kisa_tabela.mp4; 'Something Is Wrong With This Road Sign. Can You See It?') kullanıcının 'yükle' demesini bekliyor; 9 altyazısı henüz yok.
