@@ -13,6 +13,14 @@ def rast(renkler,carp):                                         # nesneye gore r
         for k,x in enumerate(renkler): e[k].position=k/len(renkler); e[k].color=(*x,1)
         nt.links.new(o.outputs['Random'],q.inputs[0]); nt.links.new(q.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],c.inputs[0]); nt.links.new(c.outputs[0],b.inputs['Base Color'])
     return f
+def karma(ten,gom,pan):                                         # tek malzeme: ten/pantolon/gomlek, 'gf' alani puruzsuz sinir verir
+    def f(nt,b):
+        def ramp(R): rast(*R)(nt,b); return b.inputs['Base Color'].links[0].from_socket
+        def oz(ad): n=nt.nodes.new('ShaderNodeAttribute'); n.attribute_name=ad; return n.outputs['Fac']
+        def kar(k,x,y): n=nt.nodes.new('ShaderNodeMix'); n.data_type='RGBA'; nt.links.new(k,n.inputs[0]); nt.links.new(x,n.inputs[6]); nt.links.new(y,n.inputs[7]); return n.outputs[2]
+        def esik(k,a,c): n=nt.nodes.new('ShaderNodeMapRange'); n.inputs['From Min'].default_value=a; n.inputs['From Max'].default_value=c; nt.links.new(k,n.inputs[0]); return n.outputs[0]
+        t,g,p=ramp(ten),ramp(gom),ramp(pan); kumas()(nt,b); nt.links.new(kar(esik(oz('gf'),-.0008,.0008),kar(esik(oz('alt'),.4,.6),t,p),g),b.inputs['Base Color'])
+    return f
 def kumas(sc=90.,g=.10):
     def f(nt,b): n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; u=nt.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=g; u.inputs['Distance'].default_value=.02; tc=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'],n.inputs['Vector']); nt.links.new(n.outputs[0],u.inputs['Height']); nt.links.new(u.outputs[0],b.inputs['Normal']); b.inputs['Sheen Weight'].default_value=.25
     return f
@@ -76,13 +84,15 @@ def yap(ad,pozlar,mats,boy=5.9,kas=.62,kilo=.46,seyirci=False,tohum=0,sirt=None)
             u=me.uv_layers.new(name='uv'); w=.235*boy
             for p,t in zip(me.polygons,fa):
                 b_=NR[t].mean(0)[1]>-.05; p.material_index=1 if b_ and not kol[t].any() else 0
-                for l,v in zip(p.loop_indices,p.vertices): i=k[v]; u.data[l].uv=(.5+Rs[i,0]/w*.5*-1,(Rs[i,2]/boy-.46)/.38)
+                for l,v in zip(p.loop_indices,p.vertices): i=k[v]; u.data[l].uv=(.5+Rs[i,0]/w*.5*-1,(Rs[i,2]/boy-.525)/.38)
         if len(K)>1: ob.shape_key_add(name='b'); kb=ob.shape_key_add(name='a'); kb.data.foreach_set('co',K[1].astype(np.float32).ravel())
         if kalin: m=ob.modifiers.new('s','SUBSURF'); m.levels=m.render_levels=1; m=ob.modifiers.new('k','SOLIDIFY'); m.thickness=kalin; m.offset=1
         return ob,fa,k
     L=[]; ince=.004*boy
     if seyirci:                                                 # tek mesh: bolgeye gore malzeme + sisirme
-        kal=np.where(govde,.010+.010*kir,np.where(sort,.008+.007*kir,np.where(sac,.010,np.where(ayak,.006,0))))*boy; ob,fa,k=nesne(ad,np.ones(nv,bool),kal,None); mi=[4 if ayak[t].mean()>.5 else 5 if sac[t].mean()>.5 else 1 if govde[t].mean()>.5 else 2 if sort[t].mean()>.5 else 0 for t in fa]; ob.data.polygons.foreach_set('material_index',mi); L=[ob]
+        kal=np.where(govde,.010+.010*kir,np.where(sort,.008+.007*kir,np.where(sac,.010,np.where(ayak,.006,0))))*boy; ob,fa,k=nesne(ad,np.ones(nv,bool),kal,None); mi=[4 if ayak[t].mean()>.5 else 5 if sac[t].mean()>.5 else 1 for t in fa]; ob.data.polygons.foreach_set('material_index',mi); L=[ob]
+        gf=np.minimum(f-.522-.006*np.sin(R[:,0]*40+tohum),.846-f-.012*(R[:,1]<0)); gf=np.where(bas&~boyun,-.05,gf); gf=np.where(kol,np.minimum(((1.55 if tohum%3 else .7)-ua)*.12,.05),gf); gf=np.where(el,-.05,gf)   # gomlek siniri: surekli alan -> puruzsuz yaka/kol/etek
+        for ad_,v_ in (('gf',gf),('alt',(~kol&(f<.62)).astype(float))): q=ob.data.attributes.new(ad_,'FLOAT','POINT'); q.data.foreach_set('value',v_[k].astype(np.float32))
     else:
         ob,fa,k=nesne(ad+'_govde',np.ones(nv,bool),np.where(sac,.011+.006*kir,np.where(ayak,.007,0))*boy,None); ob.data.polygons.foreach_set('material_index',[4 if ayak[t].mean()>.5 else 5 if sac[t].mean()>.5 else 0 for t in fa]); m=ob.modifiers.new('s','SUBSURF'); m.levels=m.render_levels=1; L.append(ob)
         L.append(nesne(ad+'_corap',~kol&(ll>.10)&(ll<1.02),.0055*boy,[3],3,kalin=ince*.8,hz=(ll,.14,'lowerleg01','foot'))[0])
@@ -99,11 +109,11 @@ def yatik(a=0):
     def f(d): d('upperleg01.L',-58-a,'X'); d('lowerleg01.L',82+a,'X'); d('upperleg01.R',-24,'X'); d('lowerleg01.R',44-a,'X'); d('upperarm01.L',-40,'X'); d('lowerarm01.L',-46-a,'X'); d('upperarm01.R',-60,'X'); d('lowerarm01.R',-30,'X'); d('spine03',-10-a*.4,'X'); d('neck01',-12-a,'X')
     return f
 def kutuphane(out,sirt):
-    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb'); ten=mat('ten',(.050,.024,.014),.62); beyaz=mat('beyaz',(.80,.78,.73),.92,kumas()); 
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb'); ten=mat('ten',(.050,.024,.014),.62); beyaz=mat('beyaz',(.715,.695,.632),.92,kumas()); 
     def numara(nt,b): i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(sirt); nt.links.new(i.outputs[0],b.inputs['Base Color']); kumas()(nt,b)
     sr=mat('sirt',(1,1,1),.92,numara); kr=mat('krampon',(.012,.012,.014),.35); sc=mat('sac',(.007,.006,.006),.95,kumas(26.,1.)); siy=mat('siyah',(.030,.032,.030),.9,kumas()); yes=mat('kaleci',(.05,.062,.052),.92,kumas())
     A=bir(kollar(26,22,(24,0),(20,0),(8,6)),bacak(9,9)); B=bir(kollar(34,32,(34,0),(30,0),(12,12)),bacak(9,14)); yap('oyuncu',[A,B],[ten,beyaz,beyaz,beyaz,kr,sc,sr],sirt=sirt); yap('yatan',[bir(kollar(18,14),yatik(0)),bir(kollar(14,10),yatik(9))],[ten,yes,siy,siy,kr,sc],tohum=4)
-    G=[(.62,.60,.55),(.50,.46,.38),(.66,.65,.62),(.34,.42,.50),(.58,.50,.28),(.20,.19,.18),(.60,.58,.54),(.40,.16,.10),(.55,.56,.58),(.30,.27,.22)]; t=mat('sten',(.2,.1,.06),.6,rast([(.33,.19,.12),(.11,.055,.030),(.24,.13,.08),(.06,.030,.018),(.40,.25,.17)],7.13)); g=mat('sgom',(.6,.6,.6),.92,rast(G,1.)); p=mat('span',(.1,.1,.1),.92,rast([(.05,.05,.06),(.12,.10,.08),(.20,.18,.15),(.04,.05,.08),(.09,.08,.07)],3.7)); S=[t,g,p,p,kr,sc]
+    G=[(.62,.60,.55),(.50,.46,.38),(.66,.65,.62),(.34,.42,.50),(.58,.50,.28),(.20,.19,.18),(.60,.58,.54),(.40,.16,.10),(.55,.56,.58),(.30,.27,.22)]; TN=([(.33,.19,.12),(.11,.055,.030),(.24,.13,.08),(.06,.030,.018),(.40,.25,.17)],7.13); PN=([(.05,.05,.06),(.12,.10,.08),(.20,.18,.15),(.04,.05,.08),(.09,.08,.07)],3.7); g=mat('sgom',(.6,.6,.6),.88,karma(TN,(G,1.),PN)); S=[g,g,g,g,kr,sc]
     PZ=[(kollar(-96,-100),kollar(-60,-66,(30,0),(30,0))),(kollar(30,-104),kollar(34,-70,(10,0),(40,0))),(kollar(36,34,(96,0),(96,0),(38,38)),kollar(30,28,(78,0),(78,0),(30,30))),(kollar(-70,-74,(0,30),(0,30)),kollar(-100,-96)),(kollar(40,40),kollar(38,36,(12,0),(8,0))),(kollar(10,8,(118,0),(118,0),(64,64)),kollar(6,4,(108,0),(108,0),(58,58))),(kollar(-104,34),kollar(-76,36,(36,0))),(kollar(42,40,(70,0),(74,0),(20,20)),kollar(40,38,(60,0),(66,0),(14,14))),(kollar(-84,-88,(0,46),(0,46)),kollar(-92,-96,(0,20),(0,20))),(kollar(38,12,(20,0),(120,0),(6,60)),kollar(36,-60,(20,0),(40,0)))]
     for k,(a,b) in enumerate(PZ): yap(f'sey{k}',[bir(a,bacak(4)),bir(b,bacak(6,4))],S,boy=5.7,kas=.45+.04*(k%3),kilo=.40+.07*(k%4),seyirci=True,tohum=k)
     bpy.data.orphans_purge(do_recursive=True) if hasattr(bpy.data,'orphans_purge') else None; bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=out,compress=False)
