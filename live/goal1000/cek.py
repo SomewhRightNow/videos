@@ -57,9 +57,9 @@ def harita_(): J=json.load(open(DG+'/harita.json')); W=9.; H=W/J['oran']; return
 import json
 def hrt(ip,yol):
     J,W,H=harita_(); basla('old_room',.55,200,arka=.5); m=resim('kagit',DG+'/harita.png',.85); N=60; z=lambda x,y:.05*math.sin(x*1.3+.4)*math.sin(y*1.1)+.06*max(0,abs(x)-3.6)**2+.018*math.sin(x*4+y*3); vs=[(x,y,z(x,y)) for a in range(N+1) for b in range(N+1) for x,y in ((-W/2+W*a/N,-H/2+H*b/N),)]; mesh('harita',vs,[(a*(N+1)+b,(a+1)*(N+1)+b,(a+1)*(N+1)+b+1,a*(N+1)+b+1) for a in range(N) for b in range(N)],[m],[(a/N,b/N) for a in range(N+1) for b in range(N+1)]); masa('wood_table',z=-.12,ton=(.7,.6,.5)); Q=lambda c:V((-W/2+W*c[0],-H/2+H*c[1],0)); A,B=Q(J['João Pessoa']),Q(J['Rio de Janeiro']); ky=duz('kirmizi',(.62,.03,.02),.28,Coat_Weight=.5); cl=duz('ig',(.8,.8,.82),.2,Metallic=1.)
-    def igne(p,t0): 
+    def igne(p,t0,yk=11. if ip else 4.): 
         e=bos('ig',p); mesh('g',*boru([(0,0,-.1),(.05,0,.62)],.013,8),[cl],par=e); g=mesh('b',*kure(.105,24,16),[ky],par=e); g.location=(.055,0,.68)
-        if t0>0: kf(e,'location',[(0,p+V((0,0,4))),(max(.01,t0-.35),p+V((0,0,4))),(t0,p)],'LINEAR')
+        if t0>0: kf(e,'location',[(0,p+V((0,0,yk))),(max(.01,t0-.35),p+V((0,0,yk))),(t0,p)],'LINEAR')
     igne(A,yol[0]); ip and igne(B,yol[1])
     if ip:
         Y=egri([A+V((.03,0,.30)),A.lerp(B,.33)+V((.25,-.12,.20)),A.lerp(B,.68)+V((.12,-.05,.16)),B+V((.03,0,.30))],20); m_=len(Y); L=[0]; [L.append(L[-1]+(b-a).length) for a,b in zip(Y,Y[1:])]
