@@ -153,9 +153,9 @@ def e3(yakin=False):                                                       # civ
     for i in range(120):
         q=D.copy(); bpy.context.scene.collection.objects.link(q); s=R.uniform(.006,.026); q.scale=(s,s,s*.8); a=R.uniform(-2.4,-.7); t0=(T*.05+R.random()*T*.8) if yakin else (T*.80+R.random()*T*.3); vx=R.uniform(.35,1.0); vz=R.uniform(.5,1.5)
         for f in range(0,int(T*RF)+3):
-            t=f/RF-t0; r=1.05+vx*max(0,t)*.8; z=-.17+vz*max(0,t)-4.9*max(0,t)**2; z=max(z,-.985); q.location=(r*math.cos(a),r*math.sin(a),z if t>0 else -9); q.keyframe_insert('location',frame=f)
+            t=f/RF-t0; r=1.05+vx*max(0,t)*.8; z=-.17+vz*max(0,t)-4.9*max(0,t)**2; z=max(z,-.975); q.location=(r*math.cos(a),r*math.sin(a),z if t>0 else -9); q.keyframe_insert('location',frame=f)
         dogrusal(q)
-    z=pbr('zm','medieval_blocks_05',.55,(1.25,1.15,1.05),nor=1.3,uv='obj',puruz=.28); mesh('zem',[(-5,-5,-1),(5,-5,-1),(5,5,-1),(-5,5,-1)],[(0,1,2,3)],[z]); halka([(.42,-1.),(.42,-.5),(1.0,-.5)],24,0,g,'ayk')
+    z=pbr('zm','medieval_blocks_05',.55,(1.25,1.15,1.05),nor=1.3,uv='obj',puruz=.28); mesh('zem',[(-5,-5,-.99),(5,-5,-.99),(5,5,-.99),(-5,5,-.99)],[(0,1,2,3)],[z]); halka([(.42,-1.),(.42,-.5),(1.0,-.5)],24,0,g,'ayk')
     pen=parla('pen',(.42,.62,.80),1.5); cer=duz('cer',(.10,.055,.03),.5)      # firtinaya bakan pencereler: arka plan bos kalmasin
     for a_ in (-62,-20,22,64,150,-140):
         v=math.radians(a_); X_=3.30*math.sin(v); Y_=3.30*math.cos(v); w_=bpy.data.objects.new('pnc',None); bpy.context.scene.collection.objects.link(w_); w_.location=(X_,Y_,1.45); w_.rotation_euler=(0,0,-v)
