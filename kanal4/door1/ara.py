@@ -56,7 +56,7 @@ hz={}
 def tek(i,HV):
     k=int(min(i/24*RF,F[-1]-1e-4)); al(k)
     if k not in hz: hz[k]=float(np.percentile(np.maximum(np.abs(ve[k][0]).max(-1),np.abs(ve[k][1]).max(-1))[::3,::3],99.6))*RF/24*.5
-    q=1 if hz[k]<1. else 3 if hz[k]<3.2 else 5 if hz[k]<6 else min(11,2*int(hz[k]*.4)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
+    q=1 if hz[k]<1. or os.environ.get('Q1') else 3 if hz[k]<3.2 else 5 if hz[k]<6 else min(11,2*int(hz[k]*.4)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
     for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
     R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
     if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_

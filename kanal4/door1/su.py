@@ -22,6 +22,8 @@ class Fiskiye:
     """kutu icinden (yer +- boy/2) surekli cikan su; hiz vektoru + yayilma; zem: carptigi zemin z (seker). tb: (t0) acilma ani"""
     def __init__(s,yer,hiz,yay=1.,n=120000,omur=1.4,boy=(.2,.2,.2),r=(.004,.02),zem=None,tb=0.,sek=.25,tohum=4,g=9.81):
         R=np.random.default_rng(tohum); s.p=np.array(yer)+(R.random((n,3))-.5)*np.array(boy); s.v=np.array(hiz)*(.75+.5*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.f=R.random(n); s.r=r[0]+(r[1]-r[0])*R.random(n)**5; s.om=omur; s.zem=zem; s.tb=tb; s.sek=sek; s.q=R.random((n,3))-.5; s.g=g
+        kd=np.floor((s.p[:,0]-s.p[:,0].min())/.9).astype(int)*7+np.floor(s.f*5).astype(int); s.dm=np.clip(R.gamma(1.3,.62,kd.max()+1),.12,2.2)[kd].astype(np.float32)
+    def sis(s,t): a=(s.f+t/s.om)%1; return (s.dm*(.05+.80*np.clip(a/.75,0,1)**1.6)).astype(np.float32)      # yeni cikan su damla, yaslanan su sis; demet demet
     def yer(s,t):
         k=np.floor(s.f+t/s.om); a=((s.f+t/s.om)%1)*s.om; p=s.p+s.v*a[:,None]; p[:,2]-=.5*s.g*a*a
         if s.zem is not None:
