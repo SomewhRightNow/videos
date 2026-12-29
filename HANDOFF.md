@@ -366,3 +366,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - Disk kotası doldu: /home/user/models/zimg (Z-Image + Qwen, 6 GB) silindi; gerekirse setup_anim.sh yeniden indirir. Biten film parçaları /home/user/ball_tmp (geçici).
 - SIRADAKİ: 1.000 gol videosu, araştırma live/goal1000/ARASTIRMA.md.
 - 11:05 TR: kullanıcı 'shorts hazırla' -> 2 dikey kısa çiziliyor (zincir /dev/shm/ball/dik_zincir.sh): önce 'tabela' (imkânsız top, 37 sn), sonra 'dugum' (57 sn; açılışı uzun filmin yeni kancası: topun içinden bakış, dik.py'de 'k' işaretli aralıklar). Bitince kisa.py <ad> kapak -> IG kapağı, kisa_meta.py -> künye. Tabela başlığı düzeltildi (sadece İngiltere levhaları).
+
+## 29.12 12:35 TR ball1 KISALAR: 1. kısa (levha, 44 sn, yeni merak açılışı) BİTTİ ve gönderildi, onay bekliyor; IG kopyası + kapağı hazır (/home/user/ball_tmp). 2. kısa (kayıp düğüm, 59 sn) son 4 çekimi çiziliyor (dik_zincir.sh). Uzun film v2 (abone çağrılı) hazır: /home/user/ball_tmp/ball1.mp4. YÜKLEME YOK, 'yükle' bekleniyor (kısalarda 'today' yazdığı için film aynı gün çıkmalı).
