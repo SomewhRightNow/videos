@@ -64,7 +64,7 @@ def yap(ad,pozlar,mats,boy=5.9,kas=.62,kilo=.46,seyirci=False,tohum=0,sirt=None)
         aq=(a+np.pi)/(2*np.pi)*B-.5; a0=np.floor(aq).astype(int); u=aq-a0; ge=G[b2,a0%B]*(1-u)+G[b2,(a0+1)%B]*u; wg=np.clip((.60-f[k])/.06,0,1); kv=.013*boy*as_*np.sin(a*9+1.7*np.sin(a*4+tohum)+f[k]*9)
         rn=np.maximum(r,(rt*.96+.02*boy*as_)*w+r*(1-w)); rn=rn*(1-wg)+np.maximum(rn,ge)*wg; th=(np.arange(B)+.5)/B*2*np.pi-np.pi; al_=(f[k]<.62); hs=(np.stack([X,Y],1)[al_]@np.stack([np.cos(th),np.sin(th)])).max(0); D_=np.cos(th[:,None]-th[None]); tp=np.where(D_>.05,hs[None]/np.maximum(D_,.05),1e9).min(1)      # disbukey boru: kumas kalcaya yapismaz, omuzdan etege duz iner
         for _ in range(3): tp=np.maximum(tp,.5*tp+.25*(np.roll(tp,1)+np.roll(tp,-1)))
-        te=np.interp((a+np.pi)/(2*np.pi)*B-.5,i,tp,period=B)+.004*boy; wt=np.clip((.72-f[k])/.17,0,1); rn=np.maximum(rn*(1-wt)+te*wt,r*(1-wt)+te*wt)+kv*1.25*w; S=S.copy(); S[k,0]=c[0]+X*rn/r; S[k,1]=c[1]+Y*rn/r; S[k,2]-=np.clip((.62-f[k])/.123,0,1)*.050*boy; return S      # etek: catal ustunden kesilir, asagi uzatilir -> ucu duz
+        te=np.interp((a+np.pi)/(2*np.pi)*B-.5,i,tp,period=B)+.004*boy; wt=np.clip((.72-f[k])/.17,0,1); rn=np.maximum(rn*(1-wt)+te*wt,r*(1-wt)+te*wt)+kv*(1.6 if seyirci else 1.25)*w; S=S.copy(); S[k,0]=c[0]+X*rn/r; S[k,1]=c[1]+Y*rn/r; S[k,2]-=np.clip((.62-f[k])/.123,0,1)*(0 if seyirci else .050)*boy; return S      # etek: catal ustunden kesilir, asagi uzatilir -> ucu duz
     def hizala(S,fa,B,par,thr,a,b):                              # kenar noktalarini kemik boyunca ayni hizaya cek
         E=np.sort(np.concatenate([fa[:,[i,(i+1)%4]] for i in range(4)]),1); E=E[E[:,0]!=E[:,1]]; u,c=np.unique(E,axis=0,return_counts=True); k=np.unique(u[c==1]); k=k[np.abs(par[k]-thr)<.30]
         for sd,m in (('L',Rs[k,0]>0),('R',Rs[k,0]<=0)): d=B[b+'.'+sd][0]-B[a+'.'+sd][0]; S[k[m]]+=(thr-par[k[m]])[:,None]*d
@@ -80,6 +80,7 @@ def yap(ad,pozlar,mats,boy=5.9,kas=.62,kilo=.46,seyirci=False,tohum=0,sirt=None)
         for P,B in zip(Pz,BN):
             S=bol(P,sec,kl,it)+nor(P)*(kir*.010*boy)[:,None] if it else P+nor(P)*kl[:,None]
             if ad.endswith('_forma'): S=sark(S,sec)
+            if seyirci: S=sark(S,govde&(f>.505))                   # seyirci gomlegi de bol iner (kalca/bel hatti gorunmez)
             S=hizala(S,fa,B,*hz) if hz else S; K.append((kenar_yum(S,fa) if it else S)[k])
         me=bpy.data.meshes.new(ad); me.from_pydata([tuple(v) for v in K[0]],[],[tuple(dict.fromkeys(ye[list(t)])) for t in fa]); [me.materials.append(m) for m in (mats if mi is None else [mats[i] for i in mi])]; ob=bpy.data.objects.new(ad,me); bpy.context.scene.collection.objects.link(ob); me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool))
         if uv:
@@ -115,7 +116,7 @@ def kutuphane(out,sirt):
     def numara(nt,b): i=nt.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(sirt); nt.links.new(i.outputs[0],b.inputs['Base Color']); kumas()(nt,b)
     sr=mat('sirt',(1,1,1),.92,numara); kr=mat('krampon',(.012,.012,.014),.35); sc=mat('sac',(.007,.006,.006),.95,kumas(26.,1.)); siy=mat('siyah',(.030,.032,.030),.9,kumas()); yes=mat('kaleci',(.05,.062,.052),.92,kumas())
     A=bir(kollar(26,22,(24,0),(20,0),(8,6)),bacak(9,9)); B=bir(kollar(34,32,(34,0),(30,0),(12,12)),bacak(9,14)); yap('oyuncu',[A,B],[ten,beyaz,beyaz,beyaz,kr,sc,sr],sirt=sirt); yap('yatan',[bir(kollar(18,14),yatik(0)),bir(kollar(14,10),yatik(9))],[ten,yes,siy,siy,kr,sc],tohum=4)
-    G=[(.62,.60,.55),(.50,.46,.38),(.66,.65,.62),(.34,.42,.50),(.58,.50,.28),(.20,.19,.18),(.60,.58,.54),(.40,.16,.10),(.55,.56,.58),(.30,.27,.22)]; TN=([(.33,.19,.12),(.11,.055,.030),(.24,.13,.08),(.06,.030,.018),(.40,.25,.17)],7.13); PN=([(.05,.05,.06),(.12,.10,.08),(.20,.18,.15),(.04,.05,.08),(.09,.08,.07)],3.7); g=mat('sgom',(.6,.6,.6),.88,karma(TN,(G,1.),PN)); S=[g,g,g,g,kr,sc]
+    G=[(.60,.62,.64),(.30,.40,.30),(.66,.67,.69),(.22,.34,.52),(.62,.44,.06),(.16,.17,.19),(.56,.58,.62),(.42,.045,.035),(.46,.50,.56),(.08,.14,.28)]; TN=([(.33,.19,.12),(.11,.055,.030),(.24,.13,.08),(.06,.030,.018),(.40,.25,.17)],7.13); PN=([(.05,.05,.06),(.12,.10,.08),(.20,.18,.15),(.04,.05,.08),(.09,.08,.07)],3.7); g=mat('sgom',(.6,.6,.6),.88,karma(TN,(G,1.),PN)); S=[g,g,g,g,kr,sc]
     # 29.12: tek kolu DÜZ ve çapraz uzatan poz YOK (yanlış bir selamı andırır); kalkan her kol dirsekten bükülü
     PZ=[(kollar(-112,-116,(0,34),(0,34)),kollar(-88,-94,(0,56),(0,56))),(kollar(30,-62,(0,0),(0,72)),kollar(34,-42,(10,0),(0,94))),(kollar(36,34,(96,0),(96,0),(38,38)),kollar(30,28,(78,0),(78,0),(30,30))),(kollar(-70,-74,(0,52),(0,52)),kollar(-100,-96,(0,36),(0,36))),(kollar(40,40),kollar(38,36,(12,0),(8,0))),(kollar(10,8,(118,0),(118,0),(64,64)),kollar(6,4,(108,0),(108,0),(58,58))),(kollar(-64,34,(0,74)),kollar(-44,36,(0,96))),(kollar(42,40,(70,0),(74,0),(20,20)),kollar(40,38,(60,0),(66,0),(14,14))),(kollar(-84,-88,(0,46),(0,46)),kollar(-92,-96,(0,34),(0,34))),(kollar(38,-24,(20,0),(0,104)),kollar(36,-54,(20,0),(0,76)))]
     for k,(a,b) in enumerate(PZ): yap(f'sey{k}',[bir(a,bacak(-5)),bir(b,bacak(-3,4))],S,boy=5.7,kas=.45+.04*(k%3),kilo=.40+.07*(k%4),seyirci=True,tohum=k)

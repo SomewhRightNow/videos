@@ -121,10 +121,10 @@ def p19():                                                      # mac durdu: kal
         a=R.uniform(0,2*math.pi); r=2.4+15.*R.random()**.75; p=(1+r*math.cos(a),-9+r*math.sin(a)*.8)
         if p[1]>-1.2 or any((p[0]-q[0])**2+(p[1]-q[1])**2<1.05 for q in N_): continue
         N_.append(p); o=bpy.data.objects.new('s',None); o.instance_type='COLLECTION'; o.instance_collection=R.choice(KL); bpy.context.scene.collection.objects.link(o); q=R.uniform(.93,1.05); o.scale=(q,q,q); d=V((p[0]-1,p[1]+9,0)); d.normalize(); o.rotation_euler=(0,0,math.atan2(d.y,d.x)-math.pi/2+R.uniform(-.3,.3)); L_=R.uniform(6,13); n=int(T*8)+1; fz=R.uniform(0,6); kf(o,'location',[(k/8,(p[0]+d.x*L_*(1-k/n)**1.4,p[1]+d.y*L_*(1-k/n)**1.4,.16*abs(math.sin(k/8*11+fz)))) for k in range(n+1)])
-    adam((1,-9,0),don=205); spot((-34,-40,46),(0,-8,0),230000,46,(1,.90,.76),1.4); spot((34,-30,46),(0,-8,0),150000,46,(.88,.94,1),1.4)
+    adam((1,-9,0),don=205); spot((-34,-40,46),(0,-8,0),165000,46,(1,.90,.76),1.4); spot((34,-30,46),(0,-8,0),110000,46,(.88,.94,1),1.4)
     for q in range(7):
         t0=.1+q*T/7.2; p=(1+R.uniform(-9,9),-9+R.uniform(-7,5),5.2); l=spot(p,(1,-9,3),1,80,(.86,.93,1),.2); m=[(l.data,'energy',60000)]
-        for t,x in ((max(0,t0-1/RF),0),(t0,1),(t0+2/RF,.25),(t0+4/RF,0)): l.data.energy=26000*x; l.data.keyframe_insert('energy',frame=round(t*RF))
+        for t,x in ((max(0,t0-1/RF),0),(t0,1),(t0+2/RF,.25),(t0+4/RF,0)): l.data.energy=5500*x; l.data.keyframe_insert('energy',frame=round(t*RF))
     kamera([(0,(-3.0,-30.0,15.0)),(T,(-.5,-27.0,20.5))],[(0,(.4,-9.5,1.5)),(T,(.8,-7.5,1.))],34,3.,T=T,sars=1.)
 def liste_(aralik=0.):
     basla('old_room',.25,200,arka=.2); masa('wood_table_worn',z=-.02,ton=(.55,.42,.34)); W,H=6.,6.*2400/1700; z=lambda x,y:.02*math.sin(x*1.1+1)*math.sin(y*.9)+.035*max(0,abs(x)-2.3)**2; N=40; m=resim('ls',DG+'/liste.png',.8); mesh('ls',[(-W/2+W*a/N,-H/2+H*b/N,z(-W/2+W*a/N,-H/2+H*b/N)) for a in range(N+1) for b in range(N+1)],[(a*(N+1)+b,(a+1)*(N+1)+b,(a+1)*(N+1)+b+1,a*(N+1)+b+1) for a in range(N) for b in range(N)],[m],[(a/N,b/N) for a in range(N+1) for b in range(N+1)]); return W,H,(lambda i:H/2-H*(300+i*178+70)/2400)
