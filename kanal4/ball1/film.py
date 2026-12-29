@@ -65,8 +65,8 @@ if __name__=='__main__':
         for t in map(float,sys.argv[2].split(',')):
             k=int(t*F)
             for _,f in aralik(k,k+1): cv2.imwrite(f'/dev/shm/ball/k/film_{t:g}.jpg',f)
-    if m=='parca':
-        i,n=int(sys.argv[2]),int(sys.argv[3]); a,b=N*i//n,N*(i+1)//n
+    if m in('parca','on'):                                       # on t0 t1 -> /dev/shm/ball/f/pon.mp4 (on izleme parcasi)
+        i,n=(int(sys.argv[2]),int(sys.argv[3])) if m=='parca' else ('on',0); a,b=(N*i//n,N*(i+1)//n) if n else (round(float(sys.argv[2])*F),round(float(sys.argv[3])*F))
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-filter_complex',chain(.8),'-map','[v]','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-threads','2','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{O}/p{i}.tmp.mp4'],stdin=subprocess.PIPE)
         for k,f in aralik(a,b): p.stdin.write(f.tobytes())
         p.stdin.close(); p.wait(); os.rename(f'{O}/p{i}.tmp.mp4',f'{O}/p{i}.mp4'); print('PARCA',i,b-a,flush=True)
