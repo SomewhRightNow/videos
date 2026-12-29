@@ -17,3 +17,7 @@ Ana soru: iki kişi 1.000. golünü zaten kutladı, Ronaldo neden yine de "ilk" 
 - Two Men Already Scored 1,000 Goals. So Why Will Ronaldo Be the First?
 ## Görsel: yayın görüntüsü YOK; 3D (1969 deri topu, eski saha, kale ağları, defter/daktilo listesi, eksik satır, sayaç 992), insan silüeti (insan.py), gerçek kişi için sadece silüet/temsil.
 - ESPN Brasil (13258285): Pelé'nin kendisi de yıllar sonra Esporte Espetacular'a 'Teknik direktör Pelé kaleye geçsin dedi. Ama 1.000. gol çıkmasın diyeydi, değil mi?' demiş; yedek kaleci Aguinaldo Moreira da 'ayarlanmıştı' diyor. Yani numara için 3 tanık (Jair, Aguinaldo, Pelé).
+## 29.12 senaryo doğrulaması (metin.py)
+- Brasil de Fato + ESPN Brasil (13258285) okundu: 14.11.1969 hazırlık maçı, João Pessoa; penaltıyla 999; Jair Estevão yere düştü; bilerek yedek kalecisiz çıkmışlar; Pelé son 15 dk kalede; stat yuhaladı (Aguinaldo Moreira); plan (Jair: Júlio Mazzei'nin planı; Pelé: 'mas foi para não sair o milésimo, né?').
+- 19.11.1969 Maracanã Vasco, penaltı, maç ~20 dk durdu. Folha 1995: unutulan gol = ordu takımı, 1959 Güney Amerika Şampiyonası, Paraguay maçı.
+- Farklı ayrıntı: Aguinaldo'ya göre numara 'rakip kolaylık gösterirse' yapılacaktı; Jair'e göre amaç golün Maracanã'da olmasıydı. Videoda Jair'in sözü 'that goalkeeper said' diye geçer.
