@@ -1,7 +1,7 @@
 # 1.000 gol kisasi (1440x2560, 24 kare/sn). film.py ses | kare t1,t2.. | yap | kapak   ; IG=1 -> Instagram kopyasi
 import sys,os,re,json,subprocess,numpy as np,soundfile as sf,cv2
 H0='/home/user/Filmler/'; sys.path[:0]=[H0+'live/goal1000',H0+'kanal4/ball1',H0+'_engine/tools']; from PIL import Image,ImageDraw,ImageFont,ImageFilter; from functools import lru_cache
-from plan import C,TOT; from leke import sil; import cagri; cv2.setNumThreads(2); W,H,F=1440,2560,24; G='/dev/shm/g1000'; O=G+'/cikti'; FD=H0+'fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); IG=os.environ.get('IG')=='1'; N=round(TOT*F); ZM=json.load(open(H0+'live/goal1000/zaman.json')); SA=(255,196,40,255)
+from plan import C,TOT; from leke import sil; import cagri; cv2.setNumThreads(2); W,H,F=1440,2560,24; G='/dev/shm/g1000'; O=G+'/cikti'; FD=H0+'fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); IG=os.environ.get('IG')=='1'; N=round(TOT*F); ZM=json.load(open(H0+'live/goal1000/zaman.json')); [x.__setitem__(1,63.6) for x in ZM if x[3]==7 and x[0]=='was']; SA=(255,196,40,255)
 DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}; CAG=[(50.2,3.5,'MORE STORIES LIKE THIS')]; KAP=75.95                       # soru en acikken + kapanis
 ETI=[(13.1,2.3,'JOÃO PESSOA · NOV 14, 1969'),(40.65,3.3,'MARACANÃ · NOV 19, 1969')]; VUR=[(16.3,1.65,'999'),(47.35,1.55,'1,000')]   # tarih etiketi ; dev sayi
 def oku(ad,ss,n,tur):
