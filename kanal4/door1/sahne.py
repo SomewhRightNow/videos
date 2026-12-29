@@ -7,7 +7,7 @@ def cam(yol,bak,mm=34,f=None,sars=.6,**k): return kamera(yol,bak,mm=mm,f=f,sars=
 # --- KANCA
 def a1(): firtina(kesik=KES); Y0(); cam([(0,(.9,-10.6,11.1)),(.8,(.95,-11.2,11.2)),(T,(2.,-30.,16.4))],[(0,(-.1,-4.4,10.7)),(.8,(-.1,-4.4,10.8)),(T,(-2.,0,15.))]); bitir(.35)
 def a2():                                                       # adamin arkasindan: helikopter ve gunisigi
-    firtina(oda=False,dalga=False); kisi('ayakta',(.05,-3.7,9.03),0); h=helikopter((-9,-46,15.5),-14,T); h.keyframe_insert('location',frame=0); h.location=(-5,-43,15.); h.keyframe_insert('location',frame=T*RF); alan((0,-60,40),(0,-4,10),60000,20,(.8,.9,1.)); cam([(0,(.55,-.6,10.9)),(T,(.3,-1.5,10.85))],[(0,(-.6,-20,11.8)),(T,(-.9,-20,12.))],mm=30); bitir(.9)
+    firtina(oda=False,dalga=False); kisi('ayakta',(.05,-3.7,9.03),0); h=helikopter((-7.4,-47,14.5),122,T,1.12); h.keyframe_insert('location',frame=0); h.location=(-5.2,-42,13.9); h.keyframe_insert('location',frame=T*RF); alan((1.5,-.9,11.7),(-1.4,-3.2,10.6),13,.5,(1,.66,.36)); alan((-1.6,-1.,11.6),(1.2,-3.2,10.4),7,.5,(1,.66,.36)); alan((0,-60,40),(0,-4,10),60000,20,(.8,.9,1.)); cam([(0,(.55,-.6,10.9)),(T,(.3,-1.5,10.85))],[(0,(-.6,-20,11.8)),(T,(-.9,-20,12.))],mm=30); bitir(.9)
 def a3(): firtina(H=21,dy=10.); cam([(0,(15.5,-5.,8.5)),(T,(17.,4.,11.))],[(0,(1.,5,13)),(T,(-3.,11,17))],mm=22); bitir(.5)
 def a4(): firtina(kesik=None); Y0(); cam([(0,(2.,-13.,20.)),(T,(1.5,-13.5,58.))],[(0,(0.,-3.5,10.)),(T,(0,.5,12.))],mm=30); bitir(.35)
 def a8(): firtina(kesik=None,H=17); Y0(); cam([(0,(-21,-24,8.)),(T,(-7,-31,9.5))],[(0,(0,0,17.)),(T,(0,0,19.))],mm=27); bitir(.35)

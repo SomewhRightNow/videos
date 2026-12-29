@@ -38,23 +38,23 @@ if GER:                                                          # gercek 24 fps
     Y24=np.array(KJ['y24']); B24=np.array(KJ['b24']); MM=np.array(KJ['mm']); BY=max(W,H); X_,Y_=np.meshgrid(np.arange(W,dtype=np.float32)+.5-W/2,-(np.arange(H,dtype=np.float32)+.5-H/2)); 
     def kam24(t): p=min(max(t*24,0),len(Y24)-1.001); i=int(p); u=p-i; R=B24[i]*(1-u)+B24[i+1]*u; U,_,Vt=np.linalg.svd(R); return Y24[i]*(1-u)+Y24[i+1]*u,U@Vt
     def goz(k): f=MM[min(k,len(MM)-1)]/36*BY; return f
-    def bagil(k,t):                                               # k. karenin pikselleri t anindaki kamerada: yer degistirme (piksel)
-        z=np.minimum(ve[k][2],1e5); f0=goz(k); y0,R0=kam24(k/RF); y1,R1=kam24(t); f1=np.interp(t*RF,range(len(MM)),MM)/36*BY; M=(R1.T@R0).astype(np.float32); o=(R1.T@(y0-y1)).astype(np.float32); a=X_*(z/f0); b=Y_*(z/f0); c=-z
-        x=M[0,0]*a+M[0,1]*b+M[0,2]*c+o[0]; y=M[1,0]*a+M[1,1]*b+M[1,2]*c+o[1]; w=np.minimum(M[2,0]*a+M[2,1]*b+M[2,2]*c+o[2],-1e-3); return np.stack([f1*x/-w-X_,-(f1*y/-w-Y_)],-1).astype(np.float32)
+    SC=ctypes.CDLL('/dev/shm/door/su2.so')
+    def bagil(k,t,ek=None,u=0.):                                  # k. karenin pikselleri t anindaki kamerada: yer degistirme (piksel) + nesne hareketi*u
+        f0=goz(k); y0,R0=kam24(k/RF); y1,R1=kam24(t); f1=float(np.interp(t*RF,range(len(MM)),MM)/36*BY); M=np.ascontiguousarray((R1.T@R0).astype(np.float32)); o=np.ascontiguousarray((R1.T@(y0-y1)).astype(np.float32)); n=np.empty((H,W,2),np.float32); SC.izdus(fp(ve[k][2]),fl(f0),fl(f1),fp(M),fp(o),fp(ek) if ek is not None else None,fl(u),H,W,fp(n)); return n
     ka={}
     def kalan(k,yon):                                             # nesnenin kendi hareketi (vektor - kamera payi)
         if (k,yon) not in ka:
-            d=(ve[k][1] if yon>0 else ve[k][0])-bagil(k,(k+yon)/RF); d[np.abs(d).max(-1)<.12]=0; d[ve[k][2]>9e4]=0; ka[(k,yon)]=d
+            d=(ve[k][1] if yon>0 else ve[k][0])-bagil(k,(k+yon)/RF); d[np.abs(d).max(-1)<.12]=0; d[ve[k][2]>9e4]=0; ka[(k,yon)]=np.ascontiguousarray(d,np.float32)
             for q in [q for q in ka if abs(q[0]-k)>3]: ka.pop(q,None)
         return ka[(k,yon)]
     BOS=np.zeros((H,W,2),np.float32); _sac=sac
     def sac(I,v,u):
-        k=next(q for q in list(im) if ve[q] is v); t=(k+u)/RF; n=bagil(k,t)+kalan(k,1 if u>0 else -1)*abs(u); return _sac(I,(BOS,n,v[2]),1.)
+        k=next(q for q in list(im) if ve[q] is v); t=(k+u)/RF; n=bagil(k,t,kalan(k,1 if u>0 else -1),abs(u)); return _sac(I,(BOS,n,v[2]),1.)
 hz={}
 def tek(i,HV):
     k=int(min(i/24*RF,F[-1]-1e-4)); al(k)
     if k not in hz: hz[k]=float(np.percentile(np.maximum(np.abs(ve[k][0]).max(-1),np.abs(ve[k][1]).max(-1))[::3,::3],99.6))*RF/24*.5
-    q=1 if hz[k]<.35 else 3 if hz[k]<2.2 else 5 if hz[k]<4 else min(13,2*int(hz[k]*.65)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
+    q=1 if hz[k]<1. else 3 if hz[k]<3.2 else 5 if hz[k]<6 else min(11,2*int(hz[k]*.4)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
     for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
     R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
     if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_

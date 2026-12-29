@@ -59,7 +59,7 @@ def c5():                                                       # avukatin mektu
         for tt,zz,rr in ((0,.75,r+50),(t,.75,r+50),(t+.34,.006+i*.0075,r),(t+.42,.012+i*.0075,r),(t+.5,.006+i*.0075,r)): e.location=(x+(zz>.3)*.25,y,zz); e.rotation_euler=(math.radians(18) if zz>.3 else 0,0,math.radians(rr)); e.keyframe_insert('location',frame=tt*RF); e.keyframe_insert('rotation_euler',frame=tt*RF)
     alev(-.27,.18,.228); halka([(.035,0),(.032,.02),(.012,.03),(.012,.13),(.016,.14),(.0105,.14),(.010,.20)],24,0,altin(),'mumluk',smooth=True).location=(-.27,.18,0); alan((.6,-.7,.8),(0,0,0),8,.4,(1,.76,.5)); cam([(0,(.34,-.62,.40)),(T,(.14,-.50,.34))],[(0,(0,.02,.03)),(T,(0,0,.03))],mm=36,f=2.8); bitir(1.05)
 def d1():                                                       # 1904 takvimi: 366 tas, 17'si yanar
-    basla(None); gok((.004,.008,.012),(.03,.05,.07),.5); K=pbr('tk','rough_block_wall',.8,(.75,.78,.82),nor=1.,uv='obj',puruz=.55); Y=parla('yn',(1,.50,.16),7.,(.8,.4,.1)); AY=[31,29,31,30,31,30,31,31,30,31,30,31]; R=random.Random(1904); G=[(a,g) for a in range(12) for g in range(AY[a])]; sez=[x for x in G if 4<=x[0]<=9]; S=sorted(R.sample(sez,17)); t0=float(os.environ.get('T17','2.6')); dt=float(os.environ.get('D17','.17')); r2=random.Random(3)
+    basla(None); gok((.004,.008,.012),(.03,.05,.07),.5); K=pbr('tk','rough_block_wall',.8,(.75,.78,.82),nor=1.,uv='obj',puruz=.55); Y=parla('yn',(1,.50,.16),7.,(.8,.4,.1)); AY=[31,29,31,30,31,30,31,31,30,31,30,31]; R=random.Random(1904); G=[(a,g) for a in range(12) for g in range(AY[a])]; sez=[x for x in G if 4<=x[0]<=9]; S=sorted(R.sample(sez,17)); t0=float(os.environ.get('T17','3.9')); dt=float(os.environ.get('D17','.17')); r2=random.Random(3)
     for a,g in G:
         x,z=(g-15)*.62,(5.5-a)*.66; o=kutu(x,r2.uniform(-.05,.05),z,.56,.34,.60,K,'g',pah=.03)
         if (a,g) in S:
@@ -186,7 +186,7 @@ def e6():                                                       # ayak genisler 
     deniz(0.,z=2.2,olcek=1.7); cam([(0,(-8,-18.5,11.)),(T,(9,-19,14.))],[(0,(0,-1,9.)),(T,(0,0,11.))],mm=29); bitir(.5)
 def kesit_dunya(halat=True,L=None,z1=-16.):                     # kayanin icine dogru kesit + uc halat
     firtina(kesik=(9.4,29.5),kapi=False,dalga=False,su_=False); k=pbr('kk','seaside_rock',.16,(.75,.70,.62),nor=1.3,uv='obj',puruz=.8); o=kutu(0,6.2,-13.5,150,12.6,30.,k,'yer'); B=bpy.data.objects['sahanlik']; K=[]; kt=kutu(0,-6.5,3.,40,12.7,14.5,k,'kes'); oy(B,kt); s=bpy.context.scene.collection.objects
-    hm=parla('hlt',(1,.50,.16),6.,(.5,.3,.1),.3)
+    hm=parla('hlt',(1,.34,.07),2.2,(.5,.3,.1),.3)
     for i,x in enumerate((-1.75,0.,1.75)):
         kutu(x,-.10,(z1+9)/2-.5,.42,.10,9.-z1+1,duz('del',(.008,.008,.009),.9)); kutu(x,-.05,20.,.75,.55,.5,duz('bas_',(.10,.11,.12),.35,Metallic=.9)); 
         if halat:

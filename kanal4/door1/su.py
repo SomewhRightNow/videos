@@ -1,6 +1,6 @@
 # su.py : hareketli su. Parcaciklar analitik (fener.serpinti ile ayni denklem), kamera verisi /dev/shm/door/s/<ad>/kam.json, derinlik ara.py'den. BGR float kare ustune cizer.
 import numpy as np,cv2,ctypes,math,json
-C=ctypes.CDLL('/dev/shm/door/su.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); ip=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_int)); c_=np.ascontiguousarray
+C=ctypes.CDLL('/dev/shm/door/su2.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); ip=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_int)); c_=np.ascontiguousarray
 KAL=3.2
 class Carpma:
     """dalga t=0'da kuleye arkadan (+Y) carpar; yer(t) -> konum, yaricap, gecerli"""
@@ -50,8 +50,7 @@ def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82
     if sisg>0:
         s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*F/d[s]/8,1.5,60).astype(np.float32); al=np.clip(sisg*.045*np.clip(d[s]/9,0,1),0,1).astype(np.float32)
         C.sis(fp(c_((a[s]/8).astype(np.float32))),fp(R_),fp(al),fp(c_((I[s]*.86).astype(np.float32))),ip(c_(dl)),len(s),fp(o),h,w)
-        for k in range(K-1,-1,-1):
-            u=cv2.resize(o[k],(W,H),interpolation=cv2.INTER_CUBIC); md=(e[k]+e[k+1])/2; m=np.clip((Z-md)/max(1.2,(e[k+1]-e[k])*.5)+.5,0,1)[...,None]; kare=kare*(1-u[...,3:]*m)+u[...,:3]*m
-    kare=c_(kare.astype(np.float32)); i=np.flatnonzero(ok); i=i[np.argsort(-d[i])]; rp=r[i]*F/d[i]*dam; al=(.38+.55*np.clip(rp/2.2,0,1)).astype(np.float32)
+        kare=np.array(kare,np.float32,order='C'); u=c_(np.stack([cv2.resize(o[k],(W//2,H//2),interpolation=cv2.INTER_CUBIC) for k in range(K)])); md=c_(((e[:-1]+e[1:])/2).astype(np.float32)); ge=c_((1/np.maximum(1.2,(e[1:]-e[:-1])*.5)).astype(np.float32)); Zs=c_(cv2.GaussianBlur(cv2.resize(np.minimum(Z[::2,::2],500).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR),(3,3),0)); C.sisbin(fp(u),fp(md),fp(ge),K,H//2,W//2,fp(kare),fp(Zs),H,W)
+    kare=c_(kare.astype(np.float32)); i=np.flatnonzero(ok); i=i[np.argsort(-d[i])]; rp=r[i]*F/d[i]*dam; rp=np.where(rp>1.7,1.7+(rp-1.7)*.42,rp); al=(.34+.50*np.clip(rp/2.2,0,1)-.30*np.clip((rp-2.2)/4,0,1)).astype(np.float32)
     if fdof: co=np.abs(1/d[i]-1/od)*fdof*F*.5; al*=(rp**2+.2)/((rp+co)**2+.2); rp=rp+co
     C.cizgi(fp(c_(a[i].astype(np.float32))),fp(c_(b[i].astype(np.float32))),fp(c_(d[i].astype(np.float32))),fp(c_(rp.astype(np.float32))),fp(c_(al.astype(np.float32))),fp(c_(I[i].astype(np.float32))),len(i),fp(kare),fp(c_(Z.astype(np.float32))),H,W); return kare
