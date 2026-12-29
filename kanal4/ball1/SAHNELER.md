@@ -93,3 +93,9 @@ Kullanılmayan: moge_move (foto yok, hepsi 3D/gerçek video), depth_parallax (ay
 - Yazılar: HyperFrames (yazi.py, 21 başlık, saydam PNG). Toz: film.py içinde 2B (3D toz ara kare hesabında yırtılıyordu). Ses: ses.py + vo_mix (whisper 0.991).
 - Kapak: sahne2.kapA/kapB (Blender) + thumb.py. Dikey kısalar: dik.py (720x1280 dikey ÇİZİM, kırpma değil) + kisa.py (kelime altyazı).
 - Kapak A 'NO WAY BACK IN' (sıralı dizilim + ???), B 'NOW SEW IT SHUT'.
+
+## 29.12 ek (kısalan film, 7:41; yukarıdaki saatler ESKİ saat ekseni, film saati = kurgu.py)
+- Açılış: topun İÇİNDEN dışarı bakış; başlıktaki soru ilk 15 sn'de (metin2.py, ek_vo.py, yeni Zonos satırları).
+- 'Impossible' bölümü tek zeminden 4 çekime bölündü: d2d (düz deri yama kubbeye zorlanır), d2c (kubbe açılır, ipler gerilir), d2b (geri düz düşer), d2 (karo zemini 2,2 kat hızlı). Hepsi sahne2.AltiYama, 24 kare.
+- k1/k1b 24 kare yeniden çizildi (8 kareden ara kare hesabı topun kenarını tüylendiriyordu). Kesik ip ucundaki siyah halka kit.Halat'ta düzeldi.
+- Kullanılan gömülü araçlar: Blender kiti, Poly Haven, insan.py (3 silüet), HyperFrames yazıları, three.js/tarama yerine Blender (sebep: yakın plan deri/iplik gerçekliği), Mixkit gerçek görüntü, handheld kamera, Zonos ses, vo_mix, film_finish türevi bitiş (film.py bitis), ses.py kendi efektleri. MoGe kullanılmadı: filmde durağan foto yok.
