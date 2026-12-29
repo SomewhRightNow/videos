@@ -359,3 +359,9 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 4 yeni araç gömüldü (REFS.md '28.12 EKİPSİZ FİLM ARAÇLARI', setup_film12.sh).
 
 - 28.12 ball1 DURUM (22:10 UTC): 3D sahneler bulutta çiziliyor (isci.py 1-2, sonra bekle.sh ile 3-4, sonra bekle2.sh ile dikey dik.py). Hazır: ses karışımı, altyazılar, künyeler, 2 kapak, kısa video betiği (kisa.py dugum|tabela). Sıra: sahneler bitince film.py parca (6 parça) -> birlestir -> ses ekle -> denetim -> kullanıcıya göster; yükleme sadece 'yükle' ile. Çizimler /dev/shm'de: konteyner kapanırsa 'python3 isci.py 1 & python3 isci.py 2' yeniden (kaldığı yerden değil, baştan).
+
+## 29.12 BALL1 İZLEME KOPYASI GÖNDERİLDİ (kanal4, 7:41) — YÜKLENMEDİ, kullanıcı onayı bekleniyor
+- 10:20 TR'de 1080p izleme kopyası + 2 kapak kullanıcıya gönderildi. check.py 0 hata, hareket denetimi durağan %0, whisper 0.993, -14 LUFS.
+- Yükleme sürümü için 4 çekim yeniden çiziliyor: e4, a4b, a2 (24 kare; ara kare hesabı top kenarını tüylendiriyordu) + a6 (326-328. sn fazla karanlıktı, ışık açıldı). Zincir: /dev/shm/ball/film_yap6.sh -> parça 0,2,5 -> mux -> denet -> dikey sahneler (dik.py). Sonra kisa.py dugum/tabela, IG kapakları.
+- Disk kotası doldu: /home/user/models/zimg (Z-Image + Qwen, 6 GB) silindi; gerekirse setup_anim.sh yeniden indirir. Biten film parçaları /home/user/ball_tmp (geçici).
+- SIRADAKİ: 1.000 gol videosu, araştırma live/goal1000/ARASTIRMA.md.
