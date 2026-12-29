@@ -111,7 +111,7 @@ class Halat:
         for R in (range(s.c+1,s.N),range(s.c-1,-1,-1)):
             a=A[s.c]
             for i in R: a=(a-T_[i]*a.dot(T_[i])).normalized(); A[i]=a
-        A=np.asarray([tuple(a) for a in A]); B=np.cross(T,A); W=np.asarray(s.w)[None]+((np.arange(s.N)-s.c)*s.ph)[:,None]; rr=np.asarray(s.rr)[None]; X=C[:,None]+(A[:,None]*np.cos(W)[...,None]+B[:,None]*np.sin(W)[...,None])*rr[...,None]; V_=[X.reshape(-1,3)]
+        A=np.asarray([tuple(a) for a in A]); B=np.cross(T,A); W=np.asarray(s.w)[None]+((np.arange(s.N)-s.c)*s.ph)[:,None]; rr=np.asarray(s.rr)[None]; k_=np.arange(s.N); i_=np.flatnonzero(ic); rr=rr*((k_>=i_[0]-1)&(k_<=i_[-1]+1) if len(i_) else np.ones(s.N))[:,None]; X=C[:,None]+(A[:,None]*np.cos(W)[...,None]+B[:,None]*np.sin(W)[...,None])*rr[...,None]; V_=[X.reshape(-1,3)]
         if s.t:
             i=np.asarray([t[0] for t in s.t]); w,l,e,y=(np.asarray([t[j] for t in s.t]) for j in (1,2,3,4)); l=l*ic[i]; dn=A[i]*np.cos(w)[:,None]+B[i]*np.sin(w)[:,None]; yan=-A[i]*np.sin(w)[:,None]+B[i]*np.cos(w)[:,None]; k0=C[i]+dn*s.r*.9; k1=k0+(dn*.8+T[i]*e[:,None]*.6+yan*y[:,None]*.4)*l[:,None]*.6; k2=k1+(dn*.35+T[i]*e[:,None]*.8+yan*y[:,None]*.8)*l[:,None]*.7; g_=yan*(s.r*.028*ic[i])[:,None]; V_.append(np.stack([k0-g_,k0+g_,k1-g_*.8,k1+g_*.8,k2],1).reshape(-1,3))
         return np.concatenate(V_)
