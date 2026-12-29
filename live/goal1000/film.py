@@ -96,17 +96,17 @@ if m=='ses':
         while len(o)<L: q=o[-x:]*np.linspace(1,0,x)[:,None]+y[:x]*np.linspace(0,1,x)[:,None]; o=np.concatenate([o[:-x],q,y[x:]])
         sf.write(G+'/_y.wav',np.clip(o[:L],-1,1),sr); ek(G+'/_y.wav',a,g,gi=gi,ci=ci,lp=lp,tepe=False)
     yat(X+'2111.mp3',0,8.05,.55,gi=.02); yat(X+'436.mp3',8.05,13.0,.5,lp=420); ek(K+'whooshes/whoosh-slow-soft.wav',3.2,.16); ek(K+'booms-and-bass/boom-hit-soft.wav',6.75,.32)
-    ek(K+'foley/foley-paper-slide.wav',12.95,.30); ek(K+'impacts/'+sorted(os.listdir(K+'impacts'))[0],14.14,.22); ek(X+'2099.mp3',15.58,.55); ek(K+'whooshes/whoosh-fast-soft.wav',16.1,.25); yat(X+'3022.mp3',16.2,20.75,1.0,gi=.06); yat(X+'2110.mp3',18.0,20.7,.6)
+    ek(K+'foley/foley-paper-slide.wav',12.95,.30); ek(K+'impacts/impact-light-firm.wav',14.14,.30); ek(X+'2099.mp3',15.58,.55); ek(K+'whooshes/whoosh-fast-soft.wav',16.1,.25); yat(X+'3022.mp3',16.2,20.75,1.0,gi=.06); yat(X+'2110.mp3',18.0,20.7,.6)
     ek(K+'booms-and-bass/boom-drop-soft.wav',20.6,.30); yat(X+'2111.mp3',20.7,27.4,.28); yat(X+'463.mp3',27.35,30.75,1.05,gi=.3,ci=.25); ek(X+'1438.mp3',30.9,.22); ek(K+'booms-and-bass/boom-hit-soft.wav',35.0,.32)
-    ek(K+'foley/foley-paper-touch.wav',35.75,.28); ek(K+'impacts/'+sorted(os.listdir(K+'impacts'))[0],39.8,.25); yat(X+'2110.mp3',40.45,44.2,.62); yat(X+'432.mp3',44.1,48.9,.62); yat(X+'462.mp3',46.2,49.1,.8,ci=.5)
+    ek(K+'foley/foley-paper-touch.wav',35.75,.28); ek(K+'impacts/impact-light-firm.wav',39.8,.32); yat(X+'2110.mp3',40.45,44.2,.62); yat(X+'432.mp3',44.1,48.9,.62); yat(X+'462.mp3',46.2,49.1,.8,ci=.5)
     for i,q in enumerate((49.5,50.1,50.62,51.3,51.9,52.4,53.1)): ek(X+('1365.mp3','1364.mp3')[i%2],q,.13)
     ek(K+'foley/foley-paper-slide.wav',55.35,.34); ek(K+'booms-and-bass/boom-hit-medium.wav',55.9,.42)
     for i in range(4): ek(X+'1364.mp3',59.5+4.1+i*.16+.2,.34)
-    ek(K+'booms-and-bass/boom-hit-medium.wav',64.32,.42); yat(X+'436.mp3',65.5,69.6,.32,lp=900); ek(K+'cinematic-hits/'+sorted(os.listdir(K+'cinematic-hits'))[0],68.5,.30); yat(X+'2111.mp3',69.6,75.1,.6)
+    ek(K+'booms-and-bass/boom-hit-medium.wav',64.32,.42); yat(X+'436.mp3',65.5,69.6,.32,lp=900); ek(K+'cinematic-hits/cinematic-drum-big.wav',68.5,.30); yat(X+'2111.mp3',69.6,75.1,.6)
     for q in (.12,.24,.36): ek(X+'1364.mp3',69.6+5.52*q,.22)
     yat(X+'2111.mp3',75.0,TOT,.22,lp=700)
     for s in [q[0] for q in CAG]+[KAP]: ek(H0+'_sfx/sfx-kit/sounds/interface/click-button-medium.wav',s+cagri.BAS,.32)
-    mz=yukle(G+'/marty.mp3',sr,20,TOT)[:n]; y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(1.2*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; w=int(3*sr); e=np.sqrt(np.convolve((y**2).mean(1),np.ones(w)/w,'same'))+1e-4; y*=(.10/np.maximum(e,.02))[:,None]; y+=fx*.62
+    mz=yukle(G+'/marty.mp3',sr,20,TOT)[:n]; y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(1.2*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; w=int(3*sr); q=np.concatenate([[0],np.cumsum((y**2).mean(1))]); i=np.arange(n); a_,b_=np.maximum(0,i-w//2),np.minimum(n,i+w//2); e=np.sqrt((q[b_]-q[a_])/(b_-a_))+1e-4; y*=(.10/np.maximum(e,.02))[:,None]; y+=fx*.62
     sf.write(G+'/k_vo.wav',v,sr); sf.write(G+'/k_yatak.wav',y/max(1,abs(y).max()),sr); r=subprocess.run(['python3',H0+'_engine/tools/vo_mix.py','--vo',G+'/k_vo.wav','--music',G+'/k_yatak.wav','--dur',f'{TOT:.3f}','--out',G+'/k.wav','--gap','13'],capture_output=True,text=True); print(r.stdout[-300:],r.stderr[-300:])
 if m=='kare':
     for t in map(float,sys.argv[2].split(',')):
