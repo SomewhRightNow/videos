@@ -29,7 +29,7 @@ ek('booms-and-bass/boom-hit-soft',w(3,'knot'),.28); ek('booms-and-bass/boom-hit-
 # yapim
 for k in range(20): ek('foley/foley-card-touch',B['d1'][0]+.5+5.3*k/20+.42,.24,hiz=.8+.02*(k%5))
 for k in range(12): ek('foley/foley-card-touch',B['d1'][0]+6.5+1.9*k/12+.40,.28,hiz=.7)
-gurultu(*B['d2'],200,1400,.12,.6,.6,9); ek('impacts/impact-medium-soft',w(8,'impossible'),.34); ek('whooshes/whoosh-slow-medium',B['d3'][0]+.2,.26); ek('impacts/impact-deep-firm',w(9,'exactly')+.45,.42)
+a=B['d2d'][0]; deri(a+.95,.6,.6,80); deri(a+2.15,1.2,.85,81); ip(a+2.3,1.0,.5,82); a=B['d2c'][0]; deri(a+.1,2.2,1.0,83); ip(a+.3,2.0,.85,84); [ek('pops/pop-small-out',a+1.0+.26*k,.14,hiz=.7+.05*k) for k in range(6)]; a=B['d2b'][0]+1.57; ek('whooshes/whoosh-fast-soft',a-.45,.30); ek('impacts/impact-medium-soft',a-.02,.52); ek('foley/foley-card-touch',a+.42,.26,hiz=.7); ek('whooshes/whoosh-slow-soft',B['d2'][0],.24); gurultu(*B['d2'],200,1400,.12,.3,.5,9); ek('impacts/impact-medium-soft',w(8,'impossible'),.34); ek('whooshes/whoosh-slow-medium',B['d3'][0]+.2,.26); ek('impacts/impact-deep-firm',w(9,'exactly')+.45,.42)
 for q in ('eleven','thirteen'): ek('impacts/impact-light-hard',w(9,q)+.30,.30)
 gurultu(70,79,150,900,.20,.8,.8,11); gurultu(B['d4b'][0],B['d4b'][1],150,900,.18,.6,.8,12); ek('data/data-countup-medium',w(11,'two')-.2,.26); ek('impacts/impact-medium-firm',w(11,'no'),.32)
 ek('whooshes/whoosh-slow-soft',B['d5'][0]+.4,.26); ek('shimmers/shimmer-long-soft',w(12,'ninety')-.2,.22); [igne(B['d6'][0]+.5+.62*k,.42) for k in range(9)]; ek('data/data-countup-medium',w(13,'hundred')-.1,.3); ek('booms-and-bass/boom-hit-soft',w(13,'hand'),.4)

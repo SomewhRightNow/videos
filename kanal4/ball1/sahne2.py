@@ -358,3 +358,49 @@ def kapA():                                                     # KAPAK 1: duz p
 def kapB():                                                     # KAPAK 2: kocaman delik, icinden turuncu isik
     masa_isik(ana=1250); R=bos(yer=(.0,0,0)); op=yon_yuz((0,-1,.42)); O,(B,S,I,IP)=siyahbeyaz(R,atla=[op],K=40); dikisler(IP,I,R,-1,atla=[op]); C=merkez(YUZ[op]); alan(C*-.35+V((.25,0,.2)),-C,7,.35,(1,.40,.10)); R.rotation_mode='QUATERNION'; R.rotation_quaternion=C.rotation_difference(V((-.10,-1,.30)).normalized())
     kamera([(0,(.0,-3.7,1.0)),(T,(.0,-3.7,1.0))],[(0,(.0,0,.32)),(T,(.0,0,.32))],44,6.,T=T,sars=0,odak=[(0,2.75),(T,2.75)])
+# ---- d2d/d2c/d2b: yalniz altigen deriler kubbe olamaz -> dikisler ayrilir, sonra duz duser
+from mathutils import Quaternion as QU
+class AltiYama:
+    """37 altigen parca + aralarindaki dikis ipleri. D(t) 0..1: zorlama (0 duz, 1 = 72 derece kubbe; cevre korunur, halkalar arasi acilir)"""
+    def __init__(s,D,h=.46,z=-1.,N=3):
+        s.D,s.h,s.z=D,h,z; ap=h*math.sqrt(3)/2; s.C=[V((math.sqrt(3)*h*(q+r/2),1.5*h*r,0)) for q in range(-N,N+1) for r in range(-N,N+1) if abs(q+r)<=N]; s.rm=max(c.length for c in s.C)+h*.8
+        B,S,I,IP=deriler(); A,K=60,12; per=lambda a:ap/math.cos(((a+math.pi/6)%(math.pi/3))-math.pi/6); R=random.Random(4); s.o=[]
+        ang=[2*math.pi*a/A for a in range(A)]; pr=[min(per(a),h*.965)*.975 for a in ang]
+        P=[(k/K,.060*(1-(k/K)**7)) for k in range(1,K+1)]+[(.992,-.022),(.955,-.030)]; F=[]; L=len(P)
+        for j in range(L-1): F+=[(1+j*A+a,1+(j+1)*A+a,1+(j+1)*A+(a+1)%A,1+j*A+(a+1)%A) for a in range(A)]
+        F=[(0,1+a,1+(a+1)%A) for a in range(A)]+F+[tuple(1+(L-1)*A+a for a in range(A))[::-1]]; mi=[0]*(A+(K-1)*A)+[1]*(2*A+1)
+        for i,c in enumerate(s.C):
+            r0,u0,v0=R.uniform(0,6.28),R.random(),R.random(); vs=[(0,0,.060)]+[(math.cos(a)*q*k,math.sin(a)*q*k,z_) for k,z_ in P for a,q in zip(ang,pr)]
+            o=mesh(f'alti{i}',vs,F,[B,I],[((x*math.cos(r0)-y*math.sin(r0))*.9+u0,(x*math.sin(r0)+y*math.cos(r0))*.9+v0) for x,y,_ in vs],mi); o.rotation_mode='QUATERNION'; s.o.append(o)
+            n=int(T*RF)+2
+            for f in range(-1,n+1): p,q=s.yer(c,D(f/RF),i,f/RF); o.location=p; o.rotation_quaternion=q; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion',frame=f)
+            for la in o.animation_data.action.layers:
+                for st in la.strips:
+                    for cb in st.channelbags:
+                        for fc in cb.fcurves:
+                            for k in fc.keyframe_points: k.interpolation='LINEAR'
+        E=[(i,j) for i in range(len(s.C)) for j in range(i+1,len(s.C)) if (s.C[i]-s.C[j]).length<math.sqrt(3)*h*1.01]; s.tel=[]
+        for i,j in E:
+            d=(s.C[j]-s.C[i]).normalized(); e=V((-d.y,d.x,0))
+            for k in range(6): u=(k-2.5)/2.5*.37*h; s.tel.append((i,j,d*(ap*.86)+e*u,-d*(ap*.86)+e*u,R.random()))
+        def G(t):
+            Q=[s.yer(c,D(t),i,t) for i,c in enumerate(s.C)]; vs=[]
+            for i,j,a,b,w in s.tel:
+                g=[Q[i][0]+Q[i][1]@(a+V((0,0,.018))),Q[i][0]+Q[i][1]@(a+V((0,0,.056))),None,Q[j][0]+Q[j][1]@(b+V((0,0,.056))),Q[j][0]+Q[j][1]@(b+V((0,0,.018)))]; g[2]=(g[1]+g[3])/2; vs+=boru(g,.0085,6)[0]
+            return vs
+        m=ip_mal(); v0=G(0); bf=boru([(0,0,0),(0,0,.01),(.01,0,.02),(.02,0,.01),(.02,0,0)],.0085,6); nv=len(bf[0]); fs=[tuple(x+q*nv for x in f) for q in range(len(s.tel)) for f in bf[1]]
+        o=mesh('teller',v0,fs,[m],[(k%nv/6*.02,k%6/6) for k in range(len(v0))]); n=max(2,int(T*12)); anahtar(o,lambda u:G(u*T),n,T)
+    def yer(s,c,D,i,t):
+        r=c.length; tm=math.radians(72)*max(D,1e-4); ro=s.rm/math.sin(tm); th=math.asin(min(1,r/ro)); ph=math.atan2(c.y,c.x); k=V((-math.sin(ph),math.cos(ph),0)); tit=.012*D*math.sin(t*31+i*2.4); return V((r*math.cos(ph),r*math.sin(ph),s.z+.032+ro*(math.cos(th)-math.cos(tm))*(1 if D>1e-3 else 0))),QU(k,th+tit)
+def alti_isik(ic_=0.):
+    masa_isik(ana=1300,kenar=260,arka=.55)
+    if ic_: alan((0,0,-.94),(0,0,3),ic_,1.6,(1,.62,.28))
+def d2d():                                                      # "no. you can't just use hexagons": yama zorlanir, geri kacar
+    D=lambda t:.20*sm((t-.9)/.55)-.11*sm((t-1.55)/.35)+.31*sm((t-2.1)/1.25); alti_isik(160); AltiYama(D)
+    kamera([(0,(1.5,-4.5,2.5)),(T,(.2,-3.9,.95))],[(0,(.1,.1,-1)),(T,(.05,0,-.72))],38,3.2,T=T)
+def d2c():                                                      # "because it's impossible": dikisler acilir, icerden isik sizar
+    D=lambda t:.40+.60*sm(t/2.25)-.05*sm((t-2.3)/.25)+.05*sm((t-2.6)/.5); alti_isik(700); AltiYama(D)
+    kamera([(0,(-3.3,-4.6,-.10)),(T,(-1.5,-4.5,.95))],[(0,(-.1,-.3,-.45)),(T,(.1,-.2,-.02))],40,3.4,T=T)
+def d2b():                                                      # "lie perfectly flat": bir anda duz duser
+    D=lambda t:1. if t<.95 else (1-((t-.95)/.62)**2.2 if t<1.57 else .085*abs(math.sin((t-1.57)/.42*math.pi))*math.exp(-(t-1.57)*5.2)); alti_isik(500); AltiYama(D)
+    kamera([(0,(2.9,-3.2,1.5)),(1.5,(2.0,-3.0,1.9)),(T,(1.2,-2.6,2.5))],[(0,(0,0,-.2)),(1.6,(0,0,-.95)),(T,(0,.1,-1))],36,3.6,T=T)

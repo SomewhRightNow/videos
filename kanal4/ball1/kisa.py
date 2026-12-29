@@ -82,7 +82,7 @@ def kareler(k0=0,k1=N):
             for j,f in enumerate(kaynak_oku(ad,ss+(p-u)/F,q-p,tur)): yield p+j,kare(p+j,f)
 m=sys.argv[2]
 if m=='ses':
-    vo,sr=sf.read('/dev/shm/ball/vo.wav'); fx,s2=sf.read('/dev/shm/ball/fx.wav'); assert sr==s2,(sr,s2); vo=vo if vo.ndim>1 else np.stack([vo]*2,1); fx=fx if fx.ndim>1 else np.stack([fx]*2,1); A=[];B=[]
+    vo,sr=sf.read('/dev/shm/ball/vo.wav'); fx,s2=sf.read('/dev/shm/ball/fx_kisa.wav'); assert sr==s2,(sr,s2); vo=vo if vo.ndim>1 else np.stack([vo]*2,1); fx=fx if fx.ndim>1 else np.stack([fx]*2,1); A=[];B=[]
     for a,b in R:
         for S_,D_ in ((vo,A),(fx,B)): q=S_[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); n=int(.012*sr); q[:n]*=np.linspace(0,1,n)[:,None]; q[-n:]*=np.linspace(1,0,n)[:,None]; D_.append(q)
     n=int(tot*sr); vo=np.zeros((n,2)); fx=np.zeros((n,2)); a=np.concatenate(A)[:n]; b=np.concatenate(B)[:n]; vo[:len(a)]=a; fx[:len(b)]=b; ad,ss=BAS[AD][2:]; import glob; g=glob.glob(f'/dev/shm/ball/muz/{ad}*')[0]

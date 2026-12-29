@@ -3,7 +3,7 @@ import json,sys,os,subprocess,shutil
 D='/dev/shm/ball/yazi'; HF='/dev/shm/film12/hf'
 # tur: num(sayac) | alt(alt bant) | soz(alinti) | buyuk(tek satir) ; t: giris, b: cikis (sn, film saati)
 Y=[dict(ad='bul',t=15.1,b=18.9,tur='buyuk',m='FIND THE LAST STITCH'),
- dict(ad='p32',t=45.2,b=52.9,tur='liste',o=[(45.25,32,'PIECES'),(47.1,20,'HEXAGONS'),(48.45,12,'PENTAGONS')]),
+ dict(ad='p32',t=45.2,b=49.95,tur='liste',o=[(45.25,32,'PIECES'),(47.1,20,'HEXAGONS'),(48.45,12,'PENTAGONS')]),
  dict(ad='on2',t=66.35,b=69.9,tur='uclu',o=[(66.4,'12',1),(68.2,'11',0),(69.2,'13',0)],m='PENTAGONS'),
  dict(ad='pet',t=80.4,b=83.6,tur='num',n=22536,m='SIGNATURES',k='UK PARLIAMENT PETITION, 2017'),
  dict(ad='s90',t=93.0,b=97.5,tur='liste',o=[(93.05,32,'PIECES'),(95.2,90,'SEAMS'),(96.4,60,'CORNERS')]),

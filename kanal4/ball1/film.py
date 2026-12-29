@@ -5,14 +5,15 @@ sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tool
 cv2.setNumThreads(1); W,H,F=2560,1440,24; S='/dev/shm/ball/s'; V='/dev/shm/ball/mk/v'; C=film(); TEMIZ=os.environ.get('TEMIZ')
 #        giris sn, kirpma (merkez x,y 0..1 ; oran), renk (gama, doygunluk)
 MK={42355:(2.0,.5,.5,1.,1.45,1.),12524:(5.5,.55,.5,1.,1.,.85),12528:(9.0,.45,.45,1.,1.,.9),2925:(1.2,.5,.5,1.,1.1,.95),736:(3.4,.5,.55,1.,1.,.95),24638:(2.6,.42,.55,.92,1.,.30),43488:(8.5,.5,.45,1.,1.08,.95),2923:(7.6,.5,.24,1.,1.35,1.),51012:(.3,.5,.5,1.,1.,.75),32428:(4.0,.5,.5,1.,1.05,.95),12522:(2.0,.5,.5,1.,1.,.9),48151:(.6,.45,.5,1.,1.1,.95),42541:(2.0,.5,.72,1.,1.05,.95)}
+HIZ={'d2':2.2}                                                  # hizlandirilan 3D cekim (uzun kalan zemin)
 def kaynak(c):
     if c['tur']=='s':
-        f=f"{S}/{c['ad']}.mp4"; return f,c['ic'],''
+        f=f"{S}/{c['ad']}.mp4"; return f,c['ic'],(f"setpts=PTS/{HIZ[c['ad']]}," if c['ad'] in HIZ else '')
     g=MK[c['ad']]; f=f"{V}/{c['ad']}.mp4"; w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().split(',')[:2])
     cw=min(w,h*16/9)*g[3]; ch=cw*9/16; x=min(max(0,g[1]*w-cw/2),w-cw); y=min(max(0,g[2]*h-ch/2),h-ch); return f,g[0]+c['ic'],f'crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},eq=gamma={g[4]}:saturation={g[5]},'
 def oku(c,ilk,n):
     f,ss,vf=kaynak(c); s3=c['tur']=='s'; w,h=(1280,720) if s3 else (W,H)
-    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss+ilk/F:.4f}','-i',f,'-an','-vf',f'{vf}fps={F},scale={w}:{h}:flags=lanczos,format=bgr24','-frames:v',str(n),'-threads','2','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); son=None
+    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f"{ss+ilk/F*HIZ.get(c['ad'],1):.4f}",'-i',f,'-an','-vf',f'{vf}fps={F},scale={w}:{h}:flags=lanczos,format=bgr24','-frames:v',str(n),'-threads','2','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); son=None
     for i in range(n):
         b=p.stdout.read(w*h*3)
         if len(b)==w*h*3:
@@ -54,10 +55,15 @@ def yazi(kare,k):
             kare=golge(kare,a,.84 if y.get('tur')=='soz' else .62)
             s=np.s_[r[0]:r[-1]+1,c[0]:c[-1]+1]; al=a[s][...,None].astype(np.float32)/255; kare=kare.copy() if not kare.flags.writeable else kare; kare[s]=(kare[s]*(1-al)+q[s][...,:3]*al+.5).astype(np.uint8)
     return kare
+_yy,_xx=np.mgrid[0:H,0:W].astype(np.float32); _r=np.hypot((_xx-W/2)/(W/2),(_yy-H/2)/(H/2))/2**.5; KM=cv2.merge([np.clip(np.cos(np.arctan(_r*.53))**4*255+.5,0,255).astype(np.uint8)]*3); del _yy,_xx,_r
+def bitis(s=.8):                                                # film_finish ile ayni gorunum: egri, sicak isik/soguk golge, isima, gren (kenar karartmasi yok)
+    return (f"[0:v]format=gbrp,curves=all='0/0 0.25/{.25-.03*s:.3f} 0.75/{.75+.03*s:.3f} 1/1',colorbalance=rs={-.03*s:.3f}:bs={.04*s:.3f}:rh={.02*s:.3f}:bh={-.03*s:.3f},split[base][hl];"
+            f"[hl]scale=640:360:flags=area,format=gbrp,lutrgb=r='if(gt(val,225),val,0)':g='if(gt(val,215),val*0.45,0)':b='if(gt(val,230),val*0.25,0)',gblur=sigma={18*s/4:.2f},scale={W}:{H}:flags=bicubic,format=gbrp[glow];"
+            f"[base][glow]blend=all_mode=screen:all_opacity={.18*s:.2f},format=yuv420p,noise=c0s={int(5*s)}:c0f=t+u:c1s={int(2*s)}:c1f=t+u:c2s={int(2*s)}:c2f=t+u[v]")
 def isle(k,kare):                                               # giris ve cikista kisa isik gecisi
     t=k/F
     if t>SON-.7: kare=(kare*max(0,(SON-t)/.7)).astype(np.uint8)
-    return yazi(kare,k)
+    return yazi(cv2.multiply(kare,KM,scale=1/255.),k)
 def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
@@ -71,7 +77,7 @@ if __name__=='__main__':
             for _,f in aralik(k,k+1): cv2.imwrite(f'/dev/shm/ball/k/film_{t:g}.jpg',f)
     if m in('parca','on'):                                       # on t0 t1 -> /dev/shm/ball/f/pon.mp4 (on izleme parcasi)
         i,n=(int(sys.argv[2]),int(sys.argv[3])) if m=='parca' else ('on',0); a,b=(N*i//n,N*(i+1)//n) if n else (round(float(sys.argv[2])*F),round(float(sys.argv[3])*F))
-        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-filter_complex',chain(.8),'-map','[v]','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-threads','2','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{O}/p{i}.tmp.mp4'],stdin=subprocess.PIPE)
+        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-filter_complex',bitis(.8),'-map','[v]','-c:v','libx264','-preset','faster','-crf','16','-maxrate','45M','-bufsize','90M','-threads','2','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{O}/p{i}.tmp.mp4'],stdin=subprocess.PIPE)
         for k,f in aralik(a,b): p.stdin.write(f.tobytes())
         p.stdin.close(); p.wait(); os.rename(f'{O}/p{i}.tmp.mp4',f'{O}/p{i}.mp4'); print('PARCA',i,b-a,flush=True)
     if m=='birlestir':
