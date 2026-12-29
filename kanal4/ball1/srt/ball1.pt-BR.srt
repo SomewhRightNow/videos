@@ -1,0 +1,594 @@
+1
+00:00:00,000 --> 00:00:04,552
+Esta é a vista de dentro de uma
+bola de futebol. Sobrou um buraco.
+
+2
+00:00:04,562 --> 00:00:07,040
+E alguém lá fora precisa costurá-lo.
+
+3
+00:00:07,180 --> 00:00:09,888
+Mas uma bola dessas é
+costurada por dentro.
+
+4
+00:00:09,898 --> 00:00:12,100
+Então as mãos estão do lado errado.
+
+5
+00:00:12,320 --> 00:00:15,053
+E mesmo assim conseguem.
+E depois de fechada,
+
+6
+00:00:15,063 --> 00:00:16,820
+você nunca vai achar o lugar.
+
+7
+00:00:17,220 --> 00:00:20,782
+Gire quanto quiser. Nenhum
+nó. Nenhum fio solto.
+
+8
+00:00:20,792 --> 00:00:22,940
+Ela simplesmente não termina.
+
+9
+00:00:23,140 --> 00:00:26,917
+Por quase quatrocentos anos, o melhor
+que se conseguiu foi trapacear.
+
+10
+00:00:26,927 --> 00:00:30,100
+A resposta de verdade ainda
+está escondida dentro da bola.
+
+11
+00:00:30,780 --> 00:00:33,240
+Vamos montar uma, e você
+vai ver o problema.
+
+12
+00:00:33,440 --> 00:00:37,427
+São trinta e duas peças. Vinte
+hexágonos, doze pentágonos.
+
+13
+00:00:37,437 --> 00:00:41,700
+E antes que você pergunte: não,
+não dá para usar só hexágonos.
+
+14
+00:00:41,880 --> 00:00:44,807
+Não porque é difícil. Porque é impossível.
+
+15
+00:00:44,817 --> 00:00:47,395
+Hexágonos ficam perfeitamente planos.
+
+16
+00:00:47,405 --> 00:00:50,122
+Você poderia cobrir o banheiro inteiro,
+
+17
+00:00:50,132 --> 00:00:52,640
+e eles nunca se curvariam numa bola.
+
+18
+00:00:52,720 --> 00:00:57,692
+Para fechar, você precisa de
+exatamente doze pentágonos. Não onze.
+
+19
+00:00:57,702 --> 00:00:58,900
+Não treze. Doze.
+
+20
+00:00:59,020 --> 00:00:59,402
+Aliás,
+
+21
+00:00:59,412 --> 00:01:05,081
+as placas dos campos de futebol na Grã-Bretanha
+mostram uma bola feita só de hexágonos.
+
+22
+00:01:05,091 --> 00:01:07,040
+Uma bola que não pode existir.
+
+23
+00:01:07,340 --> 00:01:11,938
+Em 2017, mais de vinte e duas mil
+pessoas assinaram para corrigir isso.
+
+24
+00:01:11,948 --> 00:01:14,339
+O governo disse não. E eu adoro isto:
+
+25
+00:01:14,349 --> 00:01:19,985
+escreveram que o objetivo de uma placa de
+trânsito não é conscientizar sobre geometria.
+
+26
+00:01:20,665 --> 00:01:23,406
+Enfim. Trinta e duas
+peças. Onde elas se tocam,
+
+27
+00:01:23,416 --> 00:01:25,865
+surgem noventa costuras e sessenta cantos.
+
+28
+00:01:26,165 --> 00:01:30,295
+Sete pontos duplos por
+costura. Mais um por canto.
+
+29
+00:01:30,305 --> 00:01:32,945
+São seiscentos e noventa. À mão.
+
+30
+00:01:33,165 --> 00:01:35,415
+E aqui está o que causa todo o problema.
+
+31
+00:01:35,425 --> 00:01:38,805
+Você não costura do jeito que
+ela parece. Costura do avesso.
+
+32
+00:01:39,585 --> 00:01:44,232
+Pense numa fronha. Você
+junta os dois lados bonitos,
+
+33
+00:01:44,242 --> 00:01:49,605
+costura por trás e depois vira.
+Tudo que é feio fica dentro.
+
+34
+00:01:49,885 --> 00:01:53,923
+A bola funciona igual. Se
+os pontos ficassem fora,
+
+35
+00:01:53,933 --> 00:01:57,405
+cada chute e cada
+pedrinha roeriam a linha.
+
+36
+00:01:57,445 --> 00:02:02,199
+Então, por horas, ela parece horrível.
+Couro áspero, furos de agulha,
+
+37
+00:02:02,209 --> 00:02:04,685
+linha por todo lado. Parece um erro.
+
+38
+00:02:05,005 --> 00:02:07,030
+Aí você deixa uma abertura.
+
+39
+00:02:07,040 --> 00:02:11,325
+Agarra a bola por dentro e
+puxa tudo pelo próprio buraco.
+
+40
+00:02:11,725 --> 00:02:14,785
+E de repente é uma bola de futebol. Quase.
+
+41
+00:02:15,225 --> 00:02:19,631
+Porque agora o lado limpo está fora
+e o lado da costura está dentro.
+
+42
+00:02:19,641 --> 00:02:21,385
+E você ainda tem um buraco.
+
+43
+00:02:21,565 --> 00:02:27,286
+Entra a câmara, o balão que segura o
+ar. E agora não dá mais para virar.
+
+44
+00:02:27,296 --> 00:02:31,505
+Não cabe a mão. Não sobrou
+dentro para colocar a mão.
+
+45
+00:02:31,605 --> 00:02:35,510
+Então, como você fecharia?
+Sério, pense um segundo.
+
+46
+00:02:36,290 --> 00:02:41,050
+Veja como fizeram por
+muito tempo. Não fecharam.
+
+47
+00:02:41,150 --> 00:02:46,882
+A bola mais antiga já encontrada estava
+escondida atrás dos painéis de um
+
+48
+00:02:46,892 --> 00:02:48,376
+castelo na Escócia.
+
+49
+00:02:48,386 --> 00:02:53,410
+É de cerca de 1540. Couro por fora
+e bexiga de porco por dentro.
+
+50
+00:02:53,550 --> 00:02:57,890
+E sim, alguém tinha que encher
+essas bexigas. Com a boca.
+
+51
+00:02:58,030 --> 00:03:01,490
+O problema do ar estava
+resolvido. O do buraco, não.
+
+52
+00:03:01,670 --> 00:03:04,725
+Ainda precisavam de uma
+entrada para chegar à câmara.
+
+53
+00:03:04,735 --> 00:03:08,600
+Então deixaram o buraco aberto e
+amarraram com um cadarço de couro.
+
+54
+00:03:08,610 --> 00:03:09,410
+Como uma bota.
+
+55
+00:03:09,510 --> 00:03:13,630
+Parece bom. Até você lembrar o
+que as pessoas fazem com bolas.
+
+56
+00:03:13,670 --> 00:03:14,690
+Cabeceiam.
+
+57
+00:03:14,970 --> 00:03:20,594
+Imagine. Está chovendo. O couro
+está encharcando há uma hora.
+
+58
+00:03:20,604 --> 00:03:23,273
+A bola cai do céu, você sobe,
+
+59
+00:03:23,283 --> 00:03:28,630
+e não faz ideia se vai encontrar
+o lado liso ou o cadarço.
+
+60
+00:03:29,090 --> 00:03:33,965
+A primeira final de Copa do Mundo,
+em 1930, foi jogada com uma dessas.
+
+61
+00:03:33,975 --> 00:03:38,710
+O maior jogo do planeta, e a bola
+ainda era amarrada como um sapato.
+
+62
+00:03:39,330 --> 00:03:41,899
+Então, numa cidade chamada Bell Ville,
+
+63
+00:03:41,909 --> 00:03:46,650
+a quinhentos quilômetros de Buenos
+Aires, alguém finalmente se cansou.
+
+64
+00:03:46,810 --> 00:03:48,087
+Ele não fazia bolas.
+
+65
+00:03:48,097 --> 00:03:51,627
+Romano Luis Polo cuidava da
+usina de energia da cidade.
+
+66
+00:03:51,637 --> 00:03:53,815
+Mas no fim de semana era atacante.
+
+67
+00:03:53,855 --> 00:03:57,415
+Então ele já conhecia aquele
+cadarço. Com a testa. Muitas vezes.
+
+68
+00:03:57,695 --> 00:03:59,302
+E um dia ele cansou.
+
+69
+00:03:59,312 --> 00:04:04,395
+Arranjou uma velha bola inglesa
+e começou a fazer experiências.
+
+70
+00:04:04,535 --> 00:04:09,881
+Chamou dois amigos. Antonio Tossolini,
+um carpinteiro bom com máquinas.
+
+71
+00:04:09,891 --> 00:04:13,275
+E Juan Valbonesi, que
+trabalhava no comércio.
+
+72
+00:04:13,395 --> 00:04:16,855
+Eles tinham uma pergunta. E se
+não houvesse porta nenhuma?
+
+73
+00:04:17,015 --> 00:04:21,680
+Primeiro, o ar. Colocaram uma
+válvula minúscula dentro da bola.
+
+74
+00:04:21,690 --> 00:04:26,207
+Você enfia uma agulha, bombeia,
+tira, e ela se fecha sozinha.
+
+75
+00:04:26,217 --> 00:04:29,695
+Se você já encheu uma
+bola, já usou essa ideia.
+
+76
+00:04:29,935 --> 00:04:32,817
+Agora nunca mais era
+preciso entrar. Ou seja,
+
+77
+00:04:32,827 --> 00:04:35,195
+dava enfim para fechar a bola de vez.
+
+78
+00:04:35,355 --> 00:04:36,975
+Se você descobrisse como.
+
+79
+00:04:37,555 --> 00:04:42,792
+O estranho é que ninguém parece ter
+escrito como eles fizeram em 1931.
+
+80
+00:04:42,802 --> 00:04:47,215
+Mas é assim que os artesãos
+fazem hoje. Então olhe a linha.
+
+81
+00:04:47,575 --> 00:04:51,370
+Resta um gomo. Uma linha comprida,
+com uma agulha em cada ponta.
+
+82
+00:04:51,380 --> 00:04:53,035
+E você está do lado de fora.
+
+83
+00:04:53,515 --> 00:04:57,704
+Você não costura por cima do
+couro. Entra na borda dobrada.
+
+84
+00:04:57,714 --> 00:05:02,615
+Pela lateral de um gomo, atravessa
+o vão e entra na lateral do outro.
+
+85
+00:05:02,895 --> 00:05:08,247
+Depois volta. Depois atravessa de
+novo. E o importante é não apertar.
+
+86
+00:05:08,257 --> 00:05:10,500
+Você deixa cada ponto frouxo.
+
+87
+00:05:10,820 --> 00:05:14,440
+Por um momento, parece uma escada
+de corda pendurada sobre um buraco.
+
+88
+00:05:14,780 --> 00:05:16,640
+E então... você puxa.
+
+89
+00:05:16,960 --> 00:05:21,543
+A escada inteira se dobra. As bordas
+rolam para dentro, se encontram,
+
+90
+00:05:21,553 --> 00:05:23,474
+e cada ponto some na costura.
+
+91
+00:05:23,484 --> 00:05:28,200
+Você acabou de costurar o lado de
+dentro de uma bola pelo lado de fora.
+
+92
+00:05:28,520 --> 00:05:34,005
+Mas espere. Ainda tem um nó, certo?
+Tem que ter. Se você não amarrar,
+
+93
+00:05:34,015 --> 00:05:35,200
+tudo se desfaz.
+
+94
+00:05:35,240 --> 00:05:38,227
+Então você amarra. Bem
+encostado no último canto.
+
+95
+00:05:38,237 --> 00:05:40,980
+Corta a linha tão curta
+quanto tiver coragem.
+
+96
+00:05:41,020 --> 00:05:46,932
+Aí você pega algo pontudo e empurra
+o nó pela costura. E ele some.
+
+97
+00:05:46,942 --> 00:05:50,880
+Cai dentro da bola, e
+ninguém nunca mais vê.
+
+98
+00:05:51,180 --> 00:05:55,040
+É por isso que você não achou. O
+fim da bola está do lado de dentro.
+
+99
+00:05:55,980 --> 00:05:59,240
+Os três amigos tinham uma
+bola sem nenhuma entrada.
+
+100
+00:05:59,250 --> 00:06:01,676
+Mas ela aguentaria um jogo de verdade?
+
+101
+00:06:01,686 --> 00:06:06,099
+Em 1931 eles a patentearam e a
+chamaram de Superball. E naquele maio,
+
+102
+00:06:06,109 --> 00:06:08,920
+o próprio time de Polo
+a levou para o campo.
+
+103
+00:06:09,080 --> 00:06:12,160
+E contam que... eles perderam. Três a um.
+
+104
+00:06:12,420 --> 00:06:15,071
+Mas a bola foi bem. E em 1950, no Brasil,
+
+105
+00:06:15,081 --> 00:06:18,900
+uma Copa do Mundo foi jogada
+sem cadarço pela primeira vez.
+
+106
+00:06:19,160 --> 00:06:23,260
+Então hoje são as máquinas que fazem
+tudo, certo? Era o que eu pensava.
+
+107
+00:06:23,880 --> 00:06:28,229
+Uma máquina de costura precisa
+alcançar os dois lados do couro.
+
+108
+00:06:28,239 --> 00:06:31,065
+E naquele último buraco só resta um lado.
+
+109
+00:06:31,305 --> 00:06:34,967
+A fabricante dinamarquesa Select
+diz isso no próprio site.
+
+110
+00:06:34,977 --> 00:06:37,309
+Mesmo nas bolas costuradas à máquina,
+
+111
+00:06:37,319 --> 00:06:39,905
+os pontos finais são sempre feitos à mão.
+
+112
+00:06:40,125 --> 00:06:43,051
+Pense nisso. A máquina faz a parte fácil.
+
+113
+00:06:43,061 --> 00:06:46,345
+E depois tem que entregar
+a bola a uma pessoa.
+
+114
+00:06:46,565 --> 00:06:51,219
+Muitas dessas pessoas estão numa
+cidade só. Sialkot, no Paquistão.
+
+115
+00:06:51,229 --> 00:06:54,116
+E quando uma bola é costurada toda à mão,
+
+116
+00:06:54,126 --> 00:06:57,155
+uma pessoa termina umas
+duas por dia. Duas.
+
+117
+00:06:58,265 --> 00:07:01,016
+Mas isso pode não durar. Desde 2006,
+
+118
+00:07:01,026 --> 00:07:04,929
+as bolas da Copa não são
+mais realmente costuradas.
+
+119
+00:07:04,939 --> 00:07:09,685
+Os painéis são colados com calor.
+Sem linha. Sem último ponto.
+
+120
+00:07:09,695 --> 00:07:10,605
+Sem segredo.
+
+121
+00:07:10,665 --> 00:07:15,567
+Mas se houver uma antiga na sua
+garagem, vá buscar. Gire nas mãos.
+
+122
+00:07:15,577 --> 00:07:20,405
+Em algum lugar há uma costura que
+parece igual a todas as outras.
+
+123
+00:07:20,585 --> 00:07:23,656
+E atrás dela há um pequeno
+nó que alguém amarrou,
+
+124
+00:07:23,666 --> 00:07:26,925
+empurrou para dentro e torceu
+para você nunca notar.
+
+125
+00:07:27,305 --> 00:07:29,545
+E você não notou. Até hoje.
+
+126
+00:07:29,965 --> 00:07:31,987
+Então, aqui vai minha pergunta.
+
+127
+00:07:31,997 --> 00:07:36,443
+O que mais está na sua casa agora
+que parece impossível de fabricar?
+
+128
+00:07:36,453 --> 00:07:39,785
+Conte nos comentários. A
+melhor pode ser a próxima.
+
