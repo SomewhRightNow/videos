@@ -1,11 +1,12 @@
 # hangi cekimde hangi su: uret=[(sinif, arg, kwarg, baslangic zamani, zaman hizi)], ek=su.ciz parametreleri
-TP=('Tepe',('/dev/shm/door/tepe.npy',),{},0.,.10)
+TP=('Tepe',('/dev/shm/door/tepe_@.npy',),{},0.,.10)    # @ = cekim adi (iki isci birbirinin dudagini ezmesin)
 def C(b,h,**k): return ('Carpma',(),k,b,h)
 KP=((0,-6.4,11.2),26.)
 def F(yer,hiz,h=1.,b=0.,**k): return ('Fiskiye',(yer,hiz),k,b,h)
 SU={
 'a1':dict(uret=[C(.52,.014,guc=.8),TP],ek=dict(kapi=KP)),
 'a3':dict(uret=[C(.10,.05,guc=.85),TP]),
+'a5h':dict(uret=[C(.12,.05,guc=.8),TP]),
 'a4':dict(uret=[C(.42,.03,guc=.8),TP],ek=dict(kapi=KP)),
 'a8':dict(uret=[C(.05,.045,guc=.8),TP],ek=dict(kapi=KP)),
 'b5':dict(uret=[F((0,5.5,1.5),(0,-2.5,8.5),.8,yay=2.2,n=260000,boy=(9,1,.6),omur=2.1,zem=.3,r=(.004,.035))]),

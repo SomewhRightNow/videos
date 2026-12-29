@@ -1,7 +1,7 @@
 # plan.py : door1 cekim plani. ('s',sahne) 3D | ('m',mixkit) gercek goruntu ; bitis = sonraki cekimin basi. rf: cizim kare/sn
 import json
 SON=783.0
-P='''0 a1|4.55 a2|8.55 a3|13.2 a4|16.15 m4193|18.05 a5|22.5 a6|29.05 m48525|32.6 a7|39.75 a8|45.4 a9
+P='''0 a1|4.55 a2|8.55 a3|13.2 a4|16.15 a5h|18.05 a5|22.5 a6|29.05 m48525|32.6 a7|39.75 a8|45.4 a9
 52.1 b1|59.6 m1932|63.0 b2|71.0 m48824|73.9 b3|80.8 m1089|83.5 b4|92.2 b4b|94.65 m45239|97.75 b5|106.45 b6|115.1 b7
 121.3 m21114|124.5 c0|129.4 c2|133.4 c1|139.0 c3|145.4 c6|149.2 m48524|152.2 m46423|155.25 c4|162.0 d0|167.25 d1|176.5 d2|183.0 m9666|185.4 d3|189.65 m47822|193.0 m6973|196.2 d4|206.0 c5|210.0 d7|214.0 d6
 220.75 e1|228.5 c7|232.75 e2|238.2 m48918|239.95 e3|249.3 e3b|252.9 e3c|256.75 e4|261.6 e4b|265.7 e4c|269.85 e5|276.25 e6a|282.4 e6|291.8 m43603|296.5 m34741|298.3 e7|304.05 e8|310.75 e9
@@ -12,7 +12,7 @@ P='''0 a1|4.55 a2|8.55 a3|13.2 a4|16.15 m4193|18.05 a5|22.5 a6|29.05 m48525|32.6
 740.35 j1|748.1 j2a|750.95 j2b|757.35 j3|764.5 j4|767.15 j5|775.2 j6'''
 HIZLI={'f4b':12,'f4c':10,'e4':8,'h7b':8,'f13':8,'h9':8,'e3c':8,'g2':5,'c3':6,'c4':8,'c5':6,'d1':6,'i6':8,'i4b':6,'i6a':6,'c7':8,'f3a':6,'g4':6,'j2b':6,'e1':5,'g6a':5,'d3':5,'e3b':8,'f7':5,'e4b':5,'e4c':5,'f12':5,'h1':5,'i8':6,'i11':6,'d0':6,'a6':6,'b7':5,'g7':5,'c2':5,'f4d':5}
 ORTA=set('a9 b1 b2 b3 b4 b5 b6 d2 d7 e2 e6 e6a e7 f3b f4a f8b f9 f10 f11c f11b g1 h6 h10 i1 i1b i2 i2b i4c j1 j3 j5 j6 b4b c1 c0 f5 f6a f6c f2c f2d g2b'.split()); HIZLI['c6']=6; HIZLI['j2a']=3
-DIS=set('a3 a4 a5 a8 a9 b1 b2 b3 b4 b4b b5 b6 b7 d2 d3 d4 d6 d7 e1 e2 e3b e4c e5 e6 e6a f3b f4a f4c f8b f11a f13 g1 g2b g4 g4b g5 g6a g6r h3 h4 h4p h5a h5b h6 h8 h9 h10b i1 i1b i3 i4c i9 i10 j2b j3 j4 j6'.split())   # dis sahneler: 2 sekme yeter
+DIS=set('a3 a4 a5 a5h a8 a9 b1 b2 b3 b4 b4b b5 b6 b7 d2 d3 d4 d6 d7 e1 e2 e3b e4c e5 e6 e6a f3b f4a f4c f8b f11a f13 g1 g2b g4 g4b g5 g6a g6r h3 h4 h4p h5a h5b h6 h8 h9 h10b i1 i1b i3 i4c i9 i10 j2b j3 j4 j6'.split())   # dis sahneler: 2 sekme yeter
 IKI=set('a3 a4 a5 a8 g2b h3 h4 h5a i3 i5 i10 f11a a7 f2a j4 j2a h10'.split())
 HIZLI.update(a1=4,h1=4,g7=4,j1=4,g5=4,g4=4,g4b=4,h2=3,f2d=4,g6a=4,e3b=4,j5=3,f7=5,f2c=4,h7a=4,i2b=4,f6c=4)
 def cekim():

@@ -61,7 +61,7 @@ def tek(i,HV):
     if SU:
         Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{}))
     return np.clip(s+.5,0,255).astype(np.uint8)
-if SU: kam=sm.Kamera(D+'/kam.json'); uret=[(getattr(sm,n)(*a,**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
+if SU: kam=sm.Kamera(D+'/kam.json'); uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
 HV=ThreadPoolExecutor(2)
 if KR:
     for t in KR: cv2.imwrite(f'/dev/shm/door/k/{ad}_{t:g}.png',tek(round(t*24),HV))
