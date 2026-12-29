@@ -20,8 +20,10 @@ class Tepe:
         a=((s.f+t/1.3)%1)*1.3-.35; p=s.p+s.v*a[:,None]; p[:,2]-=4.*a*a; k=np.clip((a+.35)*8,0,1)*np.clip((.95-a)*4,0,1); return p,s.r*np.sqrt(k),(p[:,2]>1.5)&(k>.05)&~((np.hypot(p[:,0],p[:,1])<4.75)&(p[:,2]>9))
 class Fiskiye:
     """kutu icinden (yer +- boy/2) surekli cikan su; hiz vektoru + yayilma; zem: carptigi zemin z (seker). tb: (t0) acilma ani"""
-    def __init__(s,yer,hiz,yay=1.,n=120000,omur=1.4,boy=(.2,.2,.2),r=(.004,.02),zem=None,tb=0.,sek=.25,tohum=4,g=9.81):
+    def __init__(s,yer,hiz,yay=1.,n=120000,omur=1.4,boy=(.2,.2,.2),r=(.004,.02),zem=None,tb=0.,sek=.25,tohum=4,g=9.81,dalga=1.,demet=0.,n_demet=70):
         R=np.random.default_rng(tohum); s.p=np.array(yer)+(R.random((n,3))-.5)*np.array(boy); s.v=np.array(hiz)*(.75+.5*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.f=R.random(n); s.r=r[0]+(r[1]-r[0])*R.random(n)**5; s.om=omur; s.zem=zem; s.tb=tb; s.sek=sek; s.q=R.random((n,3))-.5; s.g=g
+        if demet:                                                # patlama: dalga dalga cikan, parmak parmak ayrilan su demetleri
+            kd=R.integers(0,n_demet,n); m=R.random((n_demet,3))-.5; o=np.clip(R.gamma(2.,.5,n_demet),.25,2.2); s.f=(1-dalga*(.55*R.random(n)**1.6+.45*R.random(n_demet)[kd]*.6))%1 if dalga<1 else s.f; s.p=np.array(yer)+(m[kd]+.10*R.normal(0,1,(n,3)))*np.array(boy); u=np.array(hiz)*(.55+.75*R.random((n_demet,1)))+R.normal(0,demet,(n_demet,3)); s.v=u[kd]*(.82+.30*R.random((n,1)))+R.normal(0,1,(n,3))*yay; s.dm=o[kd].astype(np.float32); return
         kd=np.floor((s.p[:,0]-s.p[:,0].min())/.9).astype(int)*7+np.floor(s.f*5).astype(int); s.dm=np.clip(R.gamma(1.3,.62,kd.max()+1),.12,2.2)[kd].astype(np.float32)
     def sis(s,t): a=(s.f+t/s.om)%1; return (s.dm*(.05+.80*np.clip(a/.75,0,1)**1.6)).astype(np.float32)      # yeni cikan su damla, yaslanan su sis; demet demet
     def yer(s,t):
