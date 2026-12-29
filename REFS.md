@@ -138,3 +138,10 @@ Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak tak
 - `kanal4/ball1/ara.py` + `splat.c`: Blender 3-12 kare/sn + Vector+Z geçişi -> 24 kare/sn gerçek hareket + hareket bulanıklığı (derinlik testli ileri saçılım). Çizim süresini 3-6 kat azaltır, yüz/nesne esnetmez.
 - AYAR: 1280x720, 3 örnek + OIDN, 2 sıçrama, ışık ağacı kapalı, toz ışıması emission_sampling NONE = ~3,3 sn/kare (4 çekirdek). 5 örnekle gözle fark yok.
 - `isci.py`: kilitli, kaldığı yerden devam eden çizim işçisi.
+
+## 29.12 FUTBOLCU + GERÇEK GÖVDELİ TRİBÜN (_engine/tools/futbolcu.py)
+- Ne yapar: MPFB2 gövdesinden 14 sn'de 12 karakter kütüphanesi (.blend): `oyuncu` (sırtında numara, bol forma), `yatan` (yerde acı çeken kaleci), `sey0-9` (zıplayan/kol kaldıran/yuhalayan seyirci, gömlek ve ten rengi nesneye göre rastgele). İki poz arasında şekil anahtarıyla canlanır.
+- Kullanım örneği: live/goal1000/cek.py -> `adam()`, `tribun()` (2.000+ seyirci). ÖNEMLİ: seyirciler KOLEKSİYON ÖRNEĞİ olarak konur (instance_collection); her birine ayrı nesne verilirse şekil anahtarı yüzünden gövde kopyalanır, bellek patlar.
+- Yüz gösterilmez: arkadan, tepeden ya da uzaktan. Gerçek kişiye benzetme yok.
+- Aynı dosyada: `kale2()` (top çarpınca şişen file), `buyutme()` (yazıyı gerçekten büyüten büyüteç), `p19` (sahaya akan kalabalık), `yaprak()` (yapraklı sayaç).
+- Gerçek ses: Mixkit SFX (ücretsiz lisans, https://assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3): yuh 463, stat 2110/2111, zafer 462/3022, flaş patlatan gazeteciler 432, top vuruşu 2099, ıslıklı tribün 436, daktilo 1364/1365.

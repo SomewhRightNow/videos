@@ -29,10 +29,12 @@ def kelime():                                                   # 1-3 kelimelik 
                 if q[i][0]=='Nine' and j+1<len(q): son=q[i][1]+1.72                      # 'nine hundred and ninety-nine' ~1.7 sn
                 u=np.cumsum([0]+[len(x[0])+1 for x in q[i:j+1]]); [q[i+k].__setitem__(1,q[i][1]*1.+(son-q[i][1])*u[k]/u[-1]) for k in range(j-i,0,-1)]
             i=j+1
+        for a_,b_ in zip(q,q[1:]): b_[1]=max(b_[1],a_[1]+.06)
         o+=[(x[0],x[1],li) for x in q]
     P=[];c=[]
     for i,(x,y,l) in enumerate(o):
         c.append((x,y)); nx=o[i+1][1] if i+1<len(o) else TOT
+        if len(c)<4 and i+1<len(o) and len(o[i+1][0])<6 and o[i+1][0][-1] in '.?!' and x[-1] not in '.?!,:': continue      # son kelime tek kalmasin
         if len(c)>=3 or len(' '.join(q[0] for q in c))>13 or x[-1] in '.?!,:' or nx-y>.9: P.append((c,min(nx,y+1.1))); c=[]
     return P
 KP=kelime()
@@ -106,7 +108,7 @@ if m=='ses':
     for q in (.12,.24,.36): ek(X+'1364.mp3',69.6+5.52*q,.22)
     yat(X+'2111.mp3',75.0,TOT,.22,lp=700)
     for s in [q[0] for q in CAG]+[KAP]: ek(H0+'_sfx/sfx-kit/sounds/interface/click-button-medium.wav',s+cagri.BAS,.32)
-    mz=yukle(G+'/marty.mp3',sr,20,TOT)[:n]; y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(1.2*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; w=int(3*sr); q=np.concatenate([[0],np.cumsum((y**2).mean(1))]); i=np.arange(n); a_,b_=np.maximum(0,i-w//2),np.minimum(n,i+w//2); e=np.sqrt((q[b_]-q[a_])/(b_-a_))+1e-4; y*=(.10/np.maximum(e,.02))[:,None]; y+=fx*.62
+    mz=yukle(G+'/marty.mp3',sr,20,TOT)[:n]; y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(.7*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; w=int(3*sr); q=np.concatenate([[0],np.cumsum((y**2).mean(1))]); i=np.arange(n); a_,b_=np.maximum(0,i-w//2),np.minimum(n,i+w//2); e=np.sqrt((q[b_]-q[a_])/(b_-a_))+1e-4; y*=(.10/np.maximum(e,.004))[:,None]; y+=fx*.62
     sf.write(G+'/k_vo.wav',v,sr); sf.write(G+'/k_yatak.wav',y/max(1,abs(y).max()),sr); r=subprocess.run(['python3',H0+'_engine/tools/vo_mix.py','--vo',G+'/k_vo.wav','--music',G+'/k_yatak.wav','--dur',f'{TOT:.3f}','--out',G+'/k.wav','--gap','13'],capture_output=True,text=True); print(r.stdout[-300:],r.stderr[-300:])
 if m=='kare':
     for t in map(float,sys.argv[2].split(',')):
