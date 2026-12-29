@@ -237,7 +237,7 @@ def ic_kubbe(guc=1.):
     R=bos(yer=(0,0,-10.2)); R.scale=(10.,)*3; at=[i for i,f in enumerate(YUZ) if merkez(f).normalized().z>.80]; _,(B,S,I,IP)=siyahbeyaz(R,atla=at); dikisler(IP,I,R,-1,atla=at)
     alan((0,-1.5,-3.2),(0,3.5,-14),900*guc,2.5,(1,.70,.44)); alan((5,3,-5),(-3,2,-13),260*guc,2.,(.5,.70,1))
 def t7():                                                       # iceriden: dikisin arkasi ve sarkan dugum
-    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06,kav=False); m.arka(); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; ic_kubbe(.8)
+    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06,kav=False,uz=4.7); m.arka(); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; ic_kubbe(.8)
     spot((-1.8,-2.4,-3.2),(0,0,-.9),420,40,(1,.80,.56),.2); alan((2,1.6,-2.6),(0,0,-.8),40,.8,(.5,.72,1)); toz(90,kutu=((-1.6,1.6),(-2.2,.6),(-2.2,-.7)),r=.003,T=T,tohum=5); kamera([(0,(1.7,-2.4,-2.1)),(T,(-.3,-1.5,-1.55))],[(0,(0,0,-.75)),(T,(0,0,-.98))],42,4.,T=T)
 exec(open('/home/user/Filmler/kanal4/ball1/sahne2.py').read())
 import re
