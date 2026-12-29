@@ -22,6 +22,10 @@ def oku(c,ilk,n):
         if son is None: raise SystemExit(f"KARE YOK {c['ad']} {ilk}")
         yield son
     p.stdout.close(); p.wait()
+ISIK={'a3':(1.55,.80),'a3b':(1.45,.82)}                          # (kazanc, gama): topun ici telefonda da okunsun, delik parlasin
+def isik(f,ad):
+    if ad not in ISIK: return f
+    k,g=ISIK[ad]; x=np.arange(256)/255.; y=(x**(1/g))*k*1.0; y=np.where(y>.72,.72+(1-np.exp(-(y-.72)/.28))*.28,y); return cv2.LUT(f,np.clip(y*255,0,255).astype(np.uint8))
 _T={}
 def toz(kare,c,t):                                              # havada suzulen toz (2B, yumusak + odak disi): 3D sahnelerde, yagmurda yok
     if c['tur']!='s' or c['ad'] in ('b5','b6','b8'): return kare
@@ -58,7 +62,7 @@ def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
         if u<v:
-            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,toz(f,c,(u+j)/F-c['a']))
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,toz(isik(f,c['ad']),c,(u+j)/F-c['a']))
 if __name__=='__main__':
     m=sys.argv[1]; O='/dev/shm/ball/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
     if m=='kare':
