@@ -4,13 +4,13 @@ import sys,os,re,json,difflib,subprocess,numpy as np,soundfile as sf,cv2
 sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from PIL import Image,ImageDraw,ImageFont,ImageFilter; from functools import lru_cache
 from plan_kisa import cekim; L=json.load(open('/home/user/Filmler/kanal4/ball1/lines_kisa.json')); import dik; from film import MK,V
 cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); Z=json.load(open('/dev/shm/ball/zaman_kisa.json'))['sat']
-BAS={'dugum':(('FIND WHERE','IT ENDS'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('THIS BALL','CAN\'T EXIST'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
+BAS={'dugum':(('HOW DO YOU','CLOSE THIS?'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('THIS BALL','CAN\'T EXIST'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
 SONY={'dugum':'FULL STORY ON THE CHANNEL','tabela':'FULL STORY ON THE CHANNEL'}; KUY=.9
-AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim(); tot=sum(b-a for a,b in R)+KUY; N=round(tot*F)
+AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim(); tot=sum(q[1]-q[0] for q in R)+KUY; N=round(tot*F)
 def cizelge():
     o=[]; t=0
-    for a,b in R:
-        for ad,tur,g,n in dik.parcalar(a,b): o.append([t,t+n,ad,g,tur]); t+=n
+    for q in R:
+        for ad,tur,g,n in dik.parcalar(*q): o.append([t,t+n,ad,g,tur]); t+=n
     o[-1][1]=tot; return o
 CZ=cizelge()
 from leke import sil
@@ -29,8 +29,8 @@ def kaynak_oku(ad,ss,n,tur):
     p.stdout.close(); p.wait()
 def kelime():                                                   # yazili metin + kelime zamani -> 1-3 kelimelik parcalar
     nr=lambda s:re.sub(r'[^a-z0-9]','',s.lower()); o=[]; t=0
-    for a,b in R:
-        for l,z in zip(L,Z):
+    for a,b,*k in R:
+        for l,z in (zip(KL,KZ) if k else zip(L,Z)):
             if z['b']<a+.4 or z['a']>b-.6: continue
             ds=l[1].split(); ww=z['w']; tm=[None]*len(ds)
             for m in difflib.SequenceMatcher(None,[nr(x) for x in ds],[nr(x[0]) for x in ww],autojunk=False).get_matching_blocks():
@@ -46,6 +46,7 @@ def kelime():                                                   # yazili metin +
         c.append((x,y)); nx=o[i+1][1] if i+1<len(o) else tot-KUY+.1
         if len(c)==3 or len(' '.join(q[0] for q in c))>13 or x[-1] in '.?!,:' or nx-y>.9: P.append((c,min(nx,y+1.1))); c=[]
     return P
+KL=[(0,x) for x in ("This is the view from inside a football. One hole left. And somebody out there has to sew it shut.","But a ball like this is sewn from the inside, so their hands are on the wrong side.","And yet, they do it. And once it's closed, you will never find the place.")]; KZ=json.load(open('/dev/shm/ball/zaman_k.json'))['sat'][:3]
 KP=kelime()
 def goz(im,r=20,a=.8): s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(r)).point(lambda v:int(v*a))); s.alpha_composite(im); return s
 def boy(t,f,g,z):
@@ -83,8 +84,9 @@ def kareler(k0=0,k1=N):
 m=sys.argv[2]
 if m=='ses':
     vo,sr=sf.read('/dev/shm/ball/vo.wav'); fx,s2=sf.read('/dev/shm/ball/fx_kisa.wav'); assert sr==s2,(sr,s2); vo=vo if vo.ndim>1 else np.stack([vo]*2,1); fx=fx if fx.ndim>1 else np.stack([fx]*2,1); A=[];B=[]
-    for a,b in R:
-        for S_,D_ in ((vo,A),(fx,B)): q=S_[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); n=int(.012*sr); q[:n]*=np.linspace(0,1,n)[:,None]; q[-n:]*=np.linspace(1,0,n)[:,None]; D_.append(q)
+    vk,_=sf.read('/dev/shm/ball/vo_k.wav'); fk,_=sf.read('/dev/shm/ball/fx.wav'); assert _==sr; vk=vk if vk.ndim>1 else np.stack([vk]*2,1); fk=fk if fk.ndim>1 else np.stack([fk]*2,1)
+    for a,b,*k in R:
+        for S_,D_ in ((vk if k else vo,A),(fk if k else fx,B)): q=S_[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); n=int(.012*sr); q[:n]*=np.linspace(0,1,n)[:,None]; q[-n:]*=np.linspace(1,0,n)[:,None]; D_.append(q)
     n=int(tot*sr); vo=np.zeros((n,2)); fx=np.zeros((n,2)); a=np.concatenate(A)[:n]; b=np.concatenate(B)[:n]; vo[:len(a)]=a; fx[:len(b)]=b; ad,ss=BAS[AD][2:]; import glob; g=glob.glob(f'/dev/shm/ball/muz/{ad}*')[0]
     mz=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(tot),'-i',g,'-ac','2','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2)[:n].astype(np.float64); y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(1.2*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; y*=.10/max(1e-6,np.sqrt((y**2).mean())); y+=fx*.8
     sf.write(f'/dev/shm/ball/ks_{AD}_vo.wav',vo,sr); sf.write(f'/dev/shm/ball/ks_{AD}_yatak.wav',y/max(1,abs(y).max()),sr)

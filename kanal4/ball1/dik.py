@@ -2,10 +2,12 @@
 import subprocess,os,sys,glob,time,shutil
 sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan_kisa import cekim
 KISA={'tabela':[(71.62, 78.85), (53.45, 64.3), (64.4, 70.3), (79.0, 91.6)],
-      'dugum':[(0.3, 6.0), (6.0, 10.35), (15.05, 21.75), (325.25, 331.0), (331.25, 335.05), (348.5, 352.42), (352.48, 362.3), (366.2, 370.15), (378.9, 392.8)]}
+      'dugum':[(0,7.0,'k'),(7.0,12.12,'k'),(12.12,16.72,'k'),(325.25,331.0),(331.25,335.05),(348.5,352.42),(352.48,362.3),(366.2,370.15),(378.9,392.8)]}   # 'k' = film saati (yeni kanca), digerleri eski saat
 TEK=dict(a4=6.95,t1=5.95,d2=11.3,d3=6.3,d4b=8.75)                 # ana filmden biraz uzun cizilen sahneler (kesit sonu sese gore)
-def parcalar(a,b):                                              # [a,b] film araligi -> [(ad,tur,giris,sure)] ; .6 sn alti kirinti komsuya katilir
-    o=[[c['ad'],c['tur'],max(a,c['a']),min(b,c['b']),c['a']] for c in cekim() if min(b,c['b'])-max(a,c['a'])>1e-3]; k=0
+def parcalar(a,b,k=''):                                        # [a,b] film araligi -> [(ad,tur,giris,sure)] ; .6 sn alti kirinti komsuya katilir
+    if k: import kurgu; Q=[(c['ad'],c['tur'],c['a'],c['b'],c['ic']) for c in kurgu.film()]
+    else: Q=[(c['ad'],c['tur'],c['a'],c['b'],0) for c in cekim()]
+    o=[[ad,t,max(a,u),min(b,v),u-ic] for ad,t,u,v,ic in Q if min(b,v)-max(a,u)>1e-3]; k=0
     while k<len(o):
         if o[k][3]-o[k][2]<.6 and len(o)>1:
             if k: o[k-1][3]=o[k][3]
@@ -13,13 +15,13 @@ def parcalar(a,b):                                              # [a,b] film ara
             o.pop(k); continue
         k+=1
     return [(ad,t,max(0,u-g),v-u) for ad,t,u,v,g in o]
-LENS=dict(a1=.92,a2=1.,t0=1.,a4=.9,t1=.75,t2=.8,t3=.7,t4=.7,a6=1.,t5c=.8,t6=1.,t7=1.,d2=1.,d3=.72,d4=.74,d4b=.62)
+LENS=dict(a1=.92,a2=1.,t0=1.,a4=.9,t1=.75,t2=.8,t3=.7,t4=.7,a6=1.,t5c=.8,t6=1.,t7=1.,d2=1.,d3=.72,d4=.71,d4b=.62)
 S='/dev/shm/ball/sd'; os.makedirs(S,exist_ok=True)
 def sahneler():
-    P={c['ad']:c for c in cekim()}; o={}
+    import plan; P={**{str(c['ad']).strip('#'):c for c in reversed(plan.cekim())},**{c['ad']:c for c in cekim()}}; o={}
     for L in KISA.values():
-        for a,b in L:
-            for ad,t,g,n in parcalar(a,b):
+        for q in L:
+            for ad,t,g,n in parcalar(*q):
                 if t=='s': c=P[ad]; T=TEK.get(ad,round(c['b']-c['a']+.12,2)); o[ad]=(T,c['rf'],max(o.get(ad,(0,0,0))[2],min(T,round(g+n+.12,2))))
     return o
 if __name__=='__main__':
