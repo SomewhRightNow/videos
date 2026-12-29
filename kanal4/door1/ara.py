@@ -33,6 +33,23 @@ def kare(t):
     zz=np.minimum(a[2],b[2]); z=np.minimum(zz,1e5); j=((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8); j=cv2.dilate(j,K9); C.leke(fp(o),j.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)),H,W,fl(14),2,2); q=zz>1e8
     if q.any(): zz=np.where(q,cv2.erode(np.where(q,1e9,zz).astype(np.float32),K9),zz)
     return o,np.minimum(zz,1e6)
+KJ=json.load(open(D+'/kam.json')); GER=bool(KJ.get('y24')) and not os.environ.get('ESKI')
+if GER:                                                          # gercek 24 fps kamera + derinlik: her piksel dogru yere yeniden izdusurulur; nesne hareketi vektorun kalani
+    Y24=np.array(KJ['y24']); B24=np.array(KJ['b24']); MM=np.array(KJ['mm']); BY=max(W,H); X_,Y_=np.meshgrid(np.arange(W,dtype=np.float32)+.5-W/2,-(np.arange(H,dtype=np.float32)+.5-H/2)); 
+    def kam24(t): p=min(max(t*24,0),len(Y24)-1.001); i=int(p); u=p-i; R=B24[i]*(1-u)+B24[i+1]*u; U,_,Vt=np.linalg.svd(R); return Y24[i]*(1-u)+Y24[i+1]*u,U@Vt
+    def goz(k): f=MM[min(k,len(MM)-1)]/36*BY; return f
+    def bagil(k,t):                                               # k. karenin pikselleri t anindaki kamerada: yer degistirme (piksel)
+        z=np.minimum(ve[k][2],1e5); f0=goz(k); y0,R0=kam24(k/RF); y1,R1=kam24(t); f1=np.interp(t*RF,range(len(MM)),MM)/36*BY; M=(R1.T@R0).astype(np.float32); o=(R1.T@(y0-y1)).astype(np.float32); a=X_*(z/f0); b=Y_*(z/f0); c=-z
+        x=M[0,0]*a+M[0,1]*b+M[0,2]*c+o[0]; y=M[1,0]*a+M[1,1]*b+M[1,2]*c+o[1]; w=np.minimum(M[2,0]*a+M[2,1]*b+M[2,2]*c+o[2],-1e-3); return np.stack([f1*x/-w-X_,-(f1*y/-w-Y_)],-1).astype(np.float32)
+    ka={}
+    def kalan(k,yon):                                             # nesnenin kendi hareketi (vektor - kamera payi)
+        if (k,yon) not in ka:
+            d=(ve[k][1] if yon>0 else ve[k][0])-bagil(k,(k+yon)/RF); d[np.abs(d).max(-1)<.12]=0; d[ve[k][2]>9e4]=0; ka[(k,yon)]=d
+            for q in [q for q in ka if abs(q[0]-k)>3]: ka.pop(q,None)
+        return ka[(k,yon)]
+    BOS=np.zeros((H,W,2),np.float32); _sac=sac
+    def sac(I,v,u):
+        k=next(q for q in list(im) if ve[q] is v); t=(k+u)/RF; n=bagil(k,t)+kalan(k,1 if u>0 else -1)*abs(u); return _sac(I,(BOS,n,v[2]),1.)
 hz={}
 def tek(i,HV):
     k=int(min(i/24*RF,F[-1]-1e-4)); al(k)

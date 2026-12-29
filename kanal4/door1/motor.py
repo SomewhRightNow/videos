@@ -4,11 +4,22 @@ sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from fener import *; impor
 RF=int(os.environ.get('RF','6')); kit.RF=RF; K='/dev/shm/door'
 def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     if os.environ.get('DIK'): W,H=H,W
+    S=int(os.environ.get('SPP',S)); sic=int(os.environ.get('SIC',sic))
     s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=max(sic,gec); c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=gec; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=True; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; r.fps=RF
     O=f'{K}/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); n=int(math.ceil(T*RF))+1; s.frame_start=0; s.frame_end=n; k=dict(rf=RF,yer=[],bak=[],mm=[],odak=[],T=T)
     for f in range(n+1):
         s.frame_set(f); m=s.camera.matrix_world; k['yer'].append(list(m.translation)); k['bak'].append([list(x) for x in m.to_3x3()]); k['mm'].append(s.camera.data.lens); k['odak'].append(s.camera.data.dof.focus_distance)
+    c_=s.camera; k['y24']=[];k['b24']=[]; fc={}
+    if c_.animation_data and c_.animation_data.action:
+        for la in c_.animation_data.action.layers:
+            for st in la.strips:
+                for cb in st.channelbags:
+                    for f_ in cb.fcurves: fc[(f_.data_path,f_.array_index)]=f_
+        from mathutils import Quaternion
+        for i in range(int(T*24)+40):
+            fr=i/24*RF; l=[fc[('location',a)].evaluate(fr) for a in range(3)]; q=Quaternion([fc[('rotation_quaternion',a)].evaluate(fr) for a in range(4)]).normalized(); k['y24'].append(l); k['b24'].append([list(x) for x in q.to_matrix()])
+        e=max((V(k['y24'][round(f/RF*24)])-V(k['yer'][f])).length for f in range(0,n+1) if abs(f/RF*24-round(f/RF*24))<1e-6); assert e<1e-3,('kamera 24 uyusmuyor',e)
     json.dump(k,open(O+'/kam.json','w')); a=time.time(); n0=0; F=[round(t*RF) for t in tek] if tek else range(n+1)
     for f in F:
         if os.path.exists(f'{O}/{f:04d}.exr') and not tek: continue
@@ -36,8 +47,9 @@ def helikopter(yer,rot,T,olcek=1.,isik=True):
         P,F=boru([(x,-2.,-1.25),(x,1.6,-1.25)],.05,8); L.append(mesh('kizak',P,F,[k]))
         for y in (-1.1,.8): P,F=boru([(x*.6,y,-.7),(x,y,-1.25)],.04,8); L.append(mesh('ayak',P,F,[k]))
     r=bpy.data.objects.new('pal',None); s.link(r); r.location=(0,0,1.6); L.append(r)
-    for i in range(3): p=kutu(2.65,0,0,5.3,.32,.05,k); q=bpy.data.objects.new('q',None); s.link(q); q.parent=r; q.rotation_euler=(0,0,i*2.0944); p.parent=q
-    r.rotation_euler=(0,0,0); r.keyframe_insert('rotation_euler',frame=0); r.rotation_euler=(0,0,T*9.); r.keyframe_insert('rotation_euler',frame=T*RF); dogrusal(r)
+    pm=duz('palm',(.03,.03,.035),.5,Alpha=.30); dm=duz('palk',(.05,.055,.06),.6,Alpha=.10); D_=halka([(.3,.0),(5.35,.0),(5.35,.02),(.3,.02)],48,0,dm,'disk',kapak=False); D_.parent=r; D_.visible_shadow=False   # hizli donen pervane: yari saydam disk + soluk palalar
+    for i in range(3): p=kutu(2.65,0,.01,5.3,.62,.03,pm); q=bpy.data.objects.new('q',None); s.link(q); q.parent=r; q.rotation_euler=(0,0,i*2.0944); p.parent=q
+    r.rotation_euler=(0,0,0); r.keyframe_insert('rotation_euler',frame=0); r.rotation_euler=(0,0,T*1.1); r.keyframe_insert('rotation_euler',frame=T*RF); dogrusal(r)
     for o in L: o.parent=e
     if isik: q=mesh('far',*kure(.16,10,6)[:2],[parla('fr',(1,.95,.85),60.)]); q.location=(0,-2.5,-.45); q.parent=e
     e.location=yer; e.rotation_euler=(0,0,math.radians(rot)); e.scale=(olcek,)*3; return e

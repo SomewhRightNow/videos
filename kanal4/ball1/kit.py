@@ -209,6 +209,13 @@ def kamera(yol,bak,mm=50,f=2.,odak=None,sars=.35,T=10,tohum=0,yumusak=True):
         tt=t/RF; p=ara(yol,tt); h=ara(bak,tt); d=h-p; L=d.length; h=h+V(sh[i])*L*.0035*sars; q=(h-p).to_track_quat('-Z','Y')
         if onc: q.make_compatible(onc)
         onc=q; o.rotation_mode='QUATERNION'; o.location=p+V(sh[i][::-1])*L*.0016*sars; o.rotation_quaternion=q; o.keyframe_insert('location',frame=t); o.keyframe_insert('rotation_quaternion',frame=t); c.dof.focus_distance=ara(odak,tt) if odak else L; c.dof.keyframe_insert('focus_distance',frame=t)
+    if __import__('os').environ.get('INCE'):                       # 24 kare/sn gercek kamera yolu (ara.py bununla yeniden izdusurur)
+        sf=lambda t:[[sum(a*math.sin(2*math.pi*fr*t+ph+tohum*1.7+e*2.1) for a,fr,ph in ((.5,.31,0),(.3,.73,1.3),(.12,1.7,2.2))) for e in range(3)]][0]
+        o.animation_data_clear(); onc=None
+        for i in range(-24//max(1,RF)-1,int(T*24)+30):
+            tt=i/24; p=ara(yol,tt); h=ara(bak,tt); d=h-p; L=d.length; w=sf(tt); h=h+V(w)*L*.0035*sars; q=(h-p).to_track_quat('-Z','Y')
+            if onc: q.make_compatible(onc)
+            onc=q; o.location=p+V(w[::-1])*L*.0016*sars; o.rotation_quaternion=q; o.keyframe_insert('location',frame=tt*RF); o.keyframe_insert('rotation_quaternion',frame=tt*RF)
     return o
 def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=None,cam=0,th=0):
     """tek=[sn,...] -> deneme kareleri PNG; yoksa RF fps EXR(vektor)+PNG dizisi"""
