@@ -103,7 +103,7 @@ if m=='kare':
         for k,f in kareler(int(t*F),int(t*F)+1): cv2.imwrite(f'/dev/shm/ball/k/ks_{AD}_{t:g}.jpg',f)
 if m=='yap':
     from film_finish import chain
-    v=f'{O}/kisa_{AD}{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',f'/dev/shm/ball/ks_{AD}.wav','-filter_complex',chain(.8),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
+    v=f'{O}/kisa_{AD}{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',f'/dev/shm/ball/ks_{AD}.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.8)),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('KISA',AD,N)
 KAP={'dugum':('a3',3.0,('NOW SEW','IT SHUT'),1700),'tabela':('d4',5.6,('SPOT THE','MISTAKE'),1590)}   # sahne, an, yazi, y (IG izgarasi ortadaki 3:4'u gosterir: y 320-2240)
