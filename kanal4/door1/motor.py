@@ -68,7 +68,7 @@ def firtina(kesik=None,ic=True,dalga=True,H=20.,dy=9.,orta=9.,oda=True,gokg=1.,d
     d=su_ and deniz(den[0],olcek=dolcek); d and den[1] and akit(d.modifiers['o'],'time',den[0],den[1])
     T=None
     if dalga: o,T=dalga_duvar(H,y0=dy,orta=orta,kapan=kapan); np.save(f"{K}/tepe_{sys.argv[sys.argv.index('--')+1]}.npy",T)
-    alan((-26,-24,34),(0,0,14),on,12,(.66,.80,1.)); alan((20,30,32),(0,6,16),arka,12,(.55,.74,1.)); alan((-22,24,26),(0,4,14),arka*.6,10,(.55,.74,1.)); 
+    alan((-26,-24,34),(0,0,14),on,12,(.66,.80,1.)); alan((20,30,32),(0,6,16),arka,12,(.55,.74,1.)); alan((-22,24,26),(0,4,14),arka*.6,10,(.55,.74,1.)); alan((30,-14,16),(0,0,14),on*.20,16,(.50,.64,.86))      # dolgu: sag on yuz zifiri siyah kalmasin
     if kapi: nokta(0,-6.4,11.2,70,(1,.62,.32),.4)
     return T
 def mentese(L):
