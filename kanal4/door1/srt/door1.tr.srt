@@ -71,880 +71,551 @@ Bretonlar ona Ar Gazeg diyor.
 Fransızcası La Jument. Kısrak.
 
 16
-00:01:03,055 --> 00:01:06,251
-Tarihin büyük bölümünde kimse
-ona yaklaşmak istemedi.
-
-17
-00:01:06,261 --> 00:01:09,518
-Deniz yükselince göremezsin
-bile. Suyun altında kalır.
-
-18
-00:01:09,528 --> 00:01:11,091
-Sorun da tam olarak buydu.
-
-19
-00:01:11,131 --> 00:01:16,382
+00:01:03,103 --> 00:01:08,354
 Yılda yirmi bin gemi bu
 köşeden sıkışarak geçiyordu.
 
-20
-00:01:16,392 --> 00:01:20,631
+17
+00:01:08,364 --> 00:01:12,603
 1888 ile 1904 arasında otuz biri geçemedi.
 
-21
-00:01:20,851 --> 00:01:24,635
-Biri Drummond Castle adlı
-bir İngiliz yolcu gemisiydi.
-
-22
-00:01:24,645 --> 00:01:29,413
-1896'da bir haziran gecesi, siste,
-bu civardaki bir kayalığa çarptı.
-
-23
-00:01:29,423 --> 00:01:34,612
-On beş dakika kadar sonra yoktu.
-Gemidekilerden yalnızca üç kişi kurtuldu.
-
-24
-00:01:34,652 --> 00:01:37,183
+18
+00:01:13,589 --> 00:01:15,948
 Yani evet, bir ışığa ihtiyaçları vardı.
 
-25
-00:01:37,193 --> 00:01:40,830
+19
+00:01:15,958 --> 00:01:19,349
 Ama şu kayaya bak ve bana
 ışığı nereye koyacağını söyle.
 
-26
-00:01:40,840 --> 00:01:42,915
+20
+00:01:19,359 --> 00:01:21,292
 Deniz onu günde iki kez örtüyor.
 
-27
-00:01:42,925 --> 00:01:46,172
+21
+00:01:21,302 --> 00:01:24,329
 Örtmediği zaman da seni
 üstünden atmaya çalışıyor.
 
+22
+00:01:24,857 --> 00:01:29,215
+Sonra, 1904'te Paris'te
+zengin bir adam öldü. Geride,
+
+23
+00:01:29,225 --> 00:01:35,150
+bu kıyının en tehlikeli kayalarından
+birine bir fener yapılsın diye dört
+
+24
+00:01:35,160 --> 00:01:36,963
+yüz bin frank bıraktı.
+
+25
+00:01:36,973 --> 00:01:42,898
+Ama bir şartı vardı. Fener yedi yılda
+bitmezse para başkasına gidecekti.
+
+26
+00:01:42,908 --> 00:01:48,503
+Yedi yıl çok gibi geliyor. Ama o
+kayaya çıkılan her saati toplarsan,
+
+27
+00:01:48,513 --> 00:01:50,893
+sadece seksen beş gün ediyor.
+
 28
-00:01:46,452 --> 00:01:51,116
-Mühendisler makul olanı yaptı.
-Küçük bir şey planladılar. Bodur,
+00:01:51,083 --> 00:01:54,079
+Onlar da insanların
+yaptığını yaptılar. Zamanı,
 
 29
-00:01:51,126 --> 00:01:55,133
-beton bir kule, otomatik bir
-lamba ve içinde kimse yok.
+00:01:54,089 --> 00:01:58,237
+kimsenin görmeyeceği yerden çaldılar.
+Kulenin dibini küçülttüler.
 
 30
-00:01:55,173 --> 00:01:58,735
-Onu yapsalardı ne bir kapı
-aralığı olurdu, ne bir adam,
-
-31
-00:01:58,745 --> 00:02:01,073
-ne de bir fotoğraf. Peki ne değişti?
-
-32
-00:02:01,420 --> 00:02:04,440
-Bir adam öldü. Değişen buydu.
-
-33
-00:02:04,580 --> 00:02:06,846
-Adı Charles-Eugène Potron'du. Zengindi,
-
-34
-00:02:06,856 --> 00:02:10,931
-Paris'te yaşıyordu ve anlatılana göre
-bir zamanlar kendisi de bir gemi
-
-35
-00:02:10,941 --> 00:02:13,441
-kazasında boğulmaktan
-kıl payı kurtulmuştu.
-
-36
-00:02:13,481 --> 00:02:17,891
-Mart 1904'te, o küçük kule
-onaylandıktan sadece haftalar sonra,
-
-37
-00:02:17,901 --> 00:02:19,013
-vasiyeti açıldı.
-
-38
-00:02:19,023 --> 00:02:23,362
-Bir deniz feneri yapılması için
-dört yüz bin frank bırakmıştı.
-
-39
-00:02:23,372 --> 00:02:27,642
-Doğru düzgün bir fener. İyi
-malzeme, olabilecek en iyi lamba,
-
-40
-00:02:27,652 --> 00:02:31,921
-Atlantik kıyısının en tehlikeli
-kayalarından birinin üstünde.
-
-41
-00:02:32,341 --> 00:02:35,278
-İnanılmaz bir hediyeydi.
-Bir de şartı vardı.
-
-42
-00:02:35,318 --> 00:02:41,598
-Fener onun ölümünden sonraki yedi yıl
-içinde bitmezse para başkasına gidecekti.
-
-43
-00:02:42,058 --> 00:02:43,818
-Yedi yıl kulağa bol geliyor.
-
-44
-00:02:43,828 --> 00:02:46,978
-O zaman sana ilk yılın
-nasıl geçtiğini göstereyim.
-
-45
-00:02:47,278 --> 00:02:53,285
-1904'ün tamamında o kayaya on yedi
-kez çıkabildiler. On yedi çıkış.
-
-46
-00:02:53,295 --> 00:02:58,225
-Hepsi toplandığında ellerine
-elli iki saatlik iş geçti.
-
-47
-00:02:58,265 --> 00:03:02,625
-Bir ofiste uzunca bir hafta
-kadar. Ve bu bütün bir yıldı.
-
-48
-00:03:03,125 --> 00:03:06,055
-Ertesi mevsim daha iyi
-gitti. Elli dokuz çıkış.
-
-49
-00:03:06,065 --> 00:03:09,620
-Sonunda taş işinin yaklaşık
-yüzde altısını bitirmişlerdi.
-
-50
-00:03:09,660 --> 00:03:14,869
-İlk günden son güne kadar o kayada
-geçirilen bütün saatleri topla,
-
-51
-00:03:14,879 --> 00:03:20,325
-gece gündüz seksen beş gün ediyor.
-Yedi yıla yayılmış seksen beş gün.
-
-52
-00:03:20,335 --> 00:03:25,860
-Açık denizde, on beş katlı bir bina
-yüksekliğinde bir şey yapmak için.
-
-53
-00:03:26,100 --> 00:03:27,291
-Yani saat işliyor,
-
-54
-00:03:27,301 --> 00:03:32,560
-Paris'te bir avukat işin nasıl gittiğini
-soruyor ve kule yeterince yükselmemiş.
-
-55
-00:03:32,570 --> 00:03:34,028
-Sen olsan ne yapardın?
-
-56
-00:03:34,068 --> 00:03:36,685
-İnsanların yaptığını yaptılar. Zamandan,
-
-57
-00:03:36,695 --> 00:03:40,428
-kimsenin görmeyeceği yerden
-çaldılar. Altını küçülttüler.
-
-58
-00:03:40,788 --> 00:03:43,130
+00:01:58,425 --> 00:02:03,867
 15 Ekim 1911'de lamba yandı.
 
-59
-00:03:43,140 --> 00:03:49,179
-Aslında yarım yıl kadar gecikmişti
-ama avukat gidip neyle uğraştıklarını
-
-60
-00:03:49,189 --> 00:03:52,456
-kendi gözüyle görmüştü ve sorun etmedi.
-
-61
-00:03:52,466 --> 00:03:56,068
-Paralarını aldılar,
-fenerlerine kavuştular.
-
-62
-00:03:56,608 --> 00:03:59,959
+31
+00:02:04,067 --> 00:02:07,418
 Ve kısa bir süre her şey
 güzeldi. Sonra kış geldi.
 
-63
-00:03:59,999 --> 00:04:01,879
+32
+00:02:07,458 --> 00:02:09,368
 Tepedeki bekçileri düşün.
 
-64
-00:04:01,889 --> 00:04:07,019
+33
+00:02:09,378 --> 00:02:14,591
 Yukarıdaki mercek o kadar ağır ki
 dönebilsin diye sıvı cıva dolu bir
 
-65
-00:04:07,029 --> 00:04:08,834
+34
+00:02:14,601 --> 00:02:16,434
 havuzun üstünde yüzüyor.
 
-66
-00:04:08,844 --> 00:04:12,916
+35
+00:02:16,444 --> 00:02:20,582
 İlk büyük fırtınalarda bütün
 kule sallanmaya başlıyor.
 
-67
-00:04:12,926 --> 00:04:16,771
+36
+00:02:20,592 --> 00:02:24,499
 O kadar sert ki cıva kenardan
 taşıp yere yayılıyor.
 
-68
-00:04:16,811 --> 00:04:22,602
-Sonra lambanın çevresindeki camlar
-kırılmaya başlıyor. Artık karanlıkta,
-
-69
-00:04:22,612 --> 00:04:27,033
-sallanan bir binada, başına
-deniz suyu ve cıva yağıyor.
-
-70
-00:04:27,043 --> 00:04:29,531
-Ve ışığı yine de söndürmediler.
-
-71
-00:04:29,871 --> 00:04:34,067
+37
+00:02:24,931 --> 00:02:29,127
 Mühendisler bakmaya gelince kulenin
 dibinde çatlaklar buldular.
 
-72
-00:04:34,077 --> 00:04:36,270
+38
+00:02:29,137 --> 00:02:31,330
 Tam da zamandan çaldıkları yerde.
 
-73
-00:04:36,310 --> 00:04:38,255
+39
+00:02:31,370 --> 00:02:33,365
 Bir feneri iade edemezsin.
 
-74
-00:04:38,265 --> 00:04:43,066
+40
+00:02:33,375 --> 00:02:38,301
 Bu yüzden sonraki otuz yılı onu
 düzeltmeye çalışarak geçirdiler.
 
-75
-00:04:43,076 --> 00:04:45,772
+41
+00:02:38,311 --> 00:02:41,078
 Ayağını genişlettiler. Yükselttiler.
 
-76
-00:04:45,782 --> 00:04:49,305
-Kulenin dibini betonarme
-bir halkayla sardılar.
+42
+00:02:41,158 --> 00:02:42,548
+Yine de yetmedi.
 
-77
-00:04:49,345 --> 00:04:51,368
-Yine yetmedi. 1930'larda,
+43
+00:02:42,558 --> 00:02:48,675
+1930'larda fenerin içinden kayaya
+kadar deldiler ve deliklerden üç dev
 
-78
-00:04:51,378 --> 00:04:56,818
-o sırada sadece barajlarda yeni
-yeni kullanılan bir şeyi denediler.
+44
+00:02:48,685 --> 00:02:50,688
+çelik halat geçirdiler.
 
-79
-00:04:56,828 --> 00:04:58,607
-Fenerin içinden aşağı,
+45
+00:02:50,698 --> 00:02:54,102
+Amaç, bütün kuleyi gezegene bağlamaktı.
 
-80
-00:04:58,617 --> 00:05:04,056
-kayaya kadar deldiler ve deliklerden
-üç dev çelik halat geçirdiler.
-
-81
-00:05:04,066 --> 00:05:07,554
-Amaç her birini bin
-tonluk kuvvetle germek,
-
-82
-00:05:07,564 --> 00:05:10,807
-yani kuleyi düpedüz gezegene bağlamaktı.
-
-83
-00:05:10,847 --> 00:05:15,887
+46
+00:02:54,150 --> 00:02:59,190
 O halatları unutma. Çünkü o iş
 de planladıkları gibi gitmedi.
 
-84
-00:05:16,206 --> 00:05:20,464
+47
+00:02:59,509 --> 00:03:03,767
 Ama aklımdan çıkaramadığım şey
 şu. İnsanlar bunun içinde yaşadı.
 
-85
-00:05:20,474 --> 00:05:23,732
+48
+00:03:03,777 --> 00:03:07,035
 Seksen yıl boyunca. Peki
 içerisi nasıl bir yerdi?
 
-86
-00:05:23,772 --> 00:05:26,302
+49
+00:03:07,075 --> 00:03:09,617
 Beklediğin gibi değil. Hatırla,
 
-87
-00:05:26,312 --> 00:05:30,645
+50
+00:03:09,627 --> 00:03:13,981
 para iyi malzeme isteyen
 zengin bir adamdan gelmişti.
 
-88
-00:05:30,655 --> 00:05:35,397
+51
+00:03:13,991 --> 00:03:18,756
 O yüzden bu buz gibi kulenin
 ortasında balıksırtı parkeli,
 
-89
-00:05:35,407 --> 00:05:39,084
+52
+00:03:18,766 --> 00:03:22,460
 duvarları boydan boya
 meşe kaplı bir oda var.
 
-90
-00:05:39,094 --> 00:05:43,836
+53
+00:03:22,470 --> 00:03:27,235
 Bir de parasını veren adamın
 bronz portresi. Sana bakıyor.
 
-91
-00:05:43,846 --> 00:05:45,229
+54
+00:03:27,245 --> 00:03:28,635
 Bina sallanırken.
 
-92
-00:05:45,269 --> 00:05:49,086
-Bekçiler yirmi gün burada,
-sonra on gün evde kalıyordu.
+55
+00:03:29,365 --> 00:03:32,753
+Sonra, Eylül 1974'te
+bir dalga tepeden aştı,
 
-93
-00:05:49,096 --> 00:05:50,616
-En azından plan buydu.
+56
+00:03:32,763 --> 00:03:36,459
+fener camını parçaladı ve
+yukarıdan içeri doldu.
 
-94
-00:05:50,626 --> 00:05:56,669
-Tekne ancak deniz izin verirse gelebiliyordu
-ve deniz bazen haftalarca izin vermiyordu.
+57
+00:03:36,469 --> 00:03:40,397
+Peki Atlantik'i bir fenerden
+nasıl geri çıkarırsın?
 
-95
-00:05:56,709 --> 00:05:59,972
-Ayrılmak da başlı başına bir maceraydı.
-
-96
-00:05:59,982 --> 00:06:03,329
-Seni bir halatla tekneye indiriyorlardı.
-
-97
-00:06:03,339 --> 00:06:07,861
-Jean adında bir bekçi tam
-orada asılıyken halat koptu.
-
-98
-00:06:07,871 --> 00:06:12,813
-On yedi metre düştü. Kayaya
-çarpsa işi biterdi. Suya düştü,
-
-99
-00:06:12,823 --> 00:06:16,757
-teknenin altından geçti
-ve öbür taraftan çıktı.
-
-100
-00:06:16,797 --> 00:06:21,097
-Sonra da işine geri döndü.
-Burada dokuz yıl çalıştı.
-
-101
-00:06:21,417 --> 00:06:24,316
-Fırtınaların arasında
-neredeyse sıcak bir yuvaydı.
-
-102
-00:06:24,326 --> 00:06:26,876
-Pirinçleri parlatırlardı.
-Balık tuzlarlardı.
-
-103
-00:06:26,886 --> 00:06:31,123
-Jean şişe içinde gemiler yapar,
-başkalarının bisikletlerini tamir ederdi.
-
-104
-00:06:31,133 --> 00:06:33,508
-Hepsi de ayaklarının hemen altında duran,
-
-105
-00:06:33,518 --> 00:06:36,941
-iki bin litreden fazla lamba
-yağı dolu bir deponun üstünde.
-
-106
-00:06:36,981 --> 00:06:41,617
-Sonra hava dönerdi. Bu kule
-hakkında söylediği bir şey var,
-
-107
-00:06:41,627 --> 00:06:45,161
-sık sık aklıma geliyor.
-Çok oynuyor, demişti.
-
-108
-00:06:45,521 --> 00:06:49,724
-Bir keresinde fırtına lambanın
-çevresindeki camları patlattı.
-
-109
-00:06:49,734 --> 00:06:53,247
-Yedi milimetre kalınlığındaydılar
-ve uçup gittiler.
-
-110
-00:06:53,257 --> 00:06:57,115
-Boşlukları tahtalarla kapatıp
-alevi nöbetleşe korudular.
-
-111
-00:06:57,125 --> 00:07:00,499
-Beş altı gün boyunca kimse
-yanlarına yaklaşamadı.
-
-112
-00:07:00,539 --> 00:07:05,863
-Hepsinin, fener içindekilerle birlikte
-gidecek diye korktuğunu söyledi.
-
-113
-00:07:05,873 --> 00:07:09,319
-Ve hiçbirinin bunu yüksek
-sesle söylemediğini.
-
-114
-00:07:09,619 --> 00:07:14,147
-Ömrünün geri kalanında, karada
-bile, penceresi açık uyudu.
-
-115
-00:07:14,187 --> 00:07:20,207
-Ama en tuhafı Eylül 1974'teydi.
-Bir dalga kulenin üstünden aştı,
-
-116
-00:07:20,217 --> 00:07:24,165
-feneri parçaladı ve yukarıdan içeri doldu.
-
-117
-00:07:24,175 --> 00:07:28,594
-Şimdi merdivenlerinden
-kat kat Atlantik akıyor.
-
-118
-00:07:28,604 --> 00:07:31,232
-Onu nasıl dışarı çıkarırsın?
-
-119
-00:07:31,522 --> 00:07:35,553
+58
+00:03:40,673 --> 00:03:44,704
 Tek bir yolu var. En alta
 iner ve ön kapıyı açarsın.
 
-120
-00:07:35,593 --> 00:07:40,699
+59
+00:03:44,744 --> 00:03:50,267
 Yani bu fenerde, fırtınada kapıyı
 açmak her zaman çılgınlık değildi.
 
-121
-00:07:40,709 --> 00:07:45,891
-Bir keresinde denizi dışarı çıkarmanın
-tek yoluydu. Bunu aklında tut,
+60
+00:03:50,277 --> 00:03:54,416
+Bir keresinde denizi dışarı
+çıkarmanın tek yoluydu.
 
-122
-00:07:45,901 --> 00:07:48,073
-çünkü artık neredeyse geldik.
-
-123
-00:07:49,029 --> 00:07:53,875
+61
+00:03:54,658 --> 00:03:59,504
 Aralık 1989. İrlanda'dan bir
 fırtına geliyor ve tam bir canavar.
 
-124
-00:07:53,885 --> 00:07:58,352
+62
+00:03:59,514 --> 00:04:03,981
 Haberler yirmi, hatta otuz
 metrelik dalgalardan söz ediyor.
 
-125
-00:07:59,052 --> 00:08:03,523
+63
+00:04:04,681 --> 00:04:09,152
 La Jument'ın içinde Théodore
 Malgorn adında bir bekçi var.
 
-126
-00:08:03,533 --> 00:08:07,540
+64
+00:04:09,162 --> 00:04:13,169
 Deniz çoktan binanın içinde.
 Alt pencereleri kırmış.
 
-127
-00:08:07,550 --> 00:08:12,253
+65
+00:04:13,179 --> 00:04:17,882
 Kulenin dibini su basmış. Eşyalar
 deliklerden dışarı gidiyor.
 
-128
-00:08:12,293 --> 00:08:18,240
+66
+00:04:17,922 --> 00:04:23,869
 O da bir kulede yapılabilecek tek şeyi
 yapıyor. Yukarı çıkıyor. En tepede,
 
-129
-00:08:18,250 --> 00:08:20,333
+67
+00:04:23,879 --> 00:04:25,962
 lambanın yanında bekliyor.
 
-130
-00:08:21,033 --> 00:08:22,795
+68
+00:04:26,662 --> 00:04:28,424
 Bu sırada kıyının aşağısında,
 
-131
-00:08:22,805 --> 00:08:28,049
+69
+00:04:28,434 --> 00:04:33,678
 Jean Guichard adlı bir fotoğrafçı en az onun
 kadar çılgınca görünen bir şeyin peşinde.
 
-132
-00:08:28,059 --> 00:08:32,937
+70
+00:04:33,688 --> 00:04:38,566
 Bir helikopter kiralayıp fenerleri çekmek
 için o fırtınanın içine uçmak istiyor.
 
-133
-00:08:32,977 --> 00:08:38,164
+71
+00:04:38,606 --> 00:04:43,793
 Ve 21 Aralık'ta oraya varıyor. Pilot
 dönmeye başlıyor. Kulenin içinde,
 
-134
-00:08:38,174 --> 00:08:41,653
+72
+00:04:43,803 --> 00:04:47,282
 onca gürültünün arasından,
 Malgorn onu duyuyor.
 
-135
-00:08:41,693 --> 00:08:45,774
+73
+00:04:47,322 --> 00:04:51,585
 Hikâye burada ikiye ayrılıyor.
 En çok duyacağın hâli,
 
-136
-00:08:45,784 --> 00:08:50,790
-onun bunu kurtarma sandığı. Sonunda
-birinin onu almaya geldiğini.
-
-137
-00:08:50,800 --> 00:08:54,495
+74
+00:04:51,595 --> 00:04:55,939
+onun bunu kurtarma sandığı.
 Başkaları ise hayır diyor,
-kimseyi beklemiyordu,
 
-138
-00:08:54,505 --> 00:08:58,354
-sadece orada uçan şeyin ne
-olduğunu görmek istedi.
+75
+00:04:55,949 --> 00:05:01,744
+kimseyi beklemiyordu, sadece orada
+uçan şeyin ne olduğunu görmek istedi.
 
-139
-00:08:58,394 --> 00:09:02,876
+76
+00:05:01,784 --> 00:05:06,266
 Her iki durumda da aşağı iniyor.
 Ta aşağı, meşe odanın yanından,
 
-140
-00:09:02,886 --> 00:09:06,034
+77
+00:05:06,276 --> 00:05:09,424
 mutfağın yanından, en
 dibe. Ve kapıyı açıyor.
 
-141
-00:09:06,341 --> 00:09:09,714
+78
+00:05:09,731 --> 00:05:13,104
 Ve başa döndük. Bir adam,
 bir kapı, bir saniye.
 
-142
-00:09:09,724 --> 00:09:13,601
+79
+00:05:13,114 --> 00:05:16,991
 Hadi saati durduralım ve
 kulenin çevresinde dolaşalım.
 
-143
-00:09:14,081 --> 00:09:18,825
+80
+00:05:17,471 --> 00:05:22,215
 Onun gördüğü şu. Bir helikopter, biraz
 gün ışığı ve pek de fazla su yok.
 
-144
-00:09:18,835 --> 00:09:22,721
+81
+00:05:22,225 --> 00:05:26,111
 Dışarısı neredeyse güvenli
 görünüyor. Bunun bir nedeni var.
 
-145
-00:09:22,841 --> 00:09:26,140
+82
+00:05:26,231 --> 00:05:29,530
 Görmediği ise şu. Dalga
 öbür tarafa çoktan çarptı.
 
-146
-00:09:26,180 --> 00:09:30,253
+83
+00:05:29,570 --> 00:05:33,643
 Peki neden sürüklenip gitmedi?
 Yukarı çık ve dümdüz aşağı bak.
 
-147
-00:09:30,263 --> 00:09:34,599
+84
+00:05:33,653 --> 00:05:37,989
 Buradaki büyük dalgalar batıdan
 gelir. Kapı ise kuzeydoğuya bakar.
 
-148
-00:09:34,609 --> 00:09:36,443
+85
+00:05:37,999 --> 00:05:39,833
 Onlardan uzağa, adaya doğru.
 
-149
-00:09:36,483 --> 00:09:39,821
+86
+00:05:39,873 --> 00:05:43,211
 Yani bir an için, oradaki
 tek gölgede duruyor.
 
-150
-00:09:39,831 --> 00:09:44,844
+87
+00:05:43,221 --> 00:05:48,234
 Herkesin o kadar endişelendiği kule,
 bütün darbeyi onun yerine yiyor.
 
-151
-00:09:44,854 --> 00:09:48,847
+88
+00:05:48,244 --> 00:05:52,237
 Su yukarı çıkıyor ve çevreden
 dolanıyor. Ve tam ortada,
 
-152
-00:09:48,857 --> 00:09:52,414
+89
+00:05:52,247 --> 00:05:55,804
 içinde bir adam olan küçük
 bir hava cebi kalıyor.
 
-153
-00:09:52,454 --> 00:09:54,709
+90
+00:05:55,844 --> 00:05:58,099
 Ama böyle bir cep uzun sürmez.
 
-154
-00:09:54,719 --> 00:09:58,560
+91
+00:05:58,109 --> 00:06:01,950
 Yıllar sonra araştırmacılar
 bunu aynı kulede ölçtü.
 
-155
-00:09:58,570 --> 00:10:03,996
+92
+00:06:01,960 --> 00:06:07,386
 Dalganın kırıldığı andan suyun tepeye
 vardığı ana kadar yarım saniye ile
 
-156
-00:10:04,006 --> 00:10:05,883
+93
+00:06:07,396 --> 00:06:09,273
 bir saniye arası geçiyor.
 
-157
-00:10:05,923 --> 00:10:09,172
+94
+00:06:09,313 --> 00:06:12,562
 O saniyenin sonunda ne
 var diye merak ediyorsan,
 
-158
-00:10:09,182 --> 00:10:13,993
+95
+00:06:12,572 --> 00:06:17,383
 mühendisler bir keresinde bu fenerden
 kopan bir kapı parçasını alıp ona
 
-159
-00:10:14,003 --> 00:10:15,826
+96
+00:06:17,393 --> 00:06:19,216
 neyin çarptığını hesapladı.
 
-160
-00:10:15,836 --> 00:10:17,863
+97
+00:06:19,226 --> 00:06:21,253
 On sekiz ton. Her metrekareye.
 
-161
-00:10:18,603 --> 00:10:22,760
+98
+00:06:21,993 --> 00:06:26,150
 İşte bu fotoğrafta iki yandan
 üstüne kapanan şey bu.
 
-162
-00:10:22,770 --> 00:10:24,923
+99
+00:06:26,160 --> 00:06:28,313
 Ve fotoğraf burada duruyor.
 
-163
-00:10:25,103 --> 00:10:29,239
+100
+00:06:28,493 --> 00:06:32,629
 Ama o durmadı. Geri adım attı
 ve kapıyı çekip kapattı.
 
-164
-00:10:29,414 --> 00:10:35,408
+101
+00:06:32,804 --> 00:06:38,798
 Bu kadar. Böyle hayatta kaldı. Kapıya
 üç adım değil, bir adım uzaktaydı.
 
-165
-00:10:35,418 --> 00:10:36,993
+102
+00:06:38,808 --> 00:06:40,383
 Kendisi de söyledi.
 
-166
-00:10:37,003 --> 00:10:42,247
+103
+00:06:40,393 --> 00:06:45,637
 Biraz daha dışarıda olsaydım içeri
 dönemezdim ve ölmüş olurdum.
 
-167
-00:10:42,257 --> 00:10:43,831
+104
+00:06:45,647 --> 00:06:47,221
 Denizle oyun olmaz.
 
-168
-00:10:44,271 --> 00:10:47,211
-Bazıları, ıslanan tek yerinin
-ayakları olduğunu söylüyor.
-
-169
-00:10:47,428 --> 00:10:53,451
+105
+00:06:47,808 --> 00:06:53,831
 Yani kimsenin son saniyesi değildi.
 Ama geriye öbür soru kalıyor. O dalga,
 
-170
-00:10:53,461 --> 00:10:57,934
+106
+00:06:53,841 --> 00:06:58,314
 aceleyle yapılmış, ayağı fazla
 küçük bir kuleye çarptı.
 
-171
-00:10:57,944 --> 00:10:59,728
+107
+00:06:58,324 --> 00:07:00,108
 Neden kırılıp gitmedi?
 
-172
-00:11:00,068 --> 00:11:02,939
-2018 kışında biri sonunda bunu ölçebildi.
+108
+00:07:00,896 --> 00:07:05,355
+2018 kışında bilim insanları La
+Jument'ın içine hareket sensörleri
 
-173
-00:11:02,949 --> 00:11:07,156
-Bilim insanları La Jument'ın
-içine hareket sensörleri koydu,
+109
+00:07:05,364 --> 00:07:07,860
+yerleştirdi ve kötü bir günü bekledi.
 
-174
-00:11:07,166 --> 00:11:10,599
-denize kameralar çevirdi
-ve kötü bir gün bekledi.
+110
+00:07:07,870 --> 00:07:12,802
+3 Ocak'ta on dokuz metrelik bir dalga
+tam orada kırıldı ve kuleye çarptı.
 
-175
-00:11:10,639 --> 00:11:12,345
-3 Ocak'ta o gün geldi.
-
-176
-00:11:12,355 --> 00:11:17,259
-On dokuz metrelik bir dalga tam
-orada kırıldı ve kuleye çarptı.
-
-177
-00:11:17,299 --> 00:11:22,176
+111
+00:07:13,072 --> 00:07:18,476
 Ve en tepede, lambanın yanında,
 fener üç buçuk milimetre oynadı.
 
-178
-00:11:22,186 --> 00:11:27,291
+112
+00:07:18,486 --> 00:07:24,145
 Aşağı yukarı dört kredi kartı.
 Saniyede neredeyse dört kez titredi,
 
-179
-00:11:27,301 --> 00:11:32,178
-sonra duruldu. Onca su, ve sadece
-dört kredi kartı kadar oynadı.
+113
+00:07:24,155 --> 00:07:25,329
+sonra duruldu.
 
-180
-00:11:32,218 --> 00:11:38,258
+114
+00:07:25,706 --> 00:07:31,006
 O zaman halatlar olmalı, değil mi?
 Onu aşağıda tutan üç dev çelik halat.
 
-181
-00:11:38,518 --> 00:11:43,071
+115
+00:07:31,266 --> 00:07:35,819
 Ben de öyle sanmıştım. Ama
 mühendisler eski kayıtlara dönünce,
 
-182
-00:11:43,081 --> 00:11:47,193
+116
+00:07:35,829 --> 00:07:39,941
 halatların hedeflenen kuvvete
 hiç ulaşmadığını gördüler.
 
-183
-00:11:47,203 --> 00:11:50,726
+117
+00:07:39,951 --> 00:07:43,474
 Üç bin ton istiyorlardı.
 Bin kadar elde ettiler.
 
-184
-00:11:50,766 --> 00:11:54,142
+118
+00:07:43,514 --> 00:07:46,890
 Ve tuzlu suda yetmiş beş
 yılı aşkın süreden sonra,
 
-185
-00:11:54,152 --> 00:11:58,746
+119
+00:07:46,900 --> 00:07:51,494
 o halatların hâlâ bir işe yaramasının
 pek olası olmadığını yazdılar.
 
-186
-00:11:58,926 --> 00:12:03,660
-Yani bu kuleyi gezegene bağlaması
-gereken şey muhtemelen çoktan bıraktı.
-
-187
-00:12:03,670 --> 00:12:04,912
+120
+00:07:51,986 --> 00:07:53,059
 Ve kule hâlâ orada.
 
-188
-00:12:04,952 --> 00:12:10,130
+121
+00:07:53,099 --> 00:07:58,277
 Onu ayakta tutan şey, bilinebildiği
 kadarıyla, çok daha az zekice.
 
-189
-00:12:10,140 --> 00:12:12,095
+122
+00:07:58,287 --> 00:08:00,242
 Yaklaşık beş bin ton taş,
 
-190
-00:12:12,105 --> 00:12:16,889
+123
+00:08:00,252 --> 00:08:05,036
 insanların durmadan genişlettiği
 bir ayağın üstünde oturuyor.
 
-191
-00:12:16,899 --> 00:12:20,112
+124
+00:08:05,046 --> 00:08:08,259
 Çünkü yüz yıl önce birinin acelesi vardı.
 
-192
-00:12:20,402 --> 00:12:24,204
+125
+00:08:08,549 --> 00:08:12,351
 Son bekçiler 26 Temmuz 1991'de ayrıldı.
 
-193
-00:12:24,214 --> 00:12:27,722
+126
+00:08:12,361 --> 00:08:15,869
 O fotoğraftan iki yıl bile geçmeden.
 
-194
-00:12:28,162 --> 00:12:33,105
-Meşe oda hâlâ içeride. Işık
-da hâlâ çalışıyor. Artık LED.
-
-195
-00:12:33,115 --> 00:12:37,362
-On beş saniyede bir üç
-kırmızı çakış, bütün gece.
-
-196
-00:12:37,402 --> 00:12:41,152
+127
+00:08:16,225 --> 00:08:19,975
 Ve her kış aynı dalgalar batıdan
 geliyor, yukarı çıkıyor,
 
-197
-00:12:41,162 --> 00:12:44,582
+128
+00:08:19,985 --> 00:08:23,405
 çevreden dolanıyor ve aynı
 kapının önünde kapanıyor.
 
-198
-00:12:44,622 --> 00:12:47,135
+129
+00:08:23,445 --> 00:08:25,958
 Sadece onu açacak kimse kalmadı.
 
-199
-00:12:47,175 --> 00:12:50,874
+130
+00:08:25,998 --> 00:08:29,697
 Benim merak ettiğim şu.
 O kulenin tepesindesin,
 
-200
-00:12:50,884 --> 00:12:56,713
+131
+00:08:29,707 --> 00:08:35,536
 günlerdir o denizle baş başasın ve bir
 helikopter duyuyorsun. Ne yaparsın?
 
-201
-00:12:56,723 --> 00:12:58,055
+132
+00:08:35,546 --> 00:08:36,878
 Yorumlarda anlat.
 

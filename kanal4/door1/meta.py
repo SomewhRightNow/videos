@@ -3,7 +3,7 @@ import json,os
 O='/dev/shm/door/cikti'; os.makedirs(O,exist_ok=True)
 CR=('3D scenes: The World Amazes. The storm, the tower and the keeper are our own 3D recreation; the original 1989 photograph by Jean Guichard is not shown. Textures and furniture: Poly Haven (CC0). Real footage: Mixkit. '
     'Sources include French heritage records (Mérimée, DRAC Bretagne), the 2019 studies of La Jument by Denarié, Fady, Filipot and colleagues, and interviews with former keepers. Accounts differ on why the keeper came down; the film tells both. '
-    'Music: "Interloper", "Lost Frontier", "Rising Tide", "With the Sea", "Oppressive Gloom", "Ossuary 7 - Resolve", "Colorless Aura", "Drums of the Deep", "Anxiety", "Stormfront", "The Dread" and "Heart of Nowhere" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Narration uses an AI-generated voice.')
+    'Music: "Interloper", "Lost Frontier", "Rising Tide", "With the Sea", "Oppressive Gloom", "Ossuary 7 - Resolve", "Anxiety", "Stormfront", "The Dread" and "Heart of Nowhere" Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Narration uses an AI-generated voice.')
 M={
 'en':("A Lighthouse Keeper Opened His Door in a Giant Storm. How Did He Survive the Next Second?",
 "December 21st, 1989. A lighthouse stands alone in the Atlantic, the sea has already smashed the lower windows, and one man walks down the stairs and opens the front door. In front of him there's a helicopter. Behind him, on the side he can't see, a wall of water is already going up. A photographer catches that second, and the picture ends up on more than a million walls. 🌊",

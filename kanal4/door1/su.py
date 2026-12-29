@@ -43,11 +43,14 @@ def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82
     """uret: [(nesne, zaman)]; kare BGR float32 0..255; Z ayni boyda derinlik"""
     H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*W; A=[];B=[];r=[];sk=[]
     for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); sk.append(o.sis(tt)[q].astype(np.float32) if hasattr(o,'sis') else np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
-    A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk); tr=golge(A,((2,1),(1,-1),(1,1)))
+    A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk)
+    if len(A)<50: return np.array(kare,np.float32,order='C')             # henuz su yok
+    tr=golge(A,((2,1),(1,-1),(1,1)))
     def iz(P): c=(P-L)@R; d=-c[:,2]; m=np.maximum(d,.05); return np.stack([W/2+F*c[:,0]/m,H/2-F*c[:,1]/m],1),d
     a,d=iz(A); b,_=iz(B); I=np.array(amb)[None]+np.array(ust)[None]*tr[0][:,None]+np.array(on)[None]*tr[1][:,None]*.8+np.array(arka)[None]*tr[2][:,None]
     if kapi: g=np.array(kapi[0]); q=((A-g)**2).sum(1); I=I+np.array([1.,.55,.22])[None]*(kapi[1]/(q+2.)**1.45*(A[:,1]<-4))[:,None]
     I=(1-np.exp(-I*poz*1.05))*250; I=I[:,::-1]; ok=(d>.6)&(a[:,0]>-60)&(a[:,0]<W+60)&(a[:,1]>-60)&(a[:,1]<H+60)
+    if ok.sum()<50: return np.array(kare,np.float32,order='C')
     # sis (1/8 cozunurluk, derinlik dilimleri)
     if sisg>0:
         s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*F/d[s]/8,1.5,60).astype(np.float32); al=np.clip(sisg*sk[s]*.045*np.clip(d[s]/9,0,1),0,1).astype(np.float32)

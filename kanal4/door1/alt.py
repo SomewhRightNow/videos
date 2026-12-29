@@ -17,9 +17,17 @@ f=lambda t:(lambda m:'%02d:%02d:%02d,%03d'%(m//3600000,m//60000%60,m//1000%60,m%
 def sar(s):
     if len(s)<=42: return s
     k=min((abs(i-len(s)/2),i) for i,c in enumerate(s) if c==' ')[1]; return s[:k]+'\n'+s[k+1:]
+from tr4 import T4; from ek_metin import EK; T4['en']={101+k:EK[f'N{k+1}'] for k in range(5)}
+KIS={25:lambda c:c[:1],30:lambda c:c[:4],45:lambda c:c[:2],51:lambda c:c[:2]+c[3:],67:lambda c:c[:-1],71:lambda c:c[1:]}   # kisa surum: satirin kalan cumleleri
+def metin(lg,LN,z):
+    if z['i']>100: return T4[lg][z['i']]
+    s=LN[z['i']]
+    if z['i'] in KIS and not z['tam']: c=re.split(r'(?<=[^\d][.!?؟।])\s+',s); s=' '.join(KIS[z['i']](c))
+    return s
 for lg,LN in T.items():
-    assert len(LN)==len(Z),(lg,len(LN),len(Z)); n=1; o=''
-    for i,s in enumerate(LN):
+    n=1; o=''
+    for i,z in enumerate(Z):
+        s=metin(lg,LN,z)
         c=bol(s); tot=sum(map(len,c)); a=max(0,Z[i]['a']); b=min(Z[i]['b']+.35,(Z[i+1]['a'] if i+1<len(Z) else SON)-.03); t=a
         for x in c: d=(b-a)*len(x)/tot; o+=f'{n}\n{f(t)} --> {f(t+d-.01)}\n{sar(x)}\n\n'; n+=1; t+=d
     open(f'{O}/door1.{LOC.get(lg,lg)}.srt','w').write(o); print(lg,n-1,end=' ')

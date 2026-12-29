@@ -41,6 +41,22 @@ Y=[dict(ad='rec1',t=.25,b=15.9,tur='etiket',m='3D RECREATION'),
  dict(ad='s91',t=742.2,b=747.4,tur='alt',m='JULY 26, 1991',k='THE LAST KEEPERS LEAVE'),
  dict(ad='f3',t=753.7,b=757.2,tur='alt',m='3 RED FLASHES',k='EVERY 15 SECONDS'),
  dict(ad='soru',t=769.0,b=782.6,tur='soru',m='YOU HEAR A HELICOPTER.|WHAT DO YOU DO?',k='TELL ME IN THE COMMENTS')]
+SURE=783
+if os.path.exists('/dev/shm/door/kurgu.json') and not os.environ.get('UZUN'):   # kisa surum: eski saatler film saatine; cikan yerlerin yazisi duser, yeni bloklarinki eklenir
+    sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); import kurgu; SURE=int(kurgu.SON)+1; E={y['ad']:y for y in Y}; _z={s['i']:s for s in json.load(open('/dev/shm/door/zaman.json'))['sat']}
+    def _w(i,k,n=0): return [a for q,a,b in _z[i]['w'] if q.lower().startswith(k)][n]
+    def _cev(y):
+        t,b=kurgu.yeni(y['t']),kurgu.yeni(y['b'])
+        if t is None: return None
+        if b is None: b=max(n+min(y['b'],v)-u for u,v,n in kurgu.K['h'] if u<=y['b'] and n+min(y['b'],v)-u>t)   # sonu kesimde: parcanin sonuna kadar
+        y=dict(y,t=t,b=round(min(b,SURE-1),3))
+        if 'o' in y: y['o']=[(kurgu.yeni(o[0]),*o[1:]) for o in y['o']]; assert all(o[0] is not None for o in y['o']),y
+        return y
+    Y=[z for z in (_cev(y) for y in Y if y['ad'] not in ('drum','pot','f400','yil7','s17','p6','g85','t1000','g20','m17','l2','cok','e74','w18','m19','f3')) if z]
+    def _n(ad,t,b): y=dict(E[ad],t=round(t,3),b=round(b,3)); Y.append(y)
+    _n('pot',_w(101,'rich')-.1,_w(101,'four',1)-.3); _n('f400',_w(101,'four',1),_w(101,'dangerous')+.3); _n('yil7',_w(101,'seven'),_w(101,'now')-.2); _n('g85',_w(101,'comes')+.1,_z[102]['a']+1.1)
+    _n('e74',_w(104,'september'),_w(104,'poured')-.1); _n('w18',_w(105,'winter'),_w(105,'inside')+1.); _n('m19',_w(105,'nineteen'),_z[105]['b']+.3)
+    Y.sort(key=lambda y:y['t'])
 CSS='''@font-face{font-family:O;src:url(Outfit-Bold.ttf)}@font-face{font-family:C;src:url(CormorantItalic-400.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent;overflow:hidden}#root{position:absolute;inset:0;font-family:O;color:#F6EFE2;text-shadow:0 6px 46px rgba(0,0,0,.72),0 2px 8px rgba(0,0,0,.55)}
 .g{position:absolute;left:150px;bottom:150px;opacity:0}.m{padding:10px 0;white-space:nowrap}.m>div{display:inline-block}
@@ -85,7 +101,7 @@ def kur():
     for y in Y: h,j=govde(y); H+=h; J+=j
     for f in ('Outfit-Bold.ttf','CormorantItalic-400.ttf'): shutil.copy('/home/user/Filmler/fonts/'+f,D+'/p/')
     shutil.copy('/dev/shm/film12/hyper/node_modules/hyperframes/dist/vendor/npm/gsap@3.15.0/dist/gsap.min.js',D+'/p/gsap.min.js')
-    open(D+'/p/index.html','w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style><script src="gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="783" data-width="2560" data-height="1440" data-fps="24">{H}</div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});\n'+'\n'.join(J)+'\nwindow.__timelines["main"]=tl;</script></body></html>')
+    open(D+'/p/index.html','w').write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style><script src="gsap.min.js"></script></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{SURE:.0f}" data-width="2560" data-height="1440" data-fps="24">{H}</div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});\n'+'\n'.join(J)+'\nwindow.__timelines["main"]=tl;</script></body></html>')
 if __name__=='__main__':
     kur()
     if sys.argv[1:2]==['ciz']:

@@ -1,6 +1,7 @@
 # plan.py : door1 cekim plani. ('s',sahne) 3D | ('m',mixkit) gercek goruntu ; bitis = sonraki cekimin basi. rf: cizim kare/sn
 import json
-SON=783.0
+ESKI_SON=783.0                                                  # uzun surum (13:03); film saati artik kurgu.py'den gelir (kisa surum)
+SON=ESKI_SON
 P='''0 a1|4.55 a2|8.55 a3|13.2 a4|16.15 a5h|18.05 a5|22.5 a6|29.05 m48525|32.6 a7|39.75 a8|45.4 a9
 52.1 b1|59.6 m1932|63.0 b2|71.0 m48824|73.9 b3|80.8 m1089|83.5 b4|92.2 b4b|94.65 m45239|97.75 b5|106.45 b6|115.1 b7
 121.3 m21114|124.5 c0|129.4 c2|133.4 c1|139.0 c3|145.4 c6|149.2 m48524|152.2 m46423|155.25 c4|162.0 d0|167.25 d1|176.5 d2|183.0 m9666|185.4 d3|189.65 m47822|193.0 m6973|196.2 d4|206.0 c5|210.0 d7|214.0 d6
@@ -15,11 +16,20 @@ ORTA=set('a9 b1 b2 b3 b4 b5 b6 d2 d7 e2 e6 e6a e7 f3b f4a f8b f9 f10 f11c f11b g
 DIS=set('a3 a4 a5 a5h a8 a9 b1 b2 b3 b4 b4b b5 b6 b7 d2 d3 d4 d6 d7 e1 e2 e3b e4c e5 e6 e6a f3b f4a f4c f8b f11a f13 g1 g2b g4 g4b g5 g6a g6r h3 h4 h4p h5a h5b h6 h8 h9 h10b i1 i1b i3 i4c i9 i10 j2b j3 j4 j6'.split())   # dis sahneler: 2 sekme yeter
 IKI=set('a3 a4 a5 a8 g2b h3 h4 h5a i3 i5 i10 f11a a7 f2a j4 j2a h10'.split())
 HIZLI.update(a1=4,h1=4,g7=4,j1=4,g5=4,g4=4,g4b=4,h2=3,f2d=4,g6a=4,e3b=4,j5=3,f7=5,f2c=4,h7a=4,i2b=4,f6c=4)
-def cekim():
+def eski():
     L=[x.split() for x in P.replace('\n','|').split('|')]; o=[]
     for k,(t,ad) in enumerate(L):
-        b=float(L[k+1][0]) if k+1<len(L) else SON; g=ad[0]=='m' and ad[1:].isdigit(); o.append(dict(a=float(t),b=b,tur='m' if g else 's',ad=int(ad[1:]) if g else ad,rf=0 if g else HIZLI.get(ad,2 if ad in IKI else 3)))
+        b=float(L[k+1][0]) if k+1<len(L) else ESKI_SON; g=ad[0]=='m' and ad[1:].isdigit(); o.append(dict(a=float(t),b=b,tur='m' if g else 's',ad=int(ad[1:]) if g else ad,rf=0 if g else HIZLI.get(ad,2 if ad in IKI else 3)))
     A=[c['ad'] for c in o]; assert len(A)==len(set(A)),[x for x in A if A.count(x)>1]; assert all(c['b']>c['a'] for c in o); return o
+import os
+if os.path.exists('/dev/shm/door/kurgu.json') and not os.environ.get('UZUN'):
+    SON=json.load(open('/dev/shm/door/kurgu.json'))['son']
+    def cekim():
+        L=json.load(open('/dev/shm/door/kurgu.json'))['p']; o=[]
+        for k,(t,ad) in enumerate(L):
+            g=ad[0]=='m' and ad[1:].isdigit(); o.append(dict(a=t,b=L[k+1][0] if k+1<len(L) else SON,tur='m' if g else 's',ad=int(ad[1:]) if g else ad,rf=0 if g else HIZLI.get(ad,2 if ad in IKI else 3)))
+        A=[c['ad'] for c in o]; assert len(A)==len(set(A)),[x for x in A if A.count(x)>1]; assert all(c['b']>c['a'] for c in o); return o
+else: cekim=eski
 if __name__=='__main__':
     C=cekim(); s=[c for c in C if c['tur']=='s']; print(len(C),'cekim;',len(s),'3D',round(sum(c['b']-c['a'] for c in s)),'sn;',len(C)-len(s),'gercek',round(sum(c['b']-c['a'] for c in C if c['tur']=='m')),'sn'); print('cizilecek kare',sum(int((c['b']-c['a']+.12)*c['rf'])+2 for c in s)); print('uzun',[(c['ad'],round(c['b']-c['a'],1)) for c in C if c['b']-c['a']>9])
     import ast,re; ad=set(re.findall(r'^def (\w+)\(',''.join(open(f'/home/user/Filmler/kanal4/door1/{f}.py').read() for f in ('sahne','sahne2','sahne3','sahne4')),re.M)); print('eksik sahne',[c['ad'] for c in s if c['ad'] not in ad])

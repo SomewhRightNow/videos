@@ -87,962 +87,613 @@ it Ar Gazeg. In French, La Jument.
 The Mare.
 
 20
-00:01:03,055 --> 00:01:07,096
-For most of history, nobody wanted
-anything to do with it. At high tide,
-
-21
-00:01:07,106 --> 00:01:11,091
-you don't even see it. It goes under.
-And that was exactly the problem.
-
-22
-00:01:11,131 --> 00:01:16,079
+00:01:03,103 --> 00:01:08,051
 Twenty thousand ships a year
 were squeezing past this corner.
 
-23
-00:01:16,089 --> 00:01:20,631
+21
+00:01:08,061 --> 00:01:12,603
 Between 1888 and 1904, thirty-one
 of them never made it.
 
-24
-00:01:20,851 --> 00:01:24,406
-One was a British liner
-called the Drummond Castle.
-
-25
-00:01:24,416 --> 00:01:28,740
-She hit a reef near here, in the
-fog, on a June night in 1896.
-
-26
-00:01:28,750 --> 00:01:33,284
-She was gone in about fifteen
-minutes. Out of everybody on board,
-
-27
-00:01:33,294 --> 00:01:34,612
-three people lived.
-
-28
-00:01:34,652 --> 00:01:38,206
+22
+00:01:13,589 --> 00:01:16,902
 So yes, they needed a light.
 But look at that rock,
 
-29
-00:01:38,216 --> 00:01:42,538
+23
+00:01:16,912 --> 00:01:20,941
 and tell me where you'd put it.
 The sea covers it twice a day.
 
-30
-00:01:42,548 --> 00:01:46,172
+24
+00:01:20,951 --> 00:01:24,329
 And when it doesn't, it's
 trying to take you off it.
 
-31
-00:01:46,452 --> 00:01:50,601
-The engineers did the sensible
-thing. They planned something small.
+25
+00:01:24,857 --> 00:01:27,603
+Then, in 1904, a rich man in Paris died.
 
-32
-00:01:50,611 --> 00:01:55,133
-A stubby little concrete tower with
-an automatic lamp, and nobody inside.
+26
+00:01:27,613 --> 00:01:31,944
+And he left four hundred thousand
+francs to build a lighthouse,
 
-33
-00:01:55,173 --> 00:01:58,800
-And if they'd built that,
-there'd be no doorway, no man,
+27
+00:01:31,954 --> 00:01:36,905
+on one of the most dangerous rocks on
+this coast. But there was a catch.
 
-34
-00:01:58,810 --> 00:02:01,073
-and no photograph. So what changed?
+28
+00:01:36,915 --> 00:01:39,730
+If it wasn't finished within seven years,
 
-35
-00:02:01,420 --> 00:02:04,440
-A man died. That's what changed.
-
-36
-00:02:04,580 --> 00:02:08,480
-His name was Charles-Eugène Potron.
-He was rich, he lived in Paris,
-
-37
-00:02:08,490 --> 00:02:13,441
-and the story goes that he'd once come very
-close to drowning in a shipwreck himself.
-
-38
-00:02:13,481 --> 00:02:17,942
-In March 1904, just weeks after
-that little tower was approved,
-
-39
-00:02:17,952 --> 00:02:19,432
-they opened his will.
-
-40
-00:02:19,442 --> 00:02:24,044
-And he'd left four hundred thousand
-francs to build a lighthouse.
-
-41
-00:02:24,054 --> 00:02:27,876
-A proper one. Fine materials,
-the best lamp there was,
-
-42
-00:02:27,886 --> 00:02:31,921
-on one of the most dangerous
-rocks on the Atlantic coast.
-
-43
-00:02:32,341 --> 00:02:35,278
-It was an incredible gift.
-It also had a catch.
-
-44
-00:02:35,318 --> 00:02:39,378
-If the lighthouse wasn't finished
-within seven years of his death,
-
-45
-00:02:39,388 --> 00:02:41,598
+29
+00:01:39,740 --> 00:01:44,760
 the money would go to somebody else.
+Now, seven years sounds like plenty.
 
-46
-00:02:42,058 --> 00:02:43,935
-Seven years sounds like plenty.
-
-47
-00:02:43,945 --> 00:02:46,978
-So let me show you what
-the first one looked like.
-
-48
-00:02:47,278 --> 00:02:52,636
-In the whole of 1904, they managed to
-get onto that rock seventeen times.
-
-49
-00:02:52,646 --> 00:02:55,357
-Seventeen landings. And all together,
-
-50
-00:02:55,367 --> 00:02:58,225
-that gave them fifty-two hours of work.
-
-51
-00:02:58,265 --> 00:03:02,625
-That's one long week in an office.
-And that was the whole year.
-
-52
-00:03:03,125 --> 00:03:06,996
-The next season went better. Fifty-nine
-landings. And at the end of it,
-
-53
-00:03:07,006 --> 00:03:09,620
-they'd built about six
-percent of the stonework.
-
-54
-00:03:09,660 --> 00:03:12,747
-Add up every hour anyone
+30
+00:01:44,770 --> 00:01:48,275
+But add up every hour anyone
 ever got on that rock,
 
-55
-00:03:12,757 --> 00:03:17,030
-from the first day to the last,
-and it comes to eighty-five days,
+31
+00:01:48,285 --> 00:01:50,893
+and it comes to just eighty-five days.
 
-56
-00:03:17,040 --> 00:03:21,050
-round the clock. Eighty-five
-days, spread across seven years,
+32
+00:01:51,083 --> 00:01:55,550
+So they did what people do. They
+saved time where nobody would see it.
 
-57
-00:03:21,060 --> 00:03:25,860
-to build something as tall as a
-fifteen-storey building, in the open sea.
+33
+00:01:55,560 --> 00:01:58,237
+They made the bottom of the tower smaller.
 
-58
-00:03:26,100 --> 00:03:30,345
-So the clock's running, a lawyer
-in Paris is asking how it's going,
-
-59
-00:03:30,355 --> 00:03:34,028
-and the tower isn't nearly high
-enough. What would you do?
-
-60
-00:03:34,068 --> 00:03:38,504
-They did what people do. They saved
-time where nobody would see it.
-
-61
-00:03:38,514 --> 00:03:40,428
-They made the bottom smaller.
-
-62
-00:03:40,788 --> 00:03:44,359
+34
+00:01:58,425 --> 00:02:03,867
 On the fifteenth of October,
 1911, the lamp was lit.
 
-63
-00:03:44,369 --> 00:03:47,046
-It was actually about half a year late,
-
-64
-00:03:47,056 --> 00:03:51,247
-but the lawyer had been out to
-see what they were up against,
-
-65
-00:03:51,257 --> 00:03:56,068
-and he let it go. They had their
-money, and they had their lighthouse.
-
-66
-00:03:56,608 --> 00:03:59,959
+35
+00:02:04,067 --> 00:02:07,418
 And for a little while, it was
 beautiful. Then winter came.
 
-67
-00:03:59,999 --> 00:04:02,175
+36
+00:02:07,458 --> 00:02:09,669
 Picture the keepers up at the top.
 
-68
-00:04:02,185 --> 00:04:07,062
+37
+00:02:09,679 --> 00:02:14,634
 The lens up there weighs so much that
 it floats on a bath of liquid mercury,
 
-69
-00:04:07,072 --> 00:04:09,891
+38
+00:02:14,644 --> 00:02:17,509
 so it can turn. And in
 the first big storms,
 
-70
-00:04:09,901 --> 00:04:11,949
+39
+00:02:17,519 --> 00:02:19,599
 the whole tower starts to shake.
 
-71
-00:04:11,959 --> 00:04:16,771
+40
+00:02:19,609 --> 00:02:24,499
 Hard enough that the mercury slops over
 the side and runs across the floor.
 
-72
-00:04:16,811 --> 00:04:19,934
-Then the glass around the
-lamp starts to break.
-
-73
-00:04:19,944 --> 00:04:24,266
-So now you've got sea water and
-mercury coming down on your head,
-
-74
-00:04:24,276 --> 00:04:26,998
-in the dark, in a building that's moving.
-
-75
-00:04:27,008 --> 00:04:29,531
-And they still kept the light burning.
-
-76
-00:04:29,871 --> 00:04:31,709
+41
+00:02:24,931 --> 00:02:26,769
 When the engineers came to look,
 
-77
-00:04:31,719 --> 00:04:34,307
+42
+00:02:26,779 --> 00:02:29,367
 they found cracks at the
 bottom of the tower.
 
-78
-00:04:34,317 --> 00:04:36,270
+43
+00:02:29,377 --> 00:02:31,330
 Right where they'd saved the time.
 
-79
-00:04:36,310 --> 00:04:38,636
+44
+00:02:31,370 --> 00:02:34,004
 And you can't take a lighthouse back.
 
-80
-00:04:38,646 --> 00:04:41,982
+45
+00:02:34,014 --> 00:02:37,791
 So they spent the next thirty
 years trying to fix it.
 
-81
-00:04:41,992 --> 00:04:44,886
+46
+00:02:37,801 --> 00:02:41,078
 They made the foot wider.
 They made it higher.
 
-82
-00:04:44,896 --> 00:04:49,305
-They wrapped the bottom of the tower
-in a ring of reinforced concrete.
+47
+00:02:41,158 --> 00:02:44,775
+And it still wasn't enough.
+So in the nineteen thirties,
 
-83
-00:04:49,345 --> 00:04:52,750
-It still wasn't enough. So
-in the nineteen thirties,
-
-84
-00:04:52,760 --> 00:04:56,558
-they tried something that had
-only just been used on dams.
-
-85
-00:04:56,568 --> 00:05:00,235
-They drilled down through the
+48
+00:02:44,785 --> 00:02:48,402
+they drilled down through the
 lighthouse, into the rock,
 
-86
-00:05:00,245 --> 00:05:03,584
+49
+00:02:48,412 --> 00:02:51,706
 and ran three giant steel
-cables through the holes.
+cables through the holes,
 
-87
-00:05:03,594 --> 00:05:08,049
-The idea was to pull each one tight
-with a thousand tonnes of force,
+50
+00:02:51,716 --> 00:02:54,102
+to tie the whole tower to the planet.
 
-88
-00:05:08,059 --> 00:05:10,807
-and basically tie the tower to the planet.
-
-89
-00:05:10,847 --> 00:05:12,261
+51
+00:02:54,150 --> 00:02:55,564
 Remember those cables.
 
-90
-00:05:12,271 --> 00:05:15,887
+52
+00:02:55,574 --> 00:02:59,190
 Because that part didn't go
 the way they planned either.
 
-91
-00:05:16,206 --> 00:05:19,123
+53
+00:02:59,509 --> 00:03:02,426
 But here's what I couldn't
 stop thinking about.
 
-92
-00:05:19,133 --> 00:05:21,926
+54
+00:03:02,436 --> 00:03:05,229
 People lived in this
 thing. For eighty years.
 
-93
-00:05:21,936 --> 00:05:23,732
+55
+00:03:05,239 --> 00:03:07,035
 So what was it like in there?
 
-94
-00:05:23,772 --> 00:05:26,665
+56
+00:03:07,075 --> 00:03:09,982
 Well, it's not what
 you'd expect. Remember,
 
-95
-00:05:26,675 --> 00:05:30,513
+57
+00:03:09,992 --> 00:03:13,848
 the money came from a rich man
 who wanted fine materials.
 
-96
-00:05:30,523 --> 00:05:33,213
+58
+00:03:13,858 --> 00:03:16,561
 So in the middle of this freezing tower,
 
-97
-00:05:33,223 --> 00:05:36,386
+59
+00:03:16,571 --> 00:03:19,749
 there's a room with a
 herringbone wooden floor,
 
-98
-00:05:36,396 --> 00:05:39,086
+60
+00:03:19,759 --> 00:03:22,462
 and oak panels all the way up the walls.
 
-99
-00:05:39,096 --> 00:05:43,474
+61
+00:03:22,472 --> 00:03:26,871
 And a bronze portrait of the man
 who paid for it. Looking at you.
 
-100
-00:05:43,484 --> 00:05:45,229
+62
+00:03:26,881 --> 00:03:28,635
 While the building shakes.
 
-101
-00:05:45,269 --> 00:05:49,667
-The keepers did twenty days in here,
-and then ten at home. At least,
+63
+00:03:29,365 --> 00:03:34,551
+Then, in September, 1974, a wave came
+over the top, smashed the lantern,
 
-102
-00:05:49,677 --> 00:05:53,687
-that was the plan. The boat could
-only come if the sea let it,
+64
+00:03:34,561 --> 00:03:36,355
+and poured in from above.
 
-103
-00:05:53,697 --> 00:05:56,669
-and sometimes the sea
-didn't let it for weeks.
+65
+00:03:36,365 --> 00:03:40,397
+So how do you get the Atlantic
+back out of a lighthouse?
 
-104
-00:05:56,709 --> 00:05:59,223
-And getting off was its own adventure.
-
-105
-00:05:59,233 --> 00:06:02,942
-They'd winch you down to the
-boat on a rope. One keeper,
-
-106
-00:06:02,952 --> 00:06:07,193
-a man called Jean, was hanging
-out there when the cable snapped.
-
-107
-00:06:07,203 --> 00:06:11,842
-He fell seventeen metres. If he'd
-hit the rock, that would've been it.
-
-108
-00:06:11,852 --> 00:06:14,764
-He hit the water, went
-right under the boat,
-
-109
-00:06:14,774 --> 00:06:16,757
-and came up on the other side.
-
-110
-00:06:16,797 --> 00:06:21,097
-And then he went back to work.
-He did nine years in here.
-
-111
-00:06:21,417 --> 00:06:25,418
-In between storms, it was almost
-cosy. They polished the brass.
-
-112
-00:06:25,428 --> 00:06:28,346
-They salted fish. Jean
-built ships in bottles,
-
-113
-00:06:28,356 --> 00:06:30,511
-and fixed other people's bicycles.
-
-114
-00:06:30,521 --> 00:06:35,477
-And all of it on top of a tank with more
-than two thousand litres of lamp oil,
-
-115
-00:06:35,487 --> 00:06:36,941
-right under their feet.
-
-116
-00:06:36,981 --> 00:06:38,948
-Then the weather would turn.
-
-117
-00:06:38,958 --> 00:06:44,102
-And he said one thing about this tower
-that I think about a lot. He said,
-
-118
-00:06:44,112 --> 00:06:45,161
-it moves a lot.
-
-119
-00:06:45,521 --> 00:06:48,806
-Once, a storm blew out the
-windows around the lamp.
-
-120
-00:06:48,816 --> 00:06:51,648
-Seven millimetres thick,
-and they just went.
-
-121
-00:06:51,658 --> 00:06:54,555
-So they covered the holes
-with wooden boards,
-
-122
-00:06:54,565 --> 00:06:58,173
-and took turns guarding the
-flame. For five or six days,
-
-123
-00:06:58,183 --> 00:07:00,499
-nobody could get anywhere near them.
-
-124
-00:07:00,539 --> 00:07:05,312
-He said that each of them was scared
-the whole lighthouse was going to go,
-
-125
-00:07:05,322 --> 00:07:09,319
-with them inside. And that none
-of them ever said it out loud.
-
-126
-00:07:09,619 --> 00:07:14,147
-And for the rest of his life, even on
-land, he slept with the window open.
-
-127
-00:07:14,187 --> 00:07:19,607
-But the strangest one was in September,
-1974. A wave came over the top,
-
-128
-00:07:19,617 --> 00:07:23,125
-smashed the lantern, and
-poured in from above.
-
-129
-00:07:23,135 --> 00:07:27,637
-So now you've got the Atlantic
-running down your staircase,
-
-130
-00:07:27,647 --> 00:07:31,232
-one floor after another.
-How do you get it out?
-
-131
-00:07:31,522 --> 00:07:34,064
+66
+00:03:40,673 --> 00:03:43,215
 There's only one way. You
 go down to the bottom,
 
-132
-00:07:34,074 --> 00:07:35,553
+67
+00:03:43,225 --> 00:03:44,704
 and you open the front door.
 
-133
-00:07:35,593 --> 00:07:37,060
+68
+00:03:44,744 --> 00:03:46,300
 So in this lighthouse,
 
-134
-00:07:37,070 --> 00:07:41,761
+69
+00:03:46,310 --> 00:03:51,284
 opening the door in a storm wasn't
 always the crazy thing to do. Once,
 
-135
-00:07:41,771 --> 00:07:45,991
-it was the only way to get the
-sea back out. Keep that in mind,
+70
+00:03:51,294 --> 00:03:54,416
+it was the only way to
+get the sea back out.
 
-136
-00:07:46,001 --> 00:07:48,073
-because now we're nearly there.
-
-137
-00:07:49,029 --> 00:07:53,947
+71
+00:03:54,658 --> 00:03:59,576
 December, 1989. A storm comes in
 from Ireland, and it's a monster.
 
-138
-00:07:53,957 --> 00:07:58,352
+72
+00:03:59,586 --> 00:04:03,981
 The reports talk about waves
 of twenty, even thirty metres.
 
-139
-00:07:59,052 --> 00:08:02,719
+73
+00:04:04,681 --> 00:04:08,348
 Inside La Jument, there's a
 keeper called Théodore Malgorn.
 
-140
-00:08:02,729 --> 00:08:07,081
+74
+00:04:08,358 --> 00:04:12,710
 And the sea is already in the building.
 It's broken the lower windows.
 
-141
-00:08:07,091 --> 00:08:09,386
+75
+00:04:12,720 --> 00:04:15,015
 It's flooded the bottom of the tower.
 
-142
-00:08:09,396 --> 00:08:12,253
+76
+00:04:15,025 --> 00:04:17,882
 There's furniture going
 out through the holes.
 
-143
-00:08:12,293 --> 00:08:17,748
+77
+00:04:17,922 --> 00:04:23,377
 So he does the only thing you can do
 in a tower. He goes up. And he waits,
 
-144
-00:08:17,758 --> 00:08:20,333
+78
+00:04:23,387 --> 00:04:25,962
 right at the top, next to the lamp.
 
-145
-00:08:21,033 --> 00:08:22,580
+79
+00:04:26,662 --> 00:04:28,209
 Meanwhile, down the coast,
 
-146
-00:08:22,590 --> 00:08:27,848
+80
+00:04:28,219 --> 00:04:33,477
 a photographer called Jean Guichard is trying
 to do something that sounds just as crazy.
 
-147
-00:08:27,858 --> 00:08:31,021
+81
+00:04:33,487 --> 00:04:36,650
 He wants to rent a helicopter,
 and fly out into that,
 
-148
-00:08:31,031 --> 00:08:32,937
+82
+00:04:36,660 --> 00:04:38,566
 to take pictures of lighthouses.
 
-149
-00:08:32,977 --> 00:08:36,200
+83
+00:04:38,606 --> 00:04:41,829
 And on the twenty-first of
 December, he gets there.
 
-150
-00:08:36,210 --> 00:08:40,575
+84
+00:04:41,839 --> 00:04:46,204
 The pilot starts circling. And inside
 the tower, over all that noise,
 
-151
-00:08:40,585 --> 00:08:41,653
+85
+00:04:46,214 --> 00:04:47,282
 Malgorn hears it.
 
-152
-00:08:41,693 --> 00:08:44,440
+86
+00:04:47,322 --> 00:04:50,120
 Now, this is where the
 story splits in two.
 
-153
-00:08:44,450 --> 00:08:48,544
+87
+00:04:50,130 --> 00:04:54,299
 The version you usually hear is
 that he thought it was a rescue.
 
-154
-00:08:48,554 --> 00:08:52,391
-That somebody had finally come
-for him. Other people say no,
+88
+00:04:54,309 --> 00:04:57,565
+Other people say no, he
+wasn't waiting for anyone,
 
-155
-00:08:52,401 --> 00:08:54,250
-he wasn't waiting for anyone,
-
-156
-00:08:54,260 --> 00:08:58,354
+89
+00:04:57,575 --> 00:05:01,744
 he just wanted to see what on
 earth was flying around out there.
 
-157
-00:08:58,394 --> 00:09:02,438
+90
+00:05:01,784 --> 00:05:05,828
 Either way, he goes down. All
 the way down, past the oak room,
 
-158
-00:09:02,448 --> 00:09:06,034
+91
+00:05:05,838 --> 00:05:09,424
 past the kitchen, to the
 bottom. And he opens the door.
 
-159
-00:09:06,341 --> 00:09:11,652
+92
+00:05:09,731 --> 00:05:15,042
 And we're back. One man, one door,
 one second. So let's stop the clock,
 
-160
-00:09:11,662 --> 00:09:13,601
+93
+00:05:15,052 --> 00:05:16,991
 and walk around the tower.
 
-161
-00:09:14,081 --> 00:09:18,778
+94
+00:05:17,471 --> 00:05:22,168
 Here's what he sees. A helicopter, some
 daylight, and not very much water.
 
-162
-00:09:18,788 --> 00:09:22,721
+95
+00:05:22,178 --> 00:05:26,111
 It almost looks safe out there.
 And there's a reason for that.
 
-163
-00:09:22,841 --> 00:09:26,140
+96
+00:05:26,231 --> 00:05:29,530
 Here's what he doesn't see. It's
 already hit the other side.
 
-164
-00:09:26,180 --> 00:09:29,551
+97
+00:05:29,570 --> 00:05:32,941
 So why isn't he gone? Go
 up, and look straight down.
 
-165
-00:09:29,561 --> 00:09:34,167
+98
+00:05:32,951 --> 00:05:37,557
 The big waves here come out of the
 west. And the door faces north-east.
 
-166
-00:09:34,177 --> 00:09:36,443
+99
+00:05:37,567 --> 00:05:39,833
 Away from them, towards the island.
 
-167
-00:09:36,483 --> 00:09:40,332
+100
+00:05:39,873 --> 00:05:43,722
 So for one moment, he's standing
 in the only shadow there is.
 
-168
-00:09:40,342 --> 00:09:45,329
+101
+00:05:43,732 --> 00:05:48,719
 The tower that everybody was so worried
 about is taking the entire hit for him.
 
-169
-00:09:45,339 --> 00:09:49,314
+102
+00:05:48,729 --> 00:05:52,704
 The water goes up, and it goes
 around. And right in the middle,
 
-170
-00:09:49,324 --> 00:09:52,414
+103
+00:05:52,714 --> 00:05:55,804
 there's a little pocket
 of air, with a man in it.
 
-171
-00:09:52,454 --> 00:09:55,565
+104
+00:05:55,844 --> 00:05:58,955
 But a pocket like that
 doesn't last. Years later,
 
-172
-00:09:55,575 --> 00:10:00,087
+105
+00:05:58,965 --> 00:06:03,477
 researchers timed it on this same
 tower. From the moment a wave breaks,
 
-173
-00:10:00,097 --> 00:10:02,444
+106
+00:06:03,487 --> 00:06:05,834
 to the moment the water's at the top,
 
-174
-00:10:02,454 --> 00:10:05,883
+107
+00:06:05,844 --> 00:06:09,273
 it takes somewhere between
 half a second and a second.
 
-175
-00:10:05,923 --> 00:10:09,424
+108
+00:06:09,313 --> 00:06:12,814
 And if you're wondering what's
 at the end of that second,
 
-176
-00:10:09,434 --> 00:10:13,490
+109
+00:06:12,824 --> 00:06:16,880
 engineers once took a broken piece
 of a door from this lighthouse,
 
-177
-00:10:13,500 --> 00:10:17,863
+110
+00:06:16,890 --> 00:06:21,253
 and worked out what had hit it.
 Eighteen tonnes. On every square metre.
 
-178
-00:10:18,603 --> 00:10:23,143
+111
+00:06:21,993 --> 00:06:26,533
 So that's what's closing in on him,
 from both sides, in this picture.
 
-179
-00:10:23,153 --> 00:10:24,923
+112
+00:06:26,543 --> 00:06:28,313
 And the picture stops here.
 
-180
-00:10:25,103 --> 00:10:29,239
+113
+00:06:28,493 --> 00:06:32,629
 But he didn't. He stepped back,
 and he pulled the door shut.
 
-181
-00:10:29,414 --> 00:10:33,879
+114
+00:06:32,804 --> 00:06:37,269
 That's it. That's how he lived. He
 was one step away from the door,
 
-182
-00:10:33,889 --> 00:10:38,421
+115
+00:06:37,279 --> 00:06:41,811
 and not three. He said so himself.
 If I'd been a little further out,
 
-183
-00:10:38,431 --> 00:10:41,961
+116
+00:06:41,821 --> 00:06:45,351
 I wouldn't have made it back
 inside, and I'd be dead.
 
-184
-00:10:41,971 --> 00:10:43,831
+117
+00:06:45,361 --> 00:06:47,221
 You can't play with the sea.
 
-185
-00:10:44,271 --> 00:10:47,211
-Some people say the only thing
-that got wet was his feet.
-
-186
-00:10:47,428 --> 00:10:49,866
+118
+00:06:47,808 --> 00:06:50,246
 So it wasn't anybody's last second.
 
-187
-00:10:49,876 --> 00:10:52,734
+119
+00:06:50,256 --> 00:06:53,114
 But that still leaves the other question.
 
-188
-00:10:52,744 --> 00:10:55,951
+120
+00:06:53,124 --> 00:06:56,331
 That wave hit a tower
 that was built too fast,
 
-189
-00:10:55,961 --> 00:10:59,728
+121
+00:06:56,341 --> 00:07:00,108
 on a foot that was too small.
 Why didn't it just snap?
 
-190
-00:11:00,068 --> 00:11:03,927
-In the winter of 2018, somebody
-finally got to measure it.
+122
+00:07:00,896 --> 00:07:05,736
+In the winter of 2018, scientists
+put motion sensors inside La Jument,
 
-191
-00:11:03,937 --> 00:11:07,063
-Scientists put motion
-sensors inside La Jument,
-
-192
-00:11:07,073 --> 00:11:10,599
-pointed cameras at the sea,
+123
+00:07:05,746 --> 00:07:09,199
 and waited for a bad day.
+On the third of January,
 
-193
-00:11:10,639 --> 00:11:13,385
-They got one on the third of January.
-
-194
-00:11:13,395 --> 00:11:17,259
-A nineteen-metre wave broke
+124
+00:07:09,209 --> 00:07:12,802
+a nineteen metre wave broke
 right there, and hit it.
 
-195
-00:11:17,299 --> 00:11:19,599
+125
+00:07:13,072 --> 00:07:15,502
 And at the very top, up by the lamp,
 
-196
-00:11:19,609 --> 00:11:22,808
+126
+00:07:15,512 --> 00:07:18,891
 the lighthouse moved three
 and a half millimetres.
 
-197
-00:11:22,818 --> 00:11:27,429
+127
+00:07:18,901 --> 00:07:23,770
 That's about four credit cards. It
 shivered, nearly four times a second,
 
-198
-00:11:27,439 --> 00:11:32,178
-and then it went quiet. All that water,
-and it moved by four credit cards.
+128
+00:07:23,780 --> 00:07:25,329
+and then it went quiet.
 
-199
-00:11:32,218 --> 00:11:37,017
+129
+00:07:25,706 --> 00:07:29,917
 So it must be the cables, right?
 The three giant steel cables,
 
-200
-00:11:37,027 --> 00:11:38,258
+130
+00:07:29,927 --> 00:07:31,006
 holding it down.
 
-201
-00:11:38,518 --> 00:11:40,043
+131
+00:07:31,266 --> 00:07:32,791
 That's what I thought too.
 
-202
-00:11:40,053 --> 00:11:43,407
+132
+00:07:32,801 --> 00:07:36,155
 But when the engineers went
 back through the old records,
 
-203
-00:11:43,417 --> 00:11:47,539
+133
+00:07:36,165 --> 00:07:40,287
 they found that the cables never
 reached the force they were meant to.
 
-204
-00:11:47,549 --> 00:11:50,726
+134
+00:07:40,297 --> 00:07:43,474
 They wanted three thousand
 tonnes. They got about one.
 
-205
-00:11:50,766 --> 00:11:54,064
+135
+00:07:43,514 --> 00:07:46,812
 And after more than seventy-five
 years in salt water,
 
-206
-00:11:54,074 --> 00:11:58,746
+136
+00:07:46,822 --> 00:07:51,494
 they wrote that it's unlikely those
 cables are still doing anything at all.
 
-207
-00:11:58,926 --> 00:12:03,713
-So the thing that was supposed to hold this
-tower to the planet has probably let go.
-
-208
-00:12:03,723 --> 00:12:04,912
+137
+00:07:51,986 --> 00:07:53,059
 And it's still there.
 
-209
-00:12:04,952 --> 00:12:09,704
+138
+00:07:53,099 --> 00:07:57,851
 What's keeping it up, as far as anyone
 can tell, is a lot less clever.
 
-210
-00:12:09,714 --> 00:12:12,561
+139
+00:07:57,861 --> 00:08:00,708
 It's nearly five thousand tonnes of stone,
 
-211
-00:12:12,571 --> 00:12:16,575
+140
+00:08:00,718 --> 00:08:04,722
 sitting on a foot that people
 kept making wider, and wider,
 
-212
-00:12:16,585 --> 00:12:20,112
+141
+00:08:04,732 --> 00:08:08,259
 because somebody a hundred
 years ago was in a hurry.
 
-213
-00:12:20,402 --> 00:12:24,581
+142
+00:08:08,549 --> 00:08:12,728
 The last keepers left on the
 twenty-sixth of July, 1991.
 
-214
-00:12:24,591 --> 00:12:27,722
+143
+00:08:12,738 --> 00:08:15,869
 Less than two years after that photograph.
 
-215
-00:12:28,162 --> 00:12:32,199
-The oak room's still in there.
-The light still works, too.
-
-216
-00:12:32,209 --> 00:12:37,362
-It's an LED now. Three red flashes,
-every fifteen seconds, all night long.
-
-217
-00:12:37,402 --> 00:12:41,528
+144
+00:08:16,225 --> 00:08:20,351
 And every winter, the same waves
 come out of the west, and go up,
 
-218
-00:12:41,538 --> 00:12:44,582
+145
+00:08:20,361 --> 00:08:23,405
 and around, and close in
 front of the same door.
 
-219
-00:12:44,622 --> 00:12:47,135
+146
+00:08:23,445 --> 00:08:25,958
 There's just nobody left to open it.
 
-220
-00:12:47,175 --> 00:12:51,177
+147
+00:08:25,998 --> 00:08:30,000
 So here's what I want to know.
 You're at the top of that tower,
 
-221
-00:12:51,187 --> 00:12:55,508
+148
+00:08:30,010 --> 00:08:34,331
 you've been alone with that sea for
 days, and you hear a helicopter.
 
-222
-00:12:55,518 --> 00:12:58,055
+149
+00:08:34,341 --> 00:08:36,878
 What do you do? Tell me in the comments.
 

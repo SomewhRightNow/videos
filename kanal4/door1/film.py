@@ -64,17 +64,18 @@ def bitis(s=.8):                                                # film_finish il
             f"[hl]scale=640:360:flags=area,format=gbrp,lutrgb=r='if(gt(val,225),val,0)':g='if(gt(val,215),val*0.45,0)':b='if(gt(val,230),val*0.25,0)',gblur=sigma={18*s/4:.2f},scale={W}:{H}:flags=bicubic,format=gbrp[glow];"
             f"[base][glow]blend=all_mode=screen:all_opacity={.18*s:.2f},format=yuv420p,noise=c0s={int(5*s)}:c0f=t+u:c1s={int(2*s)}:c1f=t+u:c2s={int(2*s)}:c2f=t+u[v]")
 import cagri
-CAGRI=[(47.0,4.5,'MORE STORIES LIKE THIS',480,900),(775.6,7.4,"DON'T MISS THE NEXT ONE",480,120)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
+CAGRI=[(47.0,4.5,'MORE STORIES LIKE THIS',480,900),(SON-7.4,7.4,"DON'T MISS THE NEXT ONE",480,120)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
 Z_={z['i']:z for z in json.load(open('/dev/shm/door/zaman.json'))['sat']}
 def soz(i,k,n=0): return [a for q,a,b in Z_[i]['w'] if q.lower().strip('.,?!').startswith(k)][n]
 DEK=[soz(2,'shutter')+.12]; DEK+=[DEK[0]+(22.30-DEK[0])*k/6 for k in range(1,7)]                    # yedi deklansor
 DUR=soz(60,'stops')+.02                                          # 'the picture stops here': kare donar, baski olur
+H9=[c['a'] for c in C if c['ad']=='h9'][0]
 def efekt(kare,t):
     for d in DEK+[DUR]:
         u=t-d
         if 0<=u<1/F-.001: return (kare*.06).astype(np.uint8)
         if 0<u<.30: return cv2.convertScaleAbs(kare,alpha=1+.55*math.exp(-u*13))
-    if 0<=t-625.05<.22: return cv2.addWeighted(kare,1.,np.full_like(kare,255),.55*(1-(t-625.05)/.22),0)
+    if 0<=t-H9<.22: return cv2.addWeighted(kare,1.,np.full_like(kare,255),.55*(1-(t-H9)/.22),0)
     return kare
 def baski(kare,t):                                              # donan kare beyaz kenarli baskiya kuculur
     u=min(1,(t-DUR)/.55); u=1-(1-u)**3; k=1-.20*u; w,h=int(W*k)//2*2,int(H*k)//2*2; o=np.full((H,W,3),(16,12,10),np.uint8); g=cv2.resize(kare,(w,h),interpolation=cv2.INTER_AREA); b=int(46*u); y,x=(H-h)//2,(W-w)//2
@@ -83,7 +84,7 @@ def baski(kare,t):                                              # donan kare bey
 def abone(kare,t):
     for s,n,u,x,y in CAGRI:
         if TEMIZ or not s<=t<s+n: continue
-        g=cagri.gir(t-s,n if s<400 else 99); o=np.asarray(cagri.ciz(900,u,t-s,.78)); X=W-x-450; Y0=int(y+(1-g)*60); q=kare[Y0:Y0+o.shape[0],X:X+900]; a=o[...,3:].astype(np.float32)/255*g; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
+        g=cagri.gir(t-s,n if s<SON-20 else 99); o=np.asarray(cagri.ciz(900,u,t-s,.78)); X=W-x-450; Y0=int(y+(1-g)*60); q=kare[Y0:Y0+o.shape[0],X:X+900]; a=o[...,3:].astype(np.float32)/255*g; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
     return kare
 def isle(k,kare):                                               # giris ve cikista kisa isik gecisi
     t=k/F
