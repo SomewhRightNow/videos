@@ -1,0 +1,53 @@
+# ara.py <ad> <sure> : RF kare/sn (PNG+EXR vektor/derinlik) -> 24 fps; SU varsa 1440p'de hareketli su eklenir. Cikti /dev/shm/door/s/<ad>.mp4   (kopya kaynak: ball1/ara.py)
+import sys,glob,os,ctypes,json,numpy as np,cv2,OpenEXR,subprocess
+sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from concurrent.futures import ThreadPoolExecutor
+ad=sys.argv[1]; T=float(sys.argv[2]); D=f'/dev/shm/door/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; RF=json.load(open(D+'/kam.json'))['rf']; cv2.setNumThreads(1); KR=[float(x) for x in os.environ['KR'].split(',')] if os.environ.get('KR') else None
+import sulu; SU=sulu.SU.get(ad.rstrip('_')); import su as sm
+def vek(f):
+    g={}
+    for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:
+        for k,v in p.channels.items():
+            if '.Vector.' in k: g[k[-1]]=v.pixels
+            if k.endswith('Depth.Z'): z=v.pixels.astype(np.float32).copy()
+    c=np.ascontiguousarray; return c(np.stack([g['X'],-g['Y']],-1).astype(np.float32)),c(np.stack([-g['Z'],g['W']],-1).astype(np.float32)),c(np.minimum(z,1e6))
+F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(D+'/[0-9]*.exr')); im={}; ve={}
+def al(f):
+    if f not in im:
+        im[f]=cv2.imread(f'{D}/{f:04d}.png').astype(np.float32); ve[f]=vek(f)
+        if f==F[0]: ve[f]=(-ve[f][1],)+ve[f][1:]
+        if f==F[-1]: ve[f]=(ve[f][0],-ve[f][0],ve[f][2])
+        for k in [k for k in im if k<f-3]: im.pop(k); ve.pop(k)
+    return im[f],ve[f]
+H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; C=ctypes.CDLL('/dev/shm/door/splat.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8)
+def sac(I,v,u): o=np.empty((H,W,3),np.float32); w=np.empty((H,W),np.float32); z=np.empty((H,W),np.float32); e=np.empty((H,W),np.float32); C.splat(fp(I),fp(v[0]),fp(v[1]),fp(v[2]),H,W,fl(u),fp(o),fp(w),fp(z),fp(e)); return o,w,z,e
+def kare(t):
+    p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k)
+    if u<1e-3: return A,va[2]
+    B,vb=al(k+1); a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),fp(a[3]),fp(b[3]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
+    if m.any():
+        g=(1-m).astype(np.float32)
+        for r in (3,5,9,21,61,181):
+            s=cv2.blur(g,(r,r)); d=cv2.blur(o*(g[...,None]),(r,r)); q=(m>0)&(s>.02); o[q]=(d[q]/s[q][:,None]); m[q]=0
+            if not m.any(): break
+            g=(1-m).astype(np.float32)
+    zz=np.minimum(a[2],b[2]); z=np.minimum(zz,1e5); j=((cv2.dilate(z,K3)-cv2.erode(z,K3))>.05*z+.01).astype(np.uint8); j=cv2.dilate(j,K9); C.leke(fp(o),j.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)),H,W,fl(14),2,2); q=zz>1e8
+    if q.any(): zz=np.where(q,cv2.erode(np.where(q,1e9,zz).astype(np.float32),K9),zz)
+    return o,np.minimum(zz,1e6)
+hz={}
+def tek(i,HV):
+    k=int(min(i/24*RF,F[-1]-1e-4)); al(k)
+    if k not in hz: hz[k]=float(np.percentile(np.maximum(np.abs(ve[k][0]).max(-1),np.abs(ve[k][1]).max(-1))[::3,::3],99.6))*RF/24*.5
+    q=1 if hz[k]<.35 else 3 if hz[k]<2.2 else 5 if hz[k]<4 else min(13,2*int(hz[k]*.65)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
+    for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
+    R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
+    if SU:
+        Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{}))
+    return np.clip(s+.5,0,255).astype(np.uint8)
+if SU: kam=sm.Kamera(D+'/kam.json'); uret=[(getattr(sm,n)(*a,**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
+HV=ThreadPoolExecutor(2)
+if KR:
+    for t in KR: cv2.imwrite(f'/dev/shm/door/k/{ad}_{t:g}.png',tek(round(t*24),HV))
+    print('KARELER',ad,KR); sys.exit()
+n=int(round(T*24)); k=2 if SU else 1; o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
+for i in range(n): o.stdin.write(tek(i,HV).tobytes())
+o.stdin.close(); o.wait(); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare',flush=True)
