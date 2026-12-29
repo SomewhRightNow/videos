@@ -65,9 +65,12 @@ def pop(o,p):                                                   # dev sayi: buyu
     s=1+.35*(1-ez(p/.16)); 
     if s<1.005: return o
     h,w=o.shape[:2]; M=np.float32([[s,0,w/2*(1-s)],[0,s,h/2*(1-s)]]); return cv2.warpAffine(o,M,(w,h),flags=cv2.INTER_LINEAR)
+def BAS(c=[]):                                                 # acilis basligi: kafanin ustunde kalir
+    if not c: c.append(cv2.resize(dev(('WHY IS HE','IN GOAL?')),None,fx=.80,fy=.80,interpolation=cv2.INTER_AREA))
+    return c[0]
 def kare(k,f):
     t=k/F; f=f.copy(); koy(f,imza(),118,.9,x=54)
-    if t<2.55: koy(f,dev(('WHY IS HE','IN GOAL?')),235,1. if t<2.25 else max(0,1-(t-2.25)/.3))
+    if t<2.55: koy(f,BAS(),158,1. if t<2.25 else max(0,1-(t-2.25)/.3),x=144)
     for i,(c,e) in enumerate(KP):
         if c[0][1]-.03<=t<e and t>=2.5: v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),1640,min(1,.4+u),(1-u)*26); break
     for s,n,x in ETI:
