@@ -5,7 +5,9 @@ sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tool
 from plan_kisa import cekim; L=json.load(open('/home/user/Filmler/kanal4/ball1/lines_kisa.json')); import dik; from film import MK,V
 cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); Z=json.load(open('/dev/shm/ball/zaman_kisa.json'))['sat']
 BAS={'dugum':(('HOW DO YOU','CLOSE THIS?'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('THIS BALL','CAN\'T EXIST'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
-SONY={'dugum':'FULL STORY ON THE CHANNEL','tabela':'FULL STORY ON THE CHANNEL'}; KUY=.9
+SONY={'dugum':'FULL STORY ON THE CHANNEL','tabela':'FULL STORY ON THE CHANNEL'}; KUY=1.5
+IG=os.environ.get('IG')=='1'; UST='FULL FILM TODAY ON YOUTUBE' if IG else 'FULL FILM TODAY ON THE CHANNEL'; DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}
+import cagri; CAG={'dugum':[(13.95,2.85),(40.25,3.7)],'tabela':[(28.75,3.3)]}   # abone cagrisi: soru en acikken (basla, sure)
 AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim(); tot=sum(q[1]-q[0] for q in R)+KUY; N=round(tot*F)
 def cizelge():
     o=[]; t=0
@@ -13,7 +15,7 @@ def cizelge():
         for ad,tur,g,n in dik.parcalar(*q): o.append([t,t+n,ad,g,tur]); t+=n
     o[-1][1]=tot; return o
 CZ=cizelge()
-from leke import sil
+from leke import sil; from kenar import pur,PUR
 def kaynak_oku(ad,ss,n,tur):
     w,h=(720,1280) if tur=='s' else (W,H)
     if tur=='s': f=f'/dev/shm/ball/sd/{ad}.mp4'; vf=''
@@ -23,7 +25,7 @@ def kaynak_oku(ad,ss,n,tur):
         b=p.stdout.read(w*h*3)
         if len(b)==w*h*3:
             s=np.frombuffer(b,np.uint8).reshape(h,w,3)
-            if tur=='s': s=cv2.resize(sil(s,18),(W,H),interpolation=cv2.INTER_LANCZOS4); s=cv2.addWeighted(s,1.55,cv2.GaussianBlur(s,(5,5),0),-.55,0)
+            if tur=='s': s=sil(s,18); s=pur(s) if ad in PUR else s; s=cv2.resize(s,(W,H),interpolation=cv2.INTER_LANCZOS4); s=cv2.addWeighted(s,1.55,cv2.GaussianBlur(s,(5,5),0),-.55,0)
         if s is None: raise SystemExit(f'KARE YOK {ad}')
         yield s
     p.stdout.close(); p.wait()
@@ -70,11 +72,14 @@ def koy(k,o,y,al=1.,dy=0):
 ez=lambda x:1-(1-min(1,max(0,x)))**3
 def kare(k,f):
     t=k/F; f=f.copy()
-    if t<2.5: koy(f,baslik(AD),300,1. if t<2.2 else max(0,1-(t-2.2)/.3))
+    if t<2.5: koy(f,baslik(AD),235,1. if t<2.2 else max(0,1-(t-2.2)/.3))
     for i,(c,e) in enumerate(KP):
         if c[0][1]-.03<=t<e and t>=(2.5 if AD=='dugum' else 2.5):
             v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),1640,min(1,.4+u),(1-u)*26); break
-    if t>tot-KUY-2.0: u=ez((t-(tot-KUY-2.0))/.35); koy(f,son(AD),330,u,(1-u)*-40)
+    for s,n in CAG[AD]:
+        if s<=t<s+n: g=cagri.gir(t-s,n); koy(f,np.asarray(cagri.ciz(W,UST,t-s,**DUG)),300,g,(1-g)*-70)
+    s=tot-KUY-.95
+    if t>=s: g=cagri.gir(t-s,99); koy(f,np.asarray(cagri.ciz(W,UST,t-s,sari="DON'T MISS IT",**DUG)),270,g,(1-g)*-70)
     return f
 def kareler(k0=0,k1=N):
     for a,b,ad,ss,tur in CZ:
@@ -87,7 +92,9 @@ if m=='ses':
     vk,_=sf.read('/dev/shm/ball/vo_k.wav'); fk,_=sf.read('/dev/shm/ball/fx.wav'); assert _==sr; vk=vk if vk.ndim>1 else np.stack([vk]*2,1); fk=fk if fk.ndim>1 else np.stack([fk]*2,1)
     for a,b,*k in R:
         for S_,D_ in ((vk if k else vo,A),(fk if k else fx,B)): q=S_[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); n=int(.012*sr); q[:n]*=np.linspace(0,1,n)[:,None]; q[-n:]*=np.linspace(1,0,n)[:,None]; D_.append(q)
-    n=int(tot*sr); vo=np.zeros((n,2)); fx=np.zeros((n,2)); a=np.concatenate(A)[:n]; b=np.concatenate(B)[:n]; vo[:len(a)]=a; fx[:len(b)]=b; ad,ss=BAS[AD][2:]; import glob; g=glob.glob(f'/dev/shm/ball/muz/{ad}*')[0]
+    n=int(tot*sr); vo=np.zeros((n,2)); fx=np.zeros((n,2)); a=np.concatenate(A)[:n]; b=np.concatenate(B)[:n]; vo[:len(a)]=a; fx[:len(b)]=b; ad,ss=BAS[AD][2:]; import glob; ck,s3=sf.read('/home/user/Filmler/_sfx/sfx-kit/sounds/interface/click-button-medium.wav'); ck=ck.mean(1) if ck.ndim>1 else ck; ck=np.interp(np.arange(int(len(ck)*sr/s3))*s3/sr,np.arange(len(ck)),ck); ck=ck/abs(ck).max()*.34
+    for s in [q[0] for q in CAG[AD]]+[tot-KUY-.95]: j=int((s+cagri.BAS)*sr); e=ck[:max(0,n-j)]; fx[j:j+len(e)]+=e[:,None]
+    g=glob.glob(f'/dev/shm/ball/muz/{ad}*')[0]
     mz=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(tot),'-i',g,'-ac','2','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2)[:n].astype(np.float64); y=np.zeros((n,2)); y[:len(mz)]=mz; k=int(1.2*sr); y[-k:]*=np.linspace(1,0,k)[:,None]; y*=.10/max(1e-6,np.sqrt((y**2).mean())); y+=fx*.8
     sf.write(f'/dev/shm/ball/ks_{AD}_vo.wav',vo,sr); sf.write(f'/dev/shm/ball/ks_{AD}_yatak.wav',y/max(1,abs(y).max()),sr)
     r=subprocess.run(['python3','/home/user/Filmler/_engine/tools/vo_mix.py','--vo',f'/dev/shm/ball/ks_{AD}_vo.wav','--music',f'/dev/shm/ball/ks_{AD}_yatak.wav','--dur',f'{tot:.3f}','--out',f'/dev/shm/ball/ks_{AD}.wav','--gap','14'],capture_output=True,text=True); print(AD,round(tot,2),r.stdout[-200:],r.stderr[-300:])
@@ -96,7 +103,7 @@ if m=='kare':
         for k,f in kareler(int(t*F),int(t*F)+1): cv2.imwrite(f'/dev/shm/ball/k/ks_{AD}_{t:g}.jpg',f)
 if m=='yap':
     from film_finish import chain
-    v=f'{O}/kisa_{AD}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',f'/dev/shm/ball/ks_{AD}.wav','-filter_complex',chain(.8),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
+    v=f'{O}/kisa_{AD}{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',f'/dev/shm/ball/ks_{AD}.wav','-filter_complex',chain(.8),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('KISA',AD,N)
 KAP={'dugum':('a3',3.0,('NOW SEW','IT SHUT'),1700),'tabela':('d4',5.6,('SPOT THE','MISTAKE'),330)}   # sahne, an, yazi, y (IG izgarasi ortadaki 3:4'u gosterir: y 320-2240)

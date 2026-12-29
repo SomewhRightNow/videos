@@ -3,7 +3,7 @@ import subprocess,os,sys,glob,time,shutil
 sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan_kisa import cekim
 KISA={'tabela':[(71.62, 78.85), (53.45, 64.3), (64.4, 70.3), (79.0, 91.6)],
       'dugum':[(0,7.0,'k'),(7.0,12.12,'k'),(12.12,16.72,'k'),(325.25,331.0),(331.25,335.05),(348.5,352.42),(352.48,362.3),(366.2,370.15),(378.9,392.8)]}   # 'k' = film saati (yeni kanca), digerleri eski saat
-TEK=dict(a4=6.95,t1=5.95,d2=11.3,d3=6.3,d4b=8.75)                 # ana filmden biraz uzun cizilen sahneler (kesit sonu sese gore)
+TEK=dict(a4=6.95,t1=5.95,d2=11.3,d3=6.3,d4b=10.4,t7=8.7)                 # ana filmden biraz uzun cizilen sahneler (kesit sonu sese gore)
 def parcalar(a,b,k=''):                                        # [a,b] film araligi -> [(ad,tur,giris,sure)] ; .6 sn alti kirinti komsuya katilir
     if k: import kurgu; Q=[(c['ad'],c['tur'],c['a'],c['b'],c['ic']) for c in kurgu.film()]
     else: Q=[(c['ad'],c['tur'],c['a'],c['b'],0) for c in cekim()]
@@ -21,7 +21,8 @@ def sahneler():
     import plan; P={**{str(c['ad']).strip('#'):c for c in reversed(plan.cekim())},**{c['ad']:c for c in cekim()}}; o={}
     for L in KISA.values():
         for q in L:
-            for ad,t,g,n in parcalar(*q):
+            for i,(ad,t,g,n) in enumerate(p_:=parcalar(*q)):
+                if q is L[-1] and i==len(p_)-1: n+=1.55                # kapanis karti icin kuyruk
                 if t=='s': c=P[ad]; T=TEK.get(ad,round(c['b']-c['a']+.12,2)); o[ad]=(T,c['rf'],max(o.get(ad,(0,0,0))[2],min(T,round(g+n+.12,2))))
     return o
 if __name__=='__main__':

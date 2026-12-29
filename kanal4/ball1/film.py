@@ -1,7 +1,7 @@
 # film.py : ball1 kurgu (2560x1440, 24 kare/sn). film.py parca i n -> /dev/shm/ball/f/p<i>.mp4 ; film.py birlestir ; film.py kare t1,t2,... (deneme kareleri /dev/shm/ball/k/film_<t>.jpg)
 # 3D sahne (720p, Blender) buyutme + hafif keskinlik; gercek goruntu kendi hizinda; yazilar HyperFrames PNG; film_finish son gecis
 import sys,os,subprocess,json,numpy as np,cv2
-sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from kurgu import film,yeni,icinde,SON; from yazi import Y; Y=[dict(y,t=yeni(y['t']),b=yeni(y['b'])) for y in Y if not icinde(y['t'])]; from film_finish import chain; from leke import sil
+sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from kurgu import film,yeni,icinde,SON; from yazi import Y; Y=[dict(y,t=yeni(y['t']),b=yeni(y['b'])) for y in Y if not icinde(y['t'])]; from film_finish import chain; from leke import sil; from kenar import pur,PUR
 cv2.setNumThreads(1); W,H,F=2560,1440,24; S='/dev/shm/ball/s'; V='/dev/shm/ball/mk/v'; C=film(); TEMIZ=os.environ.get('TEMIZ')
 #        giris sn, kirpma (merkez x,y 0..1 ; oran), renk (gama, doygunluk)
 MK={42355:(2.0,.5,.5,1.,1.45,1.),12524:(5.5,.55,.5,1.,1.,.85),12528:(9.0,.45,.45,1.,1.,.9),2925:(1.2,.5,.5,1.,1.1,.95),736:(3.4,.5,.55,1.,1.,.95),24638:(2.6,.42,.55,.92,1.,.30),43488:(8.5,.5,.45,1.,1.08,.95),2923:(7.6,.5,.24,1.,1.35,1.),51012:(.3,.5,.5,1.,1.,.75),32428:(4.0,.5,.5,1.,1.05,.95),12522:(2.0,.5,.5,1.,1.,.9),48151:(.6,.45,.5,1.,1.1,.95),42541:(2.0,.5,.72,1.,1.05,.95)}
@@ -18,7 +18,7 @@ def oku(c,ilk,n):
         b=p.stdout.read(w*h*3)
         if len(b)==w*h*3:
             son=np.frombuffer(b,np.uint8).reshape(h,w,3)
-            if s3: son=cv2.resize(sil(son,18),(W,H),interpolation=cv2.INTER_LANCZOS4); son=cv2.addWeighted(son,1.55,cv2.GaussianBlur(son,(5,5),0),-.55,0)   # nokta temizligi, buyutme, keskinlik
+            if s3: son=sil(son,18); son=pur(son) if c['ad'] in PUR else son; son=cv2.resize(son,(W,H),interpolation=cv2.INTER_LANCZOS4); son=cv2.addWeighted(son,1.55,cv2.GaussianBlur(son,(5,5),0),-.55,0)   # nokta temizligi, buyutme, keskinlik
         elif i<n-3: print('KISA',c['ad'],i,n,flush=True)
         if son is None: raise SystemExit(f"KARE YOK {c['ad']} {ilk}")
         yield son
@@ -60,10 +60,18 @@ def bitis(s=.8):                                                # film_finish il
     return (f"[0:v]format=gbrp,curves=all='0/0 0.25/{.25-.03*s:.3f} 0.75/{.75+.03*s:.3f} 1/1',colorbalance=rs={-.03*s:.3f}:bs={.04*s:.3f}:rh={.02*s:.3f}:bh={-.03*s:.3f},split[base][hl];"
             f"[hl]scale=640:360:flags=area,format=gbrp,lutrgb=r='if(gt(val,225),val,0)':g='if(gt(val,215),val*0.45,0)':b='if(gt(val,230),val*0.25,0)',gblur=sigma={18*s/4:.2f},scale={W}:{H}:flags=bicubic,format=gbrp[glow];"
             f"[base][glow]blend=all_mode=screen:all_opacity={.18*s:.2f},format=yuv420p,noise=c0s={int(5*s)}:c0f=t+u:c1s={int(2*s)}:c1f=t+u:c2s={int(2*s)}:c2f=t+u[v]")
+import cagri
+CAGRI=[(156.3,4.4,'MORE STORIES LIKE THIS',480,900),(455.2,5.76,"DON'T MISS THE NEXT ONE",480,120)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
+def abone(kare,t):
+    for s,n,u,x,y in CAGRI:
+        if TEMIZ or not s<=t<s+n: continue
+        g=cagri.gir(t-s,n if s<400 else 99); o=np.asarray(cagri.ciz(900,u,t-s,.78)); X=W-x-450; Y0=int(y+(1-g)*60); q=kare[Y0:Y0+o.shape[0],X:X+900]; a=o[...,3:].astype(np.float32)/255*g; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
+    return kare
 def isle(k,kare):                                               # giris ve cikista kisa isik gecisi
     t=k/F
+    kare=abone(yazi(cv2.multiply(kare,KM,scale=1/255.),k).copy(),t)
     if t>SON-.7: kare=(kare*max(0,(SON-t)/.7)).astype(np.uint8)
-    return yazi(cv2.multiply(kare,KM,scale=1/255.),k)
+    return kare
 def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
@@ -76,7 +84,7 @@ if __name__=='__main__':
             k=int(t*F)
             for _,f in aralik(k,k+1): cv2.imwrite(f'/dev/shm/ball/k/film_{t:g}.jpg',f)
     if m in('parca','on'):                                       # on t0 t1 -> /dev/shm/ball/f/pon.mp4 (on izleme parcasi)
-        i,n=(int(sys.argv[2]),int(sys.argv[3])) if m=='parca' else ('on',0); a,b=(N*i//n,N*(i+1)//n) if n else (round(float(sys.argv[2])*F),round(float(sys.argv[3])*F))
+        i,n=(int(sys.argv[2]),int(sys.argv[3])) if m=='parca' else (sys.argv[4] if len(sys.argv)>4 else 'on',0); a,b=(N*i//n,N*(i+1)//n) if n else (round(float(sys.argv[2])*F),round(float(sys.argv[3])*F))
         p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-filter_complex',bitis(.8),'-map','[v]','-c:v','libx264','-preset','faster','-crf','16','-maxrate','45M','-bufsize','90M','-threads','2','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{O}/p{i}.tmp.mp4'],stdin=subprocess.PIPE)
         for k,f in aralik(a,b): p.stdin.write(f.tobytes())
         p.stdin.close(); p.wait(); os.rename(f'{O}/p{i}.tmp.mp4',f'{O}/p{i}.mp4'); print('PARCA',i,b-a,flush=True)
