@@ -1,0 +1,2 @@
+# prova.sh <sahne:sure[:rf]> ... : hizli deneme kareleri (/dev/shm/ball/k/pr_<ad>_<0-3>.png)
+for q in "$@"; do IFS=: read a t r <<< "$q"; DIK=1 PROVA=1 RF=${r:-4} OMP_NUM_THREADS=2 BLENDER_USER_RESOURCES=/dev/shm/film12/bl timeout 170 blender -b --python /home/user/Filmler/live/goal1000/cek.py -- $a deneme $t > /dev/shm/g1000/pr_$a.log 2>&1; grep -E "Error|error:|line [0-9]+, in" /dev/shm/g1000/pr_$a.log | tail -3; echo "$a $(grep -c KARE /dev/shm/g1000/pr_$a.log)"; done
