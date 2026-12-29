@@ -15,7 +15,7 @@ def parcalar(a,b,k=''):                                        # [a,b] film aral
             o.pop(k); continue
         k+=1
     return [(ad,t,max(0,u-g),v-u) for ad,t,u,v,g in o]
-LENS=dict(a1=.92,a2=1.,t0=1.,a4=.9,t1=.75,t2=.8,t3=.7,t4=.7,a6=1.,t5c=.8,t6=1.,t7=1.,d2=1.,d3=.72,d4=.71,d4b=.62)
+LENS=dict(a1=.92,a2=1.,t0=1.,a4=.9,t1=.75,t2=.8,t3=.7,t4=.7,a6=1.,t5c=.8,t6=1.,t7=1.,d2=1.,d3=.72,d4c=1.,d4=.71,d4b=.62)
 S='/dev/shm/ball/sd'; os.makedirs(S,exist_ok=True)
 def sahneler():
     import plan; P={**{str(c['ad']).strip('#'):c for c in reversed(plan.cekim())},**{c['ad']:c for c in cekim()}}; o={}

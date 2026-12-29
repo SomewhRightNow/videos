@@ -314,9 +314,11 @@ def a4c():
     masa_isik(ana=1050); R=bos(); acik_top(R); kf(R,'rotation_euler',[(0,rad(0,0,14)),(T,rad(0,0,-14))],'LINEAR'); kamera([(0,(1.6,-2.2,.9)),(T,(-.7,-2.1,.45))],[(0,(.05,-.7,.30)),(T,(0,-.75,.28))],44,2.6,T=T)
 def d4(yan=0):                                                  # Ingiliz yol tabelasi
     basla('suburban_football_field',.95,200,arka=1.); e=bos('tb',(0,0,2.2)); m=resim('tb',DK+'/tabela.png',.35,Coat_Weight=.3); mesh('tb',[(-2.4,0,-1.5),(2.4,0,-1.5),(2.4,0,1.5),(-2.4,0,1.5)],[(0,1,2,3)],[m],[(0,0),(1,0),(1,1),(0,1)],par=e); g=duz('gl',(.45,.46,.47),.4,Metallic=1.); kutu('ar',(-2.42,.01,-1.52),(2.42,.08,1.52),g,par=e); [mesh('dr',*boru([(x,.16,-8),(x,.16,1.4)],.09,16),[g],par=e) for x in (-1.5,1.5)]; zemin(z=-5,ton=(.4,.5,.3)); cim(60000,(-14,14),(-6,26),-5,1.7,bosluk=None); spot((-7,-8,8),(0,0,2),4200,30,(1,.80,.54),.4); kf(e,'rotation_euler',[(0,rad(0,0,-1)),(T*.3,rad(.5,0,.6)),(T*.6,rad(-.4,0,-.5)),(T,rad(.3,0,.4))]); toz(90,kutu=((-4,4),(-6,-1),(-1,4)),r=.006,T=T,guc=2.)
-    if yan: kamera([(0,(-3.4,-3.0,1.2)),(T,(-1.6,-2.4,2.3))],[(0,(-1.0,0,2.2)),(T,(-1.0,0,2.15))],40,3.,T=T)
+    if yan==2: kamera([(0,(-2.55,-1.75,1.45)),(T,(-.35,-1.55,2.35))],[(0,(-1.25,0,2.05)),(T,(-.98,0,2.2))],30,4.,T=T)      # levhadaki topa cok yakin (kisa 1: 'look at the ball')
+    elif yan: kamera([(0,(-3.4,-3.0,1.2)),(T,(-1.6,-2.4,2.3))],[(0,(-1.0,0,2.2)),(T,(-1.0,0,2.15))],40,3.,T=T)
     else: kamera([(0,(2.5,-7.9,-.7) if os.environ.get('DIK') else (3.6,-10.5,-1.8)),(T,(-.6,-6.4,1.6))],[(0,(0,0,1.6)),(T,(-.2,0,2.1))],38,3.2,T=T)
 def d4b(): d4(1)
+def d4c(): d4(2)
 def kirlicam(g=1.2):                                            # arkadan isikli, tozlu atolye cami: yukarisi parlak, asagisi koyu, lekeli
     m=bpy.data.materials.new('cam'); m.use_nodes=True; t=m.node_tree; N=t.nodes; N.clear(); L=t.links; o=N.new('ShaderNodeOutputMaterial'); e=N.new('ShaderNodeEmission'); L.new(e.outputs[0],o.inputs[0]); k=N.new('ShaderNodeTexCoord'); a=N.new('ShaderNodeSeparateXYZ'); L.new(k.outputs['Object'],a.inputs[0])
     h=N.new('ShaderNodeMapRange'); h.inputs['From Min'].default_value=-1.5; h.inputs['From Max'].default_value=10; h.inputs['To Min'].default_value=.10; h.inputs['To Max'].default_value=1.; L.new(a.outputs['Z'],h.inputs['Value'])

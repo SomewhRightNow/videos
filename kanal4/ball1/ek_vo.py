@@ -8,7 +8,10 @@ B={'acilis':[(0,"This is the view from inside a football. One hole left. And som
 'polo':[(34,"Then, five hundred kilometres from Buenos Aires, in a town called Bell Ville, somebody finally got sick of it."),
  (35,"He wasn't a ball maker. Romano Luis Polo looked after the town's power station. But at the weekend, he was a striker.")],
 'nasil':[(43,"The strange thing is, nobody seems to have written down how they did it in 1931. But this is how ball makers do it today. So watch the thread.")],
-'mac':[(54,"So the three friends had a ball with no way in. But would it survive a real match? In 1931 they patented it, and called it the Superball. And that May, Polo's own team took it onto the pitch.")]}
+'mac':[(54,"So the three friends had a ball with no way in. But would it survive a real match? In 1931 they patented it, and called it the Superball. And that May, Polo's own team took it onto the pitch.")],
+'tabela':[(0,"There's something wrong with this British road sign. More than twenty-two thousand people signed a petition to fix it. Can you see it?"),   # kisa 1'in acilisi (kullanici 'videoyu merakla ac'): cevap verilmez, izleyici arar
+ (1,"Look at the ball. It's made only of hexagons. And a ball made only of hexagons can't exist."),
+ (2,"So, did the government fix it?")]}
 if __name__=='__main__':
     O='/dev/shm/ball/ek'; os.makedirs(O,exist_ok=True); from vo import say,kontrol; sys.path.insert(0,'/home/user/Filmler/_engine/voice'); from zonos import oku; from faster_whisper import WhisperModel; w=WhisperModel('small.en',compute_type='int8',cpu_threads=2)
     for ad in sys.argv[1].split(','):
