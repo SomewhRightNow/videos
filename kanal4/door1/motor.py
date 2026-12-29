@@ -15,18 +15,43 @@ def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False):
         s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGB'; g.color_depth='8'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
         if n0<4: print('KARE',ad,f,round(time.time()-a,1),flush=True)
     print('BITTI',ad,n0,'kare',round((time.time()-a)/max(1,n0),2),'sn/kare',flush=True)
-def firtina(kesik=None,ic=True,dalga=True,H=20.,dy=9.,orta=9.,oda=True,gokg=1.,den=(0.,.25),kapi=True,on=22000.,arka=26000.,kapan=1.):
-    """dis dekor: kule + deniz + dev dalga + isik. den=(baslangic, hiz) deniz zamani"""
-    basla(None); gok(guc=gokg); kule(kesik=kesik,kapi=kapi,ic=ic)
-    if oda and ic: odalar()
-    d=deniz(); m=d.modifiers['o']; m.time=den[0]; m.keyframe_insert('time',frame=0); m.time=den[0]+den[1]*40; m.keyframe_insert('time',frame=40*RF)
-    for la in d.animation_data.action.layers:
+def dogrusal(o):
+    for la in o.animation_data.action.layers:
         for st in la.strips:
             for cb in st.channelbags:
                 for fc in cb.fcurves:
                     for q in fc.keyframe_points: q.interpolation='LINEAR'
+def akit(m,yol,a,hiz):
+    setattr(m,yol,a); m.keyframe_insert(yol,frame=0); setattr(m,yol,a+hiz*40); m.keyframe_insert(yol,frame=40*RF); dogrusal(m.id_data)
+def parla(ad,renk,guc,taban=(.02,.02,.02),puruz=.4):
+    m=duz(ad,taban,puruz); b=bs(m); b.inputs['Emission Color'].default_value=(*renk,1); b.inputs['Emission Strength'].default_value=guc; return m
+def gos(o,t0,t1=None):
+    for t,v in ((0,t0>0),(t0,False))+(((t1,True),) if t1 else ()): o.hide_render=v; o.keyframe_insert('hide_render',frame=round(t*RF))
+def helikopter(yer,rot,T,olcek=1.,isik=True):
+    """hafif helikopter (AS350 boyunda, genel bicim): govde+kuyruk+pal; pervane doner"""
+    e=bpy.data.objects.new('heli',None); s=bpy.context.scene.collection.objects; s.link(e); g=duz('hg',(.10,.13,.16),.35,Metallic=.3); c=duz('hc',(.01,.015,.02),.05); k=duz('hk',(.02,.02,.02),.5); L=[]
+    v,f=kure(1,24,14)[:2]; o=mesh('govde',[(x*.95,y*2.6-.1,z*1.0) for x,y,z in v],f,[g]); L.append(o); o=mesh('camh',[(x*.85,y*1.35-1.15,z*.80+.22) for x,y,z in v],f,[c]); L.append(o)
+    P,F=boru([(0,1.8,.35),(0,4.5,.55),(0,7.2,.75)],.17,10); L.append(mesh('kuyruk',P,F,[g])); L.append(kutu(0,7.1,1.25,.08,.75,1.3,g)); L.append(kutu(0,0,1.25,.3,.3,.6,k))
+    for x in (-.95,.95):
+        P,F=boru([(x,-2.,-1.25),(x,1.6,-1.25)],.05,8); L.append(mesh('kizak',P,F,[k]))
+        for y in (-1.1,.8): P,F=boru([(x*.6,y,-.7),(x,y,-1.25)],.04,8); L.append(mesh('ayak',P,F,[k]))
+    r=bpy.data.objects.new('pal',None); s.link(r); r.location=(0,0,1.6); L.append(r)
+    for i in range(3): p=kutu(2.65,0,0,5.3,.32,.05,k); q=bpy.data.objects.new('q',None); s.link(q); q.parent=r; q.rotation_euler=(0,0,i*2.0944); p.parent=q
+    r.rotation_euler=(0,0,0); r.keyframe_insert('rotation_euler',frame=0); r.rotation_euler=(0,0,T*9.); r.keyframe_insert('rotation_euler',frame=T*RF); dogrusal(r)
+    for o in L: o.parent=e
+    if isik: q=mesh('far',*kure(.16,10,6)[:2],[parla('fr',(1,.95,.85),60.)]); q.location=(0,-2.5,-.45); q.parent=e
+    e.location=yer; e.rotation_euler=(0,0,math.radians(rot)); e.scale=(olcek,)*3; return e
+def firtina(kesik=None,ic=True,dalga=True,H=20.,dy=9.,orta=9.,oda=True,gokg=1.,den=(0.,0.),dolcek=3.4,kapi=True,on=22000.,arka=26000.,kapan=1.,kapi_ac=104.,merd=False,su_=True):
+    """dis dekor: kule + deniz + dev dalga + isik. den=(baslangic, hiz) deniz zamani"""
+    basla(None); gok(guc=gokg); kule(kesik=kesik,kapi=kapi,ic=ic,kapi_ac=kapi_ac); merd and merdiven()
+    if oda and ic: odalar()
+    d=su_ and deniz(den[0],olcek=dolcek); d and den[1] and akit(d.modifiers['o'],'time',den[0],den[1])
     T=None
     if dalga: o,T=dalga_duvar(H,y0=dy,orta=orta,kapan=kapan); np.save(f'{K}/tepe.npy',T)
     alan((-26,-24,34),(0,0,14),on,12,(.66,.80,1.)); alan((20,30,32),(0,6,16),arka,12,(.55,.74,1.)); alan((-22,24,26),(0,4,14),arka*.6,10,(.55,.74,1.)); 
     if kapi: nokta(0,-6.4,11.2,70,(1,.62,.32),.4)
     return T
+def mentese(L):
+    h=bpy.data.objects['mentese']
+    for t,a in L: h.rotation_euler=(0,0,math.radians(-a)); h.keyframe_insert('rotation_euler',frame=t*RF)
+def yansimasiz(o): o.visible_glossy=False; return o

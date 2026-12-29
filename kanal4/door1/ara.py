@@ -2,7 +2,7 @@
 import sys,glob,os,ctypes,json,numpy as np,cv2,OpenEXR,subprocess
 sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from concurrent.futures import ThreadPoolExecutor
 ad=sys.argv[1]; T=float(sys.argv[2]); D=f'/dev/shm/door/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; RF=json.load(open(D+'/kam.json'))['rf']; cv2.setNumThreads(1); KR=[float(x) for x in os.environ['KR'].split(',')] if os.environ.get('KR') else None
-import sulu; SU=sulu.SU.get(ad.rstrip('_')); import su as sm
+import sulu; SU=sulu.SU.get(ad.rstrip('_')); PS=sulu.PUS.get(ad.rstrip('_')); import su as sm
 def vek(f):
     g={}
     for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:
@@ -40,6 +40,7 @@ def tek(i,HV):
     q=1 if hz[k]<.35 else 3 if hz[k]<2.2 else 5 if hz[k]<4 else min(13,2*int(hz[k]*.65)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
     for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
     R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
+    if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_
     if SU:
         Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{}))
     return np.clip(s+.5,0,255).astype(np.uint8)

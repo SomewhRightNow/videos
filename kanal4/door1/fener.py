@@ -36,7 +36,7 @@ def oy(o,c,sil=True,op='DIFFERENCE'):
 def cokgen(P,y0,y1,mat,ad='c'):
     n=len(P); vs=[(x,y0,z) for x,z in P]+[(x,y1,z) for x,z in P]; fs=[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)]; o=mesh(ad,vs,fs,[mat],smooth=False)
     import bmesh; bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
-def kule(kesik=(12.75,23.),kapi=True,yar=.98,ic=True):
+def kule(kesik=(12.75,23.),kapi=True,yar=.98,ic=True,kapi_ac=104.):
     """kesik=(z0,z1): on duvarda ic odalari gosteren kemerli kesit; None = kapali kule"""
     T=tas(); K=pbr('kesit','seaside_rock',.5,(1.5,1.35,1.15),nor=.9,uv='obj',puruz=.85); siva=pbr('siva','concrete_floor_worn_001',.35,(2.1,1.75,1.25),nor=.5,uv='obj',puruz=.85,kir=.35); s=halka([(Rd(z),z) for z in [7.5,9,12,16,20,24,28,30.4,30.9,31.4,31.9,32.3,33.5,ZT]],8,math.pi/8,T,'kule')
     P=pbr('lambri','dark_paneled_wood',.42,(4.2,2.9,1.9),uv='obj',puruz=.42)
@@ -56,10 +56,10 @@ def kule(kesik=(12.75,23.),kapi=True,yar=.98,ic=True):
         n=9
         for i in range(n):
             a=math.pi*(i+.5)/n; P=[(.63*math.cos(q),.63*math.sin(q)) for q in np.linspace(a-math.pi/n/2+.008,a+math.pi/n/2-.008,4)]+[(1.02*math.cos(q),1.02*math.sin(q)) for q in np.linspace(a+math.pi/n/2-.008,a-math.pi/n/2+.008,4)]; o=cokgen([(x,z+10.77) for x,z in P],ya-.13,ya+.25,sv,'kemer'); q=o.modifiers.new('p','BEVEL'); q.width=.014
-        mv=pbr('kapi','dark_paneled_wood',.9,(.55,1.9,4.2),uv='obj',puruz=.38,kir=.55); g=kutu(0,0,0,1.18,.08,2.2,mv,'kanat',pah=.015); g.location=(-.62-.30,ya-.60,10.12); g.rotation_euler=(0,0,math.radians(-104))
-        dk=duz('dem',(.06,.05,.045),.4,Metallic=.8)
+        mv=pbr('kapi','dark_paneled_wood',.9,(.55,1.9,4.2),uv='obj',puruz=.38,kir=.55); h=bpy.data.objects.new('mentese',None); bpy.context.scene.collection.objects.link(h); h.location=(-.61,ya-.05,0); P=[(.02,9.04)]+[(.61+.59*math.cos(a),10.75+.59*math.sin(a)) for a in np.linspace(math.pi,0,11)]+[(1.20,9.04)]; g=cokgen(P,-.05,.05,mv,'kanat'); g.parent=h; dk=duz('dem',(.06,.05,.045),.4,Metallic=.8); q=g.modifiers.new('p','BEVEL'); q.width=.012
         for z in (9.5,10.1,10.7):
-            for yy in (-.05,.05): q=kutu(0,yy,z-10.12,1.1,.03,.09,dk,pah=.01); q.parent=g
+            for yy in (-.06,.06): q=kutu(.61,yy,z,1.12,.03,.09,dk,pah=.01); q.parent=h
+        q=kutu(1.08,-.10,10.05,.05,.10,.20,dk,pah=.012); q.parent=h; h.rotation_euler=(0,0,math.radians(-kapi_ac)); h.name='mentese'
     # ust: korkuluk + fener odasi
     kr=duz('kirmizi',(.30,.022,.016),.42); halka([(4.75,ZT),(4.75,ZT+.28)],8,math.pi/8,T,'sac'); dm=duz('dem2',(.12,.02,.018),.4,Metallic=.3)
     for k in range(24): a=2*math.pi*k/24; kutu(4.45*math.sin(a),-4.45*math.cos(a),ZT+.85,.05,.05,1.15,dm)
@@ -81,6 +81,11 @@ def sigdir(e,boy,eksen=2):
     dolas(e); k=boy/(mx-mn)[eksen]; e.scale=(k,)*3; return -mn[2]*k,(mx-mn)*k
 def koy(ad,x,y,z,boy,rot=0,eksen=2):
     e=model(ad); dz,ol=sigdir(e,boy,eksen); e.location=(x,y,z+dz); e.rotation_euler=(0,0,math.radians(rot)); return e
+def merdiven(z0=9.,z1=12.55,r0=1.45,r1=2.74,tur=.72,n=19,a0=.12):
+    """duvar boyunca donen tas basamaklar"""
+    m=pbr('bas','seaside_rock',.6,(1.25,1.12,.95),nor=.8,uv='obj',puruz=.45)
+    for i in range(n):
+        a,b=[a0+2*math.pi*tur*(i+k)/n for k in (0,1.12)]; z=z0+(z1-z0)*(i+1)/n; P=[(r*math.cos(q),r*math.sin(q)) for r,q in ((r0,a),(r1,a),(r1,(a+b)/2),(r1,b),(r0,b))]; k=len(P); vs=[(x,y,z-.24) for x,y in P]+[(x,y,z) for x,y in P]; o=mesh('basamak',vs,[tuple(range(k))[::-1],tuple(range(k,2*k))]+[(j,(j+1)%k,(j+1)%k+k,j+k) for j in range(k)],[m],smooth=False); q=o.modifiers.new('p','BEVEL'); q.width=.02
 def odalar():
     """KAT[1]=mutfak, KAT[2]=seref salonu (mese lambri + baliksirti parke), KAT[3]=yatak odasi"""
     pk=pbr('parke','herringbone_parquet',.42,(1.05,.85,.62),uv='obj',puruz=.35); ta=duz('dosm',(.23,.14,.08),.6)
