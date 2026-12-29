@@ -1,7 +1,7 @@
 # 9 dil SRT -> /dev/shm/ball/cikti/srt/ball1.<dil>.srt (Ingilizce kelime zamanli; digerleri satir zamani karakter oraniyla)
 import json,os,re,sys
-sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from script import L; from tr import T
-Z=json.load(open('/dev/shm/ball/zaman.json'))['sat']; O='/dev/shm/ball/cikti/srt'; os.makedirs(O,exist_ok=True); T=dict(T,en=[l[1] for l in L]); LOC={'pt':'pt-BR'}
+sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from script import L; from tr import T; from kurgu import SON,ATILAN
+Z=json.load(open('/dev/shm/ball/zaman_k.json'))['sat']; O='/dev/shm/ball/cikti/srt'; os.makedirs(O,exist_ok=True); T=dict(T,en=[l[1] for l in L]); LOC={'pt':'pt-BR'}
 def bol(s,m=74):
     out=[]
     for p in [p for p in re.split(r'(?<=[.!?؟।:,،])\s+',s) if p]:
@@ -19,7 +19,7 @@ def sar(s):
 for lg,LN in T.items():
     assert len(LN)==len(Z),(lg,len(LN)); n=1; o=''
     for i,s in enumerate(LN):
-        c=bol(s); tot=sum(map(len,c)); a=max(0,Z[i]['a']); b=min(Z[i]['b']+.35,(Z[i+1]['a'] if i+1<len(Z) else 517)-.03); t=a
+        c=bol(s); tot=sum(map(len,c)); a=max(0,Z[i]['a']); b=min(Z[i]['b']+.35,(Z[i+1]['a'] if i+1<len(Z) else SON)-.03); t=a
         for x in c: d=(b-a)*len(x)/tot; o+=f'{n}\n{f(t)} --> {f(t+d-.01)}\n{sar(x)}\n\n'; n+=1; t+=d
     open(f'{O}/ball1.{LOC.get(lg,lg)}.srt','w').write(o); print(lg,n-1,end=' ')
 print()

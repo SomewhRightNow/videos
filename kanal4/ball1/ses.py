@@ -63,14 +63,19 @@ makine(*B[51012],14,.32); makine(*B[32428],11,.30,62); makine(B['e5'][0],B['e5']
 a,b=B['h9']; gurultu(a,b,60,420,.30,.4,.5,70); ek('mechanical/mechanical-ratchet-heavy',a+.3,.16); ek('whooshes/whoosh-slow-soft',B['h10'][0],.26); [ek('impacts/impact-light-soft',w(62,'two',k),.34) for k in (0,1)]; deri(461.8,1.4,.3,71)
 a=B['k1'][0]; gurultu(a,B['k1b'][1],300,5200,.22,.4,1.2,72); ek('mechanical/mechanical-latch-heavy',a+.4,.34); [ek('booms-and-bass/boom-hit-soft',w(64,'no',k),.24) for k in range(3)]; ek('impacts/impact-medium-soft',482.6,.28); ek('impacts/impact-medium-soft',484.2,.24)
 gurultu(*B['k2'],60,360,.16,1.,1.,73); deri(B['k2'][0]+4.2,1.,.24,74); ek('risers-and-fallers/riser-2s-soft',w(67,'knot')-1.9,.2); ek('booms-and-bass/boom-hit-soft',w(68,'today'),.36)
-fx=out[:N].copy(); fx/=max(1.,np.abs(fx).max()/.9)
+fx=out[:N].copy(); fx/=max(1.,np.abs(fx).max()/.9); sf.write('/dev/shm/ball/fx.wav',fx,sr)                                      # eski saat: dikey kisalar bunu kullanir
+from kurgu import KG,yeni,SON as YS                              # filmde atilan yerler (kurgu.py): efekt 0.16 sn capraz gecisle birlesir, muzik kesilmeden yeni saatte akar
+h=int(.08*sr); ram=np.linspace(0,1,2*h); parca=[]; bas=0
+for a,b in KG:
+    i,j=int(a*sr),int(b*sr); x=fx[bas:i+h].copy(); y=fx[j-h:j+h].copy(); x[-2*h:]=x[-2*h:]*(1-ram)+y*ram; parca.append(x); bas=j+h
+fx=np.concatenate(parca+[fx[bas:]]); N=int(YS*sr); fx=np.pad(fx,(0,max(0,N-len(fx))))[:N].astype(np.float32)
 # muzik (Kevin MacLeod, CC BY 4.0): merak -> eski zaman -> Arjantin tangosu -> numara (sakin) -> tango -> el emegi -> son
 M=[('Comfortable_Mystery',0.,167.6,0.,0.),('Mesmerize',165.8,257.2,10.,0.),('Tango_de_Manzana',256.2,314.6,0.,-1.5),('Perspectives',312.6,394.0,20.,-1.5),('Tango_de_Manzana',392.8,423.4,64.,-1.5),('Immersed',422.0,470.0,90.,0.),('Touching_Moments_One_-_Pulse',468.0,517.,0.,.5)]
-mus=np.zeros(N,np.float32)
+M=[(ad,yeni(a),yeni(b),ss,db) for ad,a,b,ss,db in M]; mus=np.zeros(N,np.float32)
 def yukle(ad,ss,d,db):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(d),'-i',f'/dev/shm/ball/muz/{ad}.mp3','-ac','1','-ar',str(sr),'-af','acompressor=threshold=-26dB:ratio=2.2:attack=30:release=400','-f','f32le','-'],capture_output=True).stdout,np.float32).copy(); return a/(np.sqrt((a**2).mean())+1e-9)*.10*10**(db/20)
 for ad,a,b,ss,db in M:
     x=yukle(ad,ss,b-a,db); m=len(x); e=np.minimum(1,np.arange(m)/(1.6*sr))*np.minimum(1,(m-np.arange(m))/(2.0*sr)); k=int(a*sr); q=min(m,N-k); mus[k:k+q]+=(x*e)[:q]
 for t,d in ((w(48,'then')+.3,1.3),(w(31,'head')-.1,1.1),(163.0,4.2)):                            # sessizlik anlari: muzik bir an cekilir
-    a,b=int(t*sr),int((t+d)*sr); r=int(.25*sr); g=np.ones(N,np.float32); g[a:b]=.18; g[a-r:a]=np.linspace(1,.18,r); g[b:b+r]=np.linspace(.18,1,r); mus*=g
-mus[-int(2.5*sr):]*=np.linspace(1,0,int(2.5*sr)); y=mus+fx*.85; y/=max(1.,np.abs(y).max()/.95); sf.write('/dev/shm/ball/yatak.wav',y,sr); sf.write('/dev/shm/ball/fx.wav',fx,sr); print('yatak',round(len(y)/sr,1),'fx tepe',round(float(np.abs(fx).max()),2))
+    t=yeni(t); a,b=int(t*sr),int((t+d)*sr); r=int(.25*sr); g=np.ones(N,np.float32); g[a:b]=.18; g[a-r:a]=np.linspace(1,.18,r); g[b:b+r]=np.linspace(.18,1,r); mus*=g
+mus[-int(2.5*sr):]*=np.linspace(1,0,int(2.5*sr)); y=mus+fx*.85; y/=max(1.,np.abs(y).max()/.95); sf.write('/dev/shm/ball/yatak_k.wav',y,sr); print('yatak',round(len(y)/sr,1),'fx tepe',round(float(np.abs(fx).max()),2))

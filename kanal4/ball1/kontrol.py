@@ -1,5 +1,5 @@
 # her cekimden 3 kare, sayfa basina 4 cekim: kontrol.py <video> <sayfa>  -> /dev/shm/ball/k/s<sayfa>.jpg (kare 853x480)
-import sys,io,subprocess; from concurrent.futures import ThreadPoolExecutor; from PIL import Image,ImageDraw; sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan import cekim
+import sys,io,subprocess; from concurrent.futures import ThreadPoolExecutor; from PIL import Image,ImageDraw; sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from kurgu import film as cekim
 C=cekim(); C=C[0] if isinstance(C,tuple) else C; V=sys.argv[1]
 for s in map(int,sys.argv[2].split(',')):
     L=[(c,q) for c in C[s*5:s*5+5] for q in (.12,.5,.9)]

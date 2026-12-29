@@ -1,5 +1,5 @@
 # planlanmamis kesme / flas kare denetimi: kesik.py <video>
-import sys,re,subprocess; from concurrent.futures import ThreadPoolExecutor; sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from plan import cekim
+import sys,re,subprocess; from concurrent.futures import ThreadPoolExecutor; sys.path.insert(0,'/home/user/Filmler/kanal4/ball1'); from kurgu import film as cekim
 C=cekim(); C=C[0] if isinstance(C,tuple) else C; K=[c['a'] for c in C]; S=C[-1]['b']; V=sys.argv[1]
 def r(k):
     a=k*45; e=subprocess.run(['ffmpeg','-v','info','-threads','1','-ss',str(a),'-t','45.2','-i',V,'-vf',"scale=320:-2,select='gt(scene,0.16)',showinfo",'-an','-f','null','-'],capture_output=True,text=True).stderr
