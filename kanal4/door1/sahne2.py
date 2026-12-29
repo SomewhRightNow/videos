@@ -81,7 +81,7 @@ def kayik(x,y,z,rot,b=5.5):
     for i in range(n+1):
         u=i/n*2-1; w=.9*max(.02,1-abs(u)**2.6)**.6; h=.62+.35*u*u
         for j in range(m+1): a=math.pi*j/m; vs.append((u*b/2,w*math.cos(a),h-(h+.05)*math.sin(a)**.65))
-    o=mesh('kayik',vs,[(i*(m+1)+j,i*(m+1)+j+1,(i+1)*(m+1)+j+1,(i+1)*(m+1)+j) for i in range(n) for j in range(m)],[pbr('kyk','dark_paneled_wood',.8,(1.6,1.3,1.),uv='obj',puruz=.5)]); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.07; w=duz('otk',(.22,.14,.08),.7)
+    o=mesh('kayik',vs,[(i*(m+1)+j,i*(m+1)+j+1,(i+1)*(m+1)+j+1,(i+1)*(m+1)+j) for i in range(n) for j in range(m)],[pbr('kyk','weathered_planks',.55,(.75,.85,.95),uv='obj',puruz=.5)]); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.07; w=duz('otk',(.22,.14,.08),.7)
     for u in (-1.2,0,1.2): p=kutu(u,0,.38,.28,1.55,.05,w); p.parent=o
     o.location=(x,y,z); o.rotation_euler=(0,0,math.radians(rot))
     for f in range(0,int(T*RF)+3): t=f/RF; o.location.z=z+.38*math.sin(t*1.5)+.15*math.sin(t*2.7+1); o.rotation_euler=(.13*math.sin(t*1.5+.8),.10*math.sin(t*1.9),math.radians(rot)+.05*math.sin(t)); o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)

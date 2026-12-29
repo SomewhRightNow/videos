@@ -11,3 +11,4 @@ def o9():
     firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=4.2,den=(0.,1.)); cam([(0,(1.,-13.,11.6)),(T*.92,_OG[0]),(T,_OG[0])],[(0,(0,-4.4,11.)),(T*.92,_OG[1]),(T,_OG[1])],mm=30); bitir(.45)
 def n9():                                                       # halat kisasi kapanisi: ayaktan geri cekilir, i3'un ilk karesine baglanir (dongu)
     firtina(kesik=None,H=19.,dy=8.,kapi_ac=0.); cam([(0,(-13.,-15.,9.8)),(T*.90,(-34,-11.,10.)),(T,(-34,-11.,10.))],[(0,(0,-1,14.)),(T*.90,(0,4,16.)),(T,(0,4,16.))],mm=29); bitir(.45)
+def k5(): firtina(kesik=None,H=20.,dy=9.,kapi_ac=0.); cam([(0,(33.,-7.,8.)),(T,(27.,-13.,10.))],[(0,(-1.,4,16.)),(T,(0,2,17.))],mm=30); bitir(.45)

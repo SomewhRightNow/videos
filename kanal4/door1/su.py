@@ -45,7 +45,7 @@ def golge(P,yon,gz=(1.1,1.1,1.1)):
     return o
 def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.29,.40,.47),kapi=None,fdof=0.,K=6,dam=1.):
     """uret: [(nesne, zaman)]; kare BGR float32 0..255; Z ayni boyda derinlik"""
-    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*W; A=[];B=[];r=[];sk=[]
+    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*max(W,H); A=[];B=[];r=[];sk=[]
     for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); sk.append(o.sis(tt)[q].astype(np.float32) if hasattr(o,'sis') else np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
     A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk)
     if len(A)<50: return np.array(kare,np.float32,order='C')             # henuz su yok

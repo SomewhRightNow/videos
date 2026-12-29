@@ -34,7 +34,7 @@ def f4a():                                                      # halatla tekney
     for o in m: o.parent=e; o.location=(0,0,-10.9)
     p=ip_([(0,0,0),(0,0,-9.1)],.03); p.parent=e; sallan(e,1,5.,.22); ip_([(8.55,-6.95,23.4),(1.6,-1.9,23.2)],.03); cam([(0,(3.,-24.,9.)),(T,(5.2,-19.,9.6))],[(0,(6.,-5.5,12.6)),(T,(7.6,-6.5,12.2))],mm=32); bitir(.5)
 def f4b():                                                      # halat kopar (yakin)
-    basla(None); gok((.03,.045,.06),(.20,.28,.34),.9); m=pbr('kn','dark_paneled_wood',5.,(2.6,2.1,1.5),nor=1.,uv='obj',puruz=.9); R=random.Random(3); t0=T*.45
+    basla(None); gok((.03,.045,.06),(.20,.28,.34),.9); m=pbr('kn','dark_paneled_wood',5.,(2.6,2.1,1.5),nor=1.,uv='obj',puruz=.9); R=random.Random(3); t0=T*float(os.environ.get('KOP','.45'))
     for h,n in ((0,1),(1,6),(2,11)):
         for k in range(n):
             a0=2*math.pi*k/n
@@ -56,7 +56,7 @@ def f4d():                                                      # teknenin altin
     for l in list(b.inputs['Base Color'].links): d.data.materials[0].node_tree.links.remove(l)
     b.inputs['Base Color'].default_value=(.02,.12,.14,1); b.inputs['Emission Color'].default_value=(.10,.52,.56,1); b.inputs['Emission Strength'].default_value=.26; kayik(0,0,-.35,8,7.5); m=kisi('ayakta',(0,0,0),0); e=bpy.data.objects.new('d',None); bpy.context.scene.collection.objects.link(e)
     for o in m: o.parent=e; o.location=(0,0,-.9)
-    for t,x,z,ry in ((0,-3.6,-1.0,-50),(T*.35,-1.6,-2.5,-78),(T*.7,1.2,-2.4,-95),(T,3.2,-1.0,-40)): e.location=(x,-.2,z); e.rotation_euler=(.2,math.radians(-ry),.2); e.keyframe_insert('location',frame=t*RF); e.keyframe_insert('rotation_euler',frame=t*RF)
+    for t,x,z,ry in ((0,-2.7 if os.environ.get('DIK') else -3.6,-1.0,-50),(T*.35,-1.6,-2.5,-78),(T*.7,1.2,-2.4,-95),(T,3.2,-1.0,-40)): e.location=(x,-.2,z); e.rotation_euler=(.2,math.radians(-ry),.2); e.keyframe_insert('location',frame=t*RF); e.keyframe_insert('rotation_euler',frame=t*RF)
     R=random.Random(5); B=mesh('kab',*kure(.03,10,8)[:2],[duz('kab',(.6,.9,.95),.05,Transmission_Weight=.6,IOR=1.1)]); B.location=(0,0,9)
     for i in range(170):
         q=B.copy(); bpy.context.scene.collection.objects.link(q); q.scale=(R.uniform(.3,1.7),)*3; x=R.uniform(-4,3); q.location=(x,R.gauss(-.2,.4),-3.2+.25*abs(x)); q.keyframe_insert('location',frame=0); q.location=(x+R.uniform(-.3,.3),R.gauss(-.2,.5),-.2); q.keyframe_insert('location',frame=T*RF*R.uniform(.5,1.2)); dogrusal(q)
@@ -188,7 +188,7 @@ def i2b():                                                      # olcum cihazi y
     basla('approaching_storm',.12,arka=0.); mesh('zem',[(-4,-4,0),(4,-4,0),(4,4,0),(-4,4,0)],[(0,1,2,3)],[pbr('zm','seaside_rock',.9,(.9,.88,.84),nor=1.,uv='obj',puruz=.6)]); mesh('ard',[(-6,3.,-1),(6,3.,-1),(6,3.,5),(-6,3.,5)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.35,(.6,.55,.48),nor=1.2,uv='obj',puruz=.7)]); s=sensor(0,0,.13); kb=duz('kbl',(.02,.02,.02),.5); v,f=boru([(.2,.05,.1),(.5,.2,.03),(1.,.1,.03),(1.6,.6,.03),(2.6,.5,.03)],.018,8); mesh('kb',v,f,[kb]); kutu(0,-.152,.17,.20,.01,.07,parla('ekr',(.2,.8,1.),2.)); [mesh('vd',[(p[0]*.022+x,p[1]*.022+y,p[2]*.012+.255) for p in kure(1,12,8)[0]],kure(1,12,8)[1],[duz('vdm',(.3,.3,.32),.3,Metallic=1.)]) for x in (-.17,.17) for y in (-.11,.11)]; alan((-1.2,-1.2,1.4),(0,0,.1),22,.4,(.75,.88,1.)); alan((1.4,.3,.6),(0,0,.1),14,.3,(1,.65,.35)); cam([(0,(.75,-1.15,.55)),(T,(.15,-.95,.34))],[(0,(0,0,.12)),(T,(0,0,.14))],mm=42,f=2.4,sars=1.4); bitir(.95)
 def i3(): firtina(kesik=None,H=19.,dy=8.,kapi_ac=0.); cam([(0,(-34,-11.,10.)),(T,(-29,-16.,12.))],[(0,(0,4,16.)),(T,(0,2,17.))],mm=29); bitir(.45)
 def i4a():                                                      # titresim izi: igne kagida yazar
-    basla('approaching_storm',.08,arka=0.); mesh('ard',[(-6,3.,-1),(6,3.,-1),(6,3.,5),(-6,3.,5)],[(0,1,2,3)],[pbr('ardm','dark_paneled_wood',.5,(.7,.55,.42),uv='obj')]); kg=duz('kg',(.78,.72,.60),.9); mesh('kagit',[(-3,-.7,0),(3,-.7,0),(3,.9,0),(-3,.9,0)],[(0,1,2,3)],[kg]); cz=duz('cz',(.62,.50,.36),.9); [kutu(0,-.6+i*.1,.001,6,.003,.002,cz) for i in range(15)]; t1=T*.30; P=[]; X=lambda u:-1.3+2.2*u
+    basla('approaching_storm',.08,arka=0.); mesh('ard',[(-6,3.,-1),(6,3.,-1),(6,3.,5),(-6,3.,5)],[(0,1,2,3)],[pbr('ardm','dark_paneled_wood',.5,(.7,.55,.42),uv='obj')]); mesh('masa',[(-8,-8,-.012),(8,-8,-.012),(8,3.,-.012),(-8,3.,-.012)],[(0,1,2,3)],[pbr('msm','dark_paneled_wood' if 0 else 'medieval_wood' if 0 else 'wood_table_001',.35,(.8,.6,.45),uv='obj',puruz=.5)]); kg=duz('kg',(.78,.72,.60),.9); mesh('kagit',[(-3,-.7,0),(3,-.7,0),(3,.9,0),(-3,.9,0)],[(0,1,2,3)],[kg]); cz=duz('cz',(.62,.50,.36),.9); [kutu(0,-.6+i*.1,.001,6,.003,.002,cz) for i in range(15)]; t1=T*.30; P=[]; X=lambda u:-1.3+2.2*u
     for u in np.linspace(0,1,1100): t=u*T; a=.33*math.exp(-(t-t1)*.62)*(t>t1)+.006; P.append((X(u),a*math.sin(2*math.pi*3.7*t)+.1,.006))
     cu=bpy.data.curves.new('iz','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.0062; s=cu.splines.new('POLY'); s.points.add(len(P)-1); [setattr(s.points[i],'co',(*p,1)) for i,p in enumerate(P)]; cu.materials.append(duz('mur',(.42,.02,.015),.5)); o=bpy.data.objects.new('iz',cu); bpy.context.scene.collection.objects.link(o)
     for t,v in ((0,0.),(T,1.)): cu.bevel_factor_end=v; cu.keyframe_insert('bevel_factor_end',frame=t*RF)
@@ -206,7 +206,7 @@ def i4b():                                                      # dort kredi kar
 def i4c(): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=2.4,den=(0.,.8)); cam([(0,(-3,-20,8.6)),(T,(3,-22,8.8))],[(0,(0,0,22.)),(T,(0,0,24.))],mm=22); bitir(.4)
 def i5(): kesit_dunya(); cam([(0,(4,-44,4.)),(T,(-2,-29,-3.))],[(0,(0,0,4.)),(T,(0,0,-3.))],mm=32); bitir(.5)
 def i6():                                                       # 3.000 ton isteniyordu, ~1.000 oldu
-    basla('approaching_storm',.10,arka=0.); mesh('zem',[(-34,-18,0),(34,-18,0),(34,12,0),(-34,12,0)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.18,(.5,.52,.55),nor=.7,uv='obj',puruz=.3)]); mesh('ard',[(-34,9,-1),(34,9,-1),(34,9,16),(-34,9,16)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.10,(.42,.45,.50),nor=1.3,uv='obj',puruz=.7)]); c=duz('cel',(.40,.43,.46),.30,Metallic=1.); h=parla('hy',(1,.45,.14),5.); t0=T*.66
+    basla('approaching_storm',.10,arka=0.); mesh('zem',[(-34,-18,0),(34,-18,0),(34,12,0),(-34,12,0)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.18,(.5,.52,.55),nor=.7,uv='obj',puruz=.3)]); mesh('ard',[(-34,9,-1),(34,9,-1),(34,9,34),(-34,9,34)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.10,(.42,.45,.50),nor=1.3,uv='obj',puruz=.7)]); c=duz('cel',(.40,.43,.46),.30,Metallic=1.); h=parla('hy',(1,.45,.14),5.); t0=T*.66
     for i,x in enumerate((-3.4,0,3.4)):
         for a,b in (((-1.2,-1.2),(1.2,-1.2)),((1.2,-1.2),(1.2,1.2)),((1.2,1.2),(-1.2,1.2)),((-1.2,1.2),(-1.2,-1.2))):
             for z in (.05,6.5): v,f=boru([(x+a[0],a[1],z),(x+b[0],b[1],z)],.035,6); mesh('hy',v,f,[h])

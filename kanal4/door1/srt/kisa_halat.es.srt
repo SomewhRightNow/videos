@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:01,113
+Una ola de diecinueve
+
+2
+00:00:01,113 --> 00:00:02,438
+metros golpeó esta torre.
+
+3
+00:00:02,438 --> 00:00:03,900
+¿Qué la mantiene en pie?
+
+4
+00:00:03,900 --> 00:00:05,079
+Se construyó con prisa,
+
+5
+00:00:05,079 --> 00:00:07,020
+sobre una base demasiado pequeña.
+
+6
+00:00:07,030 --> 00:00:08,430
+Así que los ingenieros la
+
+7
+00:00:08,430 --> 00:00:09,886
+perforaron hasta la roca y
+
+8
+00:00:09,886 --> 00:00:11,454
+pasaron tres cables gigantes
+
+9
+00:00:11,454 --> 00:00:13,160
+de acero por los agujeros.
+
+10
+00:00:13,260 --> 00:00:15,432
+Querían tres mil toneladas de tensión.
+
+11
+00:00:15,432 --> 00:00:16,940
+Consiguieron unas mil.
+
+12
+00:00:17,390 --> 00:00:19,880
+Y tras setenta y cinco años en agua salada,
+
+13
+00:00:19,880 --> 00:00:22,570
+esos cables probablemente ya no hacen nada.
+
+14
+00:00:22,570 --> 00:00:24,131
+¿Y cuánto la movió aquella ola?
+
+15
+00:00:24,131 --> 00:00:25,590
+Tres milímetros y medio.
+
+16
+00:00:26,390 --> 00:00:27,342
+Lo que de verdad la
+
+17
+00:00:27,342 --> 00:00:28,696
+sostiene es su propio peso.
+
+18
+00:00:28,696 --> 00:00:30,750
+Casi cinco mil toneladas de piedra.
+

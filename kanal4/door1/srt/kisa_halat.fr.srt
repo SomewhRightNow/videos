@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:00,917
+Une vague de dix-neuf
+
+2
+00:00:00,917 --> 00:00:02,095
+mètres a frappé cette tour.
+
+3
+00:00:02,095 --> 00:00:03,900
+Alors qu'est-ce qui la tient debout ?
+
+4
+00:00:03,900 --> 00:00:05,450
+Elle a été bâtie à la hâte,
+
+5
+00:00:05,450 --> 00:00:07,020
+sur un pied trop petit.
+
+6
+00:00:07,030 --> 00:00:08,500
+Alors des ingénieurs l'ont
+
+7
+00:00:08,500 --> 00:00:09,913
+percée jusqu'au rocher et
+
+8
+00:00:09,913 --> 00:00:11,610
+ont passé trois énormes câbles
+
+9
+00:00:11,610 --> 00:00:13,160
+d'acier dans les trous.
+
+10
+00:00:13,260 --> 00:00:15,374
+Ils voulaient trois mille tonnes de traction.
+
+11
+00:00:15,374 --> 00:00:16,940
+Ils en ont eu environ mille.
+
+12
+00:00:17,390 --> 00:00:19,880
+Et après soixante-quinze ans dans l'eau salée,
+
+13
+00:00:19,880 --> 00:00:21,017
+ces câbles ne servent
+
+14
+00:00:21,017 --> 00:00:22,570
+probablement plus à rien.
+
+15
+00:00:22,570 --> 00:00:23,587
+Alors, de combien cette vague
+
+16
+00:00:23,587 --> 00:00:24,428
+l'a-t-elle fait bouger ?
+
+17
+00:00:24,428 --> 00:00:25,590
+Trois millimètres et demi.
+
+18
+00:00:26,390 --> 00:00:27,598
+Ce qui la tient vraiment,
+
+19
+00:00:27,598 --> 00:00:28,710
+c'est son propre poids.
+
+20
+00:00:28,710 --> 00:00:30,750
+Près de cinq mille tonnes de pierre.
+

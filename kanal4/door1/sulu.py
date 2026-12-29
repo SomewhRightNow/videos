@@ -45,6 +45,10 @@ SU={
 'h10':dict(uret=[F((-.58,-3.75,10.),(1.0,1.9,.2),.9,yay=.35,n=40000,boy=(.03,.05,1.7),omur=.7,zem=9.05,r=(.001,.008)),F((.58,-3.75,10.),(-1.0,1.9,.2),.9,yay=.35,n=40000,boy=(.03,.05,1.7),omur=.7,zem=9.05,r=(.001,.008),tohum=8),F((0,-3.75,9.06),(0,2.4,.5),.9,yay=.4,n=50000,boy=(1.1,.05,.04),omur=.6,zem=9.04,r=(.001,.008),tohum=6)],ek=dict(on=(.5,.5,.46),ust=(.66,.68,.66))),
 'i1':dict(uret=[C(1.05,.10,guc=.8)]),
 'i3':dict(uret=[C(0.,.14,guc=.8),TP]),
+'k1':dict(uret=[C(.52,.014,guc=.8),TP],ek=dict(kapi=KP)),
+'k10':dict(uret=[C(.60,.02,guc=.8),TP],ek=dict(kapi=KP)),
+'k5':dict(uret=[C(.05,.14,guc=.85),TP]),
+'n9':dict(uret=[C(.05,.12,guc=.8),TP]),
 'j3':dict(uret=[C(.05,.10,guc=.8),TP],ek=dict(on=(.10,.14,.20),ust=(.16,.22,.30),arka=(.20,.28,.36),amb=(.05,.08,.11))),
 }
 # derinlik sisi: (renk RGB 0..1, yogunluk 1/m, baslangic m)

@@ -1,0 +1,64 @@
+1
+00:00:00,000 --> 00:00:02,385
+Bu kuleye on dokuz metrelik bir dalga çarptı.
+
+2
+00:00:02,385 --> 00:00:03,900
+Peki onu ayakta tutan ne?
+
+3
+00:00:03,900 --> 00:00:04,938
+Aceleyle yapıldı,
+
+4
+00:00:04,938 --> 00:00:07,020
+fazla küçük bir ayağın üstüne.
+
+5
+00:00:07,030 --> 00:00:08,358
+Bu yüzden mühendisler
+
+6
+00:00:08,358 --> 00:00:10,002
+kuleyi delip kayanın içine
+
+7
+00:00:10,002 --> 00:00:11,393
+indi ve deliklerden üç
+
+8
+00:00:11,393 --> 00:00:13,160
+dev çelik halat geçirdi.
+
+9
+00:00:13,260 --> 00:00:15,098
+Üç bin ton çekiş istiyorlardı.
+
+10
+00:00:15,098 --> 00:00:16,940
+Bin ton kadar alabildiler.
+
+11
+00:00:17,390 --> 00:00:19,718
+Tuzlu suda yetmiş beş yıldan sonra o
+
+12
+00:00:19,718 --> 00:00:22,570
+halatlar muhtemelen hiçbir işe yaramıyor.
+
+13
+00:00:22,570 --> 00:00:24,400
+Peki o dalga kuleyi ne kadar oynattı?
+
+14
+00:00:24,400 --> 00:00:25,590
+Üç buçuk milimetre.
+
+15
+00:00:26,390 --> 00:00:28,813
+Onu asıl ayakta tutan kendi ağırlığı.
+
+16
+00:00:28,813 --> 00:00:30,750
+Yaklaşık beş bin ton taş.
+
