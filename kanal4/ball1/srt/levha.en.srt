@@ -1,0 +1,67 @@
+1
+00:00:00,200 --> 00:00:02,850
+There's something wrong with this British road sign.
+
+2
+00:00:03,450 --> 00:00:06,700
+More than twenty-two thousand people signed a petition to fix it.
+
+3
+00:00:07,300 --> 00:00:08,900
+Can you see it?
+
+4
+00:00:09,150 --> 00:00:10,300
+Look at the ball.
+
+5
+00:00:10,500 --> 00:00:12,200
+It's made only of hexagons.
+
+6
+00:00:12,450 --> 00:00:15,400
+And a ball made only of hexagons can't exist.
+
+7
+00:00:15,600 --> 00:00:17,000
+Not because it's hard.
+
+8
+00:00:17,100 --> 00:00:18,700
+Because it's impossible.
+
+9
+00:00:18,950 --> 00:00:21,500
+Six-sided pieces lie perfectly flat.
+
+10
+00:00:21,600 --> 00:00:26,250
+You could tile your whole bathroom with them, and it would never, ever curl up into a ball.
+
+11
+00:00:26,350 --> 00:00:29,800
+To make it close, you need exactly twelve pentagons.
+
+12
+00:00:30,100 --> 00:00:31,100
+Not eleven.
+
+13
+00:00:31,200 --> 00:00:32,300
+Not thirteen. Twelve.
+
+14
+00:00:32,400 --> 00:00:34,400
+So, did the government fix it?
+
+15
+00:00:34,600 --> 00:00:36,200
+The government said no.
+
+16
+00:00:36,350 --> 00:00:37,600
+And I love this.
+
+17
+00:00:37,850 --> 00:00:42,300
+They wrote that the purpose of a traffic sign is not to raise awareness of geometry.
