@@ -99,3 +99,8 @@ if m=='yap':
     v=f'{O}/kisa_{AD}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',f'/dev/shm/ball/ks_{AD}.wav','-filter_complex',chain(.8),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('KISA',AD,N)
+KAP={'dugum':('a3',3.0,('NOW SEW','IT SHUT'),1700),'tabela':('d4',5.6,('SPOT THE','MISTAKE'),330)}   # sahne, an, yazi, y (IG izgarasi ortadaki 3:4'u gosterir: y 320-2240)
+if m=='kapak':
+    ad,t,S,y=KAP[AD]; f=next(kaynak_oku(ad,t,1,'s')); f=cv2.convertScaleAbs(f,alpha=1.12,beta=6); im=Image.new('RGBA',(W,820),(0,0,0,0)); d=ImageDraw.Draw(im); g=lambda z:fn('BigShoulders-Bold.ttf',z); q=30
+    for k,s in enumerate(S): z=boy(s,g,1240,360); d.text((W/2,q),s,font=g(z),fill=(255,255,255,255) if k==0 else (255,196,40,255),anchor='ma',stroke_width=18,stroke_fill=(6,6,8,255)); q+=int(z*.92)
+    koy(f,np.asarray(goz(im,30,.9))[:H-y],y); cv2.imwrite(f'{O}/kapak_kisa_{AD}.jpg',cv2.resize(f,(1080,1920),interpolation=cv2.INTER_AREA),[1,93]); print('KAPAK',AD)
