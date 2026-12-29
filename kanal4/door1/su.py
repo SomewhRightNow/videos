@@ -7,7 +7,8 @@ class Carpma:
     def __init__(s,n=900000,tohum=5,guc=1.,acik=112,rmin=.004,rmax=.034,on=7.5):
         R=np.random.default_rng(tohum); J=260; ph=R.normal(0,.42,J)*acik/60; ph=np.clip(ph,-math.radians(acik),math.radians(acik)); us=(20+7.5*R.random(J)**.6)*guc*np.clip(np.cos(ph*.62),.15,1)**.75; out=R.uniform(1.0,6.5,J)+3.2*np.abs(np.sin(ph)); wr=on*np.abs(np.sin(ph))**1.3+R.uniform(0,2,J); te0=.10*np.abs(ph)+R.uniform(0,.30,J); sp=R.uniform(.03,.16,J); w=R.random(J)**1.5+.12; w/=w.sum()
         j=R.choice(J,n,p=w); u=R.random(n); s.vz=us[j]*(1-.80*u**1.25)*(1+R.normal(0,.05,n)); p=ph[j]+R.normal(0,1,n)*sp[j]*.55; s.te=te0[j]+R.uniform(0,.22,n); s.k=.38+R.random(n)*.25; r0=5.3+R.random(n)*2.4; dx,dy=np.sin(p),np.cos(p); yay=1+R.normal(0,.35,n)
-        s.x0,s.y0=dx*r0,dy*r0; s.vx=dx*out[j]*yay+np.cos(p)*np.sign(p)*wr[j]*.30; s.vy=dy*out[j]*yay*.5-wr[j]; s.gx,s.gy,s.gz=R.normal(0,1,n)*sp[j]*4.2,R.normal(0,1,n)*sp[j]*3.,R.normal(0,1,n)*sp[j]*3.; s.r=rmin+(rmax-rmin)*R.random(n)**7
+        s.x0,s.y0=dx*r0,dy*r0; s.vx=dx*out[j]*yay+np.cos(p)*np.sign(p)*wr[j]*.30; s.vy=dy*out[j]*yay*.5-wr[j]; s.gx,s.gy,s.gz=R.normal(0,1,n)*sp[j]*4.2,R.normal(0,1,n)*sp[j]*3.,R.normal(0,1,n)*sp[j]*3.; s.r=rmin+(rmax-rmin)*R.random(n)**7; s.oy=(R.random(J)**2*1.7+.12)[j].astype(np.float32)
+    def sis(s,t): a=np.maximum(t-s.te,0); return s.oy*(.10+.90*np.clip(a/.9,0,1)**1.4)      # yeni kopan su sis degil kutle: sis zamanla acilir, demet demet
     def yer(s,t):
         a=np.maximum(t-s.te,0); e=(1-np.exp(-s.k*a))/s.k; x=s.x0+s.vx*e+s.gx*a; y=s.y0+s.vy*e+s.gy*a; z=7.+s.vz*e-9.81*.4*a*a+s.gz*a; return np.stack([x,y,z],1),s.r*(1-.45*np.clip(a,0,1)),(a>0)&(z>2)&~((np.hypot(x,y)<4.75)&(z>9))
 class Tepe:
@@ -38,10 +39,10 @@ def golge(P,yon,gz=(1.1,1.1,1.1)):
     mn=P.min(0)-1; n=np.minimum(((P.max(0)-mn)/np.array(gz)).astype(int)+2,90); J=np.random.default_rng(3).random(P.shape)-.5; q=np.clip(((P-mn)/((P.max(0)+1-mn)/n)+J*1.6).astype(int),0,n-1); g=np.bincount(q[:,0]*n[1]*n[2]+q[:,1]*n[2]+q[:,2],minlength=n.prod()).reshape(n).astype(np.float32); o=[]
     for ek,isa in yon: h=np.flip(g,ek) if isa>0 else g; c=np.cumsum(h,ek)-h*.5; c=np.flip(c,ek) if isa>0 else c; c=yum(c); o.append(np.exp(-c[q[:,0],q[:,1],q[:,2]]*KAL/max(1,len(P)/1000)))
     return o
-def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.20,.30,.36),kapi=None,fdof=0.,K=6,dam=1.):
+def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.29,.40,.47),kapi=None,fdof=0.,K=6,dam=1.):
     """uret: [(nesne, zaman)]; kare BGR float32 0..255; Z ayni boyda derinlik"""
     H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*W; A=[];B=[];r=[];sk=[]
-    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); sk.append(np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
+    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); sk.append(o.sis(tt)[q].astype(np.float32) if hasattr(o,'sis') else np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
     A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk); tr=golge(A,((2,1),(1,-1),(1,1)))
     def iz(P): c=(P-L)@R; d=-c[:,2]; m=np.maximum(d,.05); return np.stack([W/2+F*c[:,0]/m,H/2-F*c[:,1]/m],1),d
     a,d=iz(A); b,_=iz(B); I=np.array(amb)[None]+np.array(ust)[None]*tr[0][:,None]+np.array(on)[None]*tr[1][:,None]*.8+np.array(arka)[None]*tr[2][:,None]
