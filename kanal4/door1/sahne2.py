@@ -3,8 +3,15 @@ def ic_isik(k):
     for o in bpy.data.objects:
         if o.type=='LIGHT' and o.data.type=='POINT': o.data.energy*=k
 def altin(): return duz('altin',(.95,.62,.20),.24,Metallic=1.)
-def alev(x,y,z,b=.05):
-    v,f=kure(1,14,12)[:2]; o=mesh('alev',[(p[0]*b*.42*(1-.55*max(0,p[2])),p[1]*b*.42*(1-.55*max(0,p[2])),p[2]*b+max(0,p[2])**2*b*.6) for p in v],f,[parla('alev',(1,.50,.14),26.)]); o.location=(x,y,z); R=random.Random(3)
+def mumdisk(ad,r,h,tohum=2):                                     # balmumu muhur: duzensiz kenar, basilmis orta, kabartma
+    R_=random.Random(tohum); fz=[R_.uniform(0,6.28) for _ in range(4)]; N_=72; P_=[(0,.42),(.16,.50),(.30,.62),(.42,.46),(.56,.42),(.64,.46),(.70,.92),(.78,1.),(.88,.94),(.96,.66),(1.,.24),(.985,0)]
+    def nk(u,z,a):
+        k=1+(max(0,u-.55)/.45)*(.075*math.sin(3*a+fz[0])+.05*math.sin(5*a+fz[1])+.022*math.sin(9*a+fz[2])); zz=z+(.16*max(0,math.cos(6*a)) if .1<u<.4 else 0)+(.10*math.sin(4*a+fz[3]) if .66<u<.95 else 0); return (r*u*k*math.cos(a),r*u*k*math.sin(a),h*zz)
+    V_=[(0,0,h*.55)]+[nk(u,z,2*math.pi*i/N_) for u,z in P_[1:] for i in range(N_)]; F_=[(0,1+i,1+(i+1)%N_) for i in range(N_)]+[(1+j*N_+i,1+(j+1)*N_+i,1+(j+1)*N_+(i+1)%N_,1+j*N_+(i+1)%N_) for j in range(len(P_)-2) for i in range(N_)]
+    return mesh(ad,V_,F_,[duz('mum',(.30,.010,.010),.30,Subsurface_Weight=.15)])
+def alev(x,y,z,b=None):
+    if b is None: b=.027; z-=.006
+    v,f=kure(1,18,16)[:2]; o=mesh('alev',[(p[0]*b*.36*(1-.62*max(0,p[2])),p[1]*b*.36*(1-.62*max(0,p[2])),p[2]*b+max(0,p[2])**2*b*.6) for p in v],f,[parla('alev',(1,.44,.11),15.)]); o.location=(x,y,z); R=random.Random(3)
     l=nokta(x,y,z+.03,9.,(1,.52,.20),.03)
     for f_ in range(0,int(T*RF)+3): o.scale=(1+R.uniform(-.1,.1),1+R.uniform(-.1,.1),1+R.uniform(-.14,.22)); o.keyframe_insert('scale',frame=f_); l.data.energy=9*R.uniform(.82,1.15); l.data.keyframe_insert('energy',frame=f_)
     return o,l
@@ -18,7 +25,7 @@ def kagit(x,y,z,rot,w=.21,h=.297,kiv=.012,muhur=True,tohum=1,satir=17):
         while k<360: d=int(R.integers(8,34)); a[y0:y0+3,k:min(k+d,372),:3]*=.35; k+=d+int(R.integers(5,10))
     im.pixels.foreach_set(a.ravel()); im.pack(); t=nt.nodes.new('ShaderNodeTexImage'); t.image=im; nt.links.new(t.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.9
     o=mesh('kagit',vs,[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(n) for i in range(n)],[m],uv); o.location=(x,y,z); o.rotation_euler=(0,0,math.radians(rot))
-    if muhur: q=mesh('muhur',*[(lambda V_,F_:([(p[0]*.020*(1+.12*math.sin(7*math.atan2(p[1],p[0]))),p[1]*.020*(1+.10*math.cos(5*math.atan2(p[1],p[0]))),p[2]*.0055) for p in V_],F_))(*kure(1,28,10)[:2])][0],[duz('mum',(.34,.012,.012),.28)]); q.parent=o; q.location=(.055,-.105,.020)
+    if muhur: q=mumdisk('muhur',.0205,.0052,tohum); q.parent=o; q.location=(.055,-.105,.020)
     return o
 def calisma(isik=1.,hd=.18):                                    # calisma odasi masasi: z=0 masa ustu
     basla('approaching_storm',.05*isik); m=masa('dark_paneled_wood',0.,1.7,(1.5,1.15,.85),3.2) if False else None; w=pbr('mw','herringbone_parquet',2.4,(.62,.45,.33),nor=.6,uv='obj',puruz=.30); mesh('masa',[(-1.6,-1.,0),(1.6,-1.,0),(1.6,1.0,0),(-1.6,1.0,0)],[(0,1,2,3)],[w]); kutu(0,1.9,1.0,6,.05,5,pbr('dv','dark_paneled_wood',.9,(.9,.72,.55),uv='obj')); koy('book_encyclopedia_set_01',-.62,.55,0.,.25,12); koy('GothicCabinet_01',.95,1.55,-.9,2.2,0); yansimasiz(alan((-1.4,.6,1.7),(0,0,0),14,.7,(.55,.72,1.)))
@@ -184,7 +191,7 @@ def e6():                                                       # ayak genisler 
     insaat(su_=False); yukselen([(0,40.),(T,40.)],ust=False); [o.__setattr__('hide_render',False) for o in bpy.data.objects if o.name.split('.')[0] in ('kor','sac','fo1','fo2','fo3','lamba')]; ayak(L=[(0,.62),(T*.12,.62),(T*.50,1.),(T,1.)]); b=pbr('btn','concrete_floor_worn_001',.35,(.95,.93,.86),nor=.9,uv='obj',puruz=.8,kir=.4); h=halka([(5.4,8.9),(5.4,13.2),(5.0,13.5),(4.2,13.5)],8,math.pi/8,b,'bhalka'); t1=T*.60; k=[(0,.02),(t1,.02),(t1+T*.22,1.),(T,1.)]
     for t,s in k: h.scale=(1,1,s); h.location.z=8.9*(1-s); h.keyframe_insert('scale',frame=t*RF); h.keyframe_insert('location',frame=t*RF)
     deniz(0.,z=2.2,olcek=1.7); cam([(0,(-8,-18.5,11.)),(T,(9,-19,14.))],[(0,(0,-1,9.)),(T,(0,0,11.))],mm=29); bitir(.5)
-def kesit_dunya(halat=True,L=None,z1=-16.):                     # kayanin icine dogru kesit + uc halat
+def kesit_dunya(halat=True,L=None,z1=-16.,yakin=False):                     # kayanin icine dogru kesit + uc halat
     firtina(kesik=(9.4,29.5),kapi=False,dalga=False,su_=False); k=pbr('kk','seaside_rock',.16,(.75,.70,.62),nor=1.3,uv='obj',puruz=.8); o=kutu(0,6.2,-13.5,150,12.6,30.,k,'yer'); B=bpy.data.objects['sahanlik']; K=[]; kt=kutu(0,-6.5,3.,40,12.7,14.5,k,'kes'); oy(B,kt); s=bpy.context.scene.collection.objects
     hm=parla('hlt',(1,.34,.07),2.2,(.5,.3,.1),.3)
     for i,x in enumerate((-1.75,0.,1.75)):
@@ -192,7 +199,13 @@ def kesit_dunya(halat=True,L=None,z1=-16.):                     # kayanin icine 
         if halat:
             c=halka([(.085,z1),(.085,20.)],12,0,hm,'halat',smooth=True); c.location=(x,-.22,0)
             for t,v in (L or [(0,1.)]): c.scale=(1,1,v); c.location.z=20*(1-v); c.keyframe_insert('scale',frame=t*RF); c.keyframe_insert('location',frame=t*RF)
-        a=halka([(.45,z1-.4),(.30,z1+1.2),(.12,z1+1.8)],14,0,duz('tut',(.16,.15,.14),.6,Metallic=.5),'tut'); a.location=(x,-.22,0)
+        if yakin:                                                   # yakin plan: 1+6+12 telli gercek celik halat, sicak isik oluklarda
+            if i==0: ck=duz('hcl',(.52,.50,.47),.26,Metallic=1.)
+            for hl,n in ((0,1),(1,6),(2,12)):
+                for k_ in range(n):
+                    zz=np.linspace(z1,-4.,150); P=[(x+hl*.036*math.cos(6.283*k_/n+z*(3.2 if hl%2 else -2.6)),-.24+hl*.036*math.sin(6.283*k_/n+z*(3.2 if hl%2 else -2.6)),z) for z in zz]; v,f=boru(P,.0185,7); mesh('tel',v,f,[ck])
+            [nokta(x+.16,-.55,z,26.,(1,.52,.20),.05) for z in (-14.2,-12.0,-9.8,-7.6)]
+        a=halka([(.40,z1-.4),(.41,z1-.3),(.36,z1+.3),(.30,z1+1.0),(.20,z1+1.55),(.13,z1+1.8),(.125,z1+1.86)],40,0,duz('tut',(.20,.19,.18),.42,Metallic=.85),'tut',smooth=True); a.location=(x,-.22,0)
     d=deniz(0.,z=2.2,olcek=1.2); d.location.y=.35; alan((-10,-22,0),(0,0,-7),5200,8,(.7,.84,1.)); alan((12,-16,-10),(0,0,-9),1800,6,(1,.72,.46)); return hm
 def e7(): kesit_dunya(L=[(0,.0001),(T*.16,.0001),(T*.62,1.),(T,1.)]); cam([(0,(-6,-34,17.)),(T*.60,(-3,-31,-1.)),(T,(1,-44,3.))],[(0,(0,0,15.)),(T*.60,(0,0,-6.)),(T,(0,0,3.))],mm=32); bitir(.5)
 def halat_yakin(pas=False,kop=0):

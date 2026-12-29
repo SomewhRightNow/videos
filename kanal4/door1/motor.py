@@ -41,8 +41,15 @@ def gos(o,t0,t1=None):
 def helikopter(yer,rot,T,olcek=1.,isik=True):
     """hafif helikopter (AS350 boyunda, genel bicim): govde+kuyruk+pal; pervane doner"""
     e=bpy.data.objects.new('heli',None); s=bpy.context.scene.collection.objects; s.link(e); g=duz('hg',(.10,.13,.16),.35,Metallic=.3); c=duz('hc',(.01,.015,.02),.05); k=duz('hk',(.02,.02,.02),.5); L=[]
-    v,f=kure(1,24,14)[:2]; o=mesh('govde',[(x*.95,y*2.6-.1,z*1.0) for x,y,z in v],f,[g]); L.append(o); o=mesh('camh',[(x*.85,y*1.35-1.15,z*.80+.22) for x,y,z in v],f,[c]); L.append(o)
-    P,F=boru([(0,1.8,.35),(0,4.5,.55),(0,7.2,.75)],.17,10); L.append(mesh('kuyruk',P,F,[g])); L.append(kutu(0,7.1,1.25,.08,.75,1.3,g)); L.append(kutu(0,0,1.25,.3,.3,.6,k))
+    A_=np.array([(-2.62,.04,-.28,-.40),(-2.50,.30,-.02,-.58),(-2.2,.58,.24,-.74),(-1.7,.84,.66,-.88),(-1.1,.98,.96,-.95),(-.4,1.03,1.06,-.97),(.5,1.02,1.08,-.95),(1.3,.90,1.04,-.80),(2.0,.62,.94,-.36),(2.6,.36,.86,.10),(3.4,.25,.82,.28),(5.4,.19,.86,.48),(7.3,.12,.94,.68)]); ys=np.linspace(-2.62,7.3,96); S_=np.stack([np.interp(ys,A_[:,0],A_[:,i]) for i in (1,2,3)],1)
+    for _ in range(4): S_[1:-1]=.5*S_[1:-1]+.25*(S_[2:]+S_[:-2])
+    n_=40; V_=[]; F_=[]; mi=[]; us=lambda q:math.copysign(abs(q)**.78,q)                                # govde: yuvarlatilmis dortgen kesitler
+    for y,(w_,zt,zb) in zip(ys,S_): V_+=[(w_*us(math.cos(6.2832*j/n_)),y,(zt+zb)/2+(zt-zb)/2*us(math.sin(6.2832*j/n_))) for j in range(n_)]
+    for i in range(len(ys)-1):
+        for j in range(n_):
+            F_.append((i*n_+j,i*n_+(j+1)%n_,(i+1)*n_+(j+1)%n_,(i+1)*n_+j)); q=np.mean([V_[k_] for k_ in F_[-1]],0); y,z=q[1],q[2]; cm=(-2.45<y<-1.16 and z>-.16-.10*(y+2.4)) or (-1.02<y<-.12 and -.05<z<.74) or (.02<y<.95 and .02<z<.72); mi.append(1 if cm else (2 if -1.1<y<6.6 and (-.34<z-max(0,y-1.4)*.21<-.16) else 0))
+    F_+=[tuple(range(n_))[::-1],tuple((len(ys)-1)*n_+j for j in range(n_))]; mi+=[0,0]; g=duz('hg',(.50,.53,.55),.30,Coat_Weight=.4); kz_=duz('hs',(.30,.02,.015),.35); o=mesh('govde',V_,F_,[g,c,kz_],mi=mi); L.append(o)
+    v,f=kure(1,24,14)[:2]; o=mesh('motorkap',[(us(x)*.44,us(y)*1.05+.75,us(z)*.36+1.14) for x,y,z in v],f,[g]); L.append(o); L.append(kutu(0,7.15,1.55,.07,.62,1.35,kz_,pah=.03)); L.append(kutu(0,5.9,.78,1.9,.42,.05,g,pah=.02)); L.append(kutu(0,0,1.42,.16,.16,.5,k)); tk_=halka([(.05,0),(.72,0),(.72,.015),(.05,.015)],28,0,duz('kd2',(.05,.05,.06),.6,Alpha=.22),'krot',kapak=False); tk_.location=(.14,7.25,1.0); tk_.rotation_euler=(0,math.pi/2,0); L.append(tk_)
     for x in (-.95,.95):
         P,F=boru([(x,-2.,-1.25),(x,1.6,-1.25)],.05,8); L.append(mesh('kizak',P,F,[k]))
         for y in (-1.1,.8): P,F=boru([(x*.6,y,-.7),(x,y,-1.25)],.04,8); L.append(mesh('ayak',P,F,[k]))

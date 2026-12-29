@@ -12,6 +12,7 @@ class Carpma:
         a=np.maximum(t-s.te,0); e=(1-np.exp(-s.k*a))/s.k; x=s.x0+s.vx*e+s.gx*a; y=s.y0+s.vy*e+s.gy*a; z=7.+s.vz*e-9.81*.4*a*a+s.gz*a; return np.stack([x,y,z],1),s.r*(1-.45*np.clip(a,0,1)),(a>0)&(z>2)&~((np.hypot(x,y)<4.75)&(z>9))
 class Tepe:
     """dalga dudagindan surekli kopan su; T: dudak noktalari (npy). omur boyunca dogar/olur"""
+    sisk=.36                                                    # dudak sisi hafif: dalganin yuzu gorunsun
     def __init__(s,T,n=300000,tohum=2,r=(.004,.030)):
         R=np.random.default_rng(tohum); Q=np.load(T).reshape(-1,3); q=Q[R.integers(0,len(Q),n)]; d=np.abs(R.normal(0,1,(n,3)))**1.6*R.choice([-1,1],(n,3)); s.p=q+d*.8; s.p[:,2]+=np.abs(R.normal(0,1,n))**2*.7; s.v=np.stack([R.normal(0,2.4,n),R.normal(-6,3,n),R.normal(2.2,3,n)],1); s.r=r[0]+(r[1]-r[0])*R.random(n)**4; s.f=R.random(n)
     def yer(s,t):
@@ -39,16 +40,16 @@ def golge(P,yon,gz=(1.1,1.1,1.1)):
     return o
 def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82,.92),arka=(.42,.60,.70),amb=(.20,.30,.36),kapi=None,fdof=0.,K=6,dam=1.):
     """uret: [(nesne, zaman)]; kare BGR float32 0..255; Z ayni boyda derinlik"""
-    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*W; A=[];B=[];r=[]
-    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q])
-    A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); tr=golge(A,((2,1),(1,-1),(1,1)))
+    H,W=kare.shape[:2]; L,R,mm,od=kam.al(t); F=mm/36*W; A=[];B=[];r=[];sk=[]
+    for o,tt in uret: a,ra,ok=o.yer(tt); b,_,ok2=o.yer(tt+izsn); q=ok&ok2; A.append(a[q]); B.append(b[q]); r.append(ra[q]); sk.append(np.full(int(q.sum()),getattr(o,'sisk',1.),np.float32))
+    A=np.concatenate(A); B=np.concatenate(B); r=np.concatenate(r); sk=np.concatenate(sk); tr=golge(A,((2,1),(1,-1),(1,1)))
     def iz(P): c=(P-L)@R; d=-c[:,2]; m=np.maximum(d,.05); return np.stack([W/2+F*c[:,0]/m,H/2-F*c[:,1]/m],1),d
     a,d=iz(A); b,_=iz(B); I=np.array(amb)[None]+np.array(ust)[None]*tr[0][:,None]+np.array(on)[None]*tr[1][:,None]*.8+np.array(arka)[None]*tr[2][:,None]
     if kapi: g=np.array(kapi[0]); q=((A-g)**2).sum(1); I=I+np.array([1.,.55,.22])[None]*(kapi[1]/(q+2.)**1.45*(A[:,1]<-4))[:,None]
     I=(1-np.exp(-I*poz*1.05))*250; I=I[:,::-1]; ok=(d>.6)&(a[:,0]>-60)&(a[:,0]<W+60)&(a[:,1]>-60)&(a[:,1]<H+60)
     # sis (1/8 cozunurluk, derinlik dilimleri)
     if sisg>0:
-        s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*F/d[s]/8,1.5,60).astype(np.float32); al=np.clip(sisg*.045*np.clip(d[s]/9,0,1),0,1).astype(np.float32)
+        s=np.flatnonzero(ok|((d>.6)&(np.abs(a[:,0]-W/2)<W)&(np.abs(a[:,1]-H/2)<H)))[::9]; e=np.quantile(d[s],np.linspace(0,1,K+1)); dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1); s=s[np.argsort(-d[s])]; dl=np.clip(np.searchsorted(e,d[s])-1,0,K-1).astype(np.int32); h,w=H//8,W//8; o=np.zeros((K,h,w,4),np.float32); R_=np.clip(1.25*F/d[s]/8,1.5,60).astype(np.float32); al=np.clip(sisg*sk[s]*.045*np.clip(d[s]/9,0,1),0,1).astype(np.float32)
         C.sis(fp(c_((a[s]/8).astype(np.float32))),fp(R_),fp(al),fp(c_((I[s]*.86).astype(np.float32))),ip(c_(dl)),len(s),fp(o),h,w)
         kare=np.array(kare,np.float32,order='C'); u=c_(np.stack([cv2.resize(o[k],(W//2,H//2),interpolation=cv2.INTER_CUBIC) for k in range(K)])); md=c_(((e[:-1]+e[1:])/2).astype(np.float32)); ge=c_((1/np.maximum(1.2,(e[1:]-e[:-1])*.5)).astype(np.float32)); Zs=c_(cv2.GaussianBlur(cv2.resize(np.minimum(Z[::2,::2],500).astype(np.float32),(W,H),interpolation=cv2.INTER_LINEAR),(3,3),0)); C.sisbin(fp(u),fp(md),fp(ge),K,H//2,W//2,fp(kare),fp(Zs),H,W)
     kare=c_(kare.astype(np.float32)); i=np.flatnonzero(ok); i=i[np.argsort(-d[i])]; rp=r[i]*F/d[i]*dam; rp=np.where(rp>1.7,1.7+(rp-1.7)*.42,rp); al=(.34+.50*np.clip(rp/2.2,0,1)-.30*np.clip((rp-2.2)/4,0,1)).astype(np.float32)
