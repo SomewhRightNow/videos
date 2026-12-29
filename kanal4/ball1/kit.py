@@ -92,6 +92,29 @@ def boru(P,r,n=8,kapa=True):
         for k in range(n): fs.append((i*n+k,i*n+(k+1)%n,(i+1)*n+(k+1)%n,(i+1)*n+k))
     if kapa: fs+= [tuple(range(n))[::-1],tuple((m-1)*n+k for k in range(n))]
     return vs,fs
+def ip_mal():
+    """bukumlu ip: UV.x = ip boyu, UV.y = cevre; lif cizgileri ip boyunca"""
+    m=bpy.data.materials.new('ipm'); m.use_nodes=True; nt=m.node_tree; b=bs(m); N=nt.nodes.new; L=nt.links.new; tc=N('ShaderNodeTexCoord'); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(5.,42.,1.); L(tc.outputs['UV'],mp.inputs[0]); n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.; n.inputs['Detail'].default_value=5; L(mp.outputs[0],n.inputs['Vector'])
+    c=N('ShaderNodeValToRGB'); c.color_ramp.elements[0].position=.30; c.color_ramp.elements[0].color=(.40,.32,.22,1); c.color_ramp.elements[1].position=.62; c.color_ramp.elements[1].color=(.86,.79,.66,1); L(n.outputs[0],c.inputs[0]); L(c.outputs[0],b.inputs['Base Color']); bu=N('ShaderNodeBump'); bu.inputs['Strength'].default_value=.55; bu.inputs['Distance'].default_value=.004; L(n.outputs[0],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal']); b.inputs['Roughness'].default_value=.62; b.inputs['Sheen Weight'].default_value=.35; return m
+class Halat:
+    """3 kat bukumlu, tuylu ip. F(u)->kontrol noktalari; malzeme korunur: capa ('bas','orta','son') noktasindan disari dogru sabit adimla ornekler, ip cekilince kayar"""
+    def __init__(s,F,r=.021,capa='orta',n=18,tuy=46,tohum=1,ornek=12,ad=8):
+        s.F,s.r,s.n,s.ad=F,r,n,ad; s.ds=r*.62; L=max(s.boy(egri(F(i/ornek),ad)) for i in range(ornek+1)); s.N=N=max(8,int(L/s.ds)+2); s.c={'bas':0,'orta':N//2,'son':N-1}[capa]; s.capa=capa; R=random.Random(tohum); s.ph=2*math.pi*s.ds/(r*9.5)
+        s.w=[(q*2*math.pi/n)-math.pi/3 for q in range(n+1)]; s.rr=[r*(.80+.27*abs(math.cos(1.5*w))**.75) for w in s.w]; K=int(L*tuy); s.t=[(R.randrange(1,N-1),R.uniform(0,6.283),(.35+1.0*R.random()**2)*r,R.uniform(-1.2,1.2),R.uniform(-1.2,1.2)) for _ in range(K)]
+        m=n+1; f=[(i*m+q,i*m+q+1,(i+1)*m+q+1,(i+1)*m+q) for i in range(N-1) for q in range(n)]+[tuple(range(n))[::-1],tuple((N-1)*m+q for q in range(n))]; b=N*m
+        for q in range(K): o=b+q*5; f+=[(o,o+1,o+3,o+2),(o+2,o+3,o+4)]
+        s.fs=f; s.uv=[(i*s.ds,q/n) for i in range(N) for q in range(m)]+[(s.t[q][0]*s.ds,.5) for q in range(K) for _ in range(5)]
+    def boy(s,P): return sum((b-a).length for a,b in zip(P,P[1:]))
+    def __call__(s,u):
+        P=np.asarray([tuple(p) for p in egri(s.F(u),s.ad)]); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1)+1e-9)]; L=d[-1]; o={'bas':0.,'orta':L/2,'son':L}[s.capa]; q=o+(np.arange(s.N)-s.c)*s.ds; ic=(q>0)&(q<L); q=np.clip(q,0,L); h=min(s.ds,L/4); g=lambda x:np.stack([np.interp(x,d,P[:,j]) for j in range(3)],1); C=g(q); T=g(np.clip(q+h,0,L))-g(np.clip(q-h,0,L)); T/=np.linalg.norm(T,axis=1)[:,None]+1e-12
+        T_=[V(t) for t in T]; A=[None]*s.N; a=V((.31,.87,.38)); a=(a-T_[s.c]*a.dot(T_[s.c])).normalized(); A[s.c]=a
+        for R in (range(s.c+1,s.N),range(s.c-1,-1,-1)):
+            a=A[s.c]
+            for i in R: a=(a-T_[i]*a.dot(T_[i])).normalized(); A[i]=a
+        A=np.asarray([tuple(a) for a in A]); B=np.cross(T,A); W=np.asarray(s.w)[None]+((np.arange(s.N)-s.c)*s.ph)[:,None]; rr=np.asarray(s.rr)[None]; X=C[:,None]+(A[:,None]*np.cos(W)[...,None]+B[:,None]*np.sin(W)[...,None])*rr[...,None]; V_=[X.reshape(-1,3)]
+        if s.t:
+            i=np.asarray([t[0] for t in s.t]); w,l,e,y=(np.asarray([t[j] for t in s.t]) for j in (1,2,3,4)); l=l*ic[i]; dn=A[i]*np.cos(w)[:,None]+B[i]*np.sin(w)[:,None]; yan=-A[i]*np.sin(w)[:,None]+B[i]*np.cos(w)[:,None]; k0=C[i]+dn*s.r*.9; k1=k0+(dn*.8+T[i]*e[:,None]*.6+yan*y[:,None]*.4)*l[:,None]*.6; k2=k1+(dn*.35+T[i]*e[:,None]*.8+yan*y[:,None]*.8)*l[:,None]*.7; g_=yan*(s.r*.028*ic[i])[:,None]; V_.append(np.stack([k0-g_,k0+g_,k1-g_*.8,k1+g_*.8,k2],1).reshape(-1,3))
+        return np.concatenate(V_)
 def egri(P,adim=10):
     """Catmull-Rom"""
     P=[V(p) for p in P]; Q=[P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; o=[]
@@ -162,7 +185,7 @@ def anahtar(o,F,n,T,t0=0.):
     """sekil anahtarlari: F(u) -> kose listesi (u 0..1), n ornek, t0..t0+T arasinda dogrusal gecis (vektor gecisi icin topoloji sabit)"""
     o.shape_key_add(name='b')
     for i in range(n+1):
-        k=o.shape_key_add(name=str(i)); k.data.foreach_set('co',np.asarray([tuple(x) for x in F(i/n)],np.float32).ravel()); k.value=0
+        k=o.shape_key_add(name=str(i)); k.data.foreach_set('co',(lambda z:np.asarray(z if isinstance(z,np.ndarray) else [tuple(x) for x in z],np.float32).ravel())(F(i/n))); k.value=0
         for d,v in ((-1,0),(0,1),(1,0)):
             f=(t0+T*(i+d)/n)*RF
             if (i==0 and d<0) or (i==n and d>0): continue
