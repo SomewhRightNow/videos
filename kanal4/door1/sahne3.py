@@ -13,7 +13,7 @@ def madalyon():                                                 # hayirseverin b
     for o in L: o.parent=e
     e.location=(0,OR[2]-.20,KAT[2]+1.95); return e
 def f2a(): ic_dekor(); madalyon(); cam([(0,(1.5,-3.9,18.0)),(T,(-.5,-2.5,17.7))],[(0,(0,.6,17.4)),(T,(.1,1.,17.5))],mm=24); bitir(.45)
-def f2b(): ic_dekor(); madalyon(); alan((-1.2,-.4,18.9),(0,2.2,18.2),26,.4,(1,.78,.5)); cam([(0,(-1.0,-1.6,16.42)),(T*.5,(-.5,-.4,17.1)),(T,(.15,.75,18.1))],[(0,(-.1,.9,16.3)),(T*.5,(0,1.8,17.7)),(T,(0,2.3,18.15))],mm=30,f=3.2); bitir(.75)
+def f2b(): ic_dekor(); madalyon(); alan((-1.2,-.4,18.9),(0,2.2,18.2),26,.4,(1,.78,.5)); cam([(0,(-1.0,-1.6,16.42)),(T*.55,(-.7,-1.1,17.0)),(T,(-.35,-.6,17.6))],[(0,(-.1,.9,16.3)),(T*.55,(-.05,1.6,17.3)),(T,(-.02,2.3,17.95))],mm=30,f=3.6); bitir(.75)
 def f2c():                                                      # sarsinti: fener sallanir, kadehler kayar
     ic_dekor(.55); asili(-.1,-.2,KAT[2]+2.85); [sallan(o,1,9.,.42) for o in bpy.data.objects if o.name=='as']; madalyon()
     e=koy('brass_goblets',.25,-.2,KAT[2]+.75,.16)
@@ -24,7 +24,7 @@ def vinc_deniz(H=30.): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek
 def f4a():                                                      # halatla tekneye inis
     vinc_deniz(); kb=kayik(9.6,-9.2,2.5,20,7.5); m=kisi('ayakta',(8.55,-6.95,13.),30); e=bpy.data.objects.new('sar',None); bpy.context.scene.collection.objects.link(e); e.location=(8.55,-6.95,23.4); 
     for o in m: o.parent=e; o.location=(0,0,-10.9)
-    p=ip_([(0,0,0),(0,0,-9.1)],.03); p.parent=e; sallan(e,1,5.,.22); ip_([(8.55,-6.95,23.4),(1.6,-1.9,23.2)],.03); cam([(0,(-6.,-30.,9.)),(T,(-1.5,-27.,8.))],[(0,(5.5,-5.,12.)),(T,(7.,-6.5,11.))],mm=30); bitir(.5)
+    p=ip_([(0,0,0),(0,0,-9.1)],.03); p.parent=e; sallan(e,1,5.,.22); ip_([(8.55,-6.95,23.4),(1.6,-1.9,23.2)],.03); cam([(0,(3.,-24.,9.)),(T,(5.2,-19.,9.6))],[(0,(6.,-5.5,12.6)),(T,(7.6,-6.5,12.2))],mm=32); bitir(.5)
 def f4b():                                                      # halat kopar (yakin)
     basla(None); gok((.03,.045,.06),(.20,.28,.34),.9); m=pbr('kn','dark_paneled_wood',5.,(2.6,2.1,1.5),nor=1.,uv='obj',puruz=.9); R=random.Random(3); t0=T*.45
     for h,n in ((0,1),(1,6),(2,11)):
@@ -55,10 +55,10 @@ def f4d():                                                      # teknenin altin
     alan((2,3,6),(0,0,-2),3200,5,(.55,.95,1.)); alan((-4,-5,-1),(0,0,-2),160,3,(.5,.85,.95)); cam([(0,(-1.5,-7.8,-3.4)),(T,(1.6,-7.4,-3.0))],[(0,(-.8,0,-1.4)),(T,(.9,0,-1.3))],mm=28); bitir(1.)
 def f5(): ic_dekor(.9); kisi('oturan',(-.60,.10,KAT[1]-.38),35); cam([(0,(1.3,-2.7,14.4)),(T,(.7,-2.2,14.1))],[(0,(-.4,.3,13.6)),(T,(-.45,.3,13.6))],mm=28,f=4.); bitir(.55)
 def f6a():                                                      # sisedeki gemi
-    basla('approaching_storm',.12,arka=0.); w=pbr('mw','dark_paneled_wood',1.6,(1.5,1.1,.75),nor=.5,uv='obj',puruz=.34); mesh('masa',[(-3,-1.2,0),(3,-1.2,0),(3,1.6,0),(-3,1.6,0)],[(0,1,2,3)],[w]); mesh('ard',[(-4,1.6,-1),(4,1.6,-1),(4,1.6,4),(-4,1.6,4)],[(0,1,2,3)],[pbr('ar','concrete_floor_worn_001',.6,(1.1,.8,.5),uv='obj',puruz=.9)]); c=duz('sise',(.93,1.,.97),.0,Transmission_Weight=1.,IOR=1.12)
-    o=halka([(.02,-.62),(.17,-.62),(.195,-.59),(.20,-.5),(.20,.22),(.17,.36),(.075,.46),(.062,.62),(.072,.63),(.072,.68),(.058,.68)],64,0,c,'sise',kapak=False,smooth=True); o.rotation_euler=(0,math.pi/2,0); o.location=(0,0,.235); g=koy('dutch_ship_medium',-.10,0,.075,.27,90); mt=duz('mantar',(.42,.26,.13),.8); q=halka([(.055,.60),(.06,.72)],24,0,mt,'mnt'); q.rotation_euler=(0,math.pi/2,0); q.location=(0,0,.235); mesh('su_',[(p[0]*.46-.08,p[1]*.13,p[2]*.02+.075) for p in kure(1,30,12)[0]],kure(1,30,12)[1],[duz('mv',(.02,.10,.16),.3)])
+    basla('approaching_storm',.12,arka=0.); w=pbr('mw','dark_paneled_wood',1.6,(1.5,1.1,.75),nor=.5,uv='obj',puruz=.34); mesh('masa',[(-3,-1.2,0),(3,-1.2,0),(3,1.6,0),(-3,1.6,0)],[(0,1,2,3)],[w]); mesh('ard',[(-4,1.6,-1),(4,1.6,-1),(4,1.6,4),(-4,1.6,4)],[(0,1,2,3)],[pbr('ar','concrete_floor_worn_001',.6,(1.1,.8,.5),uv='obj',puruz=.9)]); c=duz('sise',(.96,1.,.98),.0,Transmission_Weight=1.,IOR=1.04)
+    o=halka([(.02,-.62),(.17,-.62),(.195,-.59),(.20,-.5),(.20,.22),(.17,.36),(.075,.46),(.062,.62),(.072,.63),(.072,.68),(.058,.68)],64,0,c,'sise',kapak=False,smooth=True); o.rotation_euler=(0,math.pi/2,0); o.location=(0,0,.235); g=koy('dutch_ship_medium',-.10,0,.07,.30,65); mt=duz('mantar',(.42,.26,.13),.8); q=halka([(.055,.60),(.06,.72)],24,0,mt,'mnt'); q.rotation_euler=(0,math.pi/2,0); q.location=(0,0,.235); mesh('su_',[(p[0]*.46-.08,p[1]*.13,p[2]*.02+.075) for p in kure(1,30,12)[0]],kure(1,30,12)[1],[duz('mv',(.02,.10,.16),.3)])
     for x in (-.35,.35): kutu(x,0,.03,.06,.32,.06,mt,pah=.01)
-    koy('brass_goblets',.95,.45,0,.32); alev(-.95,.35,.42,.10); halka([(.07,0),(.064,.04),(.024,.06),(.024,.26),(.032,.28),(.021,.28),(.02,.38)],24,0,altin(),'mumluk',smooth=True).location=(-.95,.35,0); alan((-.8,-1.2,1.2),(0,0,.2),16,.5,(1,.80,.55)); alan((1.4,.8,1.2),(0,0,.2),14,.5,(.6,.8,1.)); cam([(0,(.95,-1.35,.45)),(T,(-.35,-1.15,.32))],[(0,(-.05,0,.22)),(T,(-.08,0,.22))],mm=44,f=2.4); bitir(.9)
+    koy('brass_goblets',.95,.45,0,.32); alev(-.95,.35,.42,.10); halka([(.07,0),(.064,.04),(.024,.06),(.024,.26),(.032,.28),(.021,.28),(.02,.38)],24,0,altin(),'mumluk',smooth=True).location=(-.95,.35,0); alan((-.8,-1.2,1.2),(0,0,.2),30,.5,(1,.80,.55)); alan((1.4,.8,1.2),(0,0,.2),26,.5,(.6,.8,1.)); cam([(0,(.95,-1.35,.45)),(T,(-.35,-1.15,.32))],[(0,(-.05,0,.22)),(T,(-.08,0,.22))],mm=44,f=2.8); bitir(1.0,gec=8)
 def f6b():                                                      # ayaklarin altinda 2.200 litre gaz yagi: mutfaktan depoya
     ic_dekor(.9,kesik=(9.15,16.)); c=duz('tnk',(.16,.20,.17),.42,Metallic=.6); y=duz('yag',(.85,.45,.08),.06,Transmission_Weight=.35,IOR=1.45,Emission_Strength=.25); bs(y).inputs['Emission Color'].default_value=(1,.45,.08,1); o=halka([(1.15,9.05),(1.15,11.4)],40,0,c,'tank',smooth=True); o.location=(0,.55,0); kt=kutu(0,-.55,10.35,1.9,1.4,1.95,c); oy(o,kt); q=halka([(1.10,9.1),(1.10,10.95)],40,0,y,'yag',smooth=True); q.location=(0,.55,0); q.scale=(1,.55,1)
     for z in (9.1,11.35): v,f=boru([(1.17*math.sin(a),.55-1.17*math.cos(a),z) for a in np.linspace(0,2*math.pi,41)],.035,6,False); mesh('cmb',v,f,[c])
@@ -72,9 +72,9 @@ def f8a():                                                      # tahta kapatilm
     for i in range(n):
         a=2*math.pi*(i+.5)/n; kutu(r*math.cos(a+math.pi/n),r*math.sin(a+math.pi/n),1.4,.09,.09,3.2,g)
         for k in range(8): kutu(r*math.cos(a)*1.02,r*math.sin(a)*1.02,-.0+k*.405+R.uniform(-.01,.01),1.26,.05,.385,w,rot=math.degrees(a)+90+R.uniform(-.6,.6),pah=.008)
-    halka([(2.4,-.3),(2.4,.0)],48,0,g,'alt'); halka([(2.45,2.95),(1.9,3.3),(.6,4.)],48,0,g,'cati',kapak=False); z=pbr('zm','concrete_floor_worn_001',.8,(.5,.5,.52),uv='obj',puruz=.35); mesh('zem',[(-3,-3,.0),(3,-3,.0),(3,3,.0),(-3,3,.0)],[(0,1,2,3)],[z]); kisi('ayakta',(-1.15,.35,0.),70); l=nokta(0,-.05,1.35,60,(1,.58,.26),.10); R2=random.Random(2)
+    halka([(2.4,-.3),(2.4,.0)],48,0,g,'alt'); halka([(2.45,2.95),(1.9,3.3),(.6,4.)],48,0,g,'cati',kapak=False); z=pbr('zm','concrete_floor_worn_001',.8,(.5,.5,.52),uv='obj',puruz=.35); mesh('zem',[(-3,-3,.0),(3,-3,.0),(3,3,.0),(-3,3,.0)],[(0,1,2,3)],[z]); kisi('ayakta',(-1.25,-.55,0.),62); l=nokta(.0,-.75,1.45,60,(1,.58,.26),.12); l2=nokta(-.4,1.3,1.6,40,(1,.6,.3),.2); alan((1.6,-1.7,2.6),(-.6,.3,1.2),26,.6,(1,.70,.42)); R2=random.Random(2)
     for f in range(0,int(T*RF)+3): l.data.energy=60*R2.uniform(.55,1.2); l.data.keyframe_insert('energy',frame=f)
-    cam([(0,(1.35,-1.65,1.7)),(T,(.95,-1.75,1.6))],[(0,(-.35,.2,1.35)),(T,(-.35,.2,1.35))],mm=22,sars=2.); bitir(.8)
+    cam([(0,(.95,-1.95,1.75)),(T,(.45,-2.0,1.65))],[(0,(-.55,.0,1.35)),(T,(-.55,.0,1.38))],mm=20,sars=2.); bitir(1.1)
 def f8b(): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=5.2,den=(0.,1.6),on=9000.,arka=14000.,gokg=.7); isin(g=.25,devir=.12); cam([(0,(-30,-52,14.)),(T,(-20,-58,17.))],[(0,(0,0,18.)),(T,(0,0,19.))],mm=38); bitir(.45)
 def f9(): ic_dekor(.6); kisi('oturan',(-.60,.10,KAT[1]-.38),35); kisi('oturan',(1.35,.35,KAT[1]-.38),-60); cam([(0,(.35,-4.2,14.3)),(T,(.35,-2.9,14.1))],[(0,(.3,.2,13.75)),(T,(.3,.2,13.75))],mm=27,sars=1.5); bitir(.45)
 def f10():                                                      # karadaki ev: acik pencere, perde, ay
@@ -89,8 +89,8 @@ def f10():                                                      # karadaki ev: a
         nn,mm_=26,26; N_=int(T*RF)+2
         def F_(u,sg=sg): t=u*N_/RF; return [(sg*(.40+.42*i/nn)+.05*math.sin(j/mm_*3+t*1.3)*(1-j/mm_)*sg,1.72+.045*math.sin(i*1.5)-(.26+.14*math.sin(t*1.5+sg))*(1-j/mm_)**1.4*(1-.6*i/nn),.25+2.2*j/mm_) for j in range(mm_+1) for i in range(nn+1)]
         o=mesh('perde',F_(0),[(j*(nn+1)+i,j*(nn+1)+i+1,(j+1)*(nn+1)+i+1,(j+1)*(nn+1)+i) for j in range(mm_) for i in range(nn)],[q]); anahtar(o,F_,N_,N_/RF)
-    koy('old_bed_frame',1.55,-.1,0,1.05,0); kutu(1.55,-.1,.52,.86,1.86,.17,duz('ytk',(.62,.60,.55),.95),pah=.06); kutu(1.55,-.35,.63,.94,1.3,.09,duz('bt',(.10,.16,.28),.97),pah=.04); ay=mesh('ay',*kure(2.2,24,16)[:2],[parla('aym',(.9,.95,1.),7.)]); ay.location=(-9,70,17); l=bpy.data.lights.new('g','SUN'); l.energy=1.6; l.color=(.62,.78,1.); l.angle=.01; s=bpy.data.objects.new('g',l); s.rotation_euler=(math.radians(-62),0,math.radians(-14)); bpy.context.scene.collection.objects.link(s); alan((-2,-3,2.6),(0,1,1),9,1.5,(1,.7,.45)); cam([(0,(-.9,-2.3,1.5)),(T,(-.45,-1.6,1.5))],[(0,(.1,2,1.5)),(T,(.05,2,1.52))],mm=26); bitir(1.2)
-def f11a(): firtina(kesik=None,dalga=True,H=33.,dy=5.,ic=False,kapi_ac=0.,on=16000.); cam([(0,(-15,-19,33.)),(T,(-11,-20,35.5))],[(0,(0,0,38.)),(T,(0,0,38.))],mm=30,sars=1.5); bitir(.4)
+    kutu(0,-1.,2.86,8,6.4,.12,dv); koy('old_bed_frame',1.55,-.1,0,1.05,0); kutu(1.55,-.1,.52,.86,1.86,.17,duz('ytk',(.62,.60,.55),.95),pah=.06); kutu(1.55,-.35,.63,.94,1.3,.09,duz('bt',(.10,.16,.28),.97),pah=.04); ay=mesh('ay',*kure(2.2,24,16)[:2],[parla('aym',(.9,.95,1.),7.)]); ay.location=(-9,70,17); l=bpy.data.lights.new('g','SUN'); l.energy=1.6; l.color=(.62,.78,1.); l.angle=.01; s=bpy.data.objects.new('g',l); s.rotation_euler=(math.radians(-62),0,math.radians(-14)); bpy.context.scene.collection.objects.link(s); alan((-2,-3,2.6),(0,1,1),9,1.5,(1,.7,.45)); cam([(0,(-.9,-2.3,1.5)),(T,(-.45,-1.6,1.5))],[(0,(.1,2,1.5)),(T,(.05,2,1.52))],mm=26); bitir(1.2)
+def f11a(): firtina(kesik=None,dalga=True,H=33.,dy=5.,ic=False,kapi_ac=0.,on=7000.); cam([(0,(-15,-19,33.)),(T,(-11,-20,35.5))],[(0,(0,0,38.)),(T,(0,0,38.))],mm=30,sars=1.5); bitir(.4)
 def f11b(): firtina(kesik=None,dalga=False,su_=False,kapi_ac=0.,merd=True); ic_isik(.55); asili(.0,-.1,12.4,.6); cam([(0,(-.2,-1.9,10.6)),(T,(-.5,-1.7,10.3))],[(0,(.5,1.4,11.1)),(T,(.2,1.6,11.0))],mm=19,sars=2.); bitir(.7)
 def f11c(): ic_dekor(.8); cam([(0,(.4,-12.,21.6)),(T,(-.4,-11.5,14.2))],[(0,(0,0,20.8)),(T,(0,0,13.6))],mm=31); bitir(.5)
 def ic_su(z0,z1=None):                                          # zemin katta su seviyesi
@@ -142,7 +142,7 @@ def h5a(): firtina(kesik=None,H=19.,dy=11.,oda=False); Y0(); cam([(0,(-3.,-13.,4
 def h5b(): firtina(kesik=None,H=21.); Y0(); cam([(0,(3.4,-10.2,9.7)),(T,(-3.2,-10.6,9.9))],[(0,(-.3,-3.5,12.2)),(T,(.3,-3.5,12.4))],mm=20,sars=.8); bitir(.45)
 def h6(): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=3.); cam([(0,(-40,-9.,17.)),(T,(-38,-14.,23.))],[(0,(0,1,19.)),(T,(0,0,25.))],mm=30); bitir(.45)
 def panel_kapi(kir_=False):
-    basla('approaching_storm',.10,arka=0.); mesh('ard',[(-7,4.4,-2),(7,4.4,-2),(7,4.4,6),(-7,4.4,6)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.3,(.5,.53,.58),nor=1.2,uv='obj',puruz=.7)]); mesh('zem',[(-7,-5,-.32),(7,-5,-.32),(7,4.4,-.32),(-7,4.4,-.32)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.5,(.6,.62,.66),uv='obj',puruz=.35)]); w=pbr('tht','dark_paneled_wood',.8,(1.6,1.2,.8),nor=1.,uv='obj',puruz=.6); return w
+    basla('approaching_storm',.10,arka=0.); mesh('ard',[(-14,4.4,-2),(14,4.4,-2),(14,4.4,6),(-14,4.4,6)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.3,(.5,.53,.58),nor=1.2,uv='obj',puruz=.7)]); mesh('zem',[(-14,-5,-.32),(14,-5,-.32),(14,4.4,-.32),(-14,4.4,-.32)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.5,(.6,.62,.66),uv='obj',puruz=.35)]); w=pbr('tht','dark_paneled_wood',.8,(1.6,1.2,.8),nor=1.,uv='obj',puruz=.6); return w
 def h7a():                                                      # kirik kapi parcasi
     w=panel_kapi(); R=random.Random(4); L=[]
     for i in range(5):
@@ -160,14 +160,14 @@ def h7b():                                                      # 18 ton/m2: 1 m
 def h8(): firtina(kesik=None,H=21.); Y0(); cam([(0,(-1.,-20.,12.6)),(T,(.05,-9.4,10.9))],[(0,(0,-3,12.6)),(T,(0,-4.3,10.6))],mm=30); bitir(.4)
 def h9():                                                       # bir adim geri, kapi kapanir
     firtina(kesik=None,H=20.); m=Y0(); [(o.keyframe_insert('location',frame=0),setattr(o,'location',(0,-3.0,9.03)),o.keyframe_insert('location',frame=T*.30*RF),setattr(o,'location',(0,-2.2,9.03)),o.keyframe_insert('location',frame=T*.5*RF)) for o in m]; mentese([(0,104),(T*.14,104),(T*.44,0),(T,0)]); cam([(0,(1.6,-11.5,10.9)),(T,(1.2,-10.6,10.8))],[(0,(0,-4,10.6)),(T,(0,-4,10.6))],mm=30,sars=2.6); bitir(.4)
-def h10(): firtina(kesik=None,dalga=False,su_=False,kapi_ac=0.,merd=True,gokg=2.); ic_isik(.45); kisi('ayakta',(.15,-1.6,9.03),20); koy('Lantern_01',1.35,-1.5,9.03,.42); nokta(1.3,-1.6,9.4,30,(1,.55,.25),.06); alan((0,-9,11),(0,-3,10),2600,2,(.7,.85,1.)); cam([(0,(-1.5,1.4,10.9)),(T,(-.9,.9,10.7))],[(0,(.1,-2.6,10.1)),(T,(.05,-2.8,10.1))],mm=21,sars=1.6); bitir(.8)
+def h10(): firtina(kesik=None,dalga=False,su_=False,kapi_ac=0.,gokg=2.); ic_isik(.45); kisi('ayakta',(.15,-1.6,9.03),20); koy('Lantern_01',1.35,-1.5,9.03,.42); nokta(1.3,-1.6,9.4,30,(1,.55,.25),.06); alan((0,-9,11),(0,-3,10),2600,2,(.7,.85,1.)); cam([(0,(-1.5,1.4,10.9)),(T,(-.9,.9,10.7))],[(0,(.1,-2.6,10.1)),(T,(.05,-2.8,10.1))],mm=21,sars=1.6); bitir(.8)
 def h10b():                                                     # bir adim / uc adim: yukaridan
     firtina(kesik=None,dalga=False,oda=False,su_=False,gokg=1.2,H=19.); m=parla('iz',(1,.52,.18),9.); k=parla('iz2',(.9,.06,.03),9.)
     for i,y in enumerate((-4.75,-5.5,-6.25)):
         for sg in (-1,1): o=mesh('iz',[(p[0]*.075+sg*.13,p[1]*.17+y+(.18 if sg>0 else 0),9.045+p[2]*.008) for p in kure(1,18,10)[0]],kure(1,18,10)[1],[m if i==0 else k]); gos(o,T*(.10+.20*i))
     Y0(); cam([(0,(-2.7,-9.6,14.2)),(T,(-2.1,-8.8,13.2))],[(0,(0,-5.1,9.3)),(T,(0,-5.1,9.3))],mm=32); nokta(0,-7.5,12.5,160,(.8,.9,1.),.3); bitir(.7)
 def h11():                                                      # sadece ayaklari islanmis
-    firtina(kesik=None,dalga=False,su_=False,kapi_ac=0.); ic_isik(.6); ic_su(9.075); kisi('ayakta',(0,-1.2,9.03),160); koy('Lantern_01',.55,-.75,9.03,.42); nokta(.5,-.8,9.42,34,(1,.55,.25),.05); cam([(0,(.5,.55,9.32)),(T,(.25,.35,9.26))],[(0,(0,-1.15,9.2)),(T,(0,-1.15,9.17))],mm=32,f=2.8); bitir(1.)
+    firtina(kesik=None,dalga=False,su_=False,kapi_ac=0.); ic_isik(.6); ic_su(9.075); kisi('ayakta',(0,-1.2,9.03),160); koy('Lantern_01',.55,-.75,9.03,.42); nokta(.55,-.72,9.36,5,(1,.55,.25),.05); cam([(0,(.5,.55,9.32)),(T,(.25,.35,9.26))],[(0,(0,-1.15,9.2)),(T,(0,-1.15,9.17))],mm=32,f=2.8); bitir(1.)
 # --- NEDEN YIKILMADI
 def i1(): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=3.6,den=(0.,1.)); cam([(0,(-17,-26,7.5)),(T,(-10,-30,9.5))],[(0,(0,0,17.)),(T,(0,0,18.))],mm=27); bitir(.4)
 def i1b(): insaat(dolcek=2.6,den=(0.,1.)); yukselen([(0,40.),(T,40.)],ust=False); ayak(1.); cam([(0,(13,-15.,10.5)),(T,(6,-18.,9.8))],[(0,(0,-1,9.4)),(T,(0,-1,9.4))],mm=30); bitir(.5)
@@ -198,13 +198,13 @@ def i4b():                                                      # dort kredi kar
 def i4c(): firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=2.4,den=(0.,.8)); cam([(0,(-3,-20,8.6)),(T,(3,-22,8.8))],[(0,(0,0,22.)),(T,(0,0,24.))],mm=22); bitir(.4)
 def i5(): kesit_dunya(); cam([(0,(4,-44,4.)),(T,(-2,-29,-3.))],[(0,(0,0,4.)),(T,(0,0,-3.))],mm=32); bitir(.5)
 def i6():                                                       # 3.000 ton isteniyordu, ~1.000 oldu
-    basla('approaching_storm',.10,arka=0.); mesh('zem',[(-20,-14,0),(20,-14,0),(20,12,0),(-20,12,0)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.18,(.5,.52,.55),nor=.7,uv='obj',puruz=.3)]); mesh('ard',[(-20,9,-1),(20,9,-1),(20,9,16),(-20,9,16)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.10,(.42,.45,.50),nor=1.3,uv='obj',puruz=.7)]); c=duz('cel',(.40,.43,.46),.30,Metallic=1.); h=parla('hy',(1,.45,.14),5.); t0=T*.40
+    basla('approaching_storm',.10,arka=0.); mesh('zem',[(-34,-18,0),(34,-18,0),(34,12,0),(-34,12,0)],[(0,1,2,3)],[pbr('zm','concrete_floor_worn_001',.18,(.5,.52,.55),nor=.7,uv='obj',puruz=.3)]); mesh('ard',[(-34,9,-1),(34,9,-1),(34,9,16),(-34,9,16)],[(0,1,2,3)],[pbr('ardm','medieval_blocks_05',.10,(.42,.45,.50),nor=1.3,uv='obj',puruz=.7)]); c=duz('cel',(.40,.43,.46),.30,Metallic=1.); h=parla('hy',(1,.45,.14),5.); t0=T*.66
     for i,x in enumerate((-3.4,0,3.4)):
         for a,b in (((-1.2,-1.2),(1.2,-1.2)),((1.2,-1.2),(1.2,1.2)),((1.2,1.2),(-1.2,1.2)),((-1.2,1.2),(-1.2,-1.2))):
             for z in (.05,6.5): v,f=boru([(x+a[0],a[1],z),(x+b[0],b[1],z)],.035,6); mesh('hy',v,f,[h])
             v,f=boru([(x+a[0],a[1],.05),(x+a[0],a[1],6.5)],.035,6); mesh('hy',v,f,[h])
     for k in range(10):
-        o=kutu(-3.4,0,.36+k*.64,2.2,2.2,.60,c,pah=.04); z=.36+k*.64; t=t0+k*T*.035
+        o=kutu(-3.4,0,.36+k*.64,2.2,2.2,.60,c,pah=.04); z=.36+k*.64; t=t0+k*T*.024
         for tt,zz in ((0,16),(t,16),(t+.38,z),(t+.44,z+.06),(t+.50,z)): o.location.z=zz; o.keyframe_insert('location',frame=tt*RF)
     alan((-9,-9,10),(0,0,3),2400,3,(.72,.86,1.)); alan((10,-3,4),(0,0,3),900,2,(1,.64,.34)); cam([(0,(6.5,-15,2.2)),(T,(-2.5,-16.5,3.6))],[(0,(0,0,3.3)),(T,(0,0,3.4))],mm=30); bitir(.8)
 def i7(): L=halat_yakin(True,(3,4,5,12,13,14,15)); R=random.Random(3); alan((-1.6,-1.8,1.2),(0,0,.1),60,.4,(.62,.82,1.)); alan((1.8,-.8,-.6),(0,0,0),46,.4,(1,.58,.28)); cam([(0,(-.9,-2.0,-.9)),(T,(.7,-1.75,.75))],[(0,(0,0,-.5)),(T,(.05,0,.5))],mm=40,f=2.4); bitir(1.)
@@ -225,7 +225,7 @@ def j1():                                                       # son bekciler g
         o.data.keyframe_insert('energy',frame=0); o.data.keyframe_insert('energy',frame=t*RF); o.data.energy=0; o.data.keyframe_insert('energy',frame=t*RF+1)
     for n in ('barrel_stove',): pass
     cam([(0,(-4,-16,17.)),(T,(-7,-24,15.5))],[(0,(0,0,16.)),(T,(0,0,17.))],mm=32); bitir(.6)
-def j2a(): ic_dekor(.0); madalyon(); alan((3.2,-3.2,20.4),(-.3,1.,17.2),260,.35,(.75,.88,1.)); cam([(0,(-1.3,-2.9,17.5)),(T,(-.7,-2.3,17.7))],[(0,(.3,.9,17.4)),(T,(.2,1.,17.6))],mm=23); bitir(1.)
+def j2a(): ic_dekor(.0); madalyon(); alan((3.2,-3.2,20.4),(-.3,1.,17.2),260,.35,(.75,.88,1.)); cam([(0,(-1.3,-2.9,17.5)),(T,(-.7,-2.3,17.7))],[(0,(.3,.9,17.4)),(T,(.2,1.,17.6))],mm=23); bitir(1.5)
 def j2b():                                                      # uc kirmizi cakis
     firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=2.6,den=(0.,.9),on=900.,arka=2200.,gokg=.16); e=isin(g=1.1,devir=.0,renk=(1,.10,.05),n=3); m=bpy.data.materials['isn'].node_tree; mu=[n for n in m.nodes if n.type=='MATH' and n.operation=='MULTIPLY'][-1]; b=bs(bpy.data.materials['isik']); l=nokta(0,0,ZT+3.1,0,(1,.12,.06),.3); K_=[(0,0.)]
     for i in range(3): t=T*(.16+.22*i); K_+=[(t,0.),(t+.10,1.),(t+.42,1.),(t+.62,0.)]
@@ -237,3 +237,8 @@ def j5():                                                       # sen olsan? lam
     basla(None); gok((.04,.05,.07),(.26,.30,.34),1.); g=duz('dik',(.13,.025,.02),.45,Metallic=.4); r=2.6; n=14
     for i in range(n): a=2*math.pi*i/n; kutu(r*math.cos(a),r*math.sin(a),1.4,.08,.08,3.2,g)
     halka([(2.75,-.3),(2.75,.0)],48,0,g,'alt'); halka([(2.8,2.95),(1.9,3.3),(.6,4.)],48,0,g,'cati',kapak=False); [mesh('kor',*boru([(3.6*math.cos(a),3.6*math.sin(a),z) for a in np.linspace(0,2*math.pi,49)],.03,6,False),[g]) for z in (.45,1.0)]; kisi('ayakta',(.35,-.55,0.),0); d=deniz(0.,z=-40.,olcek=6.,boy=90,tekrar=4); d.location.y-=20; akit(d.modifiers['o'],'time',0.,.8); h=helikopter((-34,-95,16.),-14,T); h.keyframe_insert('location',frame=0); h.location=(-5,-34,6.); h.keyframe_insert('location',frame=T*RF); alan((0,-30,20),(0,0,1),14000,10,(.8,.9,1.)); nokta(.5,1.6,1.5,60,(1,.5,.25),.2); cam([(0,(-.5,1.9,1.75)),(T,(-.25,1.0,1.75))],[(0,(-.35,-3,1.65)),(T,(-.45,-3,1.75))],mm=24,sars=1.2); bitir(.75)
+
+def a5():                                                       # fotografcinin gozu: helikopterden kapiya dogru
+    firtina(kesik=None,H=19.,dy=9.5); Y0(); cam([(0,(7.5,-41.,19.)),(T*.4,(4.5,-39.5,18.)),(T,(1.5,-37.5,17.))],[(0,(1.4,-2.,15.5)),(T*.4,(.4,-3.,14.2)),(T,(0.,-3.5,13.4))],mm=50,sars=2.4); bitir(.4)
+def h5c():                                                      # kapinin icinden: su iki yandan kapanir, siluet
+    firtina(kesik=None,dalga=False,oda=False,su_=True,gokg=1.6,dolcek=4.2); kisi('ayakta',(.0,-4.6,9.03),0); alan((0,-60,40),(0,-4,10),90000,20,(.85,.93,1.)); cam([(0,(.25,-1.0,10.5)),(T,(.05,-1.9,10.6))],[(0,(0,-8,10.7)),(T,(0,-9,10.75))],mm=24,sars=2.); bitir(.7)

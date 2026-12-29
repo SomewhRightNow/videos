@@ -2,9 +2,9 @@
 import sys,os,time,json,math
 sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from fener import *; import kit
 RF=int(os.environ.get('RF','6')); kit.RF=RF; K='/dev/shm/door'
-def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False):
+def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     if os.environ.get('DIK'): W,H=H,W
-    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=sic; c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=2; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=True; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
+    s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=max(sic,gec); c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=gec; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=True; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; r.fps=RF
     O=f'{K}/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); n=int(math.ceil(T*RF))+1; s.frame_start=0; s.frame_end=n; k=dict(rf=RF,yer=[],bak=[],mm=[],odak=[],T=T)
     for f in range(n+1):

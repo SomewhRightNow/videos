@@ -115,6 +115,6 @@ def b4():                                                       # sis, gece, haz
     yansimasiz(alan((-14,16,12),(0,0,1),2600,9,(.55,.70,.85))); yansimasiz(nokta(1.8,-1.6,1.3,26,(1,.6,.3),.3)); cam([(0,(-3.2,-11.5,1.7)),(T,(2.2,-9.8,2.1))],[(0,(-1.6,0,1.2)),(T,(1.2,0,.7))],mm=32); bitir(1.1)
 if __name__=='__main__':
     if ad not in globals():
-        exec(open('/home/user/Filmler/kanal4/door1/sahne2.py').read())
-        if ad not in globals(): exec(open('/home/user/Filmler/kanal4/door1/sahne3.py').read())
+        exec(open('/home/user/Filmler/kanal4/door1/sahne4.py').read())
+        if ad not in globals(): exec(open('/home/user/Filmler/kanal4/door1/sahne4.py').read())
     globals()[ad]()
