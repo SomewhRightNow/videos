@@ -118,3 +118,11 @@ if m=='yap':                                                    # iki parca hali
     v=f'{O}/goal1000{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',G+'/k.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.8)),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('FILM',v,N)
+
+if m=='kapak':                                                  # kapak: soru birakir, basligi tekrar etmez, sag alt kose bos
+    for ad,sah,t,yz,y0 in (('A','p1',float(os.environ.get('KA','1.6')),(('WRONG',330),('POSITION?',330)),120),('B','p3',float(os.environ.get('KB','3.4')),(('STUCK',330),('ON 999',330)),110)):
+        f=next(oku(sah,t,1,'s')); ky={'A':330,'B':350}[ad]; f=cv2.warpAffine(f,np.float32([[1,0,0],[0,1,ky]]),(W,H),borderMode=cv2.BORDER_REFLECT_101).astype(np.float32); y=np.linspace(0,1,H)[:,None,None]; f*=1-.72*np.clip((.36-y)/.22,0,1); f=np.clip(f*1.16,0,255).astype(np.uint8).copy()
+        im=Image.fromarray(f[:,:,::-1]).convert('RGBA'); yy=y0
+        for k,(q,z) in enumerate(yz):
+            g=lambda n:fn('BigShoulders-Bold.ttf',n); z=boy(q,g,1300,460); L=Image.new('RGBA',(W,z+160),(0,0,0,0)); d=ImageDraw.Draw(L); d.text((W/2,50),q,font=g(z),fill=((255,255,255,255),SA)[k],anchor='ma',stroke_width=18,stroke_fill=(6,6,8,255)); L=goz(L,30,.9); im.alpha_composite(L,(0,yy)); yy+=int(z*.90)
+        im=im.convert('RGB').resize((1080,1920),Image.LANCZOS); im.save(f'{O}/kapak_goal1000_{ad}.jpg',quality=94)
