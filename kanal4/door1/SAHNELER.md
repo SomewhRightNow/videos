@@ -1,147 +1,102 @@
 # door1 — cümle → çekim → araç (kural: GÖMÜLÜ ARAÇLARI KONUYA GÖRE KULLAN)
 
-Araçlar: Blender Cycles kendi fener kiti (fener.py, motor.py, sahne*.py), Poly Haven CC0 (mobilya, ahşap, taş, HDRI), insan.py/MPFB2 + mont.py (yağmurluklu bekçi), su.c (hareketli su damlası + sis, derinlikle birleşir), ara.py (24 kare kamera yolu + yeniden izdüşüm), Natural Earth, HyperFrames yazıları (yazi.py + yaziciz.py), mixkit_find gerçek görüntü, Zonos3 Wyatt, vo_mix, sfx-kit + kendi ses sentezi, film_finish, video-shotcraft + camera-cinematography çekim dili, blender-weather-fx/blender-environment-kits ilkeleri.
+Araçlar: Blender Cycles kendi fener kiti (fener.py, motor.py, sahne*.py), Poly Haven CC0 (mobilya, ahşap, taş, HDRI), insan.py/MPFB2 + mont.py (yağmurluklu bekçi), su.c (hareketli su damlası + sis, derinlikle birleşir), ara.py (24 kare kamera yolu + yeniden izdüşüm), Sentinel-2 uydu + Terrarium yükseklik (arazi.py), HyperFrames yazıları (yazi.py + yaziciz.py), mixkit_find gerçek görüntü, Zonos3 Wyatt, vo_mix, sfx-kit + kendi ses sentezi, film_finish, video-shotcraft + camera-cinematography çekim dili, blender-weather-fx/blender-environment-kits ilkeleri.
 Kullanılmayan: moge_move/depth_parallax (durağan foto yok; Guichard fotoğrafı telifli, gösterilmez), konuşan karakter hattı (gerçek kişilere söz söyletilmez), three.js (Cycles kesit daha gerçekçi çıktı).
 3D süre ~731 sn / 783 sn; gerçek görüntü 17 klip ~52 sn.
 
 | sn | çekim | tür | anlatım | araç |
 |---|---|---|---|---|
-| 0.0-4.5 | a1 | 3D 4 k/sn | There's a man standing in this doorway. And he has about one s | fener kiti + su.c |
-| 4.5-8.6 | a2 | 3D 3 k/sn | In front of him, there's a helicopter. That's what he's lookin | fener kiti |
-| 8.6-13.2 | a3 | 3D 2 k/sn | In front of him, there's a helicopter. That's what he's lookin | fener kiti + su.c |
-| 13.2-16.1 | a4 | 3D 2 k/sn | In front of him, there's a helicopter. That's what he's lookin | fener kiti + su.c |
-| 16.1-18.1 | a5h | 3D 3 k/sn | Up in the helicopter, a photographer presses the shutter. Seve | fener kiti + su.c |
-| 18.1-22.5 | a5 | 3D 2 k/sn | Up in the helicopter, a photographer presses the shutter. Seve | fener kiti + su.c |
-| 22.5-29.1 | a6 | 3D 6 k/sn | One of them ended up on more than a million walls. And a lot o | fener kiti |
-| 29.1-32.6 | 48525 | gerçek görüntü | One of them ended up on more than a million walls. And a lot o | Mixkit 48525 |
-| 32.6-39.8 | a7 | 3D 2 k/sn | So were they right? And why would anyone, in the middle of a s | poster duvarı (kendi pano dokusu) |
-| 39.8-45.4 | a8 | 3D 2 k/sn | There's a third question, and it's the one that got me. How wa | fener kiti + su.c |
-| 45.4-52.1 | a9 | 3D 3 k/sn | There's a third question, and it's the one that got me. How wa | fener kiti + su.c |
-| 52.1-59.6 | b1 | 3D 3 k/sn | This is the far western edge of France. Out past the last isla | Natural Earth kıyı haritası + 3D yükselti |
-| 59.6-63.0 | 1932 | gerçek görüntü | This is the far western edge of France. Out past the last isla | Mixkit 1932 |
-| 63.0-71.0 | b2 | 3D 3 k/sn | For most of history, nobody wanted anything to do with it. At  | fener kiti |
-| 71.0-73.9 | 48824 | gerçek görüntü | Twenty thousand ships a year were squeezing past this corner.  | Mixkit 48824 |
-| 73.9-80.8 | b3 | 3D 3 k/sn | Twenty thousand ships a year were squeezing past this corner.  | fener kiti |
-| 80.8-83.5 | 1089 | gerçek görüntü | One was a British liner called the Drummond Castle. She hit a  | Mixkit 1089 |
-| 83.5-92.2 | b4 | 3D 3 k/sn | One was a British liner called the Drummond Castle. She hit a  | fener kiti |
-| 92.2-94.7 | b4b | 3D 3 k/sn | One was a British liner called the Drummond Castle. She hit a  | fener kiti |
-| 94.7-97.8 | 45239 | gerçek görüntü | So yes, they needed a light. But look at that rock, and tell m | Mixkit 45239 |
-| 97.8-106.5 | b5 | 3D 3 k/sn | So yes, they needed a light. But look at that rock, and tell m | fener kiti + su.c |
-| 106.5-115.1 | b6 | 3D 3 k/sn | The engineers did the sensible thing. They planned something s | fener kiti |
-| 115.1-121.3 | b7 | 3D 5 k/sn | And if they'd built that, there'd be no doorway, no man, and n | saydam hayalet kule (three.js yerine Cycles) |
-| 121.3-124.5 | 21114 | gerçek görüntü | A man died. That's what changed. | Mixkit 21114 |
-| 124.5-129.4 | c0 | 3D 3 k/sn | His name was Charles-Eugène Potron. He was rich, he lived in P | kendi silindir şapka modeli + Poly Haven mobilya |
-| 129.4-133.4 | c2 | 3D 5 k/sn | His name was Charles-Eugène Potron. He was rich, he lived in P | fener kiti |
-| 133.4-139.0 | c1 | 3D 3 k/sn | In March 1904, just weeks after that little tower was approved | Poly Haven çalışma odası + kendi kâğıt/mühür kiti |
-| 139.0-145.4 | c3 | 3D 6 k/sn | In March 1904, just weeks after that little tower was approved | fener kiti |
-| 145.4-149.2 | c6 | 3D 6 k/sn | In March 1904, just weeks after that little tower was approved | fener kiti |
-| 149.2-152.2 | 48524 | gerçek görüntü | In March 1904, just weeks after that little tower was approved | Mixkit 48524 |
-| 152.2-155.2 | 46423 | gerçek görüntü | It was an incredible gift. It also had a catch. | Mixkit 46423 |
-| 155.2-162.0 | c4 | 3D 8 k/sn | If the lighthouse wasn't finished within seven years of his de | fener kiti |
-| 162.0-167.2 | d0 | 3D 6 k/sn | Seven years sounds like plenty. So let me show you what the fi | 7 yıl = 7 taş blok |
-| 167.2-176.5 | d1 | 3D 6 k/sn | In the whole of 1904, they managed to get onto that rock seven | saat/çıkış sayacı 3D |
-| 176.5-183.0 | d2 | 3D 3 k/sn | That's one long week in an office. And that was the whole year | fener kiti |
-| 183.0-185.4 | 9666 | gerçek görüntü | The next season went better. Fifty-nine landings. And at the e | Mixkit 9666 |
-| 185.4-189.7 | d3 | 3D 5 k/sn | The next season went better. Fifty-nine landings. And at the e | fener kiti |
-| 189.7-193.0 | 47822 | gerçek görüntü | Add up every hour anyone ever got on that rock, from the first | Mixkit 47822 |
-| 193.0-196.2 | 6973 | gerçek görüntü | Add up every hour anyone ever got on that rock, from the first | Mixkit 6973 |
-| 196.2-206.0 | d4 | 3D 3 k/sn | Add up every hour anyone ever got on that rock, from the first | fener kiti |
-| 206.0-210.0 | c5 | 3D 6 k/sn | So the clock's running, a lawyer in Paris is asking how it's g | fener kiti |
-| 210.0-214.0 | d7 | 3D 3 k/sn | So the clock's running, a lawyer in Paris is asking how it's g | fener kiti |
-| 214.0-220.8 | d6 | 3D 3 k/sn | They did what people do. They saved time where nobody would se | fener kiti |
-| 220.8-228.5 | e1 | 3D 5 k/sn | On the fifteenth of October, 1911, the lamp was lit. It was ac | fener kiti |
-| 228.5-232.8 | c7 | 3D 8 k/sn | On the fifteenth of October, 1911, the lamp was lit. It was ac | mühür düşüşü |
-| 232.8-238.2 | e2 | 3D 3 k/sn | On the fifteenth of October, 1911, the lamp was lit. It was ac | fener kiti |
-| 238.2-239.9 | 48918 | gerçek görüntü | And for a little while, it was beautiful. Then winter came. | Mixkit 48918 |
-| 239.9-249.3 | e3 | 3D 3 k/sn | Picture the keepers up at the top. The lens up there weighs so | mercek + cıva havuzu (sıvı yüzey) |
-| 249.3-252.9 | e3b | 3D 4 k/sn | Picture the keepers up at the top. The lens up there weighs so | fener kiti + su.c |
-| 252.9-256.8 | e3c | 3D 8 k/sn | Picture the keepers up at the top. The lens up there weighs so | cıva makro |
-| 256.8-261.6 | e4 | 3D 8 k/sn | Then the glass around the lamp starts to break. So now you've  | fener kiti + su.c |
-| 261.6-265.7 | e4b | 3D 5 k/sn | Then the glass around the lamp starts to break. So now you've  | fener kiti + su.c |
-| 265.7-269.9 | e4c | 3D 5 k/sn | Then the glass around the lamp starts to break. So now you've  | fener kiti + su.c |
-| 269.9-276.2 | e5 | 3D 3 k/sn | When the engineers came to look, they found cracks at the bott | fener kiti |
-| 276.2-282.4 | e6a | 3D 3 k/sn | And you can't take a lighthouse back. So they spent the next t | fener kiti + su.c |
-| 282.4-291.8 | e6 | 3D 3 k/sn | And you can't take a lighthouse back. So they spent the next t | fener kiti |
-| 291.8-296.5 | 43603 | gerçek görüntü | It still wasn't enough. So in the nineteen thirties, they trie | Mixkit 43603 |
-| 296.5-298.3 | 34741 | gerçek görüntü | It still wasn't enough. So in the nineteen thirties, they trie | Mixkit 34741 |
-| 298.3-304.1 | e7 | 3D 3 k/sn | It still wasn't enough. So in the nineteen thirties, they trie | fener kiti |
-| 304.1-310.8 | e8 | 3D 3 k/sn | It still wasn't enough. So in the nineteen thirties, they trie | çok telli halat makrosu |
-| 310.8-316.1 | e9 | 3D 3 k/sn | Remember those cables. Because that part didn't go the way the | kaya içi kesit, halat ankrajı |
-| 316.1-323.8 | f1 | 3D 3 k/sn | But here's what I couldn't stop thinking about. People lived i | fener kiti + su.c |
-| 323.8-331.3 | f2a | 3D 2 k/sn | Well, it's not what you'd expect. Remember, the money came fro | kesit oda: balıksırtı parke, meşe lambri (Poly Haven) |
-| 331.3-338.5 | f2b | 3D 3 k/sn | Well, it's not what you'd expect. Remember, the money came fro | fener kiti |
-| 338.5-342.5 | f2d | 3D 4 k/sn | Well, it's not what you'd expect. Remember, the money came fro | kendi bronz kabartma portresi |
-| 342.5-345.2 | f2c | 3D 4 k/sn | Well, it's not what you'd expect. Remember, the money came fro | fener kiti |
-| 345.2-350.4 | f3a | 3D 6 k/sn | The keepers did twenty days in here, and then ten at home. At  | fener kiti |
-| 350.4-356.6 | f3b | 3D 3 k/sn | The keepers did twenty days in here, and then ten at home. At  | fener kiti |
-| 356.6-364.7 | f4a | 3D 3 k/sn | And getting off was its own adventure. They'd winch you down t | fener kiti |
-| 364.7-367.5 | f4b | 3D 12 k/sn | And getting off was its own adventure. They'd winch you down t | insan.py: düşüş anı |
-| 367.5-371.7 | f4c | 3D 10 k/sn | And getting off was its own adventure. They'd winch you down t | fener kiti + su.c |
-| 371.7-376.7 | f4d | 3D 5 k/sn | And getting off was its own adventure. They'd winch you down t | su altı |
-| 376.7-383.8 | f5 | 3D 3 k/sn | And then he went back to work. He did nine years in here. | fener kiti |
-| 383.8-387.1 | f6c | 3D 4 k/sn | In between storms, it was almost cosy. They polished the brass | fener kiti |
-| 387.1-391.8 | f6a | 3D 3 k/sn | In between storms, it was almost cosy. They polished the brass | fener kiti |
-| 391.8-396.9 | f6b | 3D 3 k/sn | In between storms, it was almost cosy. They polished the brass | fener kiti |
-| 396.9-399.4 | 20749 | gerçek görüntü | Then the weather would turn. And he said one thing about this  | Mixkit 20749 |
-| 399.4-405.4 | f7 | 3D 5 k/sn | Then the weather would turn. And he said one thing about this  | fener kiti |
-| 405.4-412.1 | f8b | 3D 3 k/sn | Once, a storm blew out the windows around the lamp. Seven mill | fener kiti + su.c |
-| 412.1-420.4 | f8a | 3D 3 k/sn | Once, a storm blew out the windows around the lamp. Seven mill | fener kiti |
-| 420.4-429.6 | f9 | 3D 3 k/sn | He said that each of them was scared the whole lighthouse was  | fener kiti |
-| 429.6-434.1 | f10 | 3D 3 k/sn | And for the rest of his life, even on land, he slept with the  | fener kiti |
-| 434.1-440.7 | f11a | 3D 2 k/sn | But the strangest one was in September, 1974. A wave came over | fener kiti + su.c |
-| 440.7-445.4 | f11c | 3D 3 k/sn | But the strangest one was in September, 1974. A wave came over | fener kiti + su.c |
-| 445.4-451.4 | f11b | 3D 3 k/sn | But the strangest one was in September, 1974. A wave came over | fener kiti + su.c |
-| 451.4-459.0 | f12 | 3D 5 k/sn | There's only one way. You go down to the bottom, and you open  | kesit merdivende su |
-| 459.0-465.3 | f13 | 3D 8 k/sn | So in this lighthouse, opening the door in a storm wasn't alwa | fener kiti + su.c |
-| 465.3-468.9 | 15504 | gerçek görüntü | So in this lighthouse, opening the door in a storm wasn't alwa | Mixkit 15504 |
-| 468.9-472.7 | 45241 | gerçek görüntü | December, 1989. A storm comes in from Ireland, and it's a mons | Mixkit 45241 |
-| 472.7-479.0 | g1 | 3D 3 k/sn | December, 1989. A storm comes in from Ireland, and it's a mons | dalga dizisi (30 m) + su.c |
-| 479.0-484.2 | g2b | 3D 2 k/sn | Inside La Jument, there's a keeper called Théodore Malgorn. An | fener kiti + su.c |
-| 484.2-492.2 | g2 | 3D 5 k/sn | Inside La Jument, there's a keeper called Théodore Malgorn. An | fener kiti + su.c |
-| 492.2-500.9 | g3 | 3D 3 k/sn | So he does the only thing you can do in a tower. He goes up. A | fener kiti + su.c |
-| 500.9-507.2 | g4 | 3D 4 k/sn | Meanwhile, down the coast, a photographer called Jean Guichard | fener kiti |
-| 507.2-513.0 | g4b | 3D 4 k/sn | Meanwhile, down the coast, a photographer called Jean Guichard | fener kiti + su.c |
-| 513.0-521.6 | g5 | 3D 4 k/sn | And on the twenty-first of December, he gets there. The pilot  | fener kiti + su.c |
-| 521.6-526.1 | g6a | 3D 4 k/sn | Now, this is where the story splits in two. The version you us | fener kiti + su.c |
-| 526.1-532.0 | g6l | 3D 3 k/sn | Now, this is where the story splits in two. The version you us | fener kiti |
-| 532.0-538.4 | g6r | 3D 3 k/sn | Now, this is where the story splits in two. The version you us | fener kiti |
-| 538.4-546.2 | g7 | 3D 4 k/sn | Either way, he goes down. All the way down, past the oak room, | fener kiti + su.c |
-| 546.2-554.0 | h1 | 3D 4 k/sn | And we're back. One man, one door, one second. So let's stop t | fener kiti + su.c |
-| 554.0-562.8 | h2 | 3D 3 k/sn | Here's what he sees. A helicopter, some daylight, and not very | bekçinin gözünden |
-| 562.8-566.1 | h3 | 3D 2 k/sn | Here's what he doesn't see. It's already hit the other side. | fener kiti + su.c |
-| 566.1-571.0 | h4 | 3D 2 k/sn | So why isn't he gone? Go up, and look straight down. The big w | fener kiti + su.c |
-| 571.0-576.5 | h4p | 3D 3 k/sn | So why isn't he gone? Go up, and look straight down. The big w | tepeden akış okları |
-| 576.5-583.0 | h5a | 3D 2 k/sn | So for one moment, he's standing in the only shadow there is.  | fener kiti + su.c |
-| 583.0-592.5 | h5b | 3D 3 k/sn | So for one moment, he's standing in the only shadow there is.  | fener kiti + su.c |
-| 592.5-599.1 | h5c | 3D 3 k/sn | But a pocket like that doesn't last. Years later, researchers  | hava cebi içi + su.c |
-| 599.1-605.9 | h6 | 3D 3 k/sn | But a pocket like that doesn't last. Years later, researchers  | fener kiti + su.c |
-| 605.9-613.4 | h7a | 3D 4 k/sn | And if you're wondering what's at the end of that second, engi | fener kiti |
-| 613.4-618.5 | h7b | 3D 8 k/sn | And if you're wondering what's at the end of that second, engi | 18 t = çelik blok |
-| 618.5-625.0 | h8 | 3D 3 k/sn | So that's what's closing in on him, from both sides, in this p | fener kiti + su.c |
-| 625.0-629.4 | h9 | 3D 8 k/sn | But he didn't. He stepped back, and he pulled the door shut. | fener kiti + su.c |
-| 629.4-635.4 | h10b | 3D 3 k/sn | That's it. That's how he lived. He was one step away from the  | fener kiti |
-| 635.4-644.2 | h10 | 3D 2 k/sn | That's it. That's how he lived. He was one step away from the  | fener kiti + su.c |
-| 644.2-647.4 | h11 | 3D 3 k/sn | Some people say the only thing that got wet was his feet. | fener kiti |
-| 647.4-654.2 | i1 | 3D 3 k/sn | So it wasn't anybody's last second. But that still leaves the  | fener kiti + su.c |
-| 654.2-660.0 | i1b | 3D 3 k/sn | So it wasn't anybody's last second. But that still leaves the  | fener kiti |
-| 660.0-665.7 | i2b | 3D 4 k/sn | In the winter of 2018, somebody finally got to measure it. Sci | fener kiti |
-| 665.7-670.5 | i2 | 3D 3 k/sn | In the winter of 2018, somebody finally got to measure it. Sci | ivmeölçer |
-| 670.5-677.2 | i3 | 3D 2 k/sn | They got one on the third of January. A nineteen-metre wave br | fener kiti + su.c |
-| 677.2-684.9 | i4b | 3D 6 k/sn | And at the very top, up by the lamp, the lighthouse moved thre | fener kiti |
-| 684.9-689.3 | i4a | 3D 3 k/sn | And at the very top, up by the lamp, the lighthouse moved thre | 3,5 mm = kredi kartları |
-| 689.3-692.1 | i4c | 3D 3 k/sn | And at the very top, up by the lamp, the lighthouse moved thre | fener kiti |
-| 692.1-698.5 | i5 | 3D 2 k/sn | So it must be the cables, right? The three giant steel cables, | fener kiti |
-| 698.5-704.1 | i6a | 3D 6 k/sn | That's what I thought too. But when the engineers went back th | fener kiti |
-| 704.1-710.8 | i6 | 3D 8 k/sn | That's what I thought too. But when the engineers went back th | hedef/gerçek 3.000-1.000 t |
-| 710.8-718.9 | i7 | 3D 3 k/sn | And after more than seventy-five years in salt water, they wro | paslı halat makrosu |
-| 718.9-725.0 | i8 | 3D 6 k/sn | So the thing that was supposed to hold this tower to the plane | fener kiti |
-| 725.0-730.1 | i10 | 3D 2 k/sn | What's keeping it up, as far as anyone can tell, is a lot less | fener kiti |
-| 730.1-737.1 | i9 | 3D 3 k/sn | What's keeping it up, as far as anyone can tell, is a lot less | fener kiti |
-| 737.1-740.4 | i11 | 3D 6 k/sn | What's keeping it up, as far as anyone can tell, is a lot less | altın cep saati |
-| 740.4-748.1 | j1 | 3D 4 k/sn | The last keepers left on the twenty-sixth of July, 1991. Less  | fener kiti |
-| 748.1-751.0 | j2a | 3D 3 k/sn | The oak room's still in there. The light still works, too. It' | fener kiti |
-| 751.0-757.4 | j2b | 3D 6 k/sn | The oak room's still in there. The light still works, too. It' | çakış sayacı |
-| 757.4-764.5 | j3 | 3D 3 k/sn | And every winter, the same waves come out of the west, and go  | fener kiti + su.c |
-| 764.5-767.1 | j4 | 3D 2 k/sn | There's just nobody left to open it. | fener kiti |
-| 767.1-775.2 | j5 | 3D 3 k/sn | So here's what I want to know. You're at the top of that tower | fener kiti |
-| 775.2-783.0 | j6 | 3D 3 k/sn | So here's what I want to know. You're at the top of that tower | fener kiti + su.c |
+| 0.0-4.5 | a1 | 3D 4 k/sn | a man standing in this doorway and he has about one second | fener kiti + su.c |
+| 4.5-8.6 | a2 | 3D 3 k/sn | in front of him there's a helicopter that's what he's looking  | fener kiti |
+| 8.6-13.2 | a3 | 3D 2 k/sn | behind him on the other side of the tower there's a wall of wa | fener kiti + su.c |
+| 13.2-16.1 | a4 | 3D 2 k/sn | of the atlantic and he can't see it | fener kiti + su.c |
+| 16.1-18.1 | a5h | 3D 3 k/sn | up in the helicopter a photographer | fener kiti + su.c |
+| 18.1-22.5 | a5 | 3D 2 k/sn | presses the shutter seven pictures one after the other | fener kiti + su.c |
+| 22.5-29.1 | a6 | 3D 6 k/sn | one of them ended up on more than a million walls and a lot of | fener kiti |
+| 29.1-32.6 | 48525 | gerçek görüntü | they were looking at the last second of somebody's life | Mixkit 48525 |
+| 32.6-39.8 | a7 | 3D 2 k/sn | so were they right and why would anyone in the middle of a sto | poster duvarı (kendi pano dokusu) |
+| 39.8-45.4 | a8 | 3D 2 k/sn | there's a third question and it's the one that got me how was  | fener kiti + su.c |
+| 45.4-52.1 | a9 | 3D 3 k/sn | to stand in because the people in charge of it had known for m | fener kiti + su.c |
+| 52.1-59.6 | b1 | 3D 3 k/sn | this is the far western edge of france out past the last islan | arazi.py: Sentinel-2 uydu + Terrarium yükseklik (sahne6.py) + minyatür fener/buharlılar |
+| 59.6-63.2 | 1932 | gerçek görüntü | in french la the mare twenty | Mixkit 1932 |
+| 63.2-65.9 | 48824 | gerçek görüntü | twenty thousand ships a year were squeezing past | Mixkit 48824 |
+| 65.9-73.0 | b3 | 3D 3 k/sn | past this corner between eighteen eighty eight and nineteen oh | arazi.py: Sentinel-2 uydu + Terrarium yükseklik (sahne6.py) + minyatür fener/buharlılar |
+| 73.0-75.9 | 45239 | gerçek görüntü | yes they needed a light | Mixkit 45239 |
+| 75.9-84.7 | b5 | 3D 3 k/sn | but look at that rock and tell me where you'd put it the sea c | fener kiti + su.c |
+| 84.7-89.5 | c0 | 3D 3 k/sn | then in nineteen oh four a rich man in paris died | kendi silindir şapka modeli + Poly Haven mobilya |
+| 89.5-92.4 | c3 | 3D 6 k/sn | and he left four hundred francs to build a lighthouse | fener kiti |
+| 92.4-95.9 | 48524 | gerçek görüntü | on one of the most dangerous rocks on this coast | Mixkit 48524 |
+| 95.9-97.7 | 46423 | gerçek görüntü | but there was a catch | Mixkit 46423 |
+| 97.7-102.1 | c4 | 3D 8 k/sn | if it wasn't finished within seven years the money would go to | fener kiti |
+| 102.1-105.0 | d0 | 3D 6 k/sn | now seven years sounds like plenty | 7 yıl = 7 taş blok |
+| 105.0-111.0 | d4 | 3D 3 k/sn | but add up every hour anyone ever got on that rock and it come | fener kiti |
+| 111.0-115.9 | d7 | 3D 3 k/sn | so they did what people do they saved time where nobody would  | fener kiti |
+| 115.9-118.4 | d6 | 3D 3 k/sn | they made the bottom of the tower smaller | fener kiti |
+| 118.4-123.3 | e1 | 3D 5 k/sn | on the fifteenth of october nineteen eleven the lamp was lit | fener kiti |
+| 123.3-125.7 | e2 | 3D 3 k/sn | and for a little while it was beautiful | fener kiti |
+| 125.7-127.4 | 48918 | gerçek görüntü | then winter came | Mixkit 48918 |
+| 127.4-136.8 | e3 | 3D 3 k/sn | picture the keepers up at the top the lens up there weighs so  | mercek + cıva havuzu (sıvı yüzey) |
+| 136.8-140.4 | e3b | 3D 4 k/sn | and in the first big storms the whole tower starts to shake ha | fener kiti + su.c |
+| 140.4-144.9 | e3c | 3D 8 k/sn | hard enough that the mercury slops over the side and runs acro | cıva makro |
+| 144.9-151.3 | e5 | 3D 3 k/sn | when the engineers came to look they found cracks at the botto | fener kiti |
+| 151.3-157.5 | e6a | 3D 3 k/sn | and you can't take a lighthouse back so they spent the next th | fener kiti + su.c |
+| 157.5-163.1 | e6 | 3D 3 k/sn | they made the foot wider they made it higher and it still wasn | fener kiti |
+| 163.1-165.0 | 43603 | gerçek görüntü | so in the they | Mixkit 43603 |
+| 165.0-169.7 | e7 | 3D 3 k/sn | drilled down through the lighthouse into the rock and ran thre | fener kiti |
+| 169.7-174.2 | e8 | 3D 3 k/sn | steel cables through the holes to tie the whole tower to the p | çok telli halat makrosu |
+| 174.2-179.4 | e9 | 3D 3 k/sn | remember those cables because that part didn't go the way they | kaya içi kesit, halat ankrajı |
+| 179.4-187.1 | f1 | 3D 3 k/sn | but here's what i couldn't stop thinking about people lived in | fener kiti + su.c |
+| 187.1-194.6 | f2a | 3D 2 k/sn | well it's not what you'd expect remember the money came from a | kesit oda: balıksırtı parke, meşe lambri (Poly Haven) |
+| 194.6-201.8 | f2b | 3D 3 k/sn | so in the middle of this freezing tower there's a room with a  | fener kiti |
+| 201.8-205.8 | f2d | 3D 4 k/sn | the walls and a bronze portrait of the man who paid for it | kendi bronz kabartma portresi |
+| 205.8-209.2 | f2c | 3D 4 k/sn | looking at you while the building shakes | fener kiti |
+| 209.2-215.8 | f11a | 3D 2 k/sn | then in september nineteen seventy four a wave came over the t | fener kiti + su.c |
+| 215.8-220.6 | f11c | 3D 3 k/sn | and poured in from above so how do you get the atlantic back o | fener kiti + su.c |
+| 220.6-228.2 | f12 | 3D 5 k/sn | there's only one way you go down to the bottom and you open th | kesit merdivende su |
+| 228.2-234.6 | f13 | 3D 8 k/sn | storm wasn't always the crazy thing to do once it was the only | fener kiti + su.c |
+| 234.6-238.3 | 45241 | gerçek görüntü | december nineteen eighty nine a storm comes in from ireland | Mixkit 45241 |
+| 238.3-244.6 | g1 | 3D 3 k/sn | and it's a monster the reports talk about waves of twenty even | dalga dizisi (30 m) + su.c |
+| 244.6-249.8 | g2b | 3D 2 k/sn | inside la there's a keeper called malgorn and the sea is | fener kiti + su.c |
+| 249.8-257.9 | g2 | 3D 5 k/sn | is already in the building it's broken the lower windows it's  | fener kiti + su.c |
+| 257.9-266.6 | g3 | 3D 3 k/sn | so he does the only thing you can do in a tower he goes up and | fener kiti + su.c |
+| 266.6-272.8 | g4 | 3D 4 k/sn | meanwhile down the coast a photographer called jean guichard i | fener kiti |
+| 272.8-278.6 | g4b | 3D 4 k/sn | crazy he wants to rent a helicopter and fly out into that to t | fener kiti + su.c |
+| 278.6-287.2 | g5 | 3D 4 k/sn | and on the twenty of december he gets there the pilot starts c | fener kiti + su.c |
+| 287.2-291.7 | g6a | 3D 4 k/sn | it now this is where the story splits in two the version | fener kiti + su.c |
+| 291.7-295.4 | g6l | 3D 3 k/sn | version you usually hear is that he thought it was a rescue | fener kiti |
+| 295.4-301.7 | g6r | 3D 3 k/sn | other people say no he wasn't waiting for anyone he just wante | fener kiti |
+| 301.7-309.6 | g7 | 3D 4 k/sn | either way he goes down all the way down past the oak room pas | fener kiti + su.c |
+| 309.6-317.4 | h1 | 3D 4 k/sn | and we're back one man one door one second so let's stop the c | fener kiti + su.c |
+| 317.4-326.1 | h2 | 3D 3 k/sn | here's what he sees a helicopter some daylight and not very mu | bekçinin gözünden |
+| 326.1-329.5 | h3 | 3D 2 k/sn | here's what he doesn't see it's already hit the other side | fener kiti + su.c |
+| 329.5-334.4 | h4 | 3D 2 k/sn | so why isn't he gone go up and look straight down the big wave | fener kiti + su.c |
+| 334.4-339.8 | h4p | 3D 3 k/sn | here come out of the west and the door faces away from them to | tepeden akış okları |
+| 339.8-346.4 | h5a | 3D 2 k/sn | so for one moment he's standing in the only shadow there is th | fener kiti + su.c |
+| 346.4-355.8 | h5b | 3D 3 k/sn | is taking the entire hit for him the water goes up and it goes | fener kiti + su.c |
+| 355.8-362.5 | h5c | 3D 3 k/sn | but a pocket like that doesn't last years later researchers ti | hava cebi içi + su.c |
+| 362.5-369.2 | h6 | 3D 3 k/sn | from the moment a wave breaks to the moment the water's at the | fener kiti + su.c |
+| 369.2-376.8 | h7a | 3D 4 k/sn | and if you're wondering what's at the end of that second engin | fener kiti |
+| 376.8-381.9 | h7b | 3D 8 k/sn | worked out what had hit it eighteen on every square | 18 t = çelik blok |
+| 381.9-388.4 | h8 | 3D 3 k/sn | so that's what's closing in on him from both sides in this pic | fener kiti + su.c |
+| 388.4-392.7 | h9 | 3D 8 k/sn | but he didn't he stepped back and he pulled the door shut | fener kiti + su.c |
+| 392.7-398.8 | h10b | 3D 3 k/sn | that's it that's how he lived he was one step away from the do | fener kiti |
+| 398.8-407.7 | h10 | 3D 2 k/sn | he said so himself if i'd been a little further out i wouldn't | fener kiti + su.c |
+| 407.7-414.6 | i1 | 3D 3 k/sn | so it wasn't anybody's last second but that still leaves the o | fener kiti + su.c |
+| 414.6-420.8 | i1b | 3D 3 k/sn | tower that was built too fast on a foot that was too small why | fener kiti |
+| 420.8-423.6 | i2b | 3D 4 k/sn | in the winter of twenty eighteen scientists put | fener kiti |
+| 423.6-428.2 | i2 | 3D 3 k/sn | motion sensors inside la and waited for a bad day | ivmeölçer |
+| 428.2-433.0 | i3 | 3D 2 k/sn | on the of january a nineteen wave broke right there and hit it | fener kiti + su.c |
+| 433.0-440.6 | i4b | 3D 6 k/sn | and at the very top up by the lamp the lighthouse moved three  | fener kiti |
+| 440.6-445.3 | i4a | 3D 3 k/sn | it shivered nearly four times a second and then it went quiet | 3,5 mm = kredi kartları |
+| 445.3-451.2 | i5 | 3D 2 k/sn | it must be the cables right the three giant steel cables holdi | fener kiti |
+| 451.2-456.8 | i6a | 3D 6 k/sn | that's what i thought too but when the engineers went back thr | fener kiti |
+| 456.8-463.5 | i6 | 3D 8 k/sn | the cables never reached the force they were meant to they wan | hedef/gerçek 3.000-1.000 t |
+| 463.5-471.7 | i7 | 3D 3 k/sn | and after more than seventy five years in salt water they wrot | paslı halat makrosu |
+| 471.7-478.2 | i10 | 3D 2 k/sn | and it's still there what's keeping it up as far as anyone can | fener kiti |
+| 478.2-485.2 | i9 | 3D 3 k/sn | it's nearly five of stone sitting on a foot that people kept m | fener kiti |
+| 485.2-488.5 | i11 | 3D 6 k/sn | because somebody a hundred years ago was in a hurry | altın cep saati |
+| 488.5-496.3 | j1 | 3D 4 k/sn | the last keepers left on the twenty sixth of july nineteen nin | fener kiti |
+| 496.3-503.3 | j3 | 3D 3 k/sn | and every winter the same waves come out of the west and go up | fener kiti + su.c |
+| 503.3-506.0 | j4 | 3D 2 k/sn | door there's just nobody left to open it | fener kiti |
+| 506.0-514.0 | j5 | 3D 3 k/sn | so here's what i want to know you're at the top of that tower  | fener kiti |
+| 514.0-521.8 | j6 | 3D 3 k/sn | what do you do tell me in the comments | fener kiti + su.c |

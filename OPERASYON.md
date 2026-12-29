@@ -1065,7 +1065,7 @@ Müzik: Impact Prelude + Echoes of Time v2 (Kevin MacLeod CC BY 4.0). Ses: Qwen3
 
 ## 29.12 door1 (The World Amazes, La Jument feneri, 13 dk uzun film) — üretim kaydı
 - Konu kanıtı: bu ay fener videoları (6 dk+) 98 adet, ortanca 2.408, %32'si 10 bin üstü, %10'u 100 bin üstü; kapı fotoğrafı sorusu İngilizcede en iyi 638 izlenme (boşluk). Olgular: kanal4/door1/FACTS.md. Guichard fotoğrafı TELİFLİ, gösterilmez (kendi 3D canlandırma + '3D RECREATION' etiketi).
-- Kullanılan Mixkit klipleri (TEKRAR KULLANMA): 48525 1932 48824 1089 45239 21114 48524 46423 9666 47822 6973 48918 43603 34741 20749 15504 45241. (4193 polis yazılı helikopter: elendi, kullanılmadı.)
+- Filmin kısa sürümünde kullanılan Mixkit klipleri (TEKRAR KULLANMA): 48525 1932 48824 45239 48524 46423 48918 43603 45241. İndirildi ama kısaltınca filmden ÇIKTI (kullanılabilir): 1089 21114 9666 47822 6973 34741 20749 15504. (4193 polis yazılı helikopter: elendi, kullanılmadı.)
 - Müzik (Kevin MacLeod CC BY 4.0): Interloper, Lost Frontier, Rising Tide, With the Sea, Oppressive Gloom, Ossuary 7 - Resolve, Colorless Aura, Drums of the Deep, Anxiety, Stormfront, The Dread, Heart of Nowhere.
 - Dersler: 3D dalganın serbest kenarı kesik kâğıt gibi durur -> uçta gürültüyle aşınan saydamlık + iki yanda incelme; kemer en az 32 parça; yakın plan aracın camı/şeridi yüzey boyasıyla değil doku resmiyle (heli_boya.py); iki işçi aynı geçici dosyaya yazmasın (tepe_<çekim>.npy); su sisi dalganın yüzünü örtmesin (Tepe.sisk .36).
 - 29.12 door1 su dersi: patlama anında bütün damlalar dar alanda olduğu için sis düz gri kubbe gibi görünüyordu -> su.py Carpma.sis(t): sis zamanla açılır ve demet demet değişir; ortam ışığı 0,29/0,40/0,47. Yüzlerce kare çizilmeden önce ilk biten çekimin 4 karesine 720p'de bak.

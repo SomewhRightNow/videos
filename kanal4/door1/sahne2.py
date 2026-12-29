@@ -144,7 +144,7 @@ def mercek(y=0.):                                               # Fresnel mercek
     for a in np.linspace(0,2*math.pi,9)[:-1]: p,f=boru([((.79-.24*((z-1.15)/1.08)**2)*math.cos(a),(.79-.24*((z-1.15)/1.08)**2)*math.sin(a),z) for z in np.linspace(.07,2.23,14)],.016,6); L.append(mesh('cer',p,f,[br]))
     L.append(halka([(.57,-.30),(.57,.0),(.80,.04),(.80,.07),(.5,.07)],48,0,br,'tab')); L.append(halka([(.42,2.20),(.44,2.27),(.2,2.36),(.05,2.4)],40,0,br,'tac',smooth=True)); q=mesh('fitil',*kure(.10,16,12)[:2],[parla('ftl',(1,.62,.28),70.)]); q.location=(0,0,1.15); L.append(q); return L
 def e3(yakin=False):                                                       # civa banyosu, sarsinti
-    basla('approaching_storm',.10,arka=0.); halka([(3.4,-1.),(3.4,3.2)],40,0,pbr('ov','concrete_floor_worn_001',.5,(.55,.58,.62),nor=.8,uv='obj',puruz=.8),'duvar',smooth=True); g=duz('dok',(.05,.055,.06),.45,Metallic=.8); halka([(1.10,-.55),(1.10,-.18),(1.06,-.16),(1.04,-.18),(1.04,-.36),(.60,-.36),(.60,-.18),(.56,-.16),(.52,-.18),(.52,-.55)],72,0,g,'tekne',smooth=True); L=mercek(); e=bpy.data.objects.new('mrc',None); bpy.context.scene.collection.objects.link(e)
+    basla('approaching_storm',.10,arka=0.); halka([(3.4,-1.),(3.4,3.2)],40,0,pbr('ov','rough_block_wall',.42,(1.25,1.15,1.0),nor=1.1,uv='obj',puruz=.7),'duvar',smooth=True); g=duz('dok',(.05,.055,.06),.45,Metallic=.8); halka([(1.10,-.55),(1.10,-.18),(1.06,-.16),(1.04,-.18),(1.04,-.36),(.60,-.36),(.60,-.18),(.56,-.16),(.52,-.18),(.52,-.55)],72,0,g,'tekne',smooth=True); L=mercek(); e=bpy.data.objects.new('mrc',None); bpy.context.scene.collection.objects.link(e)
     for o in L: o.parent=e
     n,k=180,14; h=duz('civa',(.80,.80,.82),.035,Metallic=1.); 
     def F(t):
@@ -155,10 +155,15 @@ def e3(yakin=False):                                                       # civ
         for f in range(0,int(T*RF)+3):
             t=f/RF-t0; r=1.05+vx*max(0,t)*.8; z=-.17+vz*max(0,t)-4.9*max(0,t)**2; z=max(z,-.985); q.location=(r*math.cos(a),r*math.sin(a),z if t>0 else -9); q.keyframe_insert('location',frame=f)
         dogrusal(q)
-    z=pbr('zm','concrete_floor_worn_001',.8,(.6,.6,.62),nor=.7,uv='obj',puruz=.35); mesh('zem',[(-5,-5,-1),(5,-5,-1),(5,5,-1),(-5,5,-1)],[(0,1,2,3)],[z]); halka([(.42,-1.),(.42,-.5),(1.0,-.5)],24,0,g,'ayk')
+    z=pbr('zm','medieval_blocks_05',.55,(1.25,1.15,1.05),nor=1.3,uv='obj',puruz=.28); mesh('zem',[(-5,-5,-1),(5,-5,-1),(5,5,-1),(-5,5,-1)],[(0,1,2,3)],[z]); halka([(.42,-1.),(.42,-.5),(1.0,-.5)],24,0,g,'ayk')
+    pen=parla('pen',(.42,.62,.80),1.5); cer=duz('cer',(.10,.055,.03),.5)      # firtinaya bakan pencereler: arka plan bos kalmasin
+    for a_ in (-62,-20,22,64,150,-140):
+        v=math.radians(a_); X_=3.30*math.sin(v); Y_=3.30*math.cos(v); w_=bpy.data.objects.new('pnc',None); bpy.context.scene.collection.objects.link(w_); w_.location=(X_,Y_,1.45); w_.rotation_euler=(0,0,-v)
+        for o_ in [kutu(0,0,0,.92,.03,1.5,pen)]+[kutu(x_,-.05,z_,b_,.07,h_,cer,pah=.008) for x_,z_,b_,h_ in ((0,0,.05,1.5),(0,.2,.92,.05),(-.48,0,.09,1.62),(.48,0,.09,1.62),(0,.78,1.05,.09),(0,-.78,1.12,.12))]: o_.parent=w_
+    nokta(-2.1,1.6,.9,34,(1,.58,.26),.08); nokta(2.0,1.2,.3,26,(1,.58,.26),.08); koy('Lantern_01',-2.1,1.6,-1.,.42)
     e.rotation_euler=(0,0,0)
     for f in range(0,int(T*RF)+3): t=f/RF; k_=1. if yakin else .0; e.rotation_euler=(.018*k_*math.sin(t*23),.018*k_*math.sin(t*19+1),t*.9); e.keyframe_insert('rotation_euler',frame=f)
-    nokta(0,0,1.15,120,(1,.66,.34),.10); alan((-2.6,-2.2,2.4),(0,0,0),120,1.4,(.55,.72,1.)); alan((2.4,2.,1.8),(0,0,0),90,1.,(.6,.78,1.)); cam([(0,(-.9,-1.75,.42)),(T,(-.2,-1.9,.34))],[(0,(-.1,-.7,-.2)),(T,(.05,-.8,-.26))],mm=30,f=3.6,sars=5.) if yakin else cam([(0,(1.6,-3.1,1.5)),(T*.4,(.8,-2.3,.75)),(T,(.35,-1.85,.42))],[(0,(0,0,.9)),(T*.4,(.1,-.4,.1)),(T,(.08,-.75,-.22))],mm=32,f=4.,sars=3.2); bitir(.8)
+    nokta(0,0,1.15,120,(1,.66,.34),.10); alan((-1.9,-1.7,2.3),(0,0,0),150,1.1,(.55,.72,1.)); alan((1.8,1.5,1.9),(0,0,0),110,1.,(.6,.78,1.)); cam([(0,(-.9,-1.75,.42)),(T,(-.2,-1.9,.34))],[(0,(-.1,-.7,-.2)),(T,(.05,-.8,-.26))],mm=30,f=3.6,sars=5.) if yakin else cam([(0,(1.35,-2.72,1.42)),(T*.4,(.8,-2.3,.75)),(T,(.35,-1.85,.42))],[(0,(0,0,.9)),(T*.4,(.1,-.4,.1)),(T,(.08,-.75,-.22))],mm=32,f=4.,sars=3.2); bitir(.8)
 def e4():                                                       # fener odasinin cami patlar (agir cekim)
     basla(None); gok((.012,.02,.035),(.10,.15,.20),.8); L=mercek(); [setattr(o.location,'z',o.location.z+.2) for o in L]; g=duz('dik',(.16,.03,.02),.4,Metallic=.4); c=duz('cm2',(.80,.93,.97),.06,Transmission_Weight=.45,IOR=1.45); r=2.1; n=12; R=random.Random(4); t0=T*.18
     for i in range(n):
