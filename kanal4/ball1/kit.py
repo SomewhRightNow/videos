@@ -228,12 +228,12 @@ def ciz(ad,T,W=1280,H=720,S=8,poz=0.,bak='AgX - Medium High Contrast',sic=4,tek=
         if RF>=24: open(f'{O}/{f:04d}.exr','w').close(); n0+=1; continue
         g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
     print('BITTI',ad,n0,'kare',round((time.time()-a)/max(1,n0),2),'sn/kare',flush=True)
-def gren(m,olcek=34.,guc=.55,uzak=.006,leke=.10):
+def gren(m,olcek=34.,guc=.55,uzak=.006,leke=.10,yum=.17):
     """makro deri greni: gozenekli hucre + ince kirisik, eldeki normalin ustune; renge de hafif isler"""
     nt=m.node_tree; N=nt.nodes.new; L=nt.links.new; b=bs(m); tc=N('ShaderNodeTexCoord'); w=N('ShaderNodeTexNoise'); w.inputs['Scale'].default_value=olcek*.35; w.inputs['Detail'].default_value=3; L(tc.outputs['Object'],w.inputs['Vector']); mv=N('ShaderNodeMix'); mv.data_type='VECTOR'; mv.inputs[0].default_value=.035; L(tc.outputs['Object'],mv.inputs[4]); L(w.outputs[1],mv.inputs[5])
     H=[]
     for sc,rn in ((olcek,.9),(olcek*2.7,1.)):
-        v=N('ShaderNodeTexVoronoi'); v.feature='DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value=sc; v.inputs['Randomness'].default_value=rn; L(mv.outputs[1],v.inputs['Vector']); q=N('ShaderNodeMapRange'); q.interpolation_type='SMOOTHSTEP'; q.inputs['From Min'].default_value=0; q.inputs['From Max'].default_value=.17; L(v.outputs[0],q.inputs['Value']); H.append(q)
+        v=N('ShaderNodeTexVoronoi'); v.feature='DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value=sc; v.inputs['Randomness'].default_value=rn; L(mv.outputs[1],v.inputs['Vector']); q=N('ShaderNodeMapRange'); q.interpolation_type='SMOOTHSTEP'; q.inputs['From Min'].default_value=0; q.inputs['From Max'].default_value=yum; L(v.outputs[0],q.inputs['Value']); H.append(q)
     mu=N('ShaderNodeMath'); mu.operation='MULTIPLY_ADD'; mu.inputs[1].default_value=.35; L(H[1].outputs[0],mu.inputs[0]); L(H[0].outputs[0],mu.inputs[2]); bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=guc; bp.inputs['Distance'].default_value=uzak; L(mu.outputs[0],bp.inputs['Height'])
     g=b.inputs['Normal']
     if g.is_linked: L(g.links[0].from_socket,bp.inputs['Normal'])
