@@ -162,8 +162,8 @@ def d6():                                                       # dikisler tek t
 # ================= DIKIS MAKROSU =================
 class Makro:
     """x boyunca dikis. ga(x,u) aralik, si(x,u) ip gerginligi(0 gevsek 1 gergin); u 0..1 -> t0..t0+sure"""
-    def __init__(s,ga,si,n=24,t0=0.,sure=None,uz=3.,rung=None,seyrek=.34,hdri='carpentry_shop_02',rot=140,ana=260,arka=.55):
-        s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); gren(B,guc=.75,uzak=.008,leke=.0,yum=.34); gren(S,guc=.6,leke=.06); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(8.,0.),(4.5,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(0,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz; PR=[(y,z-.10*max(0,y-1)**2) for y,z in [(q,0.) for q in (8.,6.5,5.4,4.5,3.8,3.2)]+PR[2:]] if uz>2 else PR
+    def __init__(s,ga,si,n=24,t0=0.,sure=None,uz=3.,rung=None,seyrek=.34,hdri='carpentry_shop_02',rot=140,ana=260,arka=.55,kav=None):
+        kav=uz>2 if kav is None else kav; s.sahne=basla(hdri,.9,rot,arka=arka); B,S,I,IP=deriler(); gren(B,guc=.75,uzak=.008,leke=.0,yum=.34); gren(S,guc=.6,leke=.06); s.IP=IP; s.I=I; s.ga,s.si=ga,si; r=.24; X=int(uz*2/.045); sure=sure or T; PR=[(8.,0.),(4.5,0.)]+[(r+2.4*(1-(k/9)**.7),0.) for k in range(0,10)]+[(r*(1-math.sin(a)),-r*(1-math.cos(a))) for a in [math.pi/2*k/9 for k in range(1,10)]]+[(0,-r-.09*k) for k in range(1,7)]+[(.03,-r-.62),(.10,-r-.70)]; s.uz=uz; PR=[(y,z-.10*max(0,y-1)**2) for y,z in [(q,0.) for q in (8.,6.5,5.4,4.5,3.8,3.2)]+PR[2:]] if kav else PR
         for sg,mt in ((-1,B),(1,S)):
             def F(u,sg=sg): return [(x,sg*(ga(x,u)/2+y),z-.05*math.exp(-(y/.5)**2)*(1-min(1,ga(x,u)/.3))+.012*math.sin(x*5+sg)*math.sin(y*4)) for x in [-uz+2*uz*i/X for i in range(X+1)] for y,z in PR]
             m=len(PR); fs=[(i*m+j,(i+1)*m+j,(i+1)*m+j+1,i*m+j+1) if sg<0 else (i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j) for i in range(X) for j in range(m-1)]; vs=F(0); o=mesh('deri',vs,fs,[mt,I],[(v[0]*1.5,v[1]*1.5-v[2]*1.5) for v in vs]); q=o.modifiers.new('k','SOLIDIFY'); q.thickness=.085; q.offset=-1; q.material_offset=1; q.material_offset_rim=1
@@ -179,7 +179,7 @@ class Makro:
             o=mesh('basamak',FR(0),fs,[s.IPM],uv); s.rung=o
             if n: anahtar(o,FR,n,sure,t0)
         s.delik([(x,-.45) for x in s.xk],n,sure,t0)
-        spot((-3.2,-2.4,4.2),(0,0,0),ana*3.2,50,(1,.82,.62),.3); alan((2.8,3.0,2.0),(0,0,0),ana*.8,1.2,(.55,.74,1)); alan((0,0,-3.),(0,0,0),ana*.25,2,(1,.5,.25)); toz(60,kutu=((-2,2),(-2,1),(.15,1.8)),r=.0025,T=T); mesh('alt',[(-60,-60,-5),(60,-60,-5),(60,60,-5),(-60,60,-5)] if uz<=2 else [(-uz-6,-1.5,-1.7),(uz+6,-1.5,-1.7),(uz+6,1.5,-1.7),(-uz-6,1.5,-1.7)],[(0,1,2,3)],[duz('kara',(.010,.005,.003),1.,Specular_IOR_Level=0.)])
+        spot((-3.2,-2.4,4.2),(0,0,0),ana*3.2,50,(1,.82,.62),.3); alan((2.8,3.0,2.0),(0,0,0),ana*.8,1.2,(.55,.74,1)); alan((0,0,-3.),(0,0,0),ana*.25,2,(1,.5,.25)); toz(60,kutu=((-2,2),(-2,1),(.15,1.8)),r=.0025,T=T); mesh('alt',[(-60,-60,-5),(60,-60,-5),(60,60,-5),(-60,60,-5)] if not kav else [(-uz-6,-1.5,-1.7),(uz+6,-1.5,-1.7),(uz+6,1.5,-1.7),(-uz-6,1.5,-1.7)],[(0,1,2,3)],[duz('kara',(.010,.005,.003),1.,Specular_IOR_Level=0.)])
     def delik(s,D,n=0,sure=1.,t0=0.,yan=(-1,1),gor=0):
         """igne deligi: ic yuzde deri kabartisi (halka); D: (x,z)"""
         for sg in yan:
@@ -237,7 +237,7 @@ def ic_kubbe(guc=1.):
     R=bos(yer=(0,0,-10.2)); R.scale=(10.,)*3; at=[i for i,f in enumerate(YUZ) if merkez(f).normalized().z>.80]; _,(B,S,I,IP)=siyahbeyaz(R,atla=at); dikisler(IP,I,R,-1,atla=at)
     alan((0,-1.5,-3.2),(0,3.5,-14),900*guc,2.5,(1,.70,.44)); alan((5,3,-5),(-3,2,-13),260*guc,2.,(.5,.70,1))
 def t7():                                                       # iceriden: dikisin arkasi ve sarkan dugum
-    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06); m.arka(); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; ic_kubbe(.8)
+    m=Makro(lambda x,u:.012,lambda x,u:1.,n=0,ana=120,arka=.06,kav=False); m.arka(); n=len(dugum((0,0,0),1,1)); m.iplik(lambda u:[(p[0]+.5*(p[2]+1.15)*.12*math.sin(u*7),p[1],p[2]) for p in dugum((0,-.02,-1.18),.10,.24)],20,0,T,m=n,ad=3); m.iplik(lambda u:[(0,0,-.30),(.01,0,-.5),(.0,-.01,-.75),(.01*math.sin(u*7),-.02,-.95),(.02*math.sin(u*7),-.02,-1.12)],20,0,T,m=5,r=.018); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name=='alt']; ic_kubbe(.8)
     spot((-1.8,-2.4,-3.2),(0,0,-.9),420,40,(1,.80,.56),.2); alan((2,1.6,-2.6),(0,0,-.8),40,.8,(.5,.72,1)); toz(90,kutu=((-1.6,1.6),(-2.2,.6),(-2.2,-.7)),r=.003,T=T,tohum=5); kamera([(0,(1.7,-2.4,-2.1)),(T,(-.3,-1.5,-1.55))],[(0,(0,0,-.75)),(T,(0,0,-.98))],42,4.,T=T)
 exec(open('/home/user/Filmler/kanal4/ball1/sahne2.py').read())
 import re
