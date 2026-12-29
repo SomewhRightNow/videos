@@ -4,15 +4,18 @@ import sys,os,re,json,difflib,subprocess,numpy as np,soundfile as sf,cv2
 sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools']; from PIL import Image,ImageDraw,ImageFont,ImageFilter; from functools import lru_cache
 from plan_kisa import cekim; L=json.load(open('/home/user/Filmler/kanal4/ball1/lines_kisa.json')); import dik; from film import MK,V
 cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/ball/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z)); Z=json.load(open('/dev/shm/ball/zaman_kisa.json'))['sat']
-BAS={'dugum':(('HOW DO YOU','CLOSE THIS?'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('THIS BALL','CAN\'T EXIST'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
+BAS={'dugum':(('HOW DO YOU','CLOSE THIS?'),'YOU CAN\'T','Comfortable_Mystery',24.),'tabela':(('WHAT\'S WRONG','WITH THIS SIGN?'),'AND IT\'S ON EVERY SIGN','Mesmerize',6.)}
 SONY={'dugum':'FULL STORY ON THE CHANNEL','tabela':'FULL STORY ON THE CHANNEL'}; KUY=1.5
 IG=os.environ.get('IG')=='1'; UST='FULL FILM TODAY ON YOUTUBE' if IG else 'FULL FILM TODAY ON THE CHANNEL'; DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}
-import cagri; CAG={'dugum':[(13.95,2.85),(40.25,3.7)],'tabela':[(28.75,3.3)]}   # abone cagrisi: soru en acikken (basla, sure)
-AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim(); tot=sum(q[1]-q[0] for q in R)+KUY; N=round(tot*F)
+import cagri; CAG={'dugum':[(13.95,2.85),(40.25,3.7)],'tabela':[(32.3,4.0)]}   # abone cagrisi: soru en acikken (basla, sure)
+AD=sys.argv[1]; R=dik.KISA[AD]; C=cekim()
+# tabela (29.12 'videoyu merakla ac'): T = ek/tabela_7.wav (yeni acilis sesi), E = eski saat. (kaynak, bas, son, sonuna sessizlik, [(sahne,tur,giris,sure)..])
+TB=[('T',0,8.30,.75,[('d4','s',1.,3.2),(42355,'m',0,3.45),('d4','s',4.2,2.4)]),('T',8.30,14.72,.10,[('d4c','s',0,6.52)]),('E',53.45,64.3,0,[('d2','s',.35,10.85)]),('E',64.4,70.3,0,[('d3','s',.3,5.9)]),('T',14.90,16.87,.25,[('d4','s',6.65,2.22)]),('E',83.80,91.6,0,[('d4b','s',0,7.8)])]
+tot=(sum(b-a+s for _,a,b,s,_ in TB) if AD=='tabela' else sum(q[1]-q[0] for q in R))+KUY; N=round(tot*F)
 def cizelge():
     o=[]; t=0
-    for q in R:
-        for ad,tur,g,n in dik.parcalar(*q): o.append([t,t+n,ad,g,tur]); t+=n
+    for q in (TB if AD=='tabela' else R):
+        for ad,tur,g,n in (q[4] if AD=='tabela' else dik.parcalar(*q)): o.append([t,t+n,ad,g,tur]); t+=n
     o[-1][1]=tot; return o
 CZ=cizelge()
 from leke import sil; from kenar import pur,PUR
@@ -31,7 +34,7 @@ def kaynak_oku(ad,ss,n,tur):
     p.stdout.close(); p.wait()
 def kelime():                                                   # yazili metin + kelime zamani -> 1-3 kelimelik parcalar
     nr=lambda s:re.sub(r'[^a-z0-9]','',s.lower()); o=[]; t=0
-    for a,b,*k in R:
+    for a,b,k,sus in ([(a,b,x=='T',s) for x,a,b,s,_ in TB] if AD=='tabela' else [(q[0],q[1],len(q)>2,0) for q in R]):
         for l,z in (zip(KL,KZ) if k else zip(L,Z)):
             if z['b']<a+.4 or z['a']>b-.6: continue
             ds=l[1].split(); ww=z['w']; tm=[None]*len(ds)
@@ -41,14 +44,17 @@ def kelime():                                                   # yazili metin +
                 if tm[q] is None:
                     j=next((j for j in range(q,len(tm)) if tm[j] is not None),None); e=tm[j] if j is not None else z['b']; p=tm[q-1] if q else z['a']; tm[q]=p+(e-p)/((j-q if j is not None else len(tm)-q)+1)
             for x,y in zip(ds,tm):
-                if a-.62<=y<b-.05: o.append((x,max(t,t+y-a)))
-        t+=b-a
+                if a-(.1 if AD=='tabela' else .62)<=y<b-.05: o.append((x,max(t,t+y-a)))
+        t+=b-a+sus
     P=[]; c=[]
     for i,(x,y) in enumerate(o):
         c.append((x,y)); nx=o[i+1][1] if i+1<len(o) else tot-KUY+.1
-        if len(c)==3 or len(' '.join(q[0] for q in c))>13 or x[-1] in '.?!,:' or nx-y>.9: P.append((c,min(nx,y+1.1))); c=[]
+        if len(c)<4 and i+1<len(o) and len(o[i+1][0])<4 and o[i+1][0][-1] in '.?!' and x[-1] not in '.?!,:': continue   # 'can you see it?' bolunmesin
+        if len(c)>=3 or len(' '.join(q[0] for q in c))>13 or x[-1] in '.?!,:' or nx-y>.9: P.append((c,min(nx,y+1.1))); c=[]
     return P
 KL=[(0,x) for x in ("This is the view from inside a football. One hole left. And somebody out there has to sew it shut.","But a ball like this is sewn from the inside, so their hands are on the wrong side.","And yet, they do it. And once it's closed, you will never find the place.")]; KZ=json.load(open('/dev/shm/ball/zaman_k.json'))['sat'][:3]
+if AD=='tabela':                                                # yeni acilis sesinin kelime zamanlari (kz.py ciktisi)
+    import ek_vo; KL=ek_vo.B['tabela']; W7=json.load(open('/home/user/Filmler/kanal4/ball1/tabela7.json')); KZ=[dict(a=q[0][1],b=q[-1][2],w=q) for q in W7]
 KP=kelime()
 def goz(im,r=20,a=.8): s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(r)).point(lambda v:int(v*a))); s.alpha_composite(im); return s
 def boy(t,f,g,z):
@@ -90,8 +96,15 @@ m=sys.argv[2]
 if m=='ses':
     vo,sr=sf.read('/dev/shm/ball/vo.wav'); fx,s2=sf.read('/dev/shm/ball/fx_kisa.wav'); assert sr==s2,(sr,s2); vo=vo if vo.ndim>1 else np.stack([vo]*2,1); fx=fx if fx.ndim>1 else np.stack([fx]*2,1); A=[];B=[]
     vk,_=sf.read('/dev/shm/ball/vo_k.wav'); fk,_=sf.read('/dev/shm/ball/fx.wav'); assert _==sr; vk=vk if vk.ndim>1 else np.stack([vk]*2,1); fk=fk if fk.ndim>1 else np.stack([fk]*2,1)
-    for a,b,*k in R:
+    for a,b,*k in ([] if AD=='tabela' else R):
         for S_,D_ in ((vk if k else vo,A),(fk if k else fx,B)): q=S_[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); n=int(.012*sr); q[:n]*=np.linspace(0,1,n)[:,None]; q[-n:]*=np.linspace(1,0,n)[:,None]; D_.append(q)
+    if AD=='tabela':                                            # T: yeni ses + levha ortam sesi (71.62'den) ; saha klibine 79.0'in sesi
+        vt,s7=sf.read('/dev/shm/ball/ek/tabela_7.wav'); vt=np.interp(np.arange(int(len(vt)*sr/s7))*s7/sr,np.arange(len(vt)),vt); g_=lambda x:np.sqrt((x[abs(x)>.02]**2).mean()); vt*=g_(vo[int(53.5*sr):int(70*sr),0])/g_(vt); vt=np.stack([vt]*2,1); kp=lambda q,m=.012:(q.__setitem__(slice(0,int(m*sr)),q[:int(m*sr)]*np.linspace(0,1,int(m*sr))[:,None]),q.__setitem__(slice(-int(m*sr),None),q[-int(m*sr):]*np.linspace(1,0,int(m*sr))[:,None]),q)[2]
+        for x,a,b,s,SH in TB:
+            q=(vt if x=='T' else vo)[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(); A.append(np.concatenate([kp(q),np.zeros((round(s*sr),2))]))
+            if x=='E': B.append(kp(fx[int(a*sr):int(a*sr)+round((b-a)*sr)].copy(),.03))
+            else:
+                for i,(c,_,g,m) in enumerate(SH): z0=79.0 if c==42355 else 71.62+(g if i else 0); B.append(kp(fx[int(z0*sr):int(z0*sr)+round(m*sr)].copy(),.06))
     n=int(tot*sr); vo=np.zeros((n,2)); fx=np.zeros((n,2)); a=np.concatenate(A)[:n]; b=np.concatenate(B)[:n]; vo[:len(a)]=a; fx[:len(b)]=b; ad,ss=BAS[AD][2:]; import glob; ck,s3=sf.read('/home/user/Filmler/_sfx/sfx-kit/sounds/interface/click-button-medium.wav'); ck=ck.mean(1) if ck.ndim>1 else ck; ck=np.interp(np.arange(int(len(ck)*sr/s3))*s3/sr,np.arange(len(ck)),ck); ck=ck/abs(ck).max()*.34
     for s in [q[0] for q in CAG[AD]]+[tot-KUY-.95]: j=int((s+cagri.BAS)*sr); e=ck[:max(0,n-j)]; fx[j:j+len(e)]+=e[:,None]
     g=glob.glob(f'/dev/shm/ball/muz/{ad}*')[0]
