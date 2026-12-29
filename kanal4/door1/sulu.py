@@ -49,6 +49,7 @@ SU={
 'k10':dict(uret=[C(.60,.02,guc=.8),TP],ek=dict(kapi=KP)),
 'k5':dict(uret=[C(.05,.14,guc=.85),TP]),
 'n9':dict(uret=[C(.05,.12,guc=.8),TP]),
+'post':dict(uret=[C(.80,.01,guc=1.05),TP]),
 'j3':dict(uret=[C(.05,.10,guc=.8),TP],ek=dict(on=(.10,.14,.20),ust=(.16,.22,.30),arka=(.20,.28,.36),amb=(.05,.08,.11))),
 }
 # derinlik sisi: (renk RGB 0..1, yogunluk 1/m, baslangic m)
