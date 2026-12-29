@@ -37,8 +37,8 @@ def toz(kare,c,t):                                              # havada suzulen
         if a-q<0 or b-q<0 or a+q+1>W or b+q+1>H: continue
         xx=np.arange(-q,q+1,dtype=np.float32); d=((xx-(X-a))[None]**2+(xx-(Y-b))[:,None]**2)/(r*r); m=np.exp(-d*.9) if r<6 else 1/(1+np.exp((d-1.4)*5)); m*=g*(.55+.45*np.sin(hz*2.1*t+fz*3)); p=f[b-q:b+q+1,a-q:a+q+1].astype(np.float32); p+=m[...,None]*np.array([.62,.84,1.],np.float32)*(1-p/330); f[b-q:b+q+1,a-q:a+q+1]=np.clip(p,0,255)
     return f
-def golge(kare,a):                                              # yazinin arkasina yumusak koyuluk (her zeminde okunsun)
-    m=cv2.resize(a,(W//16,H//16),interpolation=cv2.INTER_AREA).astype(np.float32)/255; m=cv2.dilate(m,np.ones((7,9),np.uint8)); m=cv2.GaussianBlur(cv2.copyMakeBorder(m,24,24,24,24,cv2.BORDER_REPLICATE),(0,0),6.5)[24:-24,24:-24]; m=np.clip(m*1.15,0,1)*.60
+def golge(kare,a,guc=.62):                                              # yazinin arkasina yumusak koyuluk (her zeminde okunsun)
+    m=cv2.resize(a,(W//16,H//16),interpolation=cv2.INTER_AREA).astype(np.float32)/255; m=cv2.dilate(m,np.ones((7,9),np.uint8)); m=cv2.GaussianBlur(cv2.copyMakeBorder(m,24,24,24,24,cv2.BORDER_REPLICATE),(0,0),6.5)[24:-24,24:-24]; m=np.clip(m*1.15,0,1)*guc
     r=np.flatnonzero((m>.004).any(1)); c=np.flatnonzero((m>.004).any(0))
     if not len(r): return kare
     s=np.s_[r[0]*16:r[-1]*16+16,c[0]*16:c[-1]*16+16]; g=cv2.resize(m[r[0]:r[-1]+1,c[0]:c[-1]+1],((c[-1]-c[0]+1)*16,(r[-1]-r[0]+1)*16),interpolation=cv2.INTER_CUBIC); kare=kare.copy(); kare[s]=(kare[s]*(1-np.clip(g,0,1)[...,None])+.5).astype(np.uint8); return kare
@@ -51,7 +51,7 @@ def yazi(kare,k):
             if q is None: continue
             a=q[...,3]; r=np.flatnonzero(a.any(1)); c=np.flatnonzero(a.any(0))
             if not len(r): continue
-            kare=golge(kare,a)
+            kare=golge(kare,a,.84 if y.get('tur')=='soz' else .62)
             s=np.s_[r[0]:r[-1]+1,c[0]:c[-1]+1]; al=a[s][...,None].astype(np.float32)/255; kare=kare.copy() if not kare.flags.writeable else kare; kare[s]=(kare[s]*(1-al)+q[s][...,:3]*al+.5).astype(np.uint8)
     return kare
 def isle(k,kare):                                               # giris ve cikista kisa isik gecisi
