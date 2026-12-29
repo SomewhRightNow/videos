@@ -31,7 +31,9 @@ def whisper_ratio(vo, mix):
     m = WhisperModel('small.en', device='cpu', compute_type='int8')
     ref, got = heard(vo, m), heard(mix, m)
     norm = lambda s: re.sub(r'[^a-z0-9 ]', ' ', s.lower()).split()
-    return difflib.SequenceMatcher(None, norm(ref), norm(got)).ratio(), got
+    A, B = norm(ref), norm(got); sm = difflib.SequenceMatcher(None, A, B, autojunk=False)   # autojunk uzun metinde sik kelimeleri atip puani sahte dusuruyordu
+    global FARK; FARK = [f"{' '.join(A[i:j])[:120]} => {' '.join(B[k:l])[:120]}" for t, i, j, k, l in sm.get_opcodes() if t != 'equal' and (j - i > 3 or l - k > 3)]
+    return sm.ratio(), got
 
 def main():
     ap = argparse.ArgumentParser()
@@ -55,6 +57,7 @@ def main():
     ok = True
     if a.music and not a.no_check:
         r, got = whisper_ratio(a.vo, a.out); rep['whisper_match'] = round(r, 3); ok = r >= a.min_ratio
+        rep['farklar'] = FARK[:12]
         if not ok: rep['heard'] = got[:400]
     rep['ok'] = ok; print(json.dumps(rep, ensure_ascii=False))
     sys.exit(0 if ok else 2)
