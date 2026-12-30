@@ -9,7 +9,7 @@ SU={
 'a5h':dict(uret=[C(.12,.05,guc=.8),TP]),
 'a4':dict(uret=[C(.42,.03,guc=.8),TP],ek=dict(kapi=KP)),
 'a8':dict(uret=[C(.05,.045,guc=.8),TP],ek=dict(kapi=KP)),
-'b5':dict(uret=[F((-1.6,4.4,.6),(.3,-1.6,8.6),.8,yay=.55,n=170000,boy=(4.2,.7,.3),omur=2.3,zem=.3,r=(.004,.036),dalga=.42,demet=1.5),F((2.4,4.0,.6),(1.6,-1.4,6.4),.8,b=1.1,yay=.5,n=100000,boy=(2.6,.6,.3),omur=1.9,zem=.2,r=(.004,.030),tohum=9,dalga=.45,demet=1.3),F((-4.6,4.2,.4),(-1.4,-1.2,5.),.8,b=.5,yay=.45,n=70000,boy=(1.8,.6,.3),omur=1.6,zem=.2,r=(.004,.028),tohum=6,dalga=.5,demet=1.1)],ek=dict(amb=(.62,.74,.82),ust=(1.1,1.3,1.45),on=(.6,.75,.85),sisg=.85)),
+'b5':dict(uret=[F((-1.6,4.4,.6),(.3,-1.6,8.6),.8,yay=.55,n=170000,boy=(4.2,.7,.3),omur=2.3,zem=.3,r=(.004,.036),dalga=.42,demet=1.5),F((2.4,4.0,.6),(1.6,-1.4,6.4),.8,b=1.1,yay=.5,n=100000,boy=(2.6,.6,.3),omur=1.9,zem=.2,r=(.004,.030),tohum=9,dalga=.45,demet=1.3),F((-4.6,4.2,.4),(-1.4,-1.2,5.),.8,b=.5,yay=.45,n=70000,boy=(1.8,.6,.3),omur=1.6,zem=.2,r=(.004,.028),tohum=6,dalga=.5,demet=1.1)],ek='B'),
 'e4':dict(uret=[F((0,3.4,1.6),(0,-5.5,1.2),.16,yay=1.3,n=160000,boy=(3.2,.8,2.4),omur=1.2,zem=-.2,r=(.001,.008),tb=-9)]),
 'a5':dict(uret=[C(.30,.02,guc=.8),TP],ek=dict(kapi=KP)),
 'a9':dict(uret=[F((0,-9.,3.0),(0,2.2,7.2),.7,yay=.55,n=110000,boy=(15,1.5,.4),omur=1.9,zem=2.6,r=(.004,.03),dalga=.5,demet=1.6,n_demet=90)],ek=dict(sisg=.45,amb=(.45,.56,.63),ust=(.9,1.05,1.18))),
@@ -24,7 +24,7 @@ SU={
 'f1':dict(uret=[C(.60,.02,guc=.8),TP],ek=dict(kapi=KP)),
 'f4c':dict(uret=[F((9.5,-9.,2.4),(0,0,7.5),.5,yay=2.0,n=160000,boy=(1.2,1.2,.2),omur=1.7,zem=2.3,r=(.004,.03),tb=9)]),
 'f8b':dict(uret=[C(0.,.45,guc=.85)]),
-'f11a':dict(uret=[F((1.,7.5,33.),(-1.2,-4.6,17.5),.42,yay=1.0,n=230000,boy=(13,2.5,2.),omur=3.2,r=(.004,.032),dalga=.45,demet=2.2,n_demet=130),F((-3.4,5.,36.),(-2.4,-4.,9.5),.42,b=.8,yay=.8,n=110000,boy=(3.,3.,3.),omur=2.4,r=(.004,.030),tohum=9,dalga=.5,demet=1.8,n_demet=60)],ek=dict(sisg=.42,amb=(.40,.51,.58),ust=(.85,1.,1.12))),
+'f11a':dict(uret=[F((1.,7.5,33.),(-1.2,-4.6,17.5),.42,yay=1.0,n=230000,boy=(13,2.5,2.),omur=3.2,r=(.004,.032),dalga=.45,demet=2.2,n_demet=130),F((-3.4,5.,36.),(-2.4,-4.,9.5),.42,b=.8,yay=.8,n=110000,boy=(3.,3.,3.),omur=2.4,r=(.004,.030),tohum=9,dalga=.5,demet=1.8,n_demet=60)],ek='B'),
 'f11b':dict(uret=[F((1.6,.6,11.9),(-.6,-1.4,.6),.8,yay=.5,n=130000,boy=(1.4,.9,.25),omur=1.05,zem=9.7,r=(.002,.012)),F((-1.2,1.9,12.),(.6,-1.1,.5),.8,yay=.45,n=110000,boy=(1.4,.6,.2),omur=1.1,zem=9.4,r=(.002,.012),tohum=9)],ek=dict(on=(.5,.42,.30),ust=(.7,.62,.5),arka=(.4,.5,.55),amb=(.16,.16,.15))),
 'f11c':dict(uret=[F((0.9,-0.2,15.6),(-0.4,-.7,-1.2),.8,yay=.32,n=80000,boy=(1.15,.6,.1),omur=1.25,zem=12.66,r=(.002,.015),tohum=4,demet=.55,n_demet=16,sek=.62),F((-0.8,-0.1,19.2),(0.4,-.7,-1.2),.8,yay=.32,n=80000,boy=(1.15,.6,.1),omur=1.25,zem=16.26,r=(.002,.015),tohum=8,demet=.55,n_demet=16,sek=.62),F((0.6,-0.1,22.7),(-0.1,-.7,-1.2),.8,yay=.32,n=80000,boy=(1.15,.6,.1),omur=1.25,zem=19.86,r=(.002,.015),tohum=7,demet=.55,n_demet=16,sek=.62)],ek=dict(amb=(.28,.33,.34),on=(.40,.40,.36),ust=(.95,1.02,1.02),arka=(.5,.6,.65),sisr=.16,sisg=.6,asi=.35,gf=3.,par=.9,gz=.14,kal=.16)),
 'f13':dict(uret=[F((0,-4.4,9.45),(0,-5.2,1.1),.8,yay=.38,n=300000,boy=(1.0,.5,.75),omur=1.5,zem=9.02,r=(.003,.030),tb=1.0,demet=.75,n_demet=90,sek=.30)],ek=dict(kapi=((0,-5.2,10.6),3.),amb=(.26,.34,.38),on=(.40,.50,.56),ust=(.95,1.08,1.15),sisr=.22,sisg=.5,asi=.35,gf=2.,par=.9,gz=.20,kal=.12)),
@@ -55,7 +55,8 @@ SU={
 # beyaz, taneli deniz suyu (acik hava): sis kucuk ve parcali, golge yumusak -> dalga tepesi de gorunur
 BEYAZ=dict(sisr=.40,sisg=3.2,asi=.35,gf=1.,par=.8,gz=.45,kal=.36,izsn=1/110,amb=(.34,.46,.54),ust=(.95,1.08,1.16))
 for _k,_v in SU.items():
-    if _v['uret'][0][0]=='Carpma' and _k!='post': _v['ek']=dict(BEYAZ,**_v.get('ek',{}))      # gece sahneleri (j3 j6 e4c) kendi rengini korur
+    if _v.get('ek')=='B': _v['ek']=dict(BEYAZ)                                      # b5 f11a: Fiskiye'li ama ayni beyaz su
+    elif _v['uret'][0][0]=='Carpma' and _k!='post': _v['ek']=dict(BEYAZ,**_v.get('ek',{}))      # gece sahneleri (j3 j6 e4c) kendi rengini korur
 # kapi kapaninca (3.5 sn) su iki yandan dolanip kapinin onunde birlesir ; dikey kisada ayni an 2.05 sn
 import os
 def _iki(t0,g=.75): return [F((q*-6.4,-2.6,10.9),(q*11.,-3.2,2.4),g,yay=1.1,n=170000,boy=(1.4,2.6,3.8),omur=1.15,zem=9.0,r=(.001,.008),tb=g*t0,tohum=4+k*4,demet=2.6,n_demet=60) for k,q in enumerate((1,-1))]
