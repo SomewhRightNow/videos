@@ -9,7 +9,7 @@ for ad in sys.argv[2:]:
     except FileExistsError: continue
     t=time.time(); e=dict(os.environ,SUSUZ='1',INCE='1',SPP=os.environ.get('SPP') or {'a1':'9','h1':'9','h5b':'9','h8':'9','h9':'10','a8':'7','h10':'8','kapA':'40','kapB':'40','e2':'6','h10b':'8'}.get(ad,'5'),SIC='2',RF=str(rf),TH=os.environ.get('TH','2'),OMP_NUM_THREADS='2',BLENDER_USER_RESOURCES='/dev/shm/film12/bl'); e.update({'KOP':'.745'} if DK else {})
     for d in range(4):
-        calistir(['nice','-n','6','blender','-b','--python',f'{P}/sahne.py','--',ad,str(T)],4.6,22,env=e,stdin=subprocess.DEVNULL,stdout=open(f'{K}/{ad}.log','a'),stderr=subprocess.STDOUT)
+        calistir(['nice','-n','6','blender','-b','--python',f'{P}/sahne.py','--',ad,str(T)],5.0,25,env=e,stdin=subprocess.DEVNULL,stdout=open(f'{K}/{ad}.log','a'),stderr=subprocess.STDOUT)
         if len(glob.glob(f'{K}/{ad}/[0-9]*.exr'))>=n: break
     os.rmdir(k); m=len(glob.glob(f'{K}/{ad}/[0-9]*.exr')); print('PLAKA' if m>=n else 'EKSIK',ad,f'{m}/{n}',round(time.time()-t),'sn',flush=True)
 print('PLAKA BITTI',sys.argv[1],flush=True)

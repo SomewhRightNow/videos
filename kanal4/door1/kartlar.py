@@ -87,11 +87,11 @@ S['i2']=sah(yer_(),arka(en=130.,b0=18.,b1=23.,T=7.,y=16.),uf=UB)
 _AK=dict(ton=(1.02,.95,.88)); _gk=dict(klip=dict(GK['klip'],ex=.80,sat=.16,gam=1.9,ton=(1.10,.95,.92)))                      # aksam isigi
 S['e1']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.44,.37,.35)); S['e2']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.44,.37,.35))
 S['f12']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[arka(T=7.6,b0=0.,b1=0.1)][:0])
-S['g6l']=sah(arka(en=120.,b0=16.,b1=22.,T=3.7,y=40.,z=0.),uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
+S['g6l']=sah(uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
 S['h4p']=S['h4']; S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
 
 S['g3']=sah(arka(T=8.,b0=23.,b1=30.,y=13.,z=2.,en=170.),tuy(2.,9.,5.,96.,hiz=.09),pat(2,-11.,2.,5.,(12.,20.,6.),hiz=.12,ters=1),pat(2,11.5,2.,5.,(12.,21.,6.),hiz=.12,dt=.15),
-    dict(k=48527,t0=17.,hiz=.8,kes=(.1,.42,.55,.80),yer=(0.,-3.5,8.98),en=4.36,boy=1.36,sat=.45,ex=1.5,gam=1.1,ton=(.80,1.,.97),yum=(.02,0,0),dal=.02,yumz=.05),zem_su(0.,-.6,10.34,7.6,hiz=.6,yum=(.05,.05,.05)),su=None)      # basmis zemin kat: kesitte gercek su
+    dict(k=48527,t0=17.,hiz=.8,kes=(.1,.42,.55,.80),yer=(0.,-3.5,8.98),en=4.36,boy=1.36,sat=.45,ex=1.5,gam=1.1,ton=(.80,1.,.97),yum=(.02,0,0),dal=.02,yumz=.05),su=None)      # basmis zemin kat: kesitte gercek su
 # --- dikey kisalarin kendi cekimleri + kapanis (o1,o9)
 S['k1']=S['k10']=sah(yer_(),arka(T=3.,b0=20.,b1=26.,y=15.,z=1.,en=110.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,(11.,20.,2.6),hiz=.30,ters=1),pat(2,11.,2.,4.,(12.,21.,2.6),hiz=.28,dt=.15))
 S['k5']=sah(yer_(),arka(en=110.,T=2.2,b0=22.,b1=27.,y=12.,x=-4.,don=72),pat(3,-2.,9.5,4.,22.,hiz=.25))
