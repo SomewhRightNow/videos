@@ -52,7 +52,7 @@ def yazi(kare,k):
         i=k-round(y['t']*F)
         if 0<=i<round((y['b']-y['t'])*F):
             B=_bil(y['ad']); j=min(i,B['g']-1) if i<B['c'] else i; q=_png(y['ad'],'g' if j<B['g'] else 'c',j)
-            if q is None: continue
+            if q is None: raise SystemExit(f"YAZI KARESI YOK {y['ad']} {j}")
             a=q[...,3]; r=np.flatnonzero(a.any(1)); c=np.flatnonzero(a.any(0))
             if not len(r): continue
             kare=golge(kare,a,.84 if y.get('tur')=='soz' else .62)
