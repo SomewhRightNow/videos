@@ -26,6 +26,9 @@ def kare(t,I=None):
     p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k); A=A if I is None else I[k]
     if u<1e-3: return A,va[2]
     B,vb=al(k+1); B=B if I is None else I[k+1]; a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),fp(a[3]),fp(b[3]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
+    zc=np.minimum(np.minimum(a[2],b[2]),1e5); zm=cv2.medianBlur(zc,5); y=((zc>zm*1.6+.5)).astype(np.uint8)      # yuzeyin acilan araliklarindan sizan arka plan noktalari = delik say
+    if y.any():
+        n_,l_,s_,_=cv2.connectedComponentsWithStats(y,connectivity=8); y=(s_[:,4]<=6)[l_]&(y>0); m[y]=1; a[2][y]=b[2][y]=zm[y]
     if m.any():
         g=(1-m).astype(np.float32)
         for r in (3,5,9,21,61,181):
