@@ -13,14 +13,14 @@ def arka(en=84.,b0=20.,b1=26.,T=6.,y=16.,z=0.,x=0.,**q): return dalga(boy=buyu(b
 def tuy(x,y,z,en,t0=1.30,hiz=.17,**q): return duvar(t0,x,y,z,en*.42,hiz=hiz,**dict(dict(arka=1,kes=(.34,.06,.76,.58)),**q))      # kulenin ardindan goge fiskiran dev puskurme
 PT={1:((.38,.24,.76,.585),1.40),2:((0,.20,.25,.585),6.30),3:((.50,.33,1.,.585),6.20)}      # 20956'daki uc ayri patlama: 1 dik sutun, 2 sol dik patlama, 3 yayvan patlama
 def pat(n,x,y,z,h,hiz=.25,dt=0.,**q): k,t0=PT[n]; w=h*(k[2]-k[0])*1280/((k[3]-k[1])*720); return kop(20956,t0+dt,x,y,z,w,hiz,kes=k,temiz=9.6,eksi=0.,boy=h,**dict(dict(fark=(.06,.42),ex=.95,gam=2.3,net=1.1,tav=.86,yum=(.10,.10,.18),dal=.22,arka=0),**q))      # yer: alt orta, h: metre
-def yan(x,y,z,en,t0=6.25,hiz=.26,ters=0,n=2,**q): return pat(n,x*.80,y,z,en*.50,hiz=hiz,dt=t0-6.25,ters=ters,**q)      # yandan saran patlama
+def yan(x,y,z,en,t0=6.25,hiz=.26,ters=0,n=2,**q): return pat(n,x*.80,y,z,en*.50,hiz=hiz,dt=t0-6.25,ters=int(x<0),**q)      # yandan saran patlama
 def sah(*kart,uf=None,su=1.9,**q): return dict(dict(gok=GK,ufuk=uf or UB,suz=su,kart=list(kart)),**q)
 S={}
 S['a1']=sah(yer_(),arka(T=4.55,b0=17.,b1=27.,y=15.,z=1.),tuy(2.,9.2,3.,86.),yan(-14.,1.,1.,50.),yan(15.,1.5,1.,50.,t0=6.35,ters=1))
 S['i3']=sah(yer_(x=2.),arka(en=95.,T=4.8,y=14.,don=-50,x=8.),tuy(4.,7.,3.,70.),yan(-9.,-3.,1.,42.))
 S['a3']=sah(yer_(),arka(en=80.,T=4.6,y=12.,x=-6.,don=78),yan(2.,9.5,3.,42.))
 S['h3']=sah(yer_(),arka(en=80.,T=3.4,y=12.,x=6.,don=-78),yan(-1.,10.,3.,42.,ters=1))
-S['f11a']=sah(yer_(),arka(en=110.,b0=34.,b1=42.,T=6.6,y=10.,x=6.,don=-35),tuy(3.,5.,16.,70.),yan(-7.,-2.,20.,36.),su=None)
+S['f11a']=sah(yer_(),arka(en=130.,b0=34.,b1=42.,T=6.6,y=12.,x=6.,don=-35),pat(1,1.,6.,22.,27.,hiz=.17,dt=.12),pat(2,-9.,3.,20.,24.,hiz=.17,ters=1),pat(2,9.5,3.,20.,25.,hiz=.16,dt=.15),pat(3,-3.,-5.,25.,13.,hiz=.26,dt=-.45,bas=2.2,gec=.8),su=None)
 S['j6']=sah(yer_(),arka(en=120.,b0=16.,b1=21.,T=7.8,y=18.,don=15,x=-10.),tuy(-2.,8.,2.,60.,hiz=.12),yan(-8.,-7.,.5,32.,hiz=.18))
 S['e3b']=sah(yer_(),arka(en=100.,b0=19.,b1=24.,T=3.6,y=12.,x=8.,don=-42),tuy(4.,7.,5.,74.),yan(-8.,-5.,2.,42.))
 S['g2b']=sah(yer_(),arka(en=95.,b0=20.,b1=25.,T=5.2,y=12.,x=-8.,don=45),tuy(-4.,7.,3.,74.),yan(9.,-3.,2.,44.,ters=1))
@@ -28,14 +28,14 @@ S['g4b']=sah(yer_(y=10.,en=170.),arka(en=130.,b0=15.,b1=20.,T=5.8,y=18.),tuy(0.,
 S['i10']=sah(arka(en=90.,b0=17.,b1=24.,T=6.5,y=15.),tuy(1.,9.,4.,84.,hiz=.13))
 S['j3']=sah(yer_(),arka(en=95.,b0=19.,b1=25.,T=7.,y=12.),tuy(-2.,8.,3.,78.,hiz=.12),yan(12.,-1.,1.,44.,hiz=.17,ters=1))
 S['a9']=S['e6a']=S['i1']=S['h6']=sah(yer_(en=120.),tuy(0.,9.,1.,40.,hiz=.12),uf=UF)
-S['b5']=sah(yer_(y=0.,z=.0,en=90.),uf=UF,su=.5)
+S['b5']=sah(yer_(y=0.,z=.0,en=90.),pat(1,-1.4,3.4,-.2,7.5,hiz=.30,dt=.1),pat(3,1.6,3.,-.2,5.,hiz=.24),uf=UF,su=.5)
 # --- bekcili cekimler
 S['h1']=sah(yer_(),arka(T=7.8,b0=20.,b1=28.,y=15.,z=1.,en=100.,x=6.),tuy(3.,9.,3.,92.,hiz=.10),yan(-13.,2.,1.,48.,hiz=.15),yan(15.,2.,1.,48.,t0=6.35,hiz=.15,ters=1))
 S['a8']=sah(yer_(),arka(en=165.,b0=26.,b1=32.,T=5.7,y=16.,don=-15,x=14.),tuy(2.,8.,3.,86.,hiz=.14),yan(-12.,0.,1.,46.,hiz=.2))
-S['h5b']=sah(arka(T=9.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(-5.,9.,6.,90.,hiz=.08),pat(2,-10.5,4.,6.,19.,hiz=.13),pat(2,10.8,4.,6.,20.,hiz=.12,dt=.15,ters=1),pat(3,-13.,6.,6.,15.,hiz=.10,ters=1),pat(3,13.,6.,6.,15.,hiz=.10),su=None)
-S['h8']=sah(yer_(),arka(T=6.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(3.,9.,5.,92.,hiz=.11),pat(2,-10.5,2.5,5.,21.,hiz=.18),pat(2,11.,2.5,5.,22.,hiz=.17,dt=.15,ters=1),pat(3,-14.,5.,4.,16.,hiz=.14,ters=1),pat(3,14.,5.,4.,16.,hiz=.14),su=None)
-S['h9']=sah(yer_(),arka(T=4.3,b0=27.,b1=32.,y=13.,z=2.,en=95.),tuy(-3.,9.,5.,96.,hiz=.16),pat(2,-9.,1.5,7.,17.,hiz=.30),pat(2,9.4,1.5,7.,18.,hiz=.28,dt=.12,ters=1),pat(3,-11.,3.,6.,14.,hiz=.25,ters=1),pat(3,11.,3.,6.,14.,hiz=.25),
-    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.05,bas=1.9,gec=.5),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.0,bas=2.0,gec=.5,ters=1),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.45,bas=2.5,gec=.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.2,bas=2.7,gec=.45,fark=(.02,.14)),su=None)
+S['h5b']=sah(arka(T=9.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(-5.,9.,6.,90.,hiz=.08),pat(2,-10.5,4.,6.,19.,hiz=.13,ters=1),pat(2,10.8,4.,6.,20.,hiz=.12,dt=.15),pat(3,-13.,6.,6.,15.,hiz=.10,ters=1),pat(3,13.,6.,6.,15.,hiz=.10),su=None)
+S['h8']=sah(yer_(),arka(T=6.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(3.,9.,5.,92.,hiz=.11),pat(2,-10.5,2.5,5.,21.,hiz=.18,ters=1),pat(2,11.,2.5,5.,22.,hiz=.17,dt=.15),pat(3,-14.,5.,4.,16.,hiz=.14,ters=1),pat(3,14.,5.,4.,16.,hiz=.14),su=None)
+S['h9']=sah(yer_(),arka(T=4.3,b0=27.,b1=32.,y=13.,z=2.,en=95.),tuy(-3.,9.,5.,96.,hiz=.16),pat(2,-9.,1.5,7.,17.,hiz=.30,ters=1),pat(2,9.4,1.5,7.,18.,hiz=.28,dt=.12),pat(3,-11.,3.,6.,14.,hiz=.25,ters=1),pat(3,11.,3.,6.,14.,hiz=.25),
+    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.05,bas=1.9,gec=.5,ters=1),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.0,bas=2.0,gec=.5),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.45,bas=2.5,gec=.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.2,bas=2.7,gec=.45,fark=(.02,.14)),su=None)
 _ust=dict(k=14811,sat=.42,ex=.95,gam=1.35)
 def usten(t0=6.3,hiz=.45,en=150.,**q): return yer_(x=0.,y=4.,z=1.9,en=en,t0=t0,hiz=hiz,**q)      # tepeden bakista tum deniz
 S['a4']=sah(usten(en=170.),tuy(1.,8.,2.,70.,hiz=.2,egik=20),yan(-12.,1.,2.,40.),yan(13.,1.,2.,40.,ters=1))
@@ -88,7 +88,7 @@ _AK=dict(ton=(1.30,.93,.74)); _gk=dict(klip=dict(GK['klip'],ex=1.05,sat=.12,ton=
 S['e1']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40)); S['e2']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40))
 S['f12']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[arka(T=7.6,b0=0.,b1=0.1)][:0])
 S['g6l']=sah(arka(en=120.,b0=16.,b1=22.,T=3.7,y=40.,z=0.),uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
-S['h4p']=sah(usten(en=130.),su=1.9); S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16),su=None)
+S['h4p']=sah(usten(en=130.),su=1.9); S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
 
 # --- cesitlilik: her cekim bulutun/ufkun baska yerinden ve baska aninda baslar (ayni gok iki kez gorunmesin)
 import zlib
