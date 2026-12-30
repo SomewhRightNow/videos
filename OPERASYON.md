@@ -1091,3 +1091,6 @@ Toplam 682 izlenme: REKLAM 532, Shorts akışı 128, kanal sayfası 11, arama 6,
 The World Amazes, mpzVsDWpEww, 'A Lighthouse Keeper Opened His Door in a Giant Storm. How Did He Survive the Next Second?', 8:42, 2560x1440, kategori 28, 18 etiket, herkese açık 30.12 15:31 UTC. Yüklemeden sonra Content ID/bölge engeli yok (regionRestriction boş).
 Ders: ipte/halatta sarkan insan çekimi (vinç, tırmanış) küçük ekranda asılma gibi okunur -> topluluk kuralı riski. Her zaman oturaklı/kemerli, kollar halatı tutar, bacaklar bükük çizilir; teslimden önce 270 px genişlikte bak.
 
+
+## 30.12 YÜKLEME KAYDI: door1 kısası 'kapi'
+The World Amazes, -LB1eZGYa0s (Short, 27 sn, 1440x2560), 'This Lighthouse Keeper Has One Second. Why Isn't He Moving? 👀', kategori 28, 20 etiket, herkese açık 30.12 18:46 UTC, bölge engeli yok. Başlık BAŞLIK HEDEFLEME kuralına göre değişti (ilk 40 karakterde 'Lighthouse Keeper'); eski: 'He Has One Second. So Why Isn't He Moving?'.

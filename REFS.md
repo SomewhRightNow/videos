@@ -145,3 +145,7 @@ Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak tak
 - Yüz gösterilmez: arkadan, tepeden ya da uzaktan. Gerçek kişiye benzetme yok.
 - Aynı dosyada: `kale2()` (top çarpınca şişen file), `buyutme()` (yazıyı gerçekten büyüten büyüteç), `p19` (sahaya akan kalabalık), `yaprak()` (yapraklı sayaç).
 - Gerçek ses: Mixkit SFX (ücretsiz lisans, https://assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3): yuh 463, stat 2110/2111, zafer 462/3022, flaş patlatan gazeteciler 432, top vuruşu 2099, ıslıklı tribün 436, daktilo 1364/1365.
+
+## 30.12 YÜKLEME YARDIMCILARI
+- `_engine/tools/lfs_dal.sh <dal> - "<mesaj>" ad.mp4=/yol ad.jpg=/yol ...`: çalışma ağacına dokunmadan tek commit'lik yükleme dalı kurar (mp4 LFS, diğerleri düz). Önce `mkdir -p /dev/shm/k`. Sonra `git push --force-with-lease=<dal>:<eski sha> origin <dal>`; media.githubusercontent.com bağlantısı 200 + doğru boyut vermeli.
+- `_engine/tools/baslik_denet.py "<başlık>" --konu "a,b" --aciklama "<ilk satır>"`: başlık hedefleme denetimi (konu ilk 40 karakterde mi).
