@@ -1086,3 +1086,8 @@ Ders: CG dalga/sprey ekran kartı olmadan inandırıcı olmuyor; SU = GERÇEK G�
 
 ## 30.12 THE WORLD AMAZES TRAFİK KAYNAĞI (Analytics API, 15-30.12, 5 uzun + Lc7shLFfm1o; veri ~2 gün geriden gelir)
 Toplam 682 izlenme: REKLAM 532, Shorts akışı 128, kanal sayfası 11, arama 6, abone/ana sayfa 3, diğer 2, ÖNERİLEN 0. Yani YouTube uzun videoları henüz hiç önermemiş; reklam izleyicisi ort. 25 sn izledi. Başlık kuralı tek başına çözmez; Studio > Erişim'den gösterim + TO gerekiyor.
+
+## 30.12 YÜKLEME KAYDI: door1 filmi
+The World Amazes, mpzVsDWpEww, 'A Lighthouse Keeper Opened His Door in a Giant Storm. How Did He Survive the Next Second?', 8:42, 2560x1440, kategori 28, 18 etiket, herkese açık 30.12 15:31 UTC. Yüklemeden sonra Content ID/bölge engeli yok (regionRestriction boş).
+Ders: ipte/halatta sarkan insan çekimi (vinç, tırmanış) küçük ekranda asılma gibi okunur -> topluluk kuralı riski. Her zaman oturaklı/kemerli, kollar halatı tutar, bacaklar bükük çizilir; teslimden önce 270 px genişlikte bak.
+
