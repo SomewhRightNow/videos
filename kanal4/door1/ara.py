@@ -1,7 +1,7 @@
 # ara.py <ad> <sure> : RF kare/sn (PNG+EXR vektor/derinlik) -> 24 fps; SU varsa 1440p'de hareketli su eklenir. Cikti /dev/shm/door/s/<ad>.mp4   (kopya kaynak: ball1/ara.py)
 import sys,glob,os,ctypes,json,numpy as np,cv2,OpenEXR,subprocess
 sys.path.insert(0,'/home/user/Filmler/kanal4/door1'); from concurrent.futures import ThreadPoolExecutor
-ad=sys.argv[1]; T=float(sys.argv[2]); D=f'/dev/shm/door/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; RF=json.load(open(D+'/kam.json'))['rf']; cv2.setNumThreads(1); KR=[float(x) for x in os.environ['KR'].split(',')] if os.environ.get('KR') else None
+ad=sys.argv[1]; T=float(sys.argv[2]); SZ=os.environ.get('SUSUZ')=='1'; DD='d' if os.environ.get('DIK') else ''; D=f'/dev/shm/door/{"p" if SZ else "s"}{DD}/{ad}'; RF=json.load(open(D+'/kam.json'))['rf']; cv2.setNumThreads(1); KR=[float(x) for x in os.environ['KR'].split(',')] if os.environ.get('KR') else None
 import sulu; SU=sulu.SU.get(ad.rstrip('_')); PS=sulu.PUS.get(ad.rstrip('_')); import su as sm,civa; DM=civa.KUR.get(ad.rstrip('_')); DM=DM and DM(T); PV=json.load(open(D+'/kam.json')).get('heli'); import pervane
 def vek(f):
     g={}
@@ -10,20 +10,22 @@ def vek(f):
             if '.Vector.' in k: g[k[-1]]=v.pixels
             if k.endswith('Depth.Z'): z=v.pixels.astype(np.float32).copy()
     c=np.ascontiguousarray; return c(np.stack([g['X'],-g['Y']],-1).astype(np.float32)),c(np.stack([-g['Z'],g['W']],-1).astype(np.float32)),c(np.minimum(z,1e6))
-F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(D+'/[0-9]*.exr')); im={}; ve={}
+F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(D+'/[0-9]*.exr')); im={}; ve={}; imA={}
 def al(f):
     if f not in im:
-        im[f]=cv2.imread(f'{D}/{f:04d}.png').astype(np.float32); ve[f]=vek(f)
+        g=cv2.imread(f'{D}/{f:04d}.png',-1).astype(np.float32); ve[f]=vek(f)
+        if SZ: a_=g[...,3:]/255; im[f]=np.ascontiguousarray(g[...,:3]*a_); imA[f]=np.ascontiguousarray(np.repeat(a_*255,3,-1)); [imA.pop(k) for k in list(imA) if k<f-3]
+        else: im[f]=g[...,:3]
         if f==F[0]: ve[f]=(-ve[f][1],)+ve[f][1:]
         if f==F[-1]: ve[f]=(ve[f][0],-ve[f][0],ve[f][2])
         for k in [k for k in im if k<f-3]: im.pop(k); ve.pop(k)
     return im[f],ve[f]
 H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; C=ctypes.CDLL('/dev/shm/door/splat.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8); K5=np.ones((7,7),np.uint8); KNR=ad.rstrip('_') in ('c0','c3','c4','i6a')   # calisma odasi: odak disi kenarlarda tirtik -> dar bantta ortanca
 def sac(I,v,u): o=np.empty((H,W,3),np.float32); w=np.empty((H,W),np.float32); z=np.empty((H,W),np.float32); e=np.empty((H,W),np.float32); C.splat(fp(I),fp(v[0]),fp(v[1]),fp(v[2]),H,W,fl(u),fp(o),fp(w),fp(z),fp(e)); return o,w,z,e
-def kare(t):
-    p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k)
+def kare(t,I=None):
+    p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k); A=A if I is None else I[k]
     if u<1e-3: return A,va[2]
-    B,vb=al(k+1); a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),fp(a[3]),fp(b[3]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
+    B,vb=al(k+1); B=B if I is None else I[k+1]; a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),fp(a[3]),fp(b[3]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
     if m.any():
         g=(1-m).astype(np.float32)
         for r in (3,5,9,21,61,181):
@@ -59,17 +61,24 @@ def tek(i,HV):
     q=1 if hz[k]<1. or os.environ.get('Q1') else 3 if hz[k]<3.2 else 5 if hz[k]<6 else min(11,2*int(hz[k]*.4)+1); ts=[i/24+(j/(q-1)-.5)*.5/24 if q>1 else i/24 for j in range(q)]
     for t in ts: k=int(min(max(t*RF,0),F[-1]-1e-4)); al(k); al(k+1)
     R=list(HV.map(kare,ts)); s=sum(x[0] for x in R)/q
+    if SZ:
+        AL=sum(x[0] for x in HV.map(lambda t:kare(t,imA),ts))/q; bu=lambda x:cv2.resize(x,(W*2,H*2),interpolation=cv2.INTER_CUBIC); AL=np.clip(bu(AL[...,0])/255,0,1); b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.5,cv2.GaussianBlur(b,(5,5),0),-.5,0),0,255*AL[...,None]); Z=cv2.resize(R[q//2][1],(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; L,Rk,mm=GK.al(t); s=GS.ciz(b,AL,Z,L,Rk,mm/36*max(W,H)*2,t,SK)
+        if PV: s=pervane.ciz(s.astype(np.float32),Z,kam,t,PV)
+        return np.clip(s+.5,0,255).astype(np.uint8)
     if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_
     if SU or DM or PV:
         Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=civa.ciz(b,Z,kam,t,DM) if DM else sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{})) if SU else b
         if PV: s=pervane.ciz(s,Z,kam,t,PV)
     return np.clip(s+.5,0,255).astype(np.uint8)
+if SZ: import gercek_su as GS,kartlar; SK=kartlar.S[ad.rstrip('_')]; GK=GS.Kam24(D+'/kam.json')
 if SU or DM or PV: kam=sm.Kamera(D+'/kam.json')
 if SU: uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
 HV=ThreadPoolExecutor(2)
 if KR:
     for t in KR: cv2.imwrite(f'/dev/shm/door/k/{ad}_{t:g}.png',tek(round(t*24),HV))
     print('KARELER',ad,KR); sys.exit()
-n=int(round(T*24)); k=2 if SU or DM or PV else 1; o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{D}.tmp.mp4'],stdin=subprocess.PIPE)
-for i in range(n): o.stdin.write(tek(i,HV).tobytes())
-o.stdin.close(); o.wait(); os.rename(f'{D}.tmp.mp4',f'{D}.mp4'); print('ARA',ad,n,'kare',flush=True)
+n=int(round(T*24)); k=2 if SU or DM or PV or SZ else 1; CK=f'/dev/shm/door/s{DD}/{ad}'; os.makedirs(os.path.dirname(CK),exist_ok=True); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{CK}.tmp.mp4'],stdin=subprocess.PIPE)
+PA=os.environ.get('PARCA')
+if PA: i0,i1=[int(x) for x in PA.split(',')]
+for i in (range(i0,i1) if PA else range(n)): o.stdin.write(tek(i,HV).tobytes())
+o.stdin.close(); o.wait(); os.rename(f'{CK}.tmp.mp4',f'{CK}.mp4'); print('ARA',ad,n,'kare',flush=True)
