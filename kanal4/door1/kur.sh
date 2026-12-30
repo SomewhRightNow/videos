@@ -8,5 +8,7 @@ python3 ../../_engine/tools/polyhaven.py $D/ph $(cat $P/varlik.txt) > $D/ph.log 
 # gercek deniz klipleri (Mixkit Free License)
 (cd /dev/shm/su_hd; tr ' ' '\n' < $P/deniz_klip.txt | xargs -P 8 -I{} sh -c '[ -s {}.mp4 ] || curl -sf -m 90 -A "Mozilla/5.0" -o {}.mp4 https://assets.mixkit.co/videos/{}/{}-720.mp4 || echo yok {}') &
 wait
+python3 heli_boya.py >/dev/null 2>&1; python3 ../../_engine/tools/polyhaven.py $D/ph tex:knitted_fleece tex:denim_fabric_06 >/dev/null 2>&1      # helikopter boyasi + bekci kumaslari
+cp toplu.sh bak.sh onay.py /dev/shm/k/; chmod +x /dev/shm/k/*.sh
 [ -s $D/kisi.blend ] || cp /home/user/door_tmp/ek/kisi.blend $D/ 2>/dev/null
 echo KURULDU $(ls $D/ph | wc -l) varlik $(ls /dev/shm/su_hd | wc -l) klip

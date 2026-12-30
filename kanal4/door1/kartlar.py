@@ -35,7 +35,7 @@ S['a8']=sah(yer_(),arka(en=165.,b0=26.,b1=32.,T=5.7,y=16.,don=-15,x=14.),tuy(2.,
 S['h5b']=sah(arka(T=9.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(-5.,9.,6.,90.,hiz=.08),pat(2,-10.5,4.,6.,(9.,20.,9.),hiz=.13,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,10.8,4.,6.,(10.,21.,9.),hiz=.12,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-13.,6.,6.,15.,hiz=.10,ters=1),pat(3,13.,6.,6.,15.,hiz=.10),su=None)
 S['h8']=sah(yer_(),arka(T=6.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(3.,9.,5.,92.,hiz=.11),pat(2,-10.5,2.5,5.,(9.,21.,6.5),hiz=.18,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,11.,2.5,5.,(9.5,22.,6.5),hiz=.17,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-14.,5.,4.,16.,hiz=.14,ters=1),pat(3,14.,5.,4.,16.,hiz=.14),su=None)
 S['h9']=sah(yer_(),arka(T=4.3,b0=27.,b1=32.,y=13.,z=2.,en=95.),tuy(-3.,9.,5.,96.,hiz=.16),pat(2,-8.8,1.5,7.6,(7.5,16.,4.4),hiz=.30,dt=-.25,ters=1,fark=(.10,.66),gam=2.9,net=1.6),pat(2,9.2,1.5,7.6,(8.,17.,4.4),hiz=.28,dt=-.15,fark=(.10,.66),gam=2.9,net=1.6),pat(3,-11.,4.,7.,9.,hiz=.25,ters=1,fark=(.10,.66),gam=2.9),pat(3,11.,4.,7.,9.,hiz=.25,fark=(.10,.66),gam=2.9),
-    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.05,bas=1.9,gec=.5,ters=1),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.0,bas=2.0,gec=.5),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.45,bas=2.5,gec=.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.2,bas=2.7,gec=.45,fark=(.02,.14)),su=None)
+    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.05,bas=1.9,gec=.5,yum=(.42,.12,.16),ters=1),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.0,bas=2.0,gec=.5,yum=(.42,.12,.16)),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.45,bas=2.5,gec=.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.2,bas=2.7,gec=.45,fark=(.02,.14)),su=None)
 _ust=dict(k=14811,sat=.42,ex=.95,gam=1.35)
 def usten(t0=6.3,hiz=.45,en=150.,**q): return yer_(x=0.,y=4.,z=1.9,en=en,t0=t0,hiz=hiz,**q)      # tepeden bakista tum deniz
 S['a4']=sah(usten(en=170.),tuy(1.,8.,2.,70.,hiz=.2,egik=20),yan(-12.,1.,2.,40.),yan(13.,1.,2.,40.,ters=1))
@@ -90,6 +90,13 @@ S['f12']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[arka(T=7.6,b0=0.,b1=0.1)][:0])
 S['g6l']=sah(arka(en=120.,b0=16.,b1=22.,T=3.7,y=40.,z=0.),uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
 S['h4p']=sah(usten(en=130.),su=1.9); S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
 
+# --- dikey kisalarin kendi cekimleri + kapanis (o1,o9)
+S['k1']=S['k10']=sah(yer_(),arka(T=3.,b0=20.,b1=26.,y=15.,z=1.,en=110.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,(11.,20.,2.6),hiz=.30,ters=1),pat(2,11.,2.,4.,(12.,21.,2.6),hiz=.28,dt=.15))
+S['k5']=sah(yer_(),arka(en=110.,T=2.2,b0=22.,b1=27.,y=12.,x=-4.,don=72),pat(3,-2.,9.5,4.,22.,hiz=.25))
+S['n9']=sah(yer_(x=2.),arka(en=120.,T=2.4,b0=22.,b1=27.,y=14.,don=-50,x=8.),tuy(4.,7.,3.,70.),yan(-9.,-3.,1.,42.))
+S['f4c']=sah(usten(en=130.),su=None)
+S['o1']=S['o9']=sah(yer_(en=130.),pat(3,-10.,2.,1.5,8.,hiz=.22),uf=UF); S['f4a']=sah(yer_(en=130.),uf=UF)
+S['f5']=S['f6b']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
 # --- cesitlilik: her cekim bulutun/ufkun baska yerinden ve baska aninda baslar (ayni gok iki kez gorunmesin)
 import zlib
 for _a,_s in S.items():

@@ -1,4 +1,5 @@
 ## 30.12 11:45 TR — SU YENİLEME + YÜKLEME DURDURULDU (en güncel)
+- (12:30 TR) DURUM: acilis (a1), a8, dev dalga (g1.py, dogrudan 48526) bitti; kullaniciya eski/yeni acilis ornegi gonderildi. Kalan plakalar plaka.py ile (/dev/shm/door/p), 24 fps birlestirme onay.py kuyrugu (/dev/shm/k/onay.txt) ile. Sonra: dikey plakalar (DIK=1), film.py/bitir ile kurgu, kisalar, kapaklar, denetimler, up-door1 + up-door1kisa dallari yenilenir. YUKLEME YOK.
 - Kullanıcı: 'burda ekran kartı gibi olmamış sular vs' + 'bişey yükleme'. HİÇBİR ŞEY YÜKLEME/YAYINLAMA; yeniden 'yükle' demesi gerekir.
 - Levha kısası kanala GİZLİ çıktı (mYfYknnII50, kapak takılı, 12 dil ve altyazı EKLENMEDİ). Zamanlanmış görev bir kez çalıştı ve bitti. Kullanıcı 'yükle' derse: videos.update (kisa_meta.py 'tabela') -> 9 altyazı -> public.
 - door1 filmi + 3 kısası eski sulu haliyle yayınlanmaz. Yeni yöntem: kule 3D (SUSUZ=1, saydam zemin) + gerçek dalga görüntüsü bindirme. Kod: kanal4/door1/{kur.sh, plaka.py, gercek_su.py, kartlar.py, ara.py (SUSUZ=1), bekci.py}.
