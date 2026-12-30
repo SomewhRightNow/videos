@@ -203,11 +203,20 @@ def e6():                                                       # ayak genisler 
     insaat(su_=False); yukselen([(0,40.),(T,40.)],ust=False); [o.__setattr__('hide_render',False) for o in bpy.data.objects if o.name.split('.')[0] in ('kor','sac','fo1','fo2','fo3','lamba')]; ayak(L=[(0,.62),(T*.12,.62),(T*.50,1.),(T,1.)]); b=pbr('btn','concrete_floor_worn_001',.35,(.95,.93,.86),nor=.9,uv='obj',puruz=.8,kir=.4); h=halka([(5.4,8.9),(5.4,13.2),(5.0,13.5),(4.2,13.5)],8,math.pi/8,b,'bhalka'); t1=T*.60; k=[(0,.02),(t1,.02),(t1+T*.22,1.),(T,1.)]
     for t,s in k: h.scale=(1,1,s); h.location.z=8.9*(1-s); h.keyframe_insert('scale',frame=t*RF); h.keyframe_insert('location',frame=t*RF)
     deniz(0.,z=2.2,olcek=1.7); cam([(0,(-8,-18.5,11.)),(T,(9,-19,14.))],[(0,(0,-1,9.)),(T,(0,0,11.))],mm=29); bitir(.5)
+def su_kesiti(d,y0=-.13):                                                # denizi kesit duzleminde temiz keser: onde su yok, iki yanda suyun kesiti gorunur
+    import bmesh
+    g=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(d.evaluated_get(g),preserve_all_data_layers=True,depsgraph=g); M=d.matrix_world.copy(); bm=bmesh.new(); bm.from_mesh(me); I=M.inverted()
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if (M@v.co).y<y0-1.5],context='VERTS'); r=bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=I@V((0,y0,0)),plane_no=(I.to_3x3()@V((0,1,0))).normalized(),clear_inner=True); K=sorted({(round((M@v.co).x,3),(M@v.co).z) for v in r['geom_cut'] if isinstance(v,bmesh.types.BMVert)}); bm.to_mesh(me); bm.free()
+    for m in list(d.modifiers): d.modifiers.remove(m)
+    d.data=me; X=np.linspace(-74,74,900); Z=np.interp(X,[k[0] for k in K],[k[1] for k in K]); u=np.clip((np.abs(X)-9.6)/30,0,1); alt=np.minimum(Z-.02,1.42-17.*u**1.25-.35*np.sin(X*.9)*np.minimum(u*6,1)-.2*np.sin(X*2.3+1)*np.minimum(u*6,1)); ic=np.abs(X)<8.8; alt=np.where(ic,Z-.01,alt)
+    P=[(x,y0-.01,z) for x,z in zip(X,Z)]+[(x,y0-.01,z) for x,z in zip(X,alt)]; n=len(X); q=duz('su_ks',(.003,.040,.052),.18); b=bs(q); nt=q.node_tree; N=nt.nodes.new; LK=nt.links.new; tc=N('ShaderNodeTexCoord'); sx=N('ShaderNodeSeparateXYZ'); LK(tc.outputs['Object'],sx.inputs[0]); mr=N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=-14.; mr.inputs['From Max'].default_value=2.8; LK(sx.outputs[2],mr.inputs[0]); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.10,1,.42); LK(tc.outputs['Object'],mp.inputs[0]); tn=N('ShaderNodeTexNoise'); tn.inputs['Scale'].default_value=1.1; tn.inputs['Detail'].default_value=7; tn.inputs['Distortion'].default_value=1.4; LK(mp.outputs[0],tn.inputs['Vector']); mm=N('ShaderNodeMath'); mm.operation='MULTIPLY'; LK(mr.outputs[0],mm.inputs[0]); LK(tn.outputs[0],mm.inputs[1]); cr=N('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.05; e[0].color=(.001,.010,.016,1); e[1].position=.72; e[1].color=(.020,.170,.190,1); LK(mm.outputs[0],cr.inputs[0]); LK(cr.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=.42; mesh('su_ks',P,[(i,i+1,n+i+1,n+i) for i in range(n-1)],[q])
+    
+    for sg in (-1,1): v,fc=boru([(x,y0-.03,z) for x,z in zip(X,Z) if x*sg>9.0],.04,5,False); mesh('su_cz',v,fc,[parla('su_cz',(.45,.85,.95),.7)])
 def kesit_dunya(halat=True,L=None,z1=-16.,yakin=False):                     # kayanin icine dogru kesit + uc halat
     firtina(kesik=(9.4,29.5),kapi=False,dalga=False,su_=False); k=pbr('kk','seaside_rock',.16,(.75,.70,.62),nor=1.3,uv='obj',puruz=.8); o=kutu(0,6.2,-13.5,150,12.6,30.,k,'yer'); B=bpy.data.objects['sahanlik']; K=[]; kt=kutu(0,-6.5,3.,40,12.7,14.5,k,'kes'); oy(B,kt); s=bpy.context.scene.collection.objects
     hm=parla('hlt',(1,.34,.07),2.2,(.5,.3,.1),.3)
     for i,x in enumerate((-1.75,0.,1.75)):
-        kutu(x,-.10,(z1+9)/2-.5,.42,.10,9.-z1+1,duz('del',(.008,.008,.009),.9)); kutu(x,-.05,20.,.75,.55,.5,duz('bas_',(.10,.11,.12),.35,Metallic=.9)); 
+        kutu(x,-.13,(z1+9)/2-.5,.42,.10,9.-z1+1,duz('del',(.008,.008,.009),.9)); kutu(x,-.05,20.,.75,.55,.5,duz('bas_',(.10,.11,.12),.35,Metallic=.9)); 
         if halat:
             c=halka([(.085,z1),(.085,20.)],12,0,hm,'halat',smooth=True); c.location=(x,-.22,0)
             for t,v in (L or [(0,1.)]): c.scale=(1,1,v); c.location.z=20*(1-v); c.keyframe_insert('scale',frame=t*RF); c.keyframe_insert('location',frame=t*RF)
@@ -218,7 +227,7 @@ def kesit_dunya(halat=True,L=None,z1=-16.,yakin=False):                     # ka
                     zz=np.linspace(z1,-4.,150); P=[(x+hl*.036*math.cos(6.283*k_/n+z*(3.2 if hl%2 else -2.6)),-.24+hl*.036*math.sin(6.283*k_/n+z*(3.2 if hl%2 else -2.6)),z) for z in zz]; v,f=boru(P,.0185,7); mesh('tel',v,f,[ck])
             [nokta(x+.16,-.55,z,26.,(1,.52,.20),.05) for z in (-14.2,-12.0,-9.8,-7.6)]
         a=halka([(.40,z1-.4),(.41,z1-.3),(.36,z1+.3),(.30,z1+1.0),(.20,z1+1.55),(.13,z1+1.8),(.125,z1+1.86)],40,0,duz('tut',(.20,.19,.18),.42,Metallic=.85),'tut',smooth=True); a.location=(x,-.22,0)
-    d=deniz(0.,z=2.2,olcek=1.2); d.location.y=.35; alan((-10,-22,0),(0,0,-7),5200,8,(.7,.84,1.)); alan((12,-16,-10),(0,0,-9),1800,6,(1,.72,.46)); return hm
+    d=deniz(0.,z=2.2,olcek=1.2); su_kesiti(d); alan((-10,-22,0),(0,0,-7),5200,8,(.7,.84,1.)); alan((12,-16,-10),(0,0,-9),1800,6,(1,.72,.46)); return hm
 def e7(): kesit_dunya(L=[(0,.0001),(T*.16,.0001),(T*.62,1.),(T,1.)]); cam([(0,(-6,-34,17.)),(T*.60,(-3,-31,-1.)),(T,(1,-44,3.))],[(0,(0,0,15.)),(T*.60,(0,0,-6.)),(T,(0,0,3.))],mm=32); bitir(.5)
 def halat_yakin(pas=False,kop=0):
     """cok telli celik halat: 1+6+12+18 tel, sarmal"""
