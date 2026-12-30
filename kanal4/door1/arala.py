@@ -1,10 +1,11 @@
 # arala.py <ad..> : SUSUZ plaka -> 24 fps + gercek deniz (ara.py), parca parca kosut. DIK=1 dikey. ISCI=<kosut parca, 3>
-import subprocess,os,sys,json,math,time; from concurrent.futures import ThreadPoolExecutor
+import subprocess,os,sys,json,math,time,shutil; from concurrent.futures import ThreadPoolExecutor
 P='/home/user/Filmler/kanal4/door1'; sys.path.insert(0,P); from plan import cekim; DK=os.environ.get('DIK')=='1'; C={c['ad']:c for c in cekim()}; N=int(os.environ.get('ISCI','3')); K='/dev/shm/door/s'+('d' if DK else '')
 if DK: import kisa_plan as kp; SU=kp.sahneler()
 for ad in sys.argv[1:]:
     t0=time.time(); T=SU[ad] if DK else round(C[ad]['b']-C[ad]['a']+.12,2); n=int(round(T*24)); m=N*2; S=[(n*i//m,n*(i+1)//m) for i in range(m)]
-    def is_(p): return subprocess.run(['nice','-n','2',sys.executable,P+'/ara.py',ad,str(T)],env=dict(os.environ,SUSUZ='1',PARCA=f'{p[0]},{p[1]}',OMP_NUM_THREADS='2'),capture_output=True,text=True)
+    DN=f'/dev/shm/k/donuk_{ad}_{int(DK)}'; os.makedirs(DN,exist_ok=True); [shutil.copy(f'{P}/{f}',DN) for f in ('kartlar.py','gercek_su.py')]
+    def is_(p): return subprocess.run(['nice','-n','2',sys.executable,P+'/ara.py',ad,str(T)],env=dict(os.environ,SUSUZ='1',DONUK=DN,PARCA=f'{p[0]},{p[1]}',OMP_NUM_THREADS='2'),capture_output=True,text=True)
     with ThreadPoolExecutor(N) as H: R=list(H.map(is_,S))
     B=[f'{K}/{ad}.{a:04d}.mp4' for a,b in S]
     if any(r.returncode for r in R): print('HATA',ad,[r.stderr[-300:] for r in R if r.returncode][:1],flush=True); continue

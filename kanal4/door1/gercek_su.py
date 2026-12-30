@@ -47,9 +47,9 @@ def kaynak(d,t):
     if d.get('net'): g=np.clip(cv2.addWeighted(g,1+d['net'],cv2.GaussianBlur(g,(0,0),6),-d['net'],0),0,1)
     X=np.linspace(0,1,w,dtype=f32)[None]; Y=np.linspace(0,1,h,dtype=f32)[:,None]; s,u,al=d.get('yum',(.12,.12,.08))
     n=_gur(h,w,int(d['k'])%97)*d.get('dal',.10)                                         # kenar solmasi dalgali: duz cizgi gorunmesin
-    if s: a=a*ss(X+n,0,s)*ss(1-X+n,0,s)
-    if u: a=a*ss(Y+n,0,u)
-    if al: a=a*ss(1-Y+n,0,al)
+    if s: a=a*ss(X+n,0,s)*ss(1-X+n,0,s)*ss(X,0,s*.8)*ss(1-X,0,s*.8)      # sinirda kesin sifir
+    if u: a=a*ss(Y+n,0,u)*ss(Y,0,u*.8)
+    if al: a=a*ss(1-Y+n,0,al)*ss(1-Y,0,al*.6)
     if d.get('ust'):                                             # dalga sirti cizgisi: ustundeki sakin deniz atilir. [(x,y)..] kart icinde
         P=np.array(d['ust'](t) if callable(d['ust']) else d['ust'],f32); yy=np.interp(X[0],P[:,0],P[:,1]).astype(f32)[None]; a=a*ss(Y-yy+n*.5,-d.get('ukat',.03),d.get('ukat',.03))
     if d.get('sirt'): a=a*sirt(g,d)

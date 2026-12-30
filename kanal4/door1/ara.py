@@ -70,7 +70,9 @@ def tek(i,HV):
         Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=civa.ciz(b,Z,kam,t,DM) if DM else sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{})) if SU else b
         if PV: s=pervane.ciz(s,Z,kam,t,PV)
     return np.clip(s+.5,0,255).astype(np.uint8)
-if SZ: import gercek_su as GS,kartlar; SK=kartlar.S[ad.rstrip('_')]; GK=GS.Kam24(D+'/kam.json')
+if SZ:
+    if os.environ.get('DONUK'): sys.path.insert(0,os.environ['DONUK'])      # arala.py'nin dondurdugu kopya: is surerken kartlar.py degisse de parcalar ayni kalir
+    import gercek_su as GS,kartlar; SK=kartlar.S[ad.rstrip('_')]; GK=GS.Kam24(D+'/kam.json')
 if SU or DM or PV: kam=sm.Kamera(D+'/kam.json')
 if SU and not SZ: uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
 HV=ThreadPoolExecutor(2)
