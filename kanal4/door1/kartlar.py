@@ -88,7 +88,7 @@ _AK=dict(ton=(1.30,.93,.74)); _gk=dict(klip=dict(GK['klip'],ex=1.05,sat=.12,ton=
 S['e1']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40)); S['e2']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40))
 S['f12']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[arka(T=7.6,b0=0.,b1=0.1)][:0])
 S['g6l']=sah(arka(en=120.,b0=16.,b1=22.,T=3.7,y=40.,z=0.),uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
-S['h4p']=sah(usten(en=130.),su=1.9); S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
+S['h4p']=S['h4']; S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
 
 # --- dikey kisalarin kendi cekimleri + kapanis (o1,o9)
 S['k1']=S['k10']=sah(yer_(),arka(T=3.,b0=20.,b1=26.,y=15.,z=1.,en=110.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,(11.,20.,2.6),hiz=.30,ters=1),pat(2,11.,2.,4.,(12.,21.,2.6),hiz=.28,dt=.15))
@@ -97,6 +97,8 @@ S['n9']=sah(yer_(x=2.),arka(en=120.,T=2.4,b0=22.,b1=27.,y=14.,don=-50,x=8.),tuy(
 S['f4c']=sah(usten(en=130.),su=None)
 S['o1']=S['o9']=sah(yer_(en=130.),pat(3,-10.,2.,1.5,8.,hiz=.22),uf=UF); S['f4a']=sah(yer_(en=130.),uf=UF)
 S['f5']=S['f6b']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
+for _a in ('e7','i5','i8'): S[_a]=sah(yer_(y=52.,en=104.,z=2.),uf=UF,su=None)      # kaya kesiti: deniz yalniz kesit duzleminin arkasinda
+S['kapA']=S['kapB']=sah(yer_(),arka(T=1.,b0=27.,b1=27.,y=14.,z=1.,en=120.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,21.,ters=1),pat(2,11.,2.,4.,22.,dt=.15))
 # --- cesitlilik: her cekim bulutun/ufkun baska yerinden ve baska aninda baslar (ayni gok iki kez gorunmesin)
 import zlib
 for _a,_s in S.items():

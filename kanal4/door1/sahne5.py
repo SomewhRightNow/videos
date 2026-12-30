@@ -14,3 +14,8 @@ def n9():                                                       # halat kisasi k
 def k5(): firtina(kesik=None,H=20.,dy=9.,kapi_ac=0.); cam([(0,(33.,-7.,8.)),(T,(27.,-13.,10.))],[(0,(-1.,4,16.)),(T,(0,2,17.))],mm=30); bitir(.45)
 def post():                                                    # duvardaki poster: butun kule + onu saran dalga + kapidaki bekci (dikey tek kare; kendi 3D canlandirmamiz)
     firtina(kesik=None,H=25.,dy=8.5); Y0(); cam([(0,(5.5,-88.,26.)),(T,(5.4,-87.6,26.))],[(0,(0,0,25.5)),(T,(0,0,25.5))],mm=62); bitir(.55)
+
+# --- kapaklar (tek kare; SUSUZ plaka + gercek_su): GEN=2560 ile cizilir
+def _kap(k,b,mm): firtina(kesik=KES); Y0(); cam([(0,k),(T,k)],[(0,b),(T,b)],mm=mm,sars=0); bitir(.35)
+def kapA(): _kap((.5,-24.,15.2),(-3.4,0,14.),34)
+def kapB(): _kap((-1.5,-17.5,12.6),(-2.9,0,12.6),33)

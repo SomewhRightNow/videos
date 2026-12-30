@@ -7,7 +7,7 @@ def ss(x,a,b): x=np.clip((x-a)/(b-a),0,1); return x*x*(3-2*x)
 class Klip:
     """sirali okur; hiz<1 ise iki kare arasi optik akisla"""
     H={}
-    def __init__(s,k): s.v=cv2.VideoCapture(f'{KL}/{k}.mp4'); assert s.v.isOpened(),k; s.f=s.v.get(5); s.n=int(s.v.get(7)); s.i=-1; s.o={}; s.d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); s.a={}
+    def __init__(s,k): s.v=cv2.VideoCapture(f'{KL}/{k}.mp4',cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,1]); assert s.v.isOpened(),k; s.f=s.v.get(5); s.n=int(s.v.get(7)); s.i=-1; s.o={}; s.d=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); s.a={}
     def kare(s,i):
         i=int(np.clip(i,0,s.n-2))
         if i in s.o: return s.o[i]
@@ -23,9 +23,13 @@ class Klip:
         if u>.92: return B
         if i not in s.a: a,b=[cv2.resize(cv2.cvtColor(x,6),None,fx=.5,fy=.5,interpolation=3) for x in (A,B)]; s.a={i:[cv2.resize(s.d.calc(q,w,None),(A.shape[1],A.shape[0]))*2 for q,w in ((a,b),(b,a))]}
         F,G=s.a[i]; h,w=A.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype=f32),np.arange(h,dtype=f32)); a=cv2.remap(A,X-F[...,0]*u,Y-F[...,1]*u,1,borderMode=2); b=cv2.remap(B,X-G[...,0]*(1-u),Y-G[...,1]*(1-u),1,borderMode=2); return cv2.addWeighted(a,1-u,b,u,0)
-def klip(k):
-    if k not in Klip.H: Klip.H[k]=Klip(k)
-    return Klip.H[k]
+def klip(k,kat=0):                                               # kat: ayni klibi kullanan her katman kendi okuyucusuyla SIRALI okur (geri sarma yok)
+    if (k,kat) not in Klip.H: Klip.H[k,kat]=Klip(k)
+    return Klip.H[k,kat]
+_TM={}
+def temiz(k,t):
+    if (k,t) not in _TM: q=Klip(k); _TM[k,t]=q.kare(int(t*q.f)).copy(); q.v.release()
+    return _TM[k,t]
 import ctypes as _c
 if not os.path.exists('/dev/shm/door/hizli.so'): os.system('cd /home/user/Filmler/kanal4/door1 && gcc -Ofast -march=native -fopenmp -shared -fPIC -o /dev/shm/door/hizli.so hizli.c -lm')
 _Z=_c.CDLL('/dev/shm/door/hizli.so'); _f=_c.c_float; _p=lambda a:a.ctypes.data_as(_c.c_void_p); _d=lambda a:np.ascontiguousarray(a,f32)
@@ -36,14 +40,14 @@ def renk_eski(f,ex=1.,sat=.35,gam=1.,ton=(.97,1.,1.02),tav=.86):
     y=f@np.array([.11,.59,.30],f32); y=y[...,None]; f=(y+(f-y)*sat)*np.array(ton[::-1],f32); f=np.clip(f*ex,0,4)**gam; return tav*(1-np.exp(-f/tav*1.15))
 def kaynak(d,t):
     """kart -> BGR float 0..1 + alfa"""
-    g=klip(d['k']).al(d.get('t0',0)+t*d.get('hiz',1.)); h,w=g.shape[:2]; x0,y0,x1,y1=d.get('kes',(0,0,1,1)); g=g[int(y0*h):int(y1*h),int(x0*w):int(x1*w)]
+    g=klip(d['k'],id(d)).al(d.get('t0',0)+t*d.get('hiz',1.)); h,w=g.shape[:2]; x0,y0,x1,y1=d.get('kes',(0,0,1,1)); g=g[int(y0*h):int(y1*h),int(x0*w):int(x1*w)]
     if d.get('ters'): g=g[:,::-1]
     if d.get('br',0)>0: g=cv2.GaussianBlur(g,(0,0),d['br'])
     g=g.astype(f32)/255; h,w=g.shape[:2]; a=np.ones((h,w),f32)
     if d.get('an'):                                              # anahtar: kopuk/sprey yuksek kirmizi, su dusuk
         lo,hi=d['an']; q=g[...,2]; mn=g.min(-1); q=q*.55+mn*.45; a=ss(q,lo,hi)
     if 'temiz' in d:                                             # sabit kamera: temiz kareyle fark = yalniz patlayan su
-        c=klip(d['k']).al(d['temiz']); c=c[int(y0*c.shape[0]):int(y1*c.shape[0]),int(x0*c.shape[1]):int(x1*c.shape[1])]; c=(c[:,::-1] if d.get('ters') else c).astype(f32)/255; q=cv2.GaussianBlur(np.maximum(g-c,0).max(-1)+np.maximum(c-g,0).max(-1)*d.get('eksi',.5),(0,0),1.2); a=a*ss(q,*d['fark'])
+        c=temiz(d['k'],d['temiz']); c=c[int(y0*c.shape[0]):int(y1*c.shape[0]),int(x0*c.shape[1]):int(x1*c.shape[1])]; c=(c[:,::-1] if d.get('ters') else c).astype(f32)/255; q=cv2.GaussianBlur(np.maximum(g-c,0).max(-1)+np.maximum(c-g,0).max(-1)*d.get('eksi',.5),(0,0),1.2); a=a*ss(q,*d['fark'])
     if d.get('net'): g=np.clip(cv2.addWeighted(g,1+d['net'],cv2.GaussianBlur(g,(0,0),6),-d['net'],0),0,1)
     X=np.linspace(0,1,w,dtype=f32)[None]; Y=np.linspace(0,1,h,dtype=f32)[:,None]; s,u,al=d.get('yum',(.12,.12,.08))
     n=_gur(h,w,int(d['k'])%97)*d.get('dal',.10)                                         # kenar solmasi dalgali: duz cizgi gorunmesin
