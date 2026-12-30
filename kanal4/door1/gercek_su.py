@@ -88,10 +88,17 @@ def gok_hdr():
     if 'gok' not in _G:
         h=cv2.imread('/dev/shm/door/ph/approaching_storm.hdr',-1); _G['gok']=np.clip(h/(h+np.median(h)*1.3),0,1).astype(f32)
     return _G['gok']
+def kesit_temizle(C,A,Z,L,R,F,W,H,su):
+    """kaya kesiti plakasi: kesit duzleminin arkasinda kalan suyun altindaki kaya ustu silinir (yerine gercek deniz gorunur), kesitteki su kutlesi derinlikle koyulasir"""
+    x,y=ray(W,H,F); z=np.minimum(Z,900); wy=(x*R[1,0]+y*R[1,1]-R[1,2])*z+L[1]; wz=(x*R[2,0]+y*R[2,1]-R[2,2])*z+L[2]; wx=(x*R[0,0]+y*R[0,1]-R[0,2])*z+L[0]
+    m=((wy>.25)&(wz<su+.35)&(np.abs(wx)>7.5)&(A>0)).astype(f32); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3),np.uint8)),(0,0),1.)[...,None]
+    b,r=C[...,0],C[...,2]; c=((b-r*1.18>10)&(b>18)&(wy<.25)&(wz<su+.6)&(np.abs(wx)>7.5)).astype(f32); q_=max(5,W//230)|1; c=cv2.dilate(cv2.erode(c,np.ones((q_,q_),np.uint8)),np.ones((q_+2,q_+2),np.uint8))*(b-r*1.1>0); c=cv2.GaussianBlur(c.astype(f32),(0,0),1.2); kat=np.clip(.50+(wz-su)*.045,.10,.50); g=C.mean(-1); D=np.stack([g*.98,g*.92,g*.62],-1); c=c[...,None]; C=C*(1-c)+D*kat[...,None]*c
+    return _d(C*(1-m)),_d(A*(1-m[...,0]))
 def ciz(C,A,Z,L,R,F,t,S,son=True):
     """C: kule plakasi, on-carpimli BGR 0..255 ; A alfa 0..1 ; Z derinlik ; S: sahne sozlugu (kartlar.py). Deniz/gok/kart yarim boyda (kaynak zaten 720p), kule ve bitis tam boyda."""
     HH,WW=C.shape[:2]; yr=2 if WW*HH>2.5e6 else 1; H,W=HH//yr,WW//yr; Rf=_d(R); C,A,Z=_d(C),_d(A),_d(Z)
     if S.get('suz') is not None: C=C.copy(); A=A.copy(); _Z.suz(WW,HH,_f(F),_p(Rf),_p(_d(L)),_f(S['suz']),_f(t),_p(Z),_p(C),_p(A))     # su kesimi: kaidenin deniz altinda kalan kismi gorunmez, kenar calkantili
+    if S.get('kesit'): C,A=kesit_temizle(C,A,Z,L,R,F,WW,HH,S['kesit'])
     F=F/yr; Al=cv2.resize(A,(W,H),interpolation=3) if yr>1 else A; Zl=Z[::yr,::yr]; el,az,td_=[np.empty((H,W),f32) for _ in range(3)]; _Z.goz(W,H,_f(F),_p(Rf),_p(el),_p(az),_p(td_))   # +Y'ye bakinca az=0
     G=S.get('gok',{}); k=G.get('klip')
     if not k: h=gok_hdr(); hh,hw=h.shape[:2]; mx=((az+math.radians(G.get('az',0)))/(2*math.pi)+.5)%1*(hw-1); my=(.5-np.arcsin(np.clip(np.maximum(el,-.02)*G.get('sik',1.)+G.get('kay',.24),-1,1))/math.pi)*(hh-1); b=cv2.remap(h,mx.astype(f32),my.astype(f32),1,borderMode=1); b=renk(b,G.get('ex',.8),G.get('sat',.35),G.get('gam',1.25),G.get('ton',(.95,1.,1.05)),.9)
