@@ -1083,3 +1083,6 @@ Müzik: Impact Prelude + Echoes of Time v2 (Kevin MacLeod CC BY 4.0). Ses: Qwen3
 Bindirme malzemesi olarak kullanılan klipler: 7194 (dalga duvarı), 20956 (deniz duvarına çarpan dev püskürme), 14811 (tepeden köpüklü deniz), 48527 ve 48526 (ufuk + koyu dalga), 22436 (hareketli fırtına bulutu, yalnız gökyüzü).
 Bekçi: MPFB2 beden (CC0) + kumaş simülasyonlu kazak/pantolon + Poly Haven kumaşları (knitted_fleece, denim_fabric_06, CC0) + tel tel sakal. bekci.py ~75 sn'de iki pozu üretir.
 Ders: CG dalga/sprey ekran kartı olmadan inandırıcı olmuyor; SU = GERÇEK GÖRÜNTÜ, kule/insan/eşya = Blender. makehumancommunity.org otomatik indirmeyi reddediyor (466), zorlanmaz; dmaugis deposunun dokuları LFS + AGPL, kullanılmadı.
+
+## 30.12 THE WORLD AMAZES TRAFİK KAYNAĞI (Analytics API, 15-30.12, 5 uzun + Lc7shLFfm1o; veri ~2 gün geriden gelir)
+Toplam 682 izlenme: REKLAM 532, Shorts akışı 128, kanal sayfası 11, arama 6, abone/ana sayfa 3, diğer 2, ÖNERİLEN 0. Yani YouTube uzun videoları henüz hiç önermemiş; reklam izleyicisi ort. 25 sn izledi. Başlık kuralı tek başına çözmez; Studio > Erişim'den gösterim + TO gerekiyor.
