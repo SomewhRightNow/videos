@@ -77,8 +77,7 @@ S['g4']=sah(yer_(y=60.,z=0.,en=420.,t0=2.),yer_(x=30.,y=40.,z=.02,en=260.,k=1481
 S['d4']=S['e6']=sah(yer_(),uf=UF,gok=dict(klip=dict(GK['klip'],hiz=7.,ex=.95)))
 S['h10']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[
     yan(1.2,-9.,8.2,13.,t0=6.25,hiz=.5,sira=300),yan(-1.6,-8.,8.2,11.,t0=6.6,hiz=.45,sira=290,ters=1),
-    jet((-.02,-4.6,9.95),(.15,3.4,.4),9.05,(1,0,0),.78,1.5,t0=3.,hiz=1.7,ops=.85,kenar=.30,us=1.3,sira=80),jet((.10,-4.7,9.45),(-.2,3.9,.3),9.05,(1,0,0),.85,2.0,t0=13.,hiz=1.7,ops=.9,th=8,ters=1,kenar=.30,sira=70),
-    zem_su(0.,-2.1,9.055,3.0,t0=2.,sira=60,yum=(.34,.34,.34))])
+    dict(zem_su(.1,-3.6,9.075,2.3,t0=5.,sira=70,yum=(.20,.20,.30)),boy=3.4,an=(.30,.72),op=.9),zem_su(.05,-2.0,9.055,3.4,t0=2.,sira=60,yum=(.34,.34,.34))])      # kapi kapali: su yalniz esikten iceri yayilir
 
 # --- eskiden cizim denizi/gogu olan diger cekimler
 for _a in ('d6','i1b','i9'): S[_a]=sah(yer_(en=130.),uf=UF)
