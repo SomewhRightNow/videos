@@ -10,7 +10,7 @@ NO={'N1':101,'N2':102,'N3':103,'N4':104,'N5':105}
 # blok cekimleri: (soz ya da saniye, kacinci, sahne)
 NP={'N1':[(0,0,'c0'),('and',0,'c3'),('on',0,'m48524'),('but',0,'m46423'),('if',0,'c4'),('now',0,'d0'),('but',1,'d4')],
  'N2':[(0,0,'d7'),('they',2,'d6')],'N3':[('so',0,'m43603'),('drilled',0,'e7'),('steel',0,'e8')],'N4':[(0,0,'f11a'),('poured',0,'f11c')],'N5':[(0,0,'i2b'),('motion',0,'i2'),('on',0,'i3')]}
-TASI={'e2':-.6,'i10':-1.35}                                      # cekim basini kaydir
+TASI={'e2':-.6,'i10':-1.35,'h10b':1.11}                                      # cekim basini kaydir
 AT=set('b2 b4 b4b m1089 c1 c2 c5 c6 c7 m21114 m47822 m6973 m9666 m34741 f11b e4 e4b e4c m15504 g6l_ h11 i8'.split())      # eski plandan gelmeyecek cekimler
 if os.path.exists(KJ):
     K=json.load(open(KJ)); SON=K['son']

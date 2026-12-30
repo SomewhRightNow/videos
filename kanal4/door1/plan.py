@@ -15,7 +15,7 @@ HIZLI={'f4b':12,'f4c':10,'e4':8,'h7b':8,'f13':8,'h9':8,'e3':6,'e3c':8,'g2':5,'c3
 ORTA=set('a9 b1 b2 b3 b4 b5 b6 d2 d7 e2 e6 e6a e7 f3b f4a f8b f9 f10 f11c f11b g1 h6 h10 i1 i1b i2 i2b i4c j1 j3 j5 j6 b4b c1 c0 f5 f6a f6c f2c f2d g2b'.split()); HIZLI['c6']=6; HIZLI['j2a']=3
 DIS=set('a3 a4 a5 a5h a8 a9 b1 b2 b3 b4 b4b b5 b6 b7 d2 d3 d4 d6 d7 e1 e2 e3b e4c e5 e6 e6a f3b f4a f4c f8b f11a f13 g1 g2b g4 g4b g5 g6a g6r h3 h4 h4p h5a h5b h6 h8 h9 h10b i1 i1b i3 i4c i9 i10 j2b j3 j4 j6'.split())   # dis sahneler: 2 sekme yeter
 IKI=set('a3 a4 a5 a8 g2b h3 h4 h5a i3 i5 i10 f11a a7 f2a j4 j2a h10'.split())
-HIZLI.update(a1=4,h1=4,g7=4,j1=4,g5=4,g4=4,g4b=4,h2=3,f2d=4,g6a=4,e3b=4,j5=3,f7=5,f2c=4,h7a=4,i2b=4,f6c=4)
+HIZLI.update(i4a=8,a1=4,h1=4,g7=4,j1=4,g5=4,g4=4,g4b=4,h2=3,f2d=4,g6a=4,e3b=4,j5=3,f7=5,f2c=4,h7a=4,i2b=4,f6c=4)
 def eski():
     L=[x.split() for x in P.replace('\n','|').split('|')]; o=[]
     for k,(t,ad) in enumerate(L):

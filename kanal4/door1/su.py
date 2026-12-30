@@ -65,7 +65,7 @@ def ciz(kare,Z,kam,t,uret,poz=1.,izsn=1/75,sisg=1.,on=(.40,.52,.62),ust=(.70,.82
     tr=golge(A,((2,1),(1,-1),(1,1)),(gz,)*3,kal)
     def iz(P): c=(P-L)@R; d=-c[:,2]; m=np.maximum(d,.05); return np.stack([W/2+F*c[:,0]/m,H/2-F*c[:,1]/m],1),d
     a,d=iz(A); b,_=iz(B); I=np.array(amb)[None]+np.array(ust)[None]*tr[0][:,None]+np.array(on)[None]*tr[1][:,None]*.8+np.array(arka)[None]*tr[2][:,None]
-    if kapi: g=np.array(kapi[0]); q=((A-g)**2).sum(1); I=I+np.array([1.,.55,.22])[None]*(kapi[1]/(q+2.)**1.45*(A[:,1]<-4))[:,None]
+    if kapi: g=np.array(kapi[0]); q=((A-g)**2).sum(1); kg=kapi[1]*(np.clip((kapi[3]-t)/(kapi[3]-kapi[2]),0,1) if len(kapi)>2 else 1); I=I+np.array([1.,.55,.22])[None]*(kg/(q+2.)**1.45*(A[:,1]<-4))[:,None]
     if par: I=I*((1-par)+par*np.concatenate(pr))[:,None]
     I=(1-np.exp(-I*poz*1.05))*250; I=I[:,::-1]; ok=(d>.6)&(a[:,0]>-60)&(a[:,0]<W+60)&(a[:,1]>-60)&(a[:,1]<H+60)
     if ok.sum()<50: return np.array(kare,np.float32,order='C')
