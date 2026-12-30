@@ -63,7 +63,7 @@ def _iki(t0,g=.75): return [F((q*-6.4,-2.6,10.9),(q*11.,-3.2,2.4),g,yay=1.1,n=17
 _d=os.environ.get('DIK')=='1'
 SU['h9']=dict(uret=[C(1.0,.05,guc=.85),TP]+_iki(1.95 if _d else 3.38),ek=dict(kapi=KP+((1.3,2.0) if _d else (2.6,3.45)),izsn=1/200,sisr=.24,sisg=3.2,asi=.3,gf=1.5,par=.85,gz=.18,kal=.45,ust=(1.0,1.12,1.2)))
 if _d:
-    for _k in ('k5','a3'): SU[_k]['ek']=dict(SU[_k]['ek'],sisg=.6)      # dikeyde sis kaide tasinin onunde yumusak leke yapiyordu
+    for _k in ('k5','a3','i3','n9'): SU[_k]['ek']=dict(SU[_k]['ek'],sisg=.6)      # dikeyde sis kaide tasinin onunde yumusak leke yapiyordu
 if not _d: SU['i3']=dict(uret=[C(-1.5,.55,guc=.9),TP],ek=BEYAZ)          # 'broke right there, and hit it': carpma sozle ayni anda
 # derinlik sisi: (renk RGB 0..1, yogunluk 1/m, baslangic m)
 PUS={'b1':((.34,.42,.49),.010,7.),'b3':((.34,.42,.49),.010,9.),'b4':((.085,.115,.135),.045,6.),'c2':((.015,.13,.15),.10,2.5),'f4d':((.02,.15,.17),.085,2.),'g1':((.42,.52,.58),.006,30.),'g5':((.30,.38,.44),.006,20.),'a8':((.30,.38,.44),.004,20.),'j3':((.03,.05,.07),.006,15.),'b5':((.32,.40,.45),.006,15.),'b2':((.32,.40,.45),.006,15.),'d4':((.28,.35,.41),.005,15.),'i1':((.32,.40,.45),.006,15.),'h6':((.30,.38,.44),.006,20.)}

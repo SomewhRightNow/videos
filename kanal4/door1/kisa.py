@@ -84,6 +84,6 @@ if m=='yap':
     v=f'{O}/kisa_{AD}{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',KV+'.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.8)),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('KISA',AD,N)
-KAP=dict(kapi=('h8',.5,('BEHIND','YOU'),1690),oda=('f2a',1.2,('WHERE IS','THIS ROOM?'),1690),halat=('e7',2.4,('WHY IS IT','STILL UP?'),1690))
+KAP=dict(kapi=('h8',.03,('BEHIND','YOU'),330),oda=('f2a',1.2,('WHERE IS','THIS ROOM?'),1690),halat=('e7',2.4,('WHY IS IT','STILL UP?'),1690))
 if m=='kapak':
-    ad,t,S,y=KAP[AD]; f=next(oku(ad,t,1)); f=cv2.convertScaleAbs(f,alpha=1.15,beta=8); koy(f,baslik(S,350),y); cv2.imwrite(f'{O}/kapak_kisa_{AD}.jpg',cv2.resize(f,(1080,1920),interpolation=cv2.INTER_AREA),[1,93]); print('KAPAK',AD)
+    ad,t,S,y=KAP[AD]; f=next(oku(ad,t,1)); f=cv2.convertScaleAbs(f,alpha=1.22,beta=10); koy(f,baslik(S,350),y); cv2.imwrite(f'{O}/kapak_kisa_{AD}.jpg',cv2.resize(f,(1080,1920),interpolation=cv2.INTER_AREA),[1,93]); print('KAPAK',AD)
