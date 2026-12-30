@@ -14,7 +14,7 @@ F=sorted(int(os.path.basename(x)[:4]) for x in glob.glob(D+'/[0-9]*.exr')); im={
 def al(f):
     if f not in im:
         g=cv2.imread(f'{D}/{f:04d}.png',-1).astype(np.float32); ve[f]=vek(f)
-        if SZ: a_=g[...,3:]/255; im[f]=np.ascontiguousarray(g[...,:3]*a_); imA[f]=np.ascontiguousarray(np.repeat(a_*255,3,-1)); [imA.pop(k) for k in list(imA) if k<f-3]
+        if SZ: a_=g[...,3:]/255; hz=GS.huzme(f'{D}/{f:04d}.exr',a_[...,0]); im[f]=np.ascontiguousarray((g[...,:3]*a_ if hz is None else g[...,:3]*a_+hz).astype(np.float32)); imA[f]=np.ascontiguousarray(np.repeat(a_*255,3,-1)); [imA.pop(k) for k in list(imA) if k<f-3]
         else: im[f]=g[...,:3]
         if f==F[0]: ve[f]=(-ve[f][1],)+ve[f][1:]
         if f==F[-1]: ve[f]=(ve[f][0],-ve[f][0],ve[f][2])

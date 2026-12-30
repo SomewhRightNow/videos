@@ -30,12 +30,12 @@ S['j3']=sah(yer_(),arka(en=95.,b0=19.,b1=25.,T=7.,y=12.),tuy(-2.,8.,3.,78.,hiz=.
 S['a9']=S['e6a']=S['i1']=S['h6']=sah(yer_(en=120.),tuy(0.,9.,1.,40.,hiz=.12),uf=UF)
 S['b5']=sah(yer_(y=0.,z=.0,en=90.),pat(1,-1.4,3.4,-.2,7.5,hiz=.30,dt=.1),pat(3,1.6,3.,-.2,5.,hiz=.24),uf=UF,su=.5)
 # --- bekcili cekimler
-S['h1']=sah(yer_(),arka(T=7.8,b0=20.,b1=28.,y=15.,z=1.,en=100.,x=6.),tuy(3.,9.,3.,92.,hiz=.10),yan(-13.,2.,1.,48.,hiz=.15),yan(15.,2.,1.,48.,t0=6.35,hiz=.15,ters=1))
+S['h1']=sah(yer_(),arka(T=7.8,b0=20.,b1=28.,y=15.,z=1.,en=260.,x=52.),tuy(3.,9.,3.,92.,hiz=.10),yan(-13.,2.,1.,48.,hiz=.15),yan(15.,2.,1.,48.,t0=6.35,hiz=.15,ters=1))
 S['a8']=sah(yer_(),arka(en=165.,b0=26.,b1=32.,T=5.7,y=16.,don=-15,x=14.),tuy(2.,8.,3.,86.,hiz=.14),yan(-12.,0.,1.,46.,hiz=.2))
-S['h5b']=sah(arka(T=9.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(-5.,9.,6.,90.,hiz=.08),pat(2,-10.5,4.,6.,(9.,20.,9.),hiz=.13,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,10.8,4.,6.,(10.,21.,9.),hiz=.12,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-13.,6.,6.,15.,hiz=.10,ters=1),pat(3,13.,6.,6.,15.,hiz=.10),su=None)
-S['h8']=sah(yer_(),arka(T=6.5,b0=24.,b1=31.,y=13.,z=2.,en=95.),tuy(3.,9.,5.,92.,hiz=.11),pat(2,-10.5,2.5,5.,(9.,21.,6.5),hiz=.18,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,11.,2.5,5.,(9.5,22.,6.5),hiz=.17,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-14.,5.,4.,16.,hiz=.14,ters=1),pat(3,14.,5.,4.,16.,hiz=.14),su=None)
-S['h9']=sah(yer_(),arka(T=4.3,b0=27.,b1=32.,y=13.,z=2.,en=95.),tuy(-3.,9.,5.,96.,hiz=.16),pat(2,-8.8,1.5,7.6,(7.5,16.,4.4),hiz=.30,dt=-.25,ters=1,fark=(.10,.66),gam=2.9,net=1.6),pat(2,9.2,1.5,7.6,(8.,17.,4.4),hiz=.28,dt=-.15,fark=(.10,.66),gam=2.9,net=1.6),pat(3,-11.,4.,7.,9.,hiz=.25,ters=1,fark=(.10,.66),gam=2.9),pat(3,11.,4.,7.,9.,hiz=.25,fark=(.10,.66),gam=2.9),
-    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.05,bas=1.9,gec=.5,yum=(.42,.12,.16),ters=1),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.0,bas=2.0,gec=.5,yum=(.42,.12,.16)),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.45,bas=2.5,gec=.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.2,bas=2.7,gec=.45,fark=(.02,.14)),su=None)
+S['h5b']=sah(arka(T=9.5,b0=24.,b1=31.,y=13.,z=2.,en=170.),tuy(-5.,9.,6.,90.,hiz=.08),pat(2,-10.5,4.,6.,(9.,20.,9.),hiz=.13,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,10.8,4.,6.,(10.,21.,9.),hiz=.12,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-13.,6.,6.,15.,hiz=.10,ters=1),pat(3,13.,6.,6.,15.,hiz=.10),su=None)
+S['h8']=sah(yer_(),arka(T=6.5,b0=24.,b1=31.,y=13.,z=2.,en=170.),tuy(3.,9.,5.,92.,hiz=.11),pat(2,-10.5,2.5,5.,(9.,21.,6.5),hiz=.18,fark=(.10,.66),gam=2.9,net=1.6,ters=1),pat(2,11.,2.5,5.,(9.5,22.,6.5),hiz=.17,fark=(.10,.66),gam=2.9,net=1.6,dt=.15),pat(3,-14.,5.,4.,16.,hiz=.14,ters=1),pat(3,14.,5.,4.,16.,hiz=.14),su=None)
+S['h9']=sah(yer_(),arka(T=4.3,b0=27.,b1=32.,y=13.,z=2.,en=170.),tuy(-3.,9.,5.,96.,hiz=.16),pat(2,-8.8,1.5,7.6,(7.5,16.,4.4),hiz=.30,dt=-.25,ters=1,fark=(.10,.66),gam=2.9,net=1.6),pat(2,9.2,1.5,7.6,(8.,17.,4.4),hiz=.28,dt=-.15,fark=(.10,.66),gam=2.9,net=1.6),pat(3,-11.,4.,7.,9.,hiz=.25,ters=1,fark=(.10,.66),gam=2.9),pat(3,11.,4.,7.,9.,hiz=.25,fark=(.10,.66),gam=2.9),
+    pat(2,-4.6,-7.5,7.6,9.5,hiz=.50,dt=-1.25,bas=2.45,gec=.6,ex=1.35,yum=(.42,.12,.16),ters=1),pat(2,4.8,-7.3,7.6,10.,hiz=.50,dt=-1.2,bas=2.6,gec=.6,ex=1.35,yum=(.42,.12,.16)),pat(1,-.8,-8.6,7.2,9.,hiz=.55,dt=-1.75,bas=3.0,gec=.5,ex=1.5,fark=(.02,.14)),pat(3,.6,-9.4,7.4,7.5,hiz=.5,dt=-1.5,bas=3.2,gec=.45,ex=1.5,fark=(.02,.14)),su=None)
 _ust=dict(k=14811,sat=.42,ex=.95,gam=1.35)
 def usten(t0=6.3,hiz=.45,en=150.,**q): return yer_(x=0.,y=4.,z=1.9,en=en,t0=t0,hiz=hiz,**q)      # tepeden bakista tum deniz
 S['a4']=sah(usten(en=170.),tuy(1.,8.,2.,70.,hiz=.2,egik=20),yan(-12.,1.,2.,40.),yan(13.,1.,2.,40.,ters=1))
@@ -44,10 +44,10 @@ S['a5']=sah(yer_(en=130.),arka(T=4.5,b0=21.,b1=28.,y=14.,en=95.),tuy(1.,9.,3.,92
 S['a5h']=sah(yer_(en=150.),arka(T=2.,b0=24.,b1=26.,y=16.,en=175.,x=34.),tuy(1.,9.,3.,86.,hiz=.17))
 S['g5']=sah(yer_(en=140.),tuy(0.,8.,2.,60.,hiz=.10),uf=UF)
 S['g7']=sah(arka(T=8.,b0=22.,b1=28.,y=13.,z=2.,en=95.),tuy(2.,9.,5.,90.,hiz=.09),su=None)
-S['f1']=S['g3']=sah(arka(T=8.,b0=23.,b1=30.,y=13.,z=2.,en=95.),tuy(2.,9.,5.,96.,hiz=.09),su=None)
+S['f1']=sah(arka(T=8.,b0=23.,b1=30.,y=13.,z=2.,en=170.),tuy(2.,9.,5.,96.,hiz=.09),su=None)
 S['g6a']=sah(arka(en=110.,b0=30.,b1=36.,T=4.5,y=12.,z=0.,x=4.,don=-20),tuy(3.,6.,14.,70.),su=None)
 S['f13']=sah(arka(T=6.5,b0=16.,b1=20.,y=13.,z=0.,en=95.),su=None)
-S['h2']=sah(uf=UF,su=None); S['a2']=sah(uf=UF,su=None); S['h5c']=sah(yan(-7.,-9.2,8.2,20.,hiz=.18),yan(7.5,-9.4,8.2,20.,hiz=.18,t0=6.35,ters=1),uf=UF,su=None); S['j5']=sah(uf=dict(UF,alcal=0.),su=None); S['d4']=S['e6']=sah(yer_(),uf=UF); S['g4']=sah(uf=dict(UF,sag=.10),su=None)
+S['h2']=sah(uf=UF,su=None); S['a2']=sah(uf=UF,su=None); S['h5c']=sah(yer_(y=-40.,en=90.,z=1.9),pat(2,-3.6,-11.5,7.2,(1.2,8.5,6.6),hiz=.17,dt=-.9,fark=(.05,.40),gam=2.1),pat(2,3.8,-12.,7.2,(1.,9.,6.6),hiz=.16,dt=-.8,ters=1,fark=(.05,.40),gam=2.1),pat(3,.4,-14.,6.6,(1.,6.5,6.6),hiz=.15,dt=-.9,bas=3.2,gec=1.5),uf=UB,su=None); S['j5']=sah(uf=dict(UF,alcal=0.),su=None); S['d4']=S['e6']=sah(yer_(),uf=UF); S['g4']=sah(uf=dict(UF,sag=.10),su=None)
 # --- ic mekana dolan su: gercek selale/azgin su goruntusu, balistik yola bukulmus serit (gercek_su.serit)
 def jet(p0,v,zem,yan,en0,en1,k='571',t0=2.,hiz=1.3,kes=(.24,.0,.76,1.),th=3,ac=None,hz=2.2,g=9.8,uz=1.,**q):
     p0,v=np.array(p0,float),np.array(v,float); tc=(v[2]+math.sqrt(max(v[2]**2+2*g*(p0[2]-zem),0)))/g*uz
@@ -59,7 +59,7 @@ _IC=dict(sis=(.0,18.),ufukpus=None,sar=.2)
 S['g2']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[
     jet((-1.55,1.95,11.45),(1.7,-3.2,.5),9.75,(.88,.47,0),.55,1.15,t0=2.),jet((-1.50,1.80,11.65),(1.3,-2.5,.6),9.75,(.88,.47,0),.45,1.35,t0=9.,ters=1,th=8,ops=.7),
     jet((1.80,1.75,11.5),(-1.6,-2.7,.5),9.75,(-.85,.5,0),.50,1.05,t0=14.,th=5),jet((1.75,1.65,11.7),(-1.2,-2.1,.6),9.75,(-.85,.5,0),.42,1.25,t0=6.,ters=1,th=11,ops=.7),
-    zem_su(0.,.1,9.80,5.6)])
+    dict(zem_su(0.,.1,9.80,7.6,yum=(.05,.05,.05),gam=1.95,ton=(.93,1.,1.)),yer=lambda t:(0.,.1,9.57+.5*(lambda u:u*u*(3-2*u))(min(t/8.17,1))))])      # kopuk su seviyesiyle birlikte yukselir
 def _kat(p0,v,zem,**q): return jet(p0,v,zem,(1,0,0),1.05,1.35,k='8014',kes=(.46,.10,.70,.92),hiz=1.6,ex=1.35,gam=1.35,ton=(1.05,1.,.90),kes_=(.10,.36),por=.06,**q)
 S['f11c']=dict(gok=GK,ufuk=UF,suz=None,kart=[tuy(3.,9.,8.,80.,hiz=.1),
     _kat((.9,-.35,15.55),(-.35,-.8,-.6),12.70,t0=2.,th=4),_kat((-.8,-.25,19.15),(.35,-.8,-.6),16.30,t0=12.,th=8),_kat((.6,-.25,22.65),(-.1,-.8,-.6),19.90,t0=22.,th=7),
@@ -84,12 +84,14 @@ S['h10']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[
 for _a in ('d6','i1b','i9'): S[_a]=sah(yer_(en=130.),uf=UF)
 for _a in ('d7','i2','j1'): S[_a]=sah(yer_(),uf=UF)
 S['i2']=sah(yer_(),arka(en=130.,b0=18.,b1=23.,T=7.,y=16.),uf=UB)
-_AK=dict(ton=(1.30,.93,.74)); _gk=dict(klip=dict(GK['klip'],ex=1.05,sat=.12,ton=(1.34,.94,.86)))                      # aksam isigi
-S['e1']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40)); S['e2']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.62,.46,.40))
+_AK=dict(ton=(1.02,.95,.88)); _gk=dict(klip=dict(GK['klip'],ex=.80,sat=.16,gam=1.9,ton=(1.10,.95,.92)))                      # aksam isigi
+S['e1']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.44,.37,.35)); S['e2']=sah(yer_(ton=(1.18,.95,.82)),uf=dict(UF,**_AK),gok=_gk,pus=(.44,.37,.35))
 S['f12']=dict(_IC,gok=GK,ufuk=UB,suz=None,kart=[arka(T=7.6,b0=0.,b1=0.1)][:0])
 S['g6l']=sah(arka(en=120.,b0=16.,b1=22.,T=3.7,y=40.,z=0.),uf=UF,su=None); S['g6r']=sah(uf=UF,su=None); S['j4']=sah(yer_(),uf=UF,su=None); S['a7']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
 S['h4p']=S['h4']; S['h10b']=sah(usten(en=130.),pat(2,-11.,1.,4.,18.,hiz=.16,ters=1),su=None)
 
+S['g3']=sah(arka(T=8.,b0=23.,b1=30.,y=13.,z=2.,en=170.),tuy(2.,9.,5.,96.,hiz=.09),pat(2,-11.,2.,5.,(12.,20.,6.),hiz=.12,ters=1),pat(2,11.5,2.,5.,(12.,21.,6.),hiz=.12,dt=.15),
+    dict(k=48527,t0=17.,hiz=.8,kes=(.1,.42,.55,.80),yer=(0.,-3.5,8.98),en=4.36,boy=1.36,sat=.45,ex=1.5,gam=1.1,ton=(.80,1.,.97),yum=(.02,0,0),dal=.02,yumz=.05),zem_su(0.,-.6,10.34,7.6,hiz=.6,yum=(.05,.05,.05)),su=None)      # basmis zemin kat: kesitte gercek su
 # --- dikey kisalarin kendi cekimleri + kapanis (o1,o9)
 S['k1']=S['k10']=sah(yer_(),arka(T=3.,b0=20.,b1=26.,y=15.,z=1.,en=110.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,(11.,20.,2.6),hiz=.30,ters=1),pat(2,11.,2.,4.,(12.,21.,2.6),hiz=.28,dt=.15))
 S['k5']=sah(yer_(),arka(en=110.,T=2.2,b0=22.,b1=27.,y=12.,x=-4.,don=72),pat(3,-2.,9.5,4.,22.,hiz=.25))

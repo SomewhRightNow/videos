@@ -130,6 +130,14 @@ _TA=[cv2.randn(np.empty((800,1400),f32),0,1) for _ in range(6)] if cv2.setRNGSee
 def bitis(b,t,S):
     """parlama + kose karartma + film tanesi -> uint8"""
     H,W=b.shape[:2]; r=np.random.default_rng(int(t*24)+7); k=cv2.resize(b,(W//4,H//4),interpolation=3); bl=_d(cv2.resize(cv2.GaussianBlur(np.maximum(k-.72,0),(0,0),W/360.),(W,H),interpolation=1)); h,w=H//2,W//2; n=_TA[int(r.integers(6))]; n=n if h<=800 else np.tile(n.T,(1,2))[:1400,:1600]; y,x=int(r.integers(n.shape[0]-h+1)),int(r.integers(n.shape[1]-w+1)); g=_d(cv2.resize(n[y:y+h,x:x+w][::int(r.integers(2))*2-1],(W,H),interpolation=1)); o=np.empty((H,W,3),np.uint8); _Z.son(W,H,_p(_d(b)),_p(bl),_p(g),_p(o)); return o
+def huzme(yol,A):
+    """isik huzmesi gibi saydam-yayan yuzeyler PNG'de (alfa 0) kaybolur: EXR'deki dogrusal isigi geri verir. BGR 0..255 toplanacak katman ya da None"""
+    import OpenEXR
+    c=[v.pixels for p in OpenEXR.File(yol).parts for q,v in p.channels.items() if q.endswith('Combined')]
+    if not c: return None
+    L=c[0][...,:3].astype(f32)[...,::-1]; w=cv2.dilate(A.astype(f32),np.ones((3,3),np.uint8))<.02
+    if ((L.max(-1)>.02)&w).mean()<.0008: return None
+    return cv2.GaussianBlur(255*(1-np.exp(-np.clip(L,0,8)*1.1)),(0,0),1.)*cv2.GaussianBlur(w.astype(f32),(0,0),1.)[...,None]
 AZ=[0.]
 class Kam24:
     def __init__(s,f):
@@ -138,7 +146,7 @@ class Kam24:
 if __name__=='__main__':
     import OpenEXR,kartlar; ad=sys.argv[1]; D=f'/dev/shm/door/{"pd" if os.environ.get("DIK") else "p"}/{ad}'; k=Kam24(D+'/kam.json'); B=float(os.environ.get('B','1'))
     for f in map(int,sys.argv[2].split(',')):
-        a=cv2.imread(f'{D}/{f:04d}.png',-1).astype(f32); A=a[...,3]/255; C=a[...,:3]*A[...,None]
+        a=cv2.imread(f'{D}/{f:04d}.png',-1).astype(f32); A=a[...,3]/255; C=a[...,:3]*A[...,None]; hz=huzme(f'{D}/{f:04d}.exr',A); C=C if hz is None else C+hz
         for p in OpenEXR.File(f'{D}/{f:04d}.exr').parts:
             for q,v in p.channels.items():
                 if q.endswith('Depth.Z'): Z=np.minimum(v.pixels.astype(f32),1e6)
