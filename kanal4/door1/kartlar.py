@@ -97,7 +97,7 @@ S['k1']=S['k10']=sah(yer_(),arka(T=3.,b0=20.,b1=26.,y=15.,z=1.,en=110.),tuy(2.,9
 S['k5']=sah(yer_(),arka(en=110.,T=2.2,b0=22.,b1=27.,y=12.,x=-4.,don=72),pat(3,-2.,9.5,4.,22.,hiz=.25))
 S['n9']=sah(yer_(x=2.),arka(en=120.,T=2.4,b0=22.,b1=27.,y=14.,don=-50,x=8.),tuy(4.,7.,3.,70.),yan(-9.,-3.,1.,42.))
 S['f4c']=sah(usten(en=130.),su=None)
-S['o1']=S['o9']=sah(yer_(en=130.),pat(3,-10.,2.,1.5,8.,hiz=.22),uf=UF); S['f4a']=sah(yer_(en=130.),uf=UF)
+S['o1']=S['o9']=sah(yer_(en=130.),pat(3,-10.,2.,1.5,8.,hiz=.22),pat(3,-5.2,-9.2,1.,4.6,hiz=.22,dt=.35,ex=.8),pat(3,4.4,-9.6,.9,4.0,hiz=.24,dt=.1,ters=1,ex=.8),uf=UF); S['f4a']=sah(yer_(en=130.),uf=UF)
 S['f5']=S['f6b']=dict(_IC,gok=GK,ufuk=UF,suz=None,kart=[])
 for _a in ('e7','i5','i8'): S[_a]=sah(yer_(y=52.,en=104.,z=2.),uf=UF,su=None)      # kaya kesiti: deniz yalniz kesit duzleminin arkasinda
 S['kapA']=S['kapB']=sah(yer_(),arka(T=1.,b0=27.,b1=27.,y=14.,z=1.,en=120.),tuy(2.,9.2,3.,86.),pat(2,-10.5,2.,4.,21.,ters=1),pat(2,11.,2.,4.,22.,dt=.15))

@@ -31,8 +31,8 @@ def temiz(k,t):
     if (k,t) not in _TM: q=Klip(k); _TM[k,t]=q.kare(int(t*q.f)).copy(); q.v.release()
     return _TM[k,t]
 import ctypes as _c
-if not os.path.exists('/dev/shm/door/hizli.so'): os.system('cd /home/user/Filmler/kanal4/door1 && gcc -Ofast -march=native -fopenmp -shared -fPIC -o /dev/shm/door/hizli.so hizli.c -lm')
-_Z=_c.CDLL('/dev/shm/door/hizli.so'); _f=_c.c_float; _p=lambda a:a.ctypes.data_as(_c.c_void_p); _d=lambda a:np.ascontiguousarray(a,f32)
+if not os.path.exists('/dev/shm/door/hizli2.so'): os.system('cd /home/user/Filmler/kanal4/door1 && gcc -Ofast -march=native -fopenmp -shared -fPIC -o /dev/shm/door/hizli2.so hizli.c -lm')
+_Z=_c.CDLL('/dev/shm/door/hizli2.so'); _f=_c.c_float; _p=lambda a:a.ctypes.data_as(_c.c_void_p); _d=lambda a:np.ascontiguousarray(a,f32)
 def renk(f,ex=1.,sat=.35,gam=1.,ton=(.97,1.,1.02),tav=.86):
     f=_d(f); o=np.empty_like(f); _Z.renk(_p(f),_p(o),_c.c_long(f.size//3),_f(ex),_f(sat),_f(gam),_f(ton[2]),_f(ton[1]),_f(ton[0]),_f(tav)); return o
 def renk_eski(f,ex=1.,sat=.35,gam=1.,ton=(.97,1.,1.02),tav=.86):
