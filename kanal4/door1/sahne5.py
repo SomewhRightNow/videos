@@ -6,7 +6,7 @@ def k10():                                                      # kapali kapi ->
     firtina(kesik=KES,kapi_ac=0.); cam([(0,(.5,-9.6,10.9)),(T*.30,(.7,-11.5,11.1)),(T*.92,_KG[0]),(T,_KG[0])],[(0,(0,-4.4,10.6)),(T*.30,(0,-4.4,10.8)),(T*.92,_KG[1]),(T,_KG[1])]); bitir(.38)
 _OG=(13.,-58.,19.),(0,0,17.)          # oda kisasi genis kadraj
 def o1():                                                       # firtina denizinde tek basina kule -> odanin duvarina dogru
-    firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=4.2,den=(0.,1.)); cam([(0,_OG[0]),(.4,(12.4,-55.,19.)),(T,(.8,-11.6,11.1))],[(0,_OG[1]),(.4,(0,0,16.8)),(T,(0,-4.4,10.7))],mm=30); bitir(.45)
+    firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=4.2,den=(0.,1.)); cam([(0,_OG[0]),(1.,(8.,-31.,14.6)),(T,(.8,-11.6,11.1))],[(0,_OG[1]),(1.,(0,-1.6,14.2)),(T,(0,-4.4,10.7))],mm=30); bitir(.45)
 def o9():
     firtina(kesik=None,dalga=False,ic=False,kapi_ac=0.,dolcek=4.2,den=(0.,1.)); cam([(0,(1.,-13.,11.6)),(T*.92,_OG[0]),(T,_OG[0])],[(0,(0,-4.4,11.)),(T*.92,_OG[1]),(T,_OG[1])],mm=30); bitir(.45)
 def n9():                                                       # halat kisasi kapanisi: ayaktan geri cekilir, i3'un ilk karesine baglanir (dongu)

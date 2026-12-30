@@ -1,5 +1,5 @@
 # hangi cekimde hangi su: uret=[(sinif, arg, kwarg, baslangic zamani, zaman hizi)], ek=su.ciz parametreleri
-TP=('Tepe',('/dev/shm/door/tepe_@.npy',),{},0.,.10)    # @ = cekim adi (iki isci birbirinin dudagini ezmesin)
+TP=('Tepe',('/dev/shm/door/tepe_@.npy',),{},0.,.10)    # C(b,h): carpma ani = b+h*t (b: kacinci sn'den girilir, h: hiz) ; @ = cekim adi (iki isci birbirinin dudagini ezmesin)
 def C(b,h,**k): return ('Carpma',(),k,b,h)
 KP=((0,-6.4,11.2),26.)
 def F(yer,hiz,h=1.,b=0.,**k): return ('Fiskiye',(yer,hiz),k,b,h)
@@ -48,7 +48,7 @@ SU={
 'k1':dict(uret=[C(.52,.014,guc=.8),TP],ek=dict(kapi=KP)),
 'k10':dict(uret=[C(.60,.02,guc=.8),TP],ek=dict(kapi=KP)),
 'k5':dict(uret=[C(.05,.14,guc=.85),TP]),
-'n9':dict(uret=[C(.05,.12,guc=.8),TP]),
+'n9':dict(uret=[C(.32,.12,guc=.9),TP]),
 'post':dict(uret=[C(.80,.01,guc=1.05),TP]),
 'j3':dict(uret=[C(.05,.10,guc=.8),TP],ek=dict(on=(.10,.14,.20),ust=(.16,.22,.30),arka=(.20,.28,.36),amb=(.05,.08,.11))),
 }
@@ -64,6 +64,6 @@ _d=os.environ.get('DIK')=='1'
 SU['h9']=dict(uret=[C(1.0,.05,guc=.85),TP]+_iki(1.95 if _d else 3.38),ek=dict(kapi=KP+((1.3,2.0) if _d else (2.6,3.45)),izsn=1/200,sisr=.24,sisg=3.2,asi=.3,gf=1.5,par=.85,gz=.18,kal=.45,ust=(1.0,1.12,1.2)))
 if _d:
     for _k in ('k5','a3','i3','n9'): SU[_k]['ek']=dict(SU[_k]['ek'],sisg=.6)      # dikeyde sis kaide tasinin onunde yumusak leke yapiyordu
-if not _d: SU['i3']=dict(uret=[C(-1.5,.55,guc=.9),TP],ek=BEYAZ)          # 'broke right there, and hit it': carpma sozle ayni anda
+SU['i3']=dict(uret=[C(.58,.35,guc=.9),TP],ek=dict(BEYAZ,sisg=.6)) if _d else dict(uret=[C(-1.5,.55,guc=.9),TP],ek=BEYAZ)          # 'broke right there, and hit it': carpma sozle ayni anda
 # derinlik sisi: (renk RGB 0..1, yogunluk 1/m, baslangic m)
 PUS={'b1':((.34,.42,.49),.010,7.),'b3':((.34,.42,.49),.010,9.),'b4':((.085,.115,.135),.045,6.),'c2':((.015,.13,.15),.10,2.5),'f4d':((.02,.15,.17),.085,2.),'g1':((.42,.52,.58),.006,30.),'g5':((.30,.38,.44),.006,20.),'a8':((.30,.38,.44),.004,20.),'j3':((.03,.05,.07),.006,15.),'b5':((.32,.40,.45),.006,15.),'b2':((.32,.40,.45),.006,15.),'d4':((.28,.35,.41),.005,15.),'i1':((.32,.40,.45),.006,15.),'h6':((.30,.38,.44),.006,20.)}
