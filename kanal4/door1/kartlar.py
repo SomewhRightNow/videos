@@ -1,3 +1,4 @@
+import os
 # kartlar.py : her cekimin gercek deniz katmanlari (gercek_su.py). Kule merkezi (0,0), kaide r~9 m (z -3..9), deniz z~2, dalga +Y'den gelir, kamera -Y'de.
 import math,numpy as np
 def dalga(k=7194,t0=.3,hiz=.35,y=15.,en=78.,boy=26.,z=1.,kes=(0,.10,1,1),**q): return dict(k=k,t0=t0,hiz=hiz,kes=kes,en=en,boy=boy,yer=(q.pop("x",0),y,z),arka=1,**dict(dict(don=0,yum=(.10,0,.06),sat=.30,ex=.85,gam=1.2),**q))
@@ -18,7 +19,7 @@ def sah(*kart,uf=None,su=1.9,**q): return dict(dict(gok=GK,ufuk=uf or UB,suz=su,
 S={}
 S['a1']=sah(yer_(),arka(T=4.55,b0=17.,b1=27.,y=15.,z=1.),tuy(2.,9.2,3.,86.),yan(-13.,1.,1.,52.),yan(14.,1.5,1.,52.,t0=6.35))
 S['i3']=sah(yer_(x=2.),arka(en=95.,T=4.8,y=14.,don=-50,x=8.),tuy(4.,7.,3.,70.),yan(-9.,-3.,1.,42.))
-S['a3']=sah(yer_(),arka(en=80.,T=4.6,y=12.,x=-6.,don=78),yan(2.,9.5,3.,42.))
+S['a3']=sah(yer_(),arka(en=80.,T=4.6,y=12.,x=-6.,don=78,**(dict(yum=(.14,.12,.42),dal=.16) if os.environ.get('DIK')=='1' else {})),yan(2.,9.5,3.,42.))
 S['h3']=sah(yer_(),arka(en=80.,T=3.4,y=12.,x=6.,don=-78),yan(-1.,10.,3.,42.,ters=1))
 S['f11a']=sah(yer_(),arka(en=130.,b0=34.,b1=42.,T=6.6,y=12.,x=6.,don=-35),pat(1,1.,6.,22.,27.,hiz=.17,dt=.12),pat(2,-9.,3.,20.,24.,hiz=.17,ters=1),pat(2,9.5,3.,20.,25.,hiz=.16,dt=.15),pat(3,-3.,-5.,25.,13.,hiz=.26,dt=-.45,bas=2.2,gec=.8),su=None)
 S['j6']=sah(yer_(),arka(en=120.,b0=16.,b1=21.,T=7.8,y=18.,don=15,x=-10.),tuy(-2.,8.,2.,60.,hiz=.12),yan(-8.,-7.,.5,32.,hiz=.18))

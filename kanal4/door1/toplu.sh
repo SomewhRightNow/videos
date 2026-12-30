@@ -1,6 +1,6 @@
 #!/bin/bash
 # toplu.sh ad:kare ... -> /dev/shm/k/m.jpg (3 sutun)
-cd /home/user/Filmler/kanal4/door1; for a in "$@"; do echo ${a/:/ }; done | xargs -P 3 -L1 sh -c 'python3 gercek_su.py $0 $1 2>&1 | grep -E "Error" | sed "s/^/$0 /"'
+cd /home/user/Filmler/kanal4/door1; for a in "$@"; do echo ${a/:/ }; done | xargs -P ${PP:-3} -L1 sh -c 'python3 gercek_su.py $0 $1 2>&1 | grep -E "Error" | sed "s/^/$0 /"'
 python3 - "$@" <<'P'
 import cv2,numpy as np,sys,os
 I=[]
