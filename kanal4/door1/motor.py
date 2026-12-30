@@ -7,7 +7,7 @@ def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     S=int(os.environ.get('SPP',S)); sic=int(os.environ.get('SIC',sic))
     s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=max(sic,gec); c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=gec; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=True; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; r.fps=RF
-    O=f'{K}/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); n=int(math.ceil(T*RF))+1; s.frame_start=0; s.frame_end=n; k=dict(rf=RF,yer=[],bak=[],mm=[],odak=[],T=T)
+    r.film_transparent=SUSUZ; c.film_transparent_glass=SUSUZ; O=f'{K}/{"pd" if os.environ.get("DIK") else "p"}/{ad}' if SUSUZ else f'{K}/{"sd" if os.environ.get("DIK") else "s"}/{ad}'; os.makedirs(O,exist_ok=True); n=int(math.ceil(T*RF))+1; s.frame_start=0; s.frame_end=n; k=dict(rf=RF,yer=[],bak=[],mm=[],odak=[],T=T)
     for f in range(n+1):
         s.frame_set(f); m=s.camera.matrix_world; k['yer'].append(list(m.translation)); k['bak'].append([list(x) for x in m.to_3x3()]); k['mm'].append(s.camera.data.lens); k['odak'].append(s.camera.data.dof.focus_distance)
         if 'heli' in bpy.data.objects: k.setdefault('heli',[]).append([list(x) for x in bpy.data.objects['heli'].matrix_world])
@@ -24,7 +24,7 @@ def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     json.dump(k,open(O+'/kam.json','w')); a=time.time(); n0=0; F=[round(t*RF) for t in tek] if tek else range(n+1)
     for f in F:
         if os.path.exists(f'{O}/{f:04d}.exr') and not tek: continue
-        s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGB'; g.color_depth='8'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
+        s.frame_set(f); bpy.ops.render.render(); im=bpy.data.images['Render Result']; g=r.image_settings; g.media_type='IMAGE'; g.file_format='PNG'; g.color_mode='RGBA' if SUSUZ else 'RGB'; g.color_depth='8'; g.compression=10; im.save_render(f'{O}/{f:04d}.png'); g.media_type='MULTI_LAYER_IMAGE'; g.file_format='OPEN_EXR_MULTILAYER'; g.color_depth='16'; g.exr_codec='DWAA'; im.save_render(f'{O}/.{f:04d}.exr'); os.rename(f'{O}/.{f:04d}.exr',f'{O}/{f:04d}.exr'); n0+=1
         if n0<4: print('KARE',ad,f,round(time.time()-a,1),flush=True)
     print('BITTI',ad,n0,'kare',round((time.time()-a)/max(1,n0),2),'sn/kare',flush=True)
 def dogrusal(o):
