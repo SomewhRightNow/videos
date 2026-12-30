@@ -78,7 +78,7 @@ def efekt(kare,t):
     if 0<=t-H9<.22: return cv2.addWeighted(kare,1.,np.full_like(kare,255),.55*(1-(t-H9)/.22),0)
     return kare
 def baski(kare,t):                                              # donan kare beyaz kenarli baskiya kuculur
-    u=min(1,(t-DUR)/.55); u=1-(1-u)**3; k=1-.20*u; w,h=int(W*k)//2*2,int(H*k)//2*2; o=np.full((H,W,3),(16,12,10),np.uint8); g=cv2.resize(kare,(w,h),interpolation=cv2.INTER_AREA); b=int(46*u); y,x=(H-h)//2,(W-w)//2
+    u=min(1,max(0,(t-DUR)/.55)); u=1-(1-u)**3; k=1-.20*u; w,h=int(W*k)//2*2,int(H*k)//2*2; o=np.full((H,W,3),(16,12,10),np.uint8); g=cv2.resize(kare,(w,h),interpolation=cv2.INTER_AREA); b=int(46*u); y,x=(H-h)//2,(W-w)//2
     if b: o[max(0,y-b):y+h+b,max(0,x-b):x+w+b]=(232,238,240)
     o[y:y+h,x:x+w]=g; return o
 def abone(kare,t):
@@ -86,9 +86,9 @@ def abone(kare,t):
         if TEMIZ or not s<=t<s+n: continue
         g=cagri.gir(t-s,n if s<SON-20 else 99); o=np.asarray(cagri.ciz(900,u,t-s,.78)); X=W-x-450; Y0=int(y+(1-g)*60); q=kare[Y0:Y0+o.shape[0],X:X+900]; a=o[...,3:].astype(np.float32)/255*g; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
     return kare
-def isle(k,kare):                                               # giris ve cikista kisa isik gecisi
+def isle(k,kare,yz=True):                                               # giris ve cikista kisa isik gecisi
     t=k/F
-    kare=efekt(cv2.multiply(kare,KM,scale=1/255.),t); kare=abone(yazi(kare,k).copy(),t)
+    kare=efekt(cv2.multiply(kare,KM,scale=1/255.),t); kare=abone(yazi(kare,k).copy() if yz else kare,t)
     if t>SON-.7: kare=(kare*max(0,(SON-t)/.7)).astype(np.uint8)
     return kare
 def aralik(k0,k1):
@@ -100,7 +100,7 @@ def aralik(k0,k1):
                 for j,f in enumerate(L): yield u+j,isle(u+j,f)
                 if v>kd:
                     f=next(oku(c,kd-a,1))
-                    for k in range(max(u,kd),v): yield k,isle(k,baski(f,k/F))
+                    for k in range(max(u,kd),v): yield k,isle(k,baski(yazi(f,k),k/F),False)      # etiket baskinin icinde kuculur
                 continue
             for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,toz(f,c,(u+j)/F-c['a']))
 if __name__=='__main__':
