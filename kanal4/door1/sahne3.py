@@ -20,7 +20,11 @@ def madalyon():                                                 # hayirseverin b
     L.append(mesh('kb',V_,F_,[b],smooth=True))
     for o in L: o.parent=e
     e.location=(0,OR[2]-.20,KAT[2]+1.95); return e
-def f2a(): ic_dekor(); madalyon(); cam([(0,(1.5,-3.9,18.0)),(T,(-.5,-2.5,17.7))],[(0,(0,.6,17.4)),(T,(.1,1.,17.5))],mm=24); bitir(.45)
+def f2a():
+    ic_dekor(); madalyon()
+    if os.environ.get('DIK')=='1': cam([(0,(1.4,-3.3,17.6)),(T,(-.4,-2.3,17.4))],[(0,(0,.6,16.75)),(T,(.1,1.,17.0))],mm=24)   # dikeyde kesik tavan ust kenarda gorunmesin
+    else: cam([(0,(1.5,-3.9,18.0)),(T,(-.5,-2.5,17.7))],[(0,(0,.6,17.4)),(T,(.1,1.,17.5))],mm=24)
+    bitir(.45)
 def f2b(): ic_dekor(); madalyon(); alan((-1.2,-.4,18.9),(0,2.2,18.2),26,.4,(1,.78,.5)); cam([(0,(-1.0,-1.6,16.42)),(T*.55,(-.7,-1.1,17.0)),(T,(-.35,-.6,17.6))],[(0,(-.1,.9,16.3)),(T*.55,(-.05,1.6,17.3)),(T,(-.02,2.3,17.95))],mm=30,f=3.6); bitir(.75)
 def f2c():                                                      # sarsinti: fener sallanir, kadehler kayar
     ic_dekor(.55); asili(-.1,-.2,KAT[2]+2.85); [sallan(o,1,9.,.42) for o in bpy.data.objects if o.name=='as']; madalyon()
