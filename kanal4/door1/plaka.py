@@ -7,7 +7,7 @@ for ad in sys.argv[2:]:
     if len(glob.glob(f'{K}/{ad}/[0-9]*.exr'))>=n: continue
     try: os.mkdir(k)
     except FileExistsError: continue
-    t=time.time(); e=dict(os.environ,SUSUZ='1',INCE='1',SPP=os.environ.get('SPP','5'),SIC='2',RF=str(rf),TH=os.environ.get('TH','2'),OMP_NUM_THREADS='2',BLENDER_USER_RESOURCES='/dev/shm/film12/bl'); e.update({'KOP':'.745'} if DK else {})
+    t=time.time(); e=dict(os.environ,SUSUZ='1',INCE='1',SPP=os.environ.get('SPP') or {'a1':'9','h1':'9','h5b':'9','h8':'9','h9':'10','a8':'7','h10':'8','h10b':'8'}.get(ad,'5'),SIC='2',RF=str(rf),TH=os.environ.get('TH','2'),OMP_NUM_THREADS='2',BLENDER_USER_RESOURCES='/dev/shm/film12/bl'); e.update({'KOP':'.745'} if DK else {})
     for d in range(2):
         subprocess.run(['nice','-n','6','blender','-b','--python',f'{P}/sahne.py','--',ad,str(T)],env=e,stdin=subprocess.DEVNULL,stdout=open(f'{K}/{ad}.log','a'),stderr=subprocess.STDOUT)
         if len(glob.glob(f'{K}/{ad}/[0-9]*.exr'))>=n: break

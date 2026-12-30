@@ -69,7 +69,7 @@ def bekci(ad,poz,boy=1.78,tohum=1,kare=26):
         if kol[i] and N[i].startswith(('lowerarm','wrist')): dd=min(np.linalg.norm(P[i]-wr['L']),np.linalg.norm(P[i]-wr['R'])); return 1. if dd<.075 else 0.
         return 1. if (f[i]>.835 or f[i]<.525) and not kol[i] else 0.
     kz=kumas_sim('kazak',ks,pin1,.13,lambda v:.014,mts=[KZ],yumus=5)
-    ps=tay&(f<.60)&~kol&(f>.10); pn=kumas_sim('pantolon',ps,lambda i:1. if f[i]>.565 or f[i]<.17 else 0.,.10,lambda v:.013,mts=[PN],yumus=2); bm=bmesh.new(); bm.from_mesh(pn.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>(kem('upperleg01.L')[2]+.035 if ad=='ayakta' else 9)],context='VERTS'); bm.to_mesh(pn.data); bm.free()
+    ps=tay&(f<.60)&~kol&(f>.10); pn=kumas_sim('pantolon',ps,lambda i:1. if f[i]>.565 or f[i]<.17 else 0.,.10,lambda v:.013,mts=[PN],yumus=2); bm=bmesh.new(); bm.from_mesh(pn.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z>(kem('upperleg01.L')[2]-.015 if ad=='ayakta' else 9)],context='VERTS'); bm.to_mesh(pn.data); bm.free()
     # cizme: ayak+baldir, parmaklar kaybolsun diye voksel birlestirme
     L=[kz,pn]
     for sd,g in (('L',1),('R',-1)):
@@ -111,11 +111,11 @@ def bekci(ad,poz,boy=1.78,tohum=1,kare=26):
     for o in L: o.select_set(True)
     vl.objects.active=L[0]; bpy.ops.object.join(); o=bpy.context.object; o.name=ad; o.data.name=ad; SC.frame_set(0); say(ad,len(o.data.vertices),'nokta',[round(x,2) for x in o.dimensions],[m.name for m in o.data.materials]); return o
 def ayakta(d):                                                   # rahat durus: kollar yanda, dirsek hafif kirik, agirlik sol bacakta
-    d('upperarm01.L',44,'Y'); d('upperarm01.R',-42,'Y'); d('upperarm01.L',5,'X'); d('upperarm01.R',2,'X'); d('lowerarm01.L',-11,'X'); d('lowerarm01.R',-17,'X')
+    d('upperarm01.L',44,'Y'); d('upperarm01.R',-42,'Y'); d('upperarm01.L',6,'X'); d('upperarm01.R',4,'X'); d('lowerarm01.L',float(os.environ.get('DL','12')),'X'); d('lowerarm01.R',float(os.environ.get('DR','6')),'X')
     for s,g in (('L',1),('R',-1)): d('upperleg01.'+s,g*2.,'Y')
-    d('upperleg01.R',-7,'X'); d('lowerleg01.R',9,'X'); d('foot.R',-2,'X'); d('spine03',2,'X'); d('neck01',4,'X'); d('head',2,'X'); d('head',6,'Z')
+    d('upperleg01.R',-7,'X'); d('lowerleg01.R',9,'X'); d('foot.R',-2,'X'); d('spine03',-1,'X'); d('neck01',-2,'X'); d('head',1,'X'); d('head',6,'Z')
     B1,B2,Y_=float(os.environ.get('B1','-28')),float(os.environ.get('B2','-34')),float(os.environ.get('YON','1'))
-    d.bur('lowerarm02.L',-B1); d.bur('lowerarm02.R',B1); d.bur('wrist.L',-B2); d.bur('wrist.R',B2); d.kapa('L',(12,16,20,24),Y_); d.kapa('R',(16,20,24,28),-Y_)
+    d.bur('lowerarm02.L',-B1); d.bur('lowerarm02.R',B1); d.bur('wrist.L',-B2); d.bur('wrist.R',B2); d.kapa('L',(20,24,27,30),Y_); d.kapa('R',(24,28,31,34),-Y_)
 def oturan(d):
     for s,g in (('L',1),('R',-1)): d('upperleg01.'+s,-g*4,'Y'); d('upperleg01.'+s,-84,'X'); d('lowerleg01.'+s,82,'X'); d('upperarm01.'+s,g*36,'Y'); d('upperarm01.'+s,-22,'X'); d('lowerarm01.'+s,-52,'X')
     d('spine03',7,'X'); d('neck01',10,'X'); d('head',5,'X')

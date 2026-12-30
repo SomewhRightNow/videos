@@ -51,9 +51,9 @@ if GER:                                                          # gercek 24 fps
             d=(ve[k][1] if yon>0 else ve[k][0])-bagil(k,(k+yon)/RF); d[np.abs(d).max(-1)<.12]=0; d[ve[k][2]>9e4]=0; ka[(k,yon)]=np.ascontiguousarray(d,np.float32)
             for q in [q for q in ka if abs(q[0]-k)>3]: ka.pop(q,None)
         return ka[(k,yon)]
-    BOS=np.zeros((H,W,2),np.float32); _sac=sac
+    BOS=np.zeros((H,W,2),np.float32); _sac=sac; NB={}                 # renk ve alfa gecisi ayni yer degistirmeyi kullanir
     def sac(I,v,u):
-        k=next(q for q in list(im) if ve[q] is v); t=(k+u)/RF; n=bagil(k,t,kalan(k,1 if u>0 else -1),abs(u)); return _sac(I,(BOS,n,v[2]),1.)
+        k=next(q for q in list(im) if ve[q] is v); t=(k+u)/RF; ck=(k,round(t,5)); n=NB.get(ck); n=bagil(k,t,kalan(k,1 if u>0 else -1),abs(u)) if n is None else n; NB[ck]=n; [NB.pop(q,None) for q in list(NB)[:-24]]; return _sac(I,(BOS,n,v[2]),1.)
 hz={}
 def tek(i,HV):
     k=int(min(i/24*RF,F[-1]-1e-4)); al(k)
@@ -64,7 +64,7 @@ def tek(i,HV):
     if SZ:
         AL=sum(x[0] for x in HV.map(lambda t:kare(t,imA),ts))/q; bu=lambda x:cv2.resize(x,(W*2,H*2),interpolation=cv2.INTER_CUBIC); AL=np.clip(bu(AL[...,0])/255,0,1); b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.5,cv2.GaussianBlur(b,(5,5),0),-.5,0),0,255*AL[...,None]); Z=cv2.resize(R[q//2][1],(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; L,Rk,mm=GK.al(t); s=GS.ciz(b,AL,Z,L,Rk,mm/36*max(W,H)*2,t,SK)
         if PV: s=pervane.ciz(s.astype(np.float32),Z,kam,t,PV)
-        return np.clip(s+.5,0,255).astype(np.uint8)
+        return s if s.dtype==np.uint8 else np.clip(s+.5,0,255).astype(np.uint8)
     if PS: Z0=np.minimum(cv2.GaussianBlur(np.minimum(R[q//2][1],400.),(5,5),0),400.); k_=(1-np.exp(-np.maximum(Z0-PS[2],0)*PS[1]))[...,None]; s=s*(1-k_)+np.array(PS[0][::-1],np.float32)*255*k_
     if SU or DM or PV:
         Z=R[q//2][1]; b=cv2.resize(s,(W*2,H*2),interpolation=cv2.INTER_LANCZOS4); b=np.clip(cv2.addWeighted(b,1.55,cv2.GaussianBlur(b,(5,5),0),-.55,0),0,255); Z=cv2.resize(Z,(W*2,H*2),interpolation=cv2.INTER_NEAREST); t=i/24; s=civa.ciz(b,Z,kam,t,DM) if DM else sm.ciz(b,Z,kam,t,[(o,g(t)) for o,g in uret],**SU.get('ek',{})) if SU else b
@@ -72,13 +72,11 @@ def tek(i,HV):
     return np.clip(s+.5,0,255).astype(np.uint8)
 if SZ: import gercek_su as GS,kartlar; SK=kartlar.S[ad.rstrip('_')]; GK=GS.Kam24(D+'/kam.json')
 if SU or DM or PV: kam=sm.Kamera(D+'/kam.json')
-if SU: uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
+if SU and not SZ: uret=[(getattr(sm,n)(*[x.replace('@',ad.rstrip('_')) if isinstance(x,str) else x for x in a],**k),(lambda t,b=b,h=h:b+h*t)) for n,a,k,b,h in SU['uret']]
 HV=ThreadPoolExecutor(2)
 if KR:
     for t in KR: cv2.imwrite(f'/dev/shm/door/k/{ad}_{t:g}.png',tek(round(t*24),HV))
     print('KARELER',ad,KR); sys.exit()
-n=int(round(T*24)); k=2 if SU or DM or PV or SZ else 1; CK=f'/dev/shm/door/s{DD}/{ad}'; os.makedirs(os.path.dirname(CK),exist_ok=True); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{CK}.tmp.mp4'],stdin=subprocess.PIPE)
-PA=os.environ.get('PARCA')
-if PA: i0,i1=[int(x) for x in PA.split(',')]
+n=int(round(T*24)); k=2 if SU or DM or PV or SZ else 1; CK=f'/dev/shm/door/s{DD}/{ad}'; PA=os.environ.get('PARCA'); i0,i1=[int(x) for x in PA.split(',')] if PA else (0,n); CK+=f'.{i0:04d}' if PA else ''; os.makedirs(os.path.dirname(CK),exist_ok=True); o=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W*k}x{H*k}','-r','24','-i','-','-c:v','libx264','-crf','12','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{CK}.tmp.mp4'],stdin=subprocess.PIPE)
 for i in (range(i0,i1) if PA else range(n)): o.stdin.write(tek(i,HV).tobytes())
 o.stdin.close(); o.wait(); os.rename(f'{CK}.tmp.mp4',f'{CK}.mp4'); print('ARA',ad,n,'kare',flush=True)

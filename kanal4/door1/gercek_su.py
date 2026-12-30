@@ -26,7 +26,12 @@ class Klip:
 def klip(k):
     if k not in Klip.H: Klip.H[k]=Klip(k)
     return Klip.H[k]
+import ctypes as _c
+if not os.path.exists('/dev/shm/door/hizli.so'): os.system('cd /home/user/Filmler/kanal4/door1 && gcc -Ofast -march=native -fopenmp -shared -fPIC -o /dev/shm/door/hizli.so hizli.c -lm')
+_Z=_c.CDLL('/dev/shm/door/hizli.so'); _f=_c.c_float; _p=lambda a:a.ctypes.data_as(_c.c_void_p); _d=lambda a:np.ascontiguousarray(a,f32)
 def renk(f,ex=1.,sat=.35,gam=1.,ton=(.97,1.,1.02),tav=.86):
+    f=_d(f); o=np.empty_like(f); _Z.renk(_p(f),_p(o),_c.c_long(f.size//3),_f(ex),_f(sat),_f(gam),_f(ton[2]),_f(ton[1]),_f(ton[0]),_f(tav)); return o
+def renk_eski(f,ex=1.,sat=.35,gam=1.,ton=(.97,1.,1.02),tav=.86):
     """gunesli deniz -> firtina: soluk, koyu, soguk; kopuk tavani tav. f 0..1 BGR"""
     y=f@np.array([.11,.59,.30],f32); y=y[...,None]; f=(y+(f-y)*sat)*np.array(ton[::-1],f32); f=np.clip(f*ex,0,4)**gam; return tav*(1-np.exp(-f/tav*1.15))
 def kaynak(d,t):
@@ -41,7 +46,7 @@ def kaynak(d,t):
         c=klip(d['k']).al(d['temiz']); c=c[int(y0*c.shape[0]):int(y1*c.shape[0]),int(x0*c.shape[1]):int(x1*c.shape[1])]; c=(c[:,::-1] if d.get('ters') else c).astype(f32)/255; q=cv2.GaussianBlur(np.maximum(g-c,0).max(-1)+np.maximum(c-g,0).max(-1)*d.get('eksi',.5),(0,0),1.2); a=a*ss(q,*d['fark'])
     if d.get('net'): g=np.clip(cv2.addWeighted(g,1+d['net'],cv2.GaussianBlur(g,(0,0),6),-d['net'],0),0,1)
     X=np.linspace(0,1,w,dtype=f32)[None]; Y=np.linspace(0,1,h,dtype=f32)[:,None]; s,u,al=d.get('yum',(.12,.12,.08))
-    n=_gur(h,w,d['k']%97)*d.get('dal',.10)                                         # kenar solmasi dalgali: duz cizgi gorunmesin
+    n=_gur(h,w,int(d['k'])%97)*d.get('dal',.10)                                         # kenar solmasi dalgali: duz cizgi gorunmesin
     if s: a=a*ss(X+n,0,s)*ss(1-X+n,0,s)
     if u: a=a*ss(Y+n,0,u)
     if al: a=a*ss(1-Y+n,0,al)
@@ -61,32 +66,48 @@ def yerlestir(g,a,O,U,V_,L,R,F,W,H):
     Pi=np.linalg.inv(P); q=cv2.warpPerspective(g,P,(W,H),flags=1 if max(h,w)>900 else 2,borderMode=2); m=cv2.warpPerspective(a,P,(W,H),flags=1,borderMode=0)
     yy=np.arange(H,dtype=f32)[:,None]; xx=np.arange(W,dtype=f32)[None]; s=Pi[2,0]*xx+Pi[2,1]*yy+Pi[2,2]; Z=1/np.where(np.abs(s)<1e-9,1e-9,s)               # P@(u,v,1)=Z*(x,y,1), Z=-Zkam>0 onde
     m=np.where(Z>.05,m,0); return q,m,Z.astype(f32)
+def serit(k,t,L,R,F,W,H,Zl,g,a):
+    """serit: gercek selale goruntusu 3B akis yolu boyunca bukulur (pencereden/kapidan dolan su). yol(s)->merkez (n,3), yan: yan vektor(s), en: genislik(s). Nokta nokta serpilir, derinlik sinanir. Donus: BGR(on-carpimli), alfa, Z"""
+    h,w=g.shape[:2]; M,N=k.get('or',(1100,520)); S_=np.linspace(0,1,M,dtype=f32); W_=np.linspace(-.5,.5,N,dtype=f32); P=np.asarray(k['yol'](S_,t),f32); Y=np.asarray(k['yan'](S_) if callable(k['yan']) else np.broadcast_to(k['yan'],(M,3)),f32); en=np.asarray(k['en'](S_) if callable(k['en']) else np.full(M,k['en']),f32)
+    bk=k.get('boyk',1.); bk=bk(t) if callable(bk) else bk; nz=_gur(M,N,k.get('th',3))*min(1.,bk*1.1)**1.5; nd=np.cross(np.gradient(P,axis=0),Y); nd/=np.linalg.norm(nd,axis=1,keepdims=True)+1e-9; bm=k.get('kub',.18)*en; Q=P[:,None]+Y[:,None]*(W_[None,:,None]*en[:,None,None])+nd[:,None]*((np.sqrt(np.maximum(.25-W_**2,0))[None]*2*bm[:,None]+nz*k.get('por',.10)*en[:,None])[...,None])
+    ak=k.get('ak',0.); vv=(S_*bk+ak*t)%2; vv=1-np.abs(1-vv); im=cv2.remap(g,np.broadcast_to((W_+.5)*(w-1),(M,N)).astype(f32),np.broadcast_to((vv*(h-1))[:,None],(M,N)).astype(f32),1); al=cv2.remap(a,np.broadcast_to((W_+.5)*(w-1),(M,N)).astype(f32),np.broadcast_to((vv*(h-1))[:,None],(M,N)).astype(f32),1)
+    ke=k.get('kenar',.22); al=al*ss(.5-np.abs(W_)[None]+nz*k.get('kdal',.22),0,ke)*ss(S_,0,k.get('bas0',.04))[:,None]*ss(1-S_[:,None]+nz*.25,0,k.get('son0',.12)/max(bk,.4)); y=im.mean(-1); al=al*ss(y,*k.get('kes_',(.10,.42))) if k.get('kes_',1) else al
+    C=(Q-L.astype(f32))@R.astype(f32); z=-C[...,2]; ok=z>.05; x=C[...,0]/np.where(ok,z,1)*F+W/2; yy=-C[...,1]/np.where(ok,z,1)*F+H/2; xi=np.floor(x-.5).astype(np.int32); yi=np.floor(yy-.5).astype(np.int32); fx=x-.5-xi; fy=yy-.5-yi; ok&=(xi>=0)&(xi<W-1)&(yi>=0)&(yi<H-1); xi,yi,fx,fy,z,al=[q[ok] for q in (xi,yi,fx,fy,z,al)]; im=im[ok]; vis=ss(Zl[yi,xi]-z,-.12,.10); al=al*vis
+    B=np.zeros((H*W,5),f32); w_=np.zeros(H*W,f32)
+    for dx,dy in ((0,0),(1,0),(0,1),(1,1)):
+        ww=(fx if dx else 1-fx)*(fy if dy else 1-fy); j=(yi+dy)*W+xi+dx; w_+=np.bincount(j,ww,H*W).astype(f32)
+        for c in range(3): B[:,c]+=np.bincount(j,ww*al*im[:,c],H*W).astype(f32)
+        B[:,3]+=np.bincount(j,ww*al,H*W).astype(f32); B[:,4]+=np.bincount(j,ww*z,H*W).astype(f32)
+    B=B.reshape(H,W,5); w_=w_.reshape(H,W); bl=lambda q:cv2.GaussianBlur(q,(0,0),1.1); n=np.maximum(bl(w_),.025)[...,None]; B=bl(B)/n; return B[...,:3],np.clip(B[...,3],0,1),np.where(w_>.05,B[...,4],1e6)
+def sar_az(a): return (a+math.pi)%(2*math.pi)-math.pi
 def gok_hdr():
     if 'gok' not in _G:
         h=cv2.imread('/dev/shm/door/ph/approaching_storm.hdr',-1); _G['gok']=np.clip(h/(h+np.median(h)*1.3),0,1).astype(f32)
     return _G['gok']
 def ciz(C,A,Z,L,R,F,t,S,son=True):
     """C: kule plakasi, on-carpimli BGR 0..255 ; A alfa 0..1 ; Z derinlik ; S: sahne sozlugu (kartlar.py). Deniz/gok/kart yarim boyda (kaynak zaten 720p), kule ve bitis tam boyda."""
-    HH,WW=C.shape[:2]; yr=2 if WW*HH>2.5e6 else 1; H,W=HH//yr,WW//yr; F=F/yr; Al=cv2.resize(A,(W,H),interpolation=3) if yr>1 else A; Zl=Z[::yr,::yr]
-    if S.get('suz') is not None:                                 # su kesimi: kaidenin deniz altinda kalan kismi gorunmez, kenar calkantili
-        Xf,Yf=ray(WW,HH,F*yr); Rt=R.T.astype(f32); wx,wy,wz=[(Xf*R[i,0]+Yf*R[i,1]-R[i,2])*np.minimum(Z,900.)+L[i] for i in range(3)]; w_=S['suz']+.55*np.sin(wx*.7+t*1.7)*np.sin(wy*.6-t*1.1)+.25*np.sin(wx*2.1-t*2.3+wy*1.7); a_=ss(wz-w_,-.25,.35).astype(f32); C=C*a_[...,None]; A=A*a_; Al=cv2.resize(A,(W,H),interpolation=3) if yr>1 else A
-    X,Y=ray(W,H,F); d=np.stack([X,Y,-np.ones_like(X)],-1)@R.T.astype(f32); n=np.sqrt((d*d).sum(-1)); el=d[...,2]/n; az=np.arctan2(d[...,0],d[...,1])   # +Y'ye bakinca az=0
-    G=S.get('gok',{}); h=gok_hdr(); hh,hw=h.shape[:2]; mx=((az+math.radians(G.get('az',0)))/(2*math.pi)+.5)%1*(hw-1); my=(.5-np.arcsin(np.clip(np.maximum(el,-.02)*G.get('sik',1.)+G.get('kay',.24),-1,1))/math.pi)*(hh-1); b=cv2.remap(h,mx.astype(f32),my.astype(f32),1,borderMode=1); b=renk(b,G.get('ex',.8),G.get('sat',.35),G.get('gam',1.25),G.get('ton',(.95,1.,1.05)),.9)
-    k=G.get('klip')                                              # gercek firtina bulutu klibi (hareketli gok): alt satir = ufuk, aynali doseme
+    HH,WW=C.shape[:2]; yr=2 if WW*HH>2.5e6 else 1; H,W=HH//yr,WW//yr; Rf=_d(R); C,A,Z=_d(C),_d(A),_d(Z)
+    if S.get('suz') is not None: C=C.copy(); A=A.copy(); _Z.suz(WW,HH,_f(F),_p(Rf),_p(_d(L)),_f(S['suz']),_f(t),_p(Z),_p(C),_p(A))     # su kesimi: kaidenin deniz altinda kalan kismi gorunmez, kenar calkantili
+    F=F/yr; Al=cv2.resize(A,(W,H),interpolation=3) if yr>1 else A; Zl=Z[::yr,::yr]; el,az,td_=[np.empty((H,W),f32) for _ in range(3)]; _Z.goz(W,H,_f(F),_p(Rf),_p(el),_p(az),_p(td_))   # +Y'ye bakinca az=0
+    G=S.get('gok',{}); k=G.get('klip')
+    if not k: h=gok_hdr(); hh,hw=h.shape[:2]; mx=((az+math.radians(G.get('az',0)))/(2*math.pi)+.5)%1*(hw-1); my=(.5-np.arcsin(np.clip(np.maximum(el,-.02)*G.get('sik',1.)+G.get('kay',.24),-1,1))/math.pi)*(hh-1); b=cv2.remap(h,mx.astype(f32),my.astype(f32),1,borderMode=1); b=renk(b,G.get('ex',.8),G.get('sat',.35),G.get('gam',1.25),G.get('ton',(.95,1.,1.05)),.9)
+    # gercek firtina bulutu klibi (hareketli gok): alt satir = ufuk, aynali doseme
     if k:
-        g,_=kaynak(k,t); h_,w_=g.shape[:2]; aci=math.radians(k.get('aci',75)); u0=(az-math.radians(k.get('az',0)))/aci+.5; u0=np.abs((u0+1)%2-1)*(w_-1); e_=np.maximum(np.arcsin(np.clip(el,-1,1)),0)*(w_/aci)*k.get('dik',1.); v0=(h_-1)-np.abs((e_/(h_-1)+1)%2-1)*(h_-1); b=cv2.remap(g,u0.astype(f32),v0.astype(f32),1,borderMode=2)
+        g,_=kaynak(k,t); h_,w_=g.shape[:2]; aci=math.radians(k.get('aci',75)); u0=sar_az(az-math.radians(k.get('az',AZ[0]+k.get('kaz',0))))/aci+.5; u0=np.abs((u0+1)%2-1)*(w_-1); e_=np.maximum(np.arcsin(np.clip(el,-1,1)),0)*(w_/aci)*k.get('dik',1.); v0=(h_-1)-np.abs((e_/(h_-1)+1)%2-1)*(h_-1); b=cv2.remap(g,u0.astype(f32),v0.astype(f32),1,borderMode=2)
     PR=np.array(S.get('pus',(.50,.56,.60))[::-1],f32)
     for k in S['ufuk'] if isinstance(S.get('ufuk'),list) else [S['ufuk']] if S.get('ufuk') else []:       # sonsuzdaki deniz: klibin ufuk satiri kameranin ufkuna oturur
-        g,a=kaynak(k,t); h_,w_=g.shape[:2]; aci=math.radians(k.get('aci',70)); u0=(az-math.radians(k.get('az',0)))/aci+.5+k.get('sag',0.)*t; u0=np.abs((u0+1)%2-1)*(w_-1); td=d[...,2]/np.sqrt(d[...,0]**2+d[...,1]**2+1e-9)+k.get('alcal',0.); kd=(w_/aci)*k.get('dik',1.)      # silindir: aynali doseme -> kenar yok; td=tan(yukseklik)
+        g,a=kaynak(k,t); h_,w_=g.shape[:2]; aci=math.radians(k.get('aci',70)); u0=sar_az(az-math.radians(k.get('az',AZ[0]+k.get('kaz',0))))/aci+.5+k.get('sag',0.)*t; u0=np.abs((u0+1)%2-1)*(w_-1); td=td_+k.get('alcal',0.); kd=(w_/aci)*k.get('dik',1.)      # silindir: aynali doseme -> kenar yok; td=tan(yukseklik)
         v0=k.get('ufuk',.3)*h_-np.where(td<0,td*kd/(1-td*k.get('bas_',1.1)),td*kd); m=cv2.remap(a,u0.astype(f32),np.clip(v0,-1,h_-1).astype(f32),1,borderMode=cv2.BORDER_CONSTANT); m=np.where(v0<0,0,m)*ss(-td,-.010,.004); m=m[...,None]; q=cv2.remap(g,u0.astype(f32),np.clip(v0,0,h_-1.01).astype(f32),1,borderMode=2); b=b*(1-m)+q*m
     pu=S.get('ufukpus',(.35,.10))                                # ufuk cizgisinde pus: gok ile deniz birbirine karisir
     if pu: q=(np.exp(-(el/pu[1])**2)*pu[0])[...,None]; b=b*(1-q)+PR*q
     fg=S.get('sis',(.004,18.)); KL_=[]
     for k in S.get('kart',[]):
         if not (k.get('bas',-9)<=t<=k.get('son',99)): continue
-        g,a=kaynak(k,t); h_,w_=g.shape[:2]; e=k['en']; by=k.get('boy') or e*h_/w_; by=by(t) if callable(by) else by; x,y,z=k['yer'](t) if callable(k['yer']) else k['yer']      # yer: alt orta nokta
+        g,a=kaynak(k,t); h_,w_=g.shape[:2]
         for u_,v_ in (('bas',1),('son',-1)):                      # yumusak giris/cikis
             if u_ in k and 'gec' in k: a=a*float(np.clip((t-k[u_])*v_/k['gec'],0,1))
+        if 'yol' in k: q,m,Zk=serit(k,t,L,R,F,W,H,Zl,g*np.array(k.get('isik',(1,1,1))[::-1],f32),a); KL_.append((k,q/np.maximum(m,1e-3)[...,None],m*k.get('ops',1.),Zk)); continue
+        e=k['en']; by=k.get('boy') or e*h_/w_; by=by(t) if callable(by) else by; x,y,z=k['yer'](t) if callable(k['yer']) else k['yer']      # yer: alt orta nokta
         if k.get('yat'): r=math.radians(k.get('don',0)); U=np.array([math.cos(r),math.sin(r),0])*e; V_=np.array([math.sin(r),-math.cos(r),0])*by; O=np.array([x,y,z],float)-U/2-V_/2
         else:
             r=math.radians(k.get('don',0)) if 'don' in k else math.atan2(L[0]-x,-(L[1]-y))*k.get('bak',.8); U=np.array([math.cos(r),math.sin(r),0])*e; yt=math.radians(k.get('egik',0)); V_=np.array([0.,-math.sin(yt),-math.cos(yt)])*by; O=np.array([x,y,z],float)-U/2-V_
@@ -97,17 +118,18 @@ def ciz(C,A,Z,L,R,F,t,S,son=True):
     for k,q,m,Zk in KL_:
         q=sis_(k,q,Zk)
         if k.get('arka'): m=m[...,None]; b=b*(1-m)+q*m
-        else: so=k.get('yumz',1.5); m=(m*(1-Al*(1-ss(Zl-Zk,-so*.2,so))))[...,None]; Fq=Fq*(1-m)+q*m; Ft=Ft*(1-m)
-    bu=lambda x:x if yr==1 else cv2.resize(x,(WW,HH),interpolation=cv2.INTER_CUBIC if x.ndim==3 and x.shape[-1]==3 else 1)
+        else: so=k.get('yumz',1.5); m=(m if 'yol' in k else m*(1-Al*(1-ss(Zl-Zk,-so*.2,so))))[...,None]; Fq=Fq*(1-m)+q*m; Ft=Ft*(1-m)
+    bu=lambda x,q=1:_d(x) if yr==1 else cv2.resize(_d(x),(WW,HH),interpolation=q)
     sar=cv2.GaussianBlur(b,(0,0),W/160.)*(cv2.GaussianBlur(1-Al,(0,0),W/220.)[...,None])*S.get('sar',.45)       # isik sarmasi: parlak kopuk kule kenarina tasar
-    A3=A[...,None]; pk=(1-np.exp(-np.maximum(np.minimum(Z,400.)-fg[1],0)*fg[0]))[...,None]*A3; T=(C/255.)*S.get('kex',1.); yk=T.max(-1,keepdims=True); T=T*np.where(yk>.42,(.42+.60*(1-np.exp(-(yk-.42)/.60*.95)))/np.maximum(yk,1e-3),1.); T=T*(1-pk)+PR*pk+bu(sar.astype(f32))*A3
-    b=bu(b.astype(f32))*(1-A3)+T; q=bu(Ft[...,0].astype(f32))[...,None]; b=b*q+np.maximum(bu(Fq.astype(f32)),0)
-    return bitis(b,t,S) if son else b
+    o=np.empty((HH,WW,3),f32); B_=bu(b,2); S_=bu(sar); Q_=bu(Fq); T_=bu(Ft[...,0]); _Z.bindir(_c.c_long(HH*WW),_p(B_),_p(S_),_p(Q_),_p(T_),_p(C),_p(A),_p(Z),_p(_d(PR)),_f(fg[0]),_f(fg[1]),_f(S.get('kex',1.)),_f(S.get('doy',.95)),_f(S.get('poz',1.22)),_p(o)); return bitis(o,t,S)
+_TA=[cv2.randn(np.empty((800,1400),f32),0,1) for _ in range(6)] if cv2.setRNGSeed(7) is None else 0
 def bitis(b,t,S):
-    H,W=b.shape[:2]; r=np.random.default_rng(int(t*24)+7); y=(b@np.array([.11,.59,.30],f32))[...,None]; b=(y+(b-y)*S.get('doy',.95))*S.get('poz',1.22); k=cv2.resize(b,(W//4,H//4),interpolation=3); b=b+cv2.resize(cv2.GaussianBlur(np.maximum(k-.72,0),(0,0),W/360.),(W,H),interpolation=1)*.35
-    X=np.linspace(-1,1,W,dtype=f32)[None]; Y=np.linspace(-1,1,H,dtype=f32)[:,None]; b=b*(1-.22*np.clip((X*X+Y*Y)/2,0,1)**1.3)[...,None]; g=cv2.resize(r.normal(0,1,(H//2,W//2)).astype(f32),(W,H),interpolation=1)[...,None]*.012; return np.clip(b+g*(.4+np.sqrt(np.clip(b,0,1))*.6),0,1)*255
+    """parlama + kose karartma + film tanesi -> uint8"""
+    H,W=b.shape[:2]; r=np.random.default_rng(int(t*24)+7); k=cv2.resize(b,(W//4,H//4),interpolation=3); bl=_d(cv2.resize(cv2.GaussianBlur(np.maximum(k-.72,0),(0,0),W/360.),(W,H),interpolation=1)); h,w=H//2,W//2; n=_TA[int(r.integers(6))]; n=n if h<=800 else np.tile(n.T,(1,2))[:1400,:1600]; y,x=int(r.integers(n.shape[0]-h+1)),int(r.integers(n.shape[1]-w+1)); g=_d(cv2.resize(n[y:y+h,x:x+w][::int(r.integers(2))*2-1],(W,H),interpolation=1)); o=np.empty((H,W,3),np.uint8); _Z.son(W,H,_p(_d(b)),_p(bl),_p(g),_p(o)); return o
+AZ=[0.]
 class Kam24:
-    def __init__(s,f): d=json.load(open(f)); s.y=np.array(d['y24']); s.b=np.array(d['b24']); s.mm=np.array(d['mm']); s.rf=d['rf']
+    def __init__(s,f):
+        d=json.load(open(f)); s.y=np.array(d['y24']); s.b=np.array(d['b24']); s.mm=np.array(d['mm']); s.rf=d['rf']; f=-s.b[len(s.b)//2][:,2]; AZ[0]=math.degrees(math.atan2(f[0],f[1])) if abs(f[2])<.93 else 0.      # cekimin ortasindaki bakis yonu: ufuk/bulut doseme dikisi kadraj disinda kalsin
     def al(s,t): p=min(max(t*24,0),len(s.y)-1.001); i=int(p); u=p-i; R=s.b[i]*(1-u)+s.b[i+1]*u; U,_,V=np.linalg.svd(R); return s.y[i]*(1-u)+s.y[i+1]*u,U@V,float(np.interp(t*s.rf,range(len(s.mm)),s.mm))
 if __name__=='__main__':
     import OpenEXR,kartlar; ad=sys.argv[1]; D=f'/dev/shm/door/{"pd" if os.environ.get("DIK") else "p"}/{ad}'; k=Kam24(D+'/kam.json'); B=float(os.environ.get('B','1'))

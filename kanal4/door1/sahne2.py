@@ -102,9 +102,14 @@ def hayalet(z0,z1,n=8,renk=(1,.55,.20),g=5.,ek=0.):            # planin isikli c
     for k in range(8): a=math.pi/8+k*math.pi/4; v,f=boru([((Rd(z)+ek)*math.sin(a),-(Rd(z)+ek)*math.cos(a),z) for z in np.linspace(z0,z1,24)],.035,5); mesh('hy',v,f,[m])
 def ayak(o_=.62,L=None):
     B=bpy.data.objects['sahanlik']
-    if L is None: B.scale=(o_,o_*.92,1)
+    U=bpy.data.objects.get('ustz')                                # tas kaplama da ayakla birlikte daralir
+    if L is None:
+        B.scale=(o_,o_*.92,1)
+        if U: U.scale=(o_,o_,1)
     else:
-        for t,k in L: B.scale=(k,k*.92,1); B.keyframe_insert('scale',frame=t*RF)
+        for t,k in L:
+            B.scale=(k,k*.92,1); B.keyframe_insert('scale',frame=t*RF)
+            if U: U.scale=(k,k,1); U.keyframe_insert('scale',frame=t*RF)
     return B
 def insaat(kapi=False,**k): firtina(kesik=None,kapi=kapi,ic=False,dalga=False,**k); [setattr(o,'hide_render',True) for o in bpy.data.objects if o.name.startswith('kucuk')]; kaya(4.4,11.,7.,5)
 def d3():                                                       # ikinci yil: govdenin yuzde alti + hayalet kule
