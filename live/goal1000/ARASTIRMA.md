@@ -1,7 +1,7 @@
 # 1.000 GOL videosu (futbol kanalı) — araştırma 29.12.2026
 Ana soru: iki kişi 1.000. golünü zaten kutladı, Ronaldo neden yine de "ilk" olacak? (ve biri 1.000'e yaklaşınca neden herkes farklı sayıyor?)
 ## Doğrulanan
-- Ronaldo 992 resmî gol (12.12.2026, Al Ahli, Suudi Süper Kupası penaltısı), 8 kaldı. 28.12 Globe Soccer Dubai: "bigger than my first Champions League, bigger than my first Ballon d'Or. I'm a bit anxious" (ESPN 50901975, Yahoo, 101greatgoals). Dağılım: sağ 638, sol 188, kafa 163, diğer 3; penaltı 186 (elbotola 23.12; beIN 991'de 637/188/163).
+- Ronaldo 992 resmî gol (23.12.2026 [düzeltildi: 12.12 yanlıştı; Opta 991 sayıyor], Al Ahli, Suudi Süper Kupası penaltısı), 8 kaldı. 28.12 Globe Soccer Dubai: "bigger than my first Champions League, bigger than my first Ballon d'Or. I'm a bit anxious" (ESPN 50901975, Yahoo, 101greatgoals). Dağılım: sağ 638, sol 188, kafa 163, diğer 3; penaltı 186 (elbotola 23.12; beIN 991'de 637/188/163).
 - Messi 937 (bolavip, messixronaldo). Milli takımı bırakan Ronaldo'nun 143/146 milli gol sayısı kaynaklarda ÇELİŞİYOR -> videoda kullanma.
 - PELÉ: 19.11.1969 Maracanã, Vasco (2-1), penaltı, kaleci Andrada: dünya 1.000. gol diye kutladı (history.com, santosfc.com.br).
 - AMA 14.11.1969 João Pessoa, Botafogo-PB 0-3 Santos (hazırlık maçı): Pelé penaltıdan "999."u attı, hemen ardından kaleci Jair Estevão "sakatlandı", yedek kaleci yoktu, PELÉ KALEYE GEÇTİ. Jair sonradan anlattı: "Pelé 999'u atınca 'sakatlanmak' zorunda kaldım; plan Júlio Mazzei'nindi, kimse 1.000. golün Paraíba'da olmasını istemiyordu, Maracanã'da olsun istiyorlardı" (Brasil de Fato 29.12.2022, Terceiro Tempo; ESPN Brasil 'Pelé foi goleiro'). Söylerken "the goalkeeper later said".
