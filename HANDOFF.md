@@ -1,3 +1,8 @@
+## 31.12 17:45 UTC TAIGA1 KALITE TURU (kullanici: '3D sahnelerde hatalar var, helikopter, insan yuruyusleri; ekran karti yapsin, HD')
+- Film v1 bitti (8:39, denetimler GECTI, izleme kopyasi gonderildi) ama kullanici insanlari/helikopteri begenmedi. YUKLEME YOK.
+- PC denemesi: dal gpu-in-taiga2 (GPU_JOB.md), sonuc dali gpu-taiga2; arac _engine/tools/gercekci_gpu.py (Wan video->video, 3 ayar x 4 klip). Sonuca gore butun film.
+- Bulutta duzeltilecek hareketler: yurut() genis ve sert adim, sirtta kollar kaybolur (g3 r3 r4 r5 r7 c1 c13); ayni el pozu (g10 g11 d8 d9 d12 r6 r8 w11b); t2 pervane/kuyruk gorunmuyor; w5 yuz kafatasi gibi; r6 kurek elde degil; r1/c6 alev kenari tirtikli; s1 agac halesi.
+
 ## 31.12 15:40 UTC TAIGA1 PC KUSURLARI (bulut)
 - Bulut makinesi 15:24'te yeniden basladi, /dev/shm silindi: yedeksiz kalan sahneler (n5 g4 g7 g8 i3 i4 r1 r8 l6 d5 c3 w1 w5) bulutta yeniden ciziliyor. isci.py artik her sahneyi biter bitmez /home/user/taiga_tmp/s'ye kopyalar. 3B veri: gpu-in-taiga1 dalindaki veri.tar.xz.* -> /dev/shm/taiga (hr kisi ph heli.png) + dokular.py; gsap: npm pack gsap@3.15.0.
 - n6 (yatay+dikey) COZULDU: katman.py _alev (yildiz siliniyor, yumusak alev+duman). t2 COZULDU: pervane katman.py ile (ROTOR=1 -> t2_rotor.json). d8: kamera duzeltildi, ciziliyor. sd/n5: 9 kare/sn ile ciziliyor. sd/kt3: yandan yeniden kuruldu. c3: PC hali kullanilmiyor. g4: tabanca kilifin icine alindi, ciziliyor.
