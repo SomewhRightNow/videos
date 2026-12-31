@@ -78,7 +78,7 @@ if m=='ses':
     for a,g in dict(a1=.6,p1=.5,k1=.75,b1=.5,n1=.9,n2=.9,k3=.9,b2=.55,c1=.5,b3=.5,e1=.6,dogu=.4,ufuk=.4,gecis=.5,karsi=.6,kg=.5).items(): gur(a,80,1500 if a!='kg' else 420,g)
     for a,g in dict(g1=.45,g2=.3,g3=.45).items(): dalga(a,g)
     dalga('7491',.7); dalga('30223',.5); dalga('1086',.6); dalga('1774',.4); dalga('20341',.4); dalga('1575',.35); dalga('2876',.35)
-    for a,d in(('t1',.1),('t1',2.6),('t2',.1),('t2',.8),('t5',.75),('t6',3.9),('t3',.15),('t7',.1),('t7',2.6)): tik(S0[a]+d,S0[a]+d+.95)
+    for a,d in(('t1',.1),('t1',2.),('t2',.1),('t2',.8),('t5',.75),('t6',3.9),('t3',.15),('t7',.1),('t7',2.6)): tik(S0[a]+d,S0[a]+d+.95)
     for a in('k1','b1','20061','n1','n2','51542','cok','2876','k3','g1','20341','bati1','dogu','b2','2218','1575','48732','1305','c1','b3','ters','45743','e1'): ek('whooshes/whoosh-fast-soft',S0[a]-.1,.12)
     ek('booms-and-bass/boom-drop-strong',.02,.4); ek('booms-and-bass/boom-hit-soft',w('u0','last')-.02,.4)
     [ek('whooshes/whoosh-fast-soft',S0['cok']+.18*k,.06,1.2+.05*k) for k in range(12)]

@@ -28,7 +28,7 @@ function hz2(x,y,sg,renk){const G=new T.Group();G.position.set(x,y,0);S.add(G);c
 function sat(y,Z,renk){const n=Z[0][2].length,x0=XO-(n-1)/2*1.06;for(let i=0;i<n;i++)hz2(x0+i*1.06,y,Z.map(z=>[z[0]+i*.05,z[0]+z[1]+i*.08,z[2][i]]),renk)}
 const SA='#ffc83c',BE='#f4f1e8',Y=[.95,-.89],A1=globalThis.T1,A2=globalThis.T2;let GN=3.8
 const et=(s,y)=>{etiket(s,y,'#8fa0b4');S.children[S.children.length-1].position.x+=XO}
-if(C=='t1'){et('TAKES OFF',2.35);sat(Y[0],[[-1,.2,'      '],[.1,.7,'JAN 01']],SA);sat(Y[1],[[-1,.2,'2026'],[A1,.7,'2027']],SA)}
+if(C=='t1'){et('TOKYO',2.35);sat(Y[0],[[-1,.2,'      '],[.1,.7,'DEC 31'],[A1,.7,'JAN 01']],SA);sat(Y[1],[[-1,.2,'2026'],[A1,.7,'2027']],SA)}
 if(C=='t2'){GN=7.4;XO=-3.7;et('TOOK OFF',2.35);sat(Y[0],[[-9,.2,'JAN 01']],SA);sat(Y[1],[[-9,.2,'2027']],SA);XO=3.7;et('LANDED',2.35);sat(Y[0],[[-9,.2,'      '],[.1,.8,'DEC 31']],BE);sat(Y[1],[[-9,.2,'    '],[A1,.8,'2026']],BE)}
 if(C=='t3'){et('TODAY IS',2.35);sat(Y[0],[[-9,.2,'JAN 01'],[A1,.5,'DEC 31']],BE);sat(Y[1],[[-9,.2,'2027'],[A1+.05,.5,'2026']],BE)}
 if(C=='t5'){et('SAMOA',2.35);sat(Y[0],[[-9,.2,'THU 29'],[A1,.35,'FRI 30'],[A1+.42,.45,'SAT 31']],SA);sat(Y[1],[[-9,.2,'DEC']],BE)}
