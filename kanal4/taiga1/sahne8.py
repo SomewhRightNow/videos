@@ -27,3 +27,18 @@ def kapakA(T):
     x,y=-.86,-16.75; g=adam('ag_kayak',x,y,180,z(x,y));  oynat(g,T,nefes(1.)); ortu(g); odunyigini(3.6,-1.4,z(3.6,-1.4),7,5,rot=90,kar=True)
     alan((x-2.2,y+2.6,3.4),(x,y,1.3),95,1.0,(.55,.72,1.)); alan((x+1.6,y+3.,2.2),(x,y,1.3),60,.7,(1.,.62,.30)); alan((x+.6,y-3.5,2.6),(x,y,1.3),16,1.6,(.55,.70,1.))
     kamera([(0,(-.20,-18.6,1.18)),(T,(-.20,-18.5,1.18))],[(0,(.45,0,2.35)),(T,(.45,0,2.35))],mm=33,f=5.6,odak=[(0,9.)],T=T,sars=0); return p+.45
+NS2={'__name__':'s'}
+def _kis(T,kisi,z,o=False):
+    for k,(ad,x,y,rot,ol) in enumerate(kisi): g=adam(ad,x,y,rot,z(x,y),ol); oynat(g,T,nefes(1.+k)); o and ortu(g)
+def _kam(T,yy=-8.8): kamera([(0,(-.35,-15.2,1.75)),(T,(-.35,-15.15,1.75))],[(0,(-.35,0,2.35)),(T,(-.35,0,2.35))],mm=46,f=7.,odak=[(0,7.5)],T=T,sars=0)
+def kapakB1(T):
+    """1978: bes kisi arkadan, eski kulubeye bakiyor"""
+    exec(compile(open('/home/user/Filmler/kanal4/taiga1/sahne2.py').read(),'sahne2','exec'),NS2)
+    p,z,z0,e=NS2['meydan'](T,otn=1400,n=150,ic=True,isik=0,ac=0.,ek=lambda x,y:abs(x+.35)<2.4 and y<0); _kis(T,(('ogul',-1.42,-9.3,172,1.),('akulina2',-.92,-8.9,180,1.),('karp',-.38,-9.45,180,1.),('ag_bak',.16,-8.9,185,.96),('ogul',.66,-9.35,192,.96)),z)
+    alan((-3.,-14.,3.6),(-.4,-9,1.2),160,2.,(1,.93,.82)); _kam(T); return p+.25
+def kapakB2(T):
+    """1988: kis, tek kisi"""
+    iz=izler([(-.4,-15),(-.4,-11.),(-.4,-9.2)],.62,.15,.13,.16); p,z,e=kisset(T,'kis',iz=iz,ince=(-3,3,-15,-2.3),ev_=dict(ESKI,isik=.3)); _kis(T,(('ag_kayak',-.38,-9.6,180,1.),),z,True); alan((-3.,-14.,3.6),(-.4,-9,1.2),60,2.,(.9,.95,1.)); _kam(T); return p
+def kapakB3(T):
+    """bu gece: ayni yer, kimse yok, tek isik"""
+    p,z,e=kisset(T,ev_=dict(isik=2.6,W=4.6),n=230,bos=lambda x,y:math.hypot(x*.9,y+2)<7. or abs(x+.35)<2.3 and y<0); _kam(T); return p+.35

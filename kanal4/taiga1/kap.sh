@@ -1,4 +1,5 @@
 #!/bin/bash
 # kap.sh ad [spp] [kucuk=1] : film disi tek kare (kapak) -> /dev/shm/taiga/d/<ad>.png
-cd /home/user/Filmler/kanal4/taiga1; ad=$1; [ "${3:-1}" = 1 ] && export KUC=1; [ -e /dev/shm/taiga/s/$ad ] && rm -rf /dev/shm/taiga/s/$ad
-RF=2 INCE=1 TEK=0 SPP=${2:-5} SIC=3 TH=${TH:-1} ./bl.sh ana.py $ad 1 2>&1 | grep -v cycles | grep -E "^KARE|Error|line [0-9]+, in|YOK" | tail -4 | cut -c1-220; python3 pus.py /dev/shm/taiga/s/$ad; mv /dev/shm/taiga/s/$ad/0000.png /dev/shm/taiga/d/$ad.png; rm -rf /dev/shm/taiga/s/$ad
+D=s; [ -n "$DIK" ] && D=sd
+cd /home/user/Filmler/kanal4/taiga1; ad=$1; [ "${3:-1}" = 1 ] && export KUC=1; [ -e /dev/shm/taiga/$D/$ad ] && rm -rf /dev/shm/taiga/$D/$ad
+RF=2 INCE=1 TEK=0 SPP=${2:-5} SIC=3 TH=${TH:-1} ./bl.sh ana.py $ad 1 2>&1 | grep -v cycles | grep -E "^KARE|Error|line [0-9]+, in|YOK" | tail -4 | cut -c1-220; python3 pus.py /dev/shm/taiga/$D/$ad; mv /dev/shm/taiga/$D/$ad/0000.png /dev/shm/taiga/d/$ad.png; rm -rf /dev/shm/taiga/$D/$ad
