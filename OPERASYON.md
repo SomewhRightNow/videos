@@ -1136,3 +1136,9 @@ The World Amazes, -LB1eZGYa0s (Short, 27 sn, 1440x2560), 'This Lighthouse Keeper
 - kanal4/nh106: metin.py, ses_oku.py (Zonos3 Wyatt), kure.js (three.js küre: rota, 37 uçuş, Samoa, tarih çizgisi perdesi, uçak modeli), tablo.js (yapraklı havaalanı tablosu, yeniden kullanılabilir), ciz.sh <çekim> <sn> [tek kare], nh.py (ses/kare/yap/kapak), KUNYE.txt. Tamamı ~20 dk'da üretildi, ekran kartsız.
 - Mixkit kullanıldı: 30023 7374 4183 6909 45741. Müzik: Cipher (Kevin MacLeod CC BY).
 - Ders: stok uçak kliplerinde başka havayolu adı okunabiliyor (28012, 40101) -> kare kare bak, kendi 3B uçağımızı kullan.
+
+## 31.12 KANAL4 nhfilm UZUN FİLM 'This Plane Takes Off in 2027 and Lands in 2026. Where Does the Day Go?' (3:35, 2560x1440; YÜKLENMEDİ, 'yükle' bekliyor)
+- Mixkit kullanıldı: zemin 19681 19228 19612 14171 28687 8164 26112 19580 19202 30297 25006 31956 26108 4166; doğrudan 20061 51542 2876 30223 20341 7491 2218 1575 1774 48732 1305 1086 31695 45743; kapak 48290 14873. Müzik: Dreams Become Real + Crossing the Chasm (Kevin MacLeod CC BY).
+- Model: FlightGear 787-8 (GPLv2, boyası kendi yaptığımız markasız), Poly Haven dutch_ship_medium + cardboard_box_01 + dark_wood (CC0). Yazı tipi Tangerine (OFL).
+- Yöntem: uçak Blender'da saydam + SEYREK KARE (6-8 karede bir) + Vector pass; birles.py ivmeli ara kareyle 24 fps'ye tamamlar, gerçek bulut klibinin üstüne bindirir. DERS: Blender Vector pass'te sonraki kareye görüntü hareketi = (-Z, +W); ters işaret kanatta hayalet yapar (optik akışla ölçerek bulundu).
+- Olgular: 37 uçuş (18 yolcu + 19 kargo), OL218 Apia-Pago Pago 35 dk, Samoa 30.12.2011'i atladı, Magellan mürettebatı 9.7.1522 Yeşil Burun.

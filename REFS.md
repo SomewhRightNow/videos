@@ -152,3 +152,6 @@ Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak tak
 
 ## 31.12 İSABET ORANI ARACI
 - `_niche/isabet.py ara|kanal|rapor` (~6 dk, arka planda): 18 konu ailesinde 90 günden genç kanalların yüzde kaçı 1B/10B/100B izlenmeyi geçiyor. gece.py'nin tamamlayıcısı: gece.py 'ne patladı', isabet.py 'deneyenlerin kaçı tuttu' sorusunu cevaplar. Konu önermeden önce ikisi de bakılır.
+
+## 31.12 UÇAK / KÜRE / TABLO / DEFTER KİTİ (kanal4/nhfilm)
+- ac3d.py + ucak.py: FlightGear .ac modelini Blender'a alır, markasız 8K boya. birles.py: seyrek çizim + hareket vektörü -> 24 fps, gerçek zemin üstüne. kure.js: dünya, rota, tarih çizgisi. tablo.js: yapraklı tablo. defter.js: el yazılı defter. ek3d.py: yelkenli + kargo ambarı.

@@ -1,1 +1,1 @@
-globalThis.C='kay2';globalThis.SURE=4.9;globalThis.T1=1;globalThis.T2=2
+globalThis.C='kay2';globalThis.SURE=4.6;globalThis.T1=1.3;globalThis.T2=2

@@ -1,3 +1,7 @@
+## 31.12 20:45 UTC nhfilm (uçak filmi, The World Amazes, 3:35) TESLİM AŞAMASINDA
+- kanal4/nhfilm: cek.py/ek3d.py (Blender), kure.js/tablo.js/defter.js (three.js), birles.py, film.py, kodla.py (çekim çekim kodlar), meta.py (9 dil), ceviri.py (9 altyazı, srt/), kapak.py. YÜKLEME YOK, kullanıcı 'yükle' deyince: gizli yükle -> snippet+9 dil -> kapak -> 9 altyazı -> public.
+- SİBİRYA KENARDA (kullanıcı 31.12 'kenarda bir kalsın'): gpu-in-taiga3 hazır, kullanıcı dönmedikçe dokunma.
+
 ## 31.12 SIBIRYA GPU 2. DENEME HAZIR (kullanıcı PC'ye yazacak)
 - gpu-taiga2 sonucu: 5b40 sadık ama ellerde uydurma nesne/leke; 14b45 ve 14b65 çok gerçekçi ama içerik değişti (fazladan kişi, bisiklet, bayrak, modern kıyafet); pervane üçünde de bozuk -> 2D katman bulutta eklenecek.
 - NEDEN: ComfyUI denoise gürültü oranı DEĞİL. sigma = shift*t/(1+(shift-1)*t); shift 5'te 0.45 -> 0.83, 0.65 -> 0.93, 0.35 -> 0.74, 0.25 -> 0.63.
