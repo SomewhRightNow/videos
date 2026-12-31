@@ -77,9 +77,7 @@ def pervane(kare,c,k):                                          # w1: gercek hiz
 _pv={}
 def kiyafet(kare,c):                                            # w6: ziyaretcilerin mavi/sari kiyafetini notr kahve-gri tona cek (karin maviligine dokunmaz)
     if c['ad'] not in ('w6',): return kare
-    q=cv2.cvtColor(cv2.resize(kare,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2HSV).astype(np.float32); hu,sa=q[...,0],q[...,1]
-    b=np.clip((sa-88)/14,0,1)*((hu>94)&(hu<124)); y=np.clip((sa-34)/22,0,1)*((hu>18)&(hu<44))*(q[...,2]>38); al=lambda m:cv2.resize(cv2.GaussianBlur(cv2.morphologyEx(m.astype(np.float32),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),(0,0),1.6),(kare.shape[1],kare.shape[0]))[...,None]
-    f=kare.astype(np.float32); g=(f*np.float32([.114,.587,.299])).sum(2,keepdims=True); mb,my=al(b),al(y); f=f*(1-mb)+g*np.float32([.66,.72,.80])*mb; f=f*(1-my)+g*np.float32([.48,.66,.80])*my; return np.clip(f,0,255).astype(np.uint8)
+    f=kare.astype(np.float32); g=(f*np.float32([.114,.587,.299])).sum(2,keepdims=True); return np.clip(g+(f-g)*.72,0,255).astype(np.uint8)      # PC kumasi duzeldi (31.12): yalniz hafif soldur
 IC=set('n4 g11 i1 i2 i3 i4 r1 r5 r8 l1 l2 l4 l5 l8 d2 d6 d10 d11 c2 c3 c4 c5 c6 c8 c9 c10 c11 c12 w3 w5 w8 w12 e4'.split())   # toz: yalniz ic mekan
 KAR=dict(n2=1.,n3=.8,n5=.9,n6=.7,n7=.8,n8=.9,w13=.9,d4=1.,d5=.5,c13=.5,c14=.8,w1=.35,w7=.4,w11b=.6,e1=1.,e2=.8,e3=.8,e3b=.8,e5=1.1,e6=1.2,d1=1.2); GECE=set('n2 n3 n5 n6 n7 n8 w13 d4 c14 e1 e2 e3 e3b e5 e6 w11b'.split())   # dusen kar (2B, uc derinlik): miktar
 _K={}
