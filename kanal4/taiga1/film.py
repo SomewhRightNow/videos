@@ -49,6 +49,23 @@ def gok(kare,c,t):
     B=_gb[ad]; b=cv2.resize(B[min(len(B)-1,int(t*F))],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32); g0=np.median(kare[40:200,200:-200].reshape(-1,3),0).astype(np.float32); f=kare.astype(np.float32)
     L=f.mean(2); Lg=float(g0.mean()); sert=(np.abs(f-g0).max(2)<12).astype(np.uint8); sert=cv2.morphologyEx(sert,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); yak=cv2.dilate(sert,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(47,47)))
     m=np.clip((L-48)/(Lg-4-48),0,1)*yak*(np.abs(f[...,2]-f[...,0]+float(g0[0]-g0[2])*np.clip(L/Lg,0,1))<20); m=np.maximum(m,sert)[...,None]*guc; b=b/np.float32(rk)*g0*.90; q=f-m*g0+m*b; q=np.where((m>.12),np.minimum(q,np.maximum(b*1.04,40)),q); return np.clip(q,0,255).astype(np.uint8)
+def alev(kare,c,k):                                             # n6: 3D yildiz alevi sil, yerine yumusak namlu alevi + duman (k = sahne karesi)
+    if c['ad']!='n6' or not 9<=k<=46: return kare
+    h,w=kare.shape[:2]; f=kare.copy(); D=_al
+    if 9<=k<=16:
+        kc=cv2.resize(kare[:int(h*.62)],(w//4,int(h*.62)//4),interpolation=cv2.INTER_AREA); L=kc.min(2); nb,lb,st,ce=cv2.connectedComponentsWithStats((L>205).astype(np.uint8)); A=[i for i in range(1,nb) if 60<st[i,4]<9000 and st[i,3]>.55*st[i,2]]
+        if k==15 or not A: A=[]
+        if A:
+            i=max(A,key=lambda i:st[i,4]*(L[lb==i].mean()-200)); m=(lb==i); ys,xs=np.nonzero(m); D['n']=(float(xs[ys>ys.max()-4].mean())*4,float(ys.max())*4); D['m']=m
+        if 'm' in D and k<=15:
+            m=cv2.dilate(D['m'].astype(np.uint8),np.ones((9,9),np.uint8)); y0,y1=max(0,int(D['n'][1]/4)-70),min(kc.shape[0],int(D['n'][1]/4)+14); x0,x1=max(0,int(D['n'][0]/4)-60),min(kc.shape[1],int(D['n'][0]/4)+60); r=cv2.inpaint(kc[y0:y1,x0:x1],m[y0:y1,x0:x1],5,cv2.INPAINT_TELEA); r=cv2.resize(r,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC); a=cv2.GaussianBlur(cv2.resize(m[y0:y1,x0:x1].astype(np.float32),None,fx=4,fy=4),(0,0),5)[...,None]; q=f[y0*4:y1*4,x0*4:x1*4]; q[:]=(q*(1-a)+r*a).astype(np.uint8)
+    if 'n' not in D: return f
+    nx,ny=D['n']; R=420; x0,y0=int(nx)-R,int(ny)-R-140; X0,Y0=max(0,x0),max(0,y0); X1,Y1=min(w,x0+2*R),min(h,y0+2*R); yy,xx=np.mgrid[Y0:Y1,X0:X1].astype(np.float32); u=np.float32([-.17,-.985]); dx,dy=xx-nx,yy-ny; al=dx*u[0]+dy*u[1]; ya=dx*-u[1]+dy*u[0]; q=f[Y0:Y1,X0:X1].astype(np.float32); g=max(0.,1-(k-10)/4.2) if k>=10 else .7
+    if k<=14:
+        n_=.5+.5*np.sin(al*.055+k*2.1)*np.sin(ya*.13+k*1.3); ge=6+.20*np.clip(al,0,None)*(.8+.5*n_); t_=np.clip(al/(190*(.6+.4*g)),0,1.3); govde=np.exp(-(ya/ge)**2)*np.clip(1-t_,0,1)**.7*(al>-6); hale=np.exp(-((ya)**2+(al-60)**2)/(2*105**2))
+        q+=g*(govde[...,None]*np.float32([120,215,300])+hale[...,None]*np.float32([26,74,128]))
+    a=max(0,k-11); s_=26+5.2*a; dum=sum(np.exp(-((ya-22*math.sin(j*2.1+a*.07))**2+(al-60-34*j-3.2*a)**2)/(2*(s_*(.8+.25*j))**2)) for j in range(3))*.34*min(1,a/3)*max(0,1-a/36); q=q*(1-dum[...,None]*.55)+dum[...,None]*np.float32([92,84,80]); f[Y0:Y1,X0:X1]=np.clip(q,0,255).astype(np.uint8); return f
+_al={}
 IC=set('n4 g11 i1 i2 i3 i4 r1 r5 r8 l1 l2 l4 l5 l8 d2 d6 d10 d11 c2 c3 c4 c5 c6 c8 c9 c10 c11 c12 w3 w5 w8 w12 e4'.split())   # toz: yalniz ic mekan
 KAR=dict(n2=1.,n3=.8,n5=.9,n6=.7,n7=.8,n8=.9,w13=.9,d4=1.,d5=.5,c13=.5,c14=.8,w1=.35,w7=.4,w11b=.6,e1=1.,e2=.8,e3=.8,e3b=.8,e5=1.1,e6=1.2,d1=1.2); GECE=set('n2 n3 n5 n6 n7 n8 w13 d4 c14 e1 e2 e3 e3b e5 e6 w11b'.split())   # dusen kar (2B, uc derinlik): miktar
 _K={}
@@ -135,7 +152,7 @@ def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
         if u<v:
-            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(f,c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(alev(f,c,u+j-a),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
 if __name__=='__main__':
     m=sys.argv[1]; O='/dev/shm/taiga/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
     if m=='kare':
