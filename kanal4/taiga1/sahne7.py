@@ -38,7 +38,7 @@ def palli(e,T,R=5.3):
     m=duz('pld',(.03,.03,.035),.6); bs(m).inputs['Alpha'].default_value=.20; k=duz('plk',(.02,.02,.022),.6); bs(k).inputs['Alpha'].default_value=.50; h=bpy.data.objects.new('ph',None); bpy.context.scene.collection.objects.link(h); h.parent=e; h.location=(0,0,1.74)
     def dilim(a0,a1,mm_,z): n=28; q=mesh('dl',[(0,0,z)]+[(R*math.cos(a0+(a1-a0)*i/n),R*math.sin(a0+(a1-a0)*i/n),z) for i in range(n+1)],[(0,1+i,2+i) for i in range(n)],[mm_]); q.parent=h; q.visible_shadow=False
     dilim(0,6.2832,m,0)
-    for i in range(3): dilim(i*2.0944,i*2.0944+.42,k,.01+.004*i)
+    for i in range(3): dilim(i*2.0944,i*2.0944+.17,k,.01+.004*i)
     for fr in range(int(T*RF)+3): h.rotation_euler=(0,0,1.31*fr); h.keyframe_insert('rotation_euler',frame=fr)
     dogrusal(h)
 def haritaisik(gece):
@@ -132,25 +132,30 @@ def g4(T):
         V_=[];n=36
         for j in range(20):
             v=j/19; w=.052*(1-.28*v)*(min(1,(1-v)/.10+.2)**.5); t=.026*(1-.2*v)*(min(1,(1-v)/.10+.2)**.5); V_+=[(w*math.copysign(abs(math.cos(a))**.7,math.cos(a)),t*math.copysign(abs(math.sin(a))**.7,math.sin(a)),-.20*v) for a in np.linspace(0,6.2832,n,endpoint=False)]
-        mesh('kilif',V_,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(19) for i in range(n)],[d]); kutu(0,.018,.04,.055,.012,.12,d,'ky',pah=.004); kutu(.0,-.027,-.055,.030,.008,.10,d,'dil',pah=.003); q=model('service_pistol',(0,0,.0),1.)
+        mesh('kilif',V_,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(19) for i in range(n)],[d]); kutu(0,.018,.04,.055,.012,.12,d,'ky',pah=.004); kutu(.0,-.027,-.055,.030,.008,.10,d,'dil',pah=.003); model('service_pistol',(0,0,.0),1.)
+        for o in bpy.data.objects:
+            if o.name.startswith('service_pistol') and o.type=='MESH' and (o.name.split('.')[0].endswith('_b') or 'magazine' in o.name or 'bullet' in o.name): o.hide_render=True
     r=grup(f,(0,0,0),0)[1]
     for o in bpy.data.objects:
         if o.name.startswith('service_pistol') and o.parent==r: o.rotation_euler=(o.rotation_euler[0],math.radians(90),0) if 0 else o.rotation_euler
     bpy.context.view_layer.update(); r.location=yerel(g,(-.205,-.02,.92)); r.rotation_euler=(0,math.radians(5),math.radians(90)); kr=halka([(.158,-.024),(.166,-.024),(.166,.024),(.158,.024)],56,0,d,'kmr'); kr.location=yerel(g,(0,.02,.955)); kr.scale=(1.12,.88,1); bagla(kr,g,'spine05'); bagla(r,g,'spine05')
-    alan((1.7,-.6,1.9),(.2,0,.95),40,.7,(1,.90,.74)); kamera([(0,(1.00,-.62,1.06)),(T,(.88,-.50,1.02))],[(0,(.17,.03,.93)),(T,(.18,.03,.92))],mm=40,f=2.4,T=T,sars=1.6); return p+.35
+    alan((1.7,1.6,1.9),(.2,2.2,.95),70,.7,(1,.90,.74)); yy=lambda t:1.137*t; kamera([(t,(1.02-.12*t/T,-.62+.10*t/T+yy(t),1.06-.04*t/T)) for t in np.linspace(0,T,9)],[(t,(.17,.03+yy(t),.93)) for t in np.linspace(0,T,9)],mm=40,f=2.4,T=T,sars=1.6,yumusak=False); return p+.35
 def vagon(T,tren=True):
     """pencere kenari: icerisi los, disarida manzara akar"""
     basla(None,1.,zemin=(.045,.040,.040)); ic=duz('ic',(.34,.30,.25) if tren else (.62,.63,.64),.55); cr=duz('cr',(.42,.40,.38),.3,Metallic=.7) if tren else duz('cr',(.72,.72,.72),.5); W,H=(1.15,.78) if tren else (.30,.42); z0=1.28
     n=64; hol=[(W/2*math.copysign(abs(math.cos(a))**(.35 if tren else .75),math.cos(a)),H/2*math.copysign(abs(math.sin(a))**(.35 if tren else .75),math.sin(a))) for a in np.linspace(0,6.2832,n,endpoint=False)]; dis=[(6*x/max(abs(x),abs(y)+1e-6) if abs(x)>abs(y) else 6*x/max(abs(y),1e-6),6*y/max(abs(x),abs(y),1e-6)) for x,y in hol]; vs=[(x,0,z0+y) for x,y in hol]+[(x,0,z0+y) for x,y in dis]; mesh('dv',vs,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],[ic]); L=[(1.0,.0),(1.0,.10),(1.05,.11),(1.05,-.015),(1.0,-.02),(1.0,.0)]; V_=[(x*s,-d+.0,z0+y*s) for s,d in ((1.,-.10),(1.,.0),(1.05,.02),(1.09,.0)) for x,y in hol]; mesh('cer',V_,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(3) for i in range(n)],[cr]); return z0
 def w2(T):
     """ucak penceresi: bas ortulu siluet, disarida bulut ustu (gercek bulut goruntusu film.py'de)"""
-    z0=vagon(T,False); m=parla('gokd',(.30,.50,.95),1.0); N,L=nodlar(m); kutu(0,9,0,40,.05,18,m,'gok'); bm=duz('bul',(.95,.95,.97),1.,Subsurface_Weight=.4); R=R_(5)
-    for i in range(90):
-        v,f=kure(1,26,18); g_=i*3.1; s=R.uniform(.8,2.4); q=mesh('bl',[(a*s*1.6*(1+.45*NZ.noise(V((a*1.4+g_,b,c*2)))),b*s,c*s*.42*(1+.7*NZ.noise(V((a*2.2,b*2+g_,c*2))))) for a,b,c in v],f,[bm]); x,y=R.uniform(-16,22),R.uniform(3.5,8.); q.location=(x,y,-.55+R.uniform(-.5,.25)+(y-4)*.16); kf(q,'location',[(0,tuple(q.location)),(T,(x-1.6*4/y,y,q.location.z))],'LINEAR')
-    gunes(1.7,(-.5,.30,-.55),(1,.90,.76),2.); alan((-.10,.35,1.45),(-.25,-.7,1.2),42,.35,(.85,.93,1.)); alan((1.2,-1.9,2.3),(-.3,-.3,1.2),9,.8,(1,.86,.70)); g=adam('ag_otur',-.42,-.46,150,z0-1.14); oynat(g,T,nefes(1)+[('head','Z',lambda t:-14+10*ease(t,.6,2.6))]); kutu(-.42,-.95,z0-.35,.52,.12,.95,mm('kol',lambda:pbr('kol','knitted_fleece',3.,(.16,.22,.36),uv='obj')),'kl',pah=.05); kamera([(0,(.55,-1.75,z0+.16)),(T,(.38,-1.45,z0+.12))],[(0,(-.14,.0,z0+.02)),(T,(-.12,0,z0+.01))],mm=46,f=2.8,T=T); return .3
+    z0=vagon(T,False); m=parla('gokd',(0,1.,0),1.); q=kutu(0,.30,z0,1.4,.01,1.4,m,'gok'); q.visible_diffuse=q.visible_glossy=q.visible_shadow=False; m.cycles.emission_sampling='NONE'
+    for x in (-1.02,1.02): kutu(x,-.004,z0,.012,.012,4.,duz('drz',(.40,.41,.42),.6),'drz')
+    kutu(0,-.02,z0-.42,8,.05,.05,duz('drz2',(.50,.51,.52),.5),'pro',pah=.015); kutu(0,-.10,z0+.62,8,.22,.10,duz('drz3',(.66,.67,.68),.6),'raf',pah=.04)
+    alan((-.10,.28,1.45),(-.25,-.7,1.2),60,.33,(.85,.93,1.)); alan((1.2,-1.9,2.3),(-.3,-.3,1.2),4,.8,(1,.86,.70)); g=adam('ag_otur',-.42,-.46,150,z0-1.14); oynat(g,T,nefes(1)+[('head','Z',lambda t:-14+10*ease(t,.6,2.6))]); kutu(-.42,-.95,z0-.35,.52,.12,.95,mm('kol',lambda:pbr('kol','knitted_fleece',3.,(.16,.22,.36),uv='obj')),'kl',pah=.05); kamera([(0,(.55,-1.75,z0+.16)),(T,(.38,-1.45,z0+.12))],[(0,(-.14,.0,z0+.02)),(T,(-.12,0,z0+.01))],mm=46,f=2.8,T=T); return .75
 def w3(T):
     """tren penceresi: agaclar akar"""
     z0=vagon(T,True); basla_w=bpy.context.scene.world.node_tree.nodes['Background']; m=parla('gokd',(.74,.70,.66),1.0); kutu(0,60,8,160,.05,40,m,'gok'); agaclar(.35); R=R_(2); V_=[]; e=bpy.data.objects.new('dis',None); bpy.context.scene.collection.objects.link(e); a=set(bpy.data.objects); arazi(lambda x,y:-1.4+.3*nz(x,y,.1),(-24,60,1.5,52),1.4,kar_mal()); [dik((R.uniform(-22,58),R.uniform(9,44),-1.4),R.uniform(8,15),i) for i in range(230)]; wd=odun_mal('tomruk',(.45,.36,.28))
     for i in range(6): kutuk((-14+i*11,5.2,-1.4),(-14+i*11,5.2,6.),.11,wd,None,i)
     for o in set(bpy.data.objects)-a: o.parent=e
-    kf(e,'location',[(0,(0,0,0)),(T,(-7.2*T,0,0))],'LINEAR'); gunes(5.5,(-.45,.60,-.35),(1.,.80,.60),2.); alan((-.2,.5,1.7),(-.2,-.6,1.2),34,.8,(1.,.90,.80)); alan((1.4,-2.,2.4),(-.3,-.3,1.2),9,.8,(1,.80,.58)); g=adam('ag_otur',-.62,-.52,128,z0-1.16); oynat(g,T,nefes(1)+[('head','Z',lambda t:-10+16*ease(t,.4,1.8))]); kutu(.35,-.18,z0-.50,.62,.36,.03,TAHTA(),'ms',pah=.01); kamera([(0,(.80,-1.95,z0+.12)),(T,(.60,-1.80,z0+.10))],[(0,(-.08,.0,z0+.02)),(T,(-.10,0,z0+.0))],mm=32,f=2.8,T=T); return .3
+    kf(e,'location',[(0,(0,0,0)),(T,(-7.2*T,0,0))],'LINEAR'); gunes(5.5,(-.45,.60,-.35),(1.,.80,.60),2.); alan((-.2,.5,1.7),(-.2,-.6,1.2),34,.8,(1.,.90,.80)); alan((1.4,-2.,2.4),(-.3,-.3,1.2),5,.8,(1,.80,.58)); g=adam('ag_otur',-.62,-.52,128,z0-1.16); oynat(g,T,nefes(1)+[('head','Z',lambda t:-10+16*ease(t,.4,1.8))]); kutu(.35,-.18,z0-.50,.62,.36,.03,TAHTA(),'ms',pah=.01); pk=mm('perde',lambda:pbr('perde','rough_linen',3.,(.62,.16,.10),uv='obj',puruz=.9))
+    for s_ in (-1,1):
+        nx,ny=60,24; vs=[(s_*(.50+.24*i/nx)+.012*math.sin(j*.3),-.075+.030*math.sin(i*.62+s_)+.006*math.sin(j*.5+i*.2),z0+.50-1.02*j/ny) for j in range(ny+1) for i in range(nx+1)]; q=mesh('prd',vs,[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)],[pk]); q.modifiers.new('k','SOLIDIFY').thickness=.003
+    kutuk((-.95,-.075,z0+.50),(.95,-.075,z0+.50),.011,mm('pir',lambda:duz('pir',(.45,.36,.20),.3,Metallic=1.)),None,1,10); kutu(0,-.01,z0-.62,6,.03,.9,mm('lamb',lambda:odun_mal('lamb',(.55,.36,.22),'weathered_brown_planks',.9)),'lm'); kamera([(0,(.80,-1.95,z0+.12)),(T,(.60,-1.80,z0+.10))],[(0,(-.08,.0,z0+.02)),(T,(-.10,0,z0+.0))],mm=32,f=2.8,T=T); return .3

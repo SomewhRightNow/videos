@@ -49,7 +49,7 @@ def l8(T):
     for r in range(3,26):
         for i in range(40): x=-8+.41*i+R.uniform(-.06,.06); y=.72*r+R.uniform(-.05,.05); ornek(R.choice(F),x,y,zf(x,y)-.02,R.uniform(.7,1.1),R.uniform(0,6.28))
     agaclar(.6); orman(zf,(-20,20,20,40),70,boy=(10,19),tohum=4); gunes(1.4,(.5,-.6,-.42),(.95,.95,1.),4.); g=adam('kiz1',.62,-.95,190,0); oynat(g,T,nefes(1))
-    kamera([(0,(-.35,-2.7,1.42)),(T,(-.12,-1.75,1.38))],[(0,(0,2,1.02)),(T,(0,3,.86))],mm=30,f=3.5,odak=[(0,3.),(2.6,7.),(T,7.)],T=T); return .15
+    kamera([(0,(-.35,-2.7,1.42)),(T,(-.12,-1.75,1.38))],[(0,(.12,2,1.02)),(T,(.10,3,.86))],mm=30,f=3.5,odak=[(0,3.),(2.6,7.),(T,7.)],T=T); return .15
 def d2(T):
     z=pencereonu(T,yag=300.,disg=5.); nokta2(-.4,.2,1.35,9,(1,.52,.2),.1); s=kase(0,0,0); p=patates(0,0,0,.034,4); p.parent=s; p.location=(.0,.0,.042); kf(s,'location',[(0,(.50,.94,z)),(.5,(.50,.94,z)),(2.6,(.86,1.10,z)),(T,(.86,1.10,z))]); g=adam('ogul2',1.35,1.75,-18,.05); oynat(g,T,nefes(1.)); g=adam('akulina',-.35,1.25,55,0); oynat(g,T,nefes(2.))
     kamera([(0,(.42,.12,z+.36)),(T,(.62,.22,z+.30))],[(0,(.62,1.05,z+.09)),(T,(.72,1.08,z+.10))],mm=36,f=2.,odak=[(0,.92)],T=T); return .7
@@ -80,11 +80,11 @@ def d10(T):
         a,b=R.uniform(-.060,.060),R.uniform(-.034,.034)
         if all(math.hypot(a-c,b-d)>.0125 for c,d in P): P.append((a,b))
     for i,(a,b) in enumerate(P):
-        o=ornek(tm,.70+a,1.02+b,z+.020,1.,0); o.rotation_euler=(1.57,0,R.uniform(0,6.28)); t0=.1+i*.085; x,y=.70+a,1.02+b; r=tuple(o.rotation_euler); kf(o,'location',[(t0,(x,y,z+.16)),(t0+.22,(x,y,z+.0175)),(t0+.28,(x,y,z+.0215)),(t0+.34,(x,y,z+.0175))],'LINEAR'); kf(o,'rotation_euler',[(t0,(r[0]+3,2.,r[2]-2)),(t0+.22,r)],'LINEAR')
+        o=ornek(tm,.70+a,1.02+b,z+.020,1.,0); o.rotation_euler=(1.57,0,R.uniform(0,6.28)); t0=.1+i*.085; x,y=.70+a,1.02+b; r=tuple(o.rotation_euler); kf(o,'location',[(t0,(x,y,z+.16)),(t0+.22,(x,y,z+.0095)),(t0+.28,(x,y,z+.0125)),(t0+.34,(x,y,z+.0095))],'LINEAR'); kf(o,'rotation_euler',[(t0,(r[0]+3,2.,r[2]-2)),(t0+.22,r)],'LINEAR')
     kamera([(0,(.60,.80,z+.20)),(T,(.655,.865,z+.145))],[(0,(.70,1.02,z+.015)),(T,(.70,1.02,z+.015))],mm=58,f=3.2,T=T,sars=.7); return .75
 def d11(T):
     """bohca + kutu, tavandan ipte asili"""
-    oda(T,'eski',yag=420.,disg=8.,dolgu=40.); dekor(5); e=bpy.data.objects.new('as',None); bpy.context.scene.collection.objects.link(e); a=set(bpy.data.objects); kutucuk(0,0,-.10,.19,.13,.085,None,None); kutu(0,0,-.010,.205,.145,.011,TAHTA(),'kp',pah=.003)
+    oda(T,'eski',yag=420.,disg=8.,dolgu=95.); dekor(5); e=bpy.data.objects.new('as',None); bpy.context.scene.collection.objects.link(e); a=set(bpy.data.objects); kutucuk(0,0,-.10,.19,.13,.085,None,None); kutu(0,0,-.010,.205,.145,.011,TAHTA(),'kp',pah=.003)
     for s in (-1,1): P,F=boru([(s*.05,-.075,-.11),(s*.05,-.077,-.002),(s*.05,.077,-.002),(s*.05,.075,-.11),(s*.05,-.075,-.11)],.0035,6); mesh('ip',P,F,[IP()]); P,F=boru([(s*.05,0,-.002),(0,0,.16)],.0032,6); mesh('ip',P,F,[IP()])
     P,F=boru([(0,0,.16),(0,0,.95)],.0042,6); mesh('ip',P,F,[IP()])
     for o in set(bpy.data.objects)-a: 

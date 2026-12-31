@@ -36,7 +36,7 @@ def l7(T):
     p=bahce(T,n=170,otn=900); g=adam('ag_ayak',-2.6,1.2,-150,karik(-2.6,1.2)); oynat(g,T,nefes(1)); g=adam('ogul2',2.2,.1,110,karik(2.2,.1)); oynat(g,T,nefes(2)+[('spine03','X',lambda t:5*_S(2.2*t)),('upperarm01.R','X',lambda t:9*_S(2.2*t))]); g=adam('kiz2',4.1,2.4,60,karik(4.1,2.4)); oynat(g,T,nefes(3)+[('spine03','X',lambda t:4*_S(1.9*t))])
     kamera([(0,(3.2,-9.6,zyam(3,-9.6)+1.9)),(T,(.6,-9.0,zyam(.6,-9)+1.6))],[(0,(-.2,.4,zyam(0,.4)+.5)),(T,(0,.6,zyam(0,.6)+.55))],mm=32,f=5.,T=T); return p+.1
 def s4(T):
-    p=bahce(T,'gece',n=500,ia=.14,otn=300,kutu=(-70,70,-50,80)); g=adam('ogul',.6,.4,20,karik(.6,.4)); oynat(g,T,nefes(1)); nokta2(.35,.05,karik(.4,0)+.55,16,(1,.52,.2),.06); kamera([(0,(1.2,-9,13)),(T,(2.5,-14,21))],[(0,(.4,1,.2)),(T,(.2,2,.6))],mm=30,f=None,T=T); return p+.5
+    p=bahce(T,'gece',n=500,ia=.14,otn=300,kutu=(-70,70,-50,80)); g=adam('ogul',.6,.4,20,karik(.6,.4)); oynat(g,T,nefes(1)); nokta2(.35,.05,karik(.4,0)+.55,16,(1,.52,.2),.06); kamera([(0,(1.2,-9,13)),(T,(2.5,-14,21))],[(0,(.4,1,.2)),(T,(.2,2,.6))],mm=30,f=None,T=T); return p+1.0
 def s1(T):
     p=bahce(T,'gece',sec=(-5,5,-5,6),n=170,otn=200); x,y=.2,-1.2; g=adam('ag_bak',x,y,165,karik(x,y)); oynat(g,T,nefes(1,.8)); alan((x+3,y+1.5,karik(x,y)+3),(x,y,karik(x,y)+1.),36,1.2,(.55,.70,1.)); kamera([(0,(x-1.15,y-3.0,karik(x,y)+.55)),(T,(x-.85,y-2.7,karik(x,y)+.50))],[(0,(x+.05,y,karik(x,y)+1.35)),(T,(x+.12,y,karik(x,y)+1.62))],mm=30,f=2.8,T=T); return p+.9
 def d1(T):
@@ -62,7 +62,7 @@ def d9(T):
     kamera([(0,(1.4,-3.5,z+1.35)),(T,(.7,-3.1,z+1.1))],[(0,(-.05,.4,z+.70)),(T,(-.05,.4,z+.68))],mm=30,f=3.2,T=T); return p+.4
 def r6(T):
     """1945: fenerle patates sokumu"""
-    p=bahce(T,'gece',sec=(-7,7,.9,8),n=150,otn=200); x,y=.35,-.4; z=karik(x,y); q=grup(lambda:model('vintage_oil_lamp',(0,0,0),.45),(-.55,-.75,karik(-.55,-.75)))[1]; l=nokta2(-.55,-.80,karik(-.55,-.75)+.36,42,(1,.50,.18),.05); titre(l,T,42,.14,2); g=adam('karp_yuru',x+.35,y+.45,-28,karik(x+.35,y+.45)); oynat(g,T,nefes(1)+[('spine04','X',lambda t:16+9*_S(3.0*t)),('spine03','X',lambda t:10+6*_S(3.0*t)),('upperarm01.L','X',lambda t:18*_S(3.0*t)),('upperarm01.R','X',lambda t:18*_S(3.0*t))])
+    p=bahce(T,'gece',sec=(-7,7,.9,8),n=150,otn=200); x,y=.35,-.4; z=karik(x,y); q=grup(lambda:model('vintage_oil_lamp',(0,0,0),.45),(-.55,-.75,karik(-.55,-.75)))[1]; l=nokta2(-.55,-.80,karik(-.55,-.75)+.36,42,(1,.50,.18),.05); titre(l,T,42,.14,2); g=adam('ogul',x+.35,y+.45,-28,karik(x+.35,y+.45)); oynat(g,T,nefes(1)+[('spine04','X',lambda t:16+9*_S(3.0*t)),('spine03','X',lambda t:10+6*_S(3.0*t)),('upperarm01.L','X',lambda t:18*_S(3.0*t)),('upperarm01.R','X',lambda t:18*_S(3.0*t))])
     s=grup(lambda:model('rusted_spade_01'),(0,0,0))[1]
     for fr in range(int(T*RF)+3): t=fr/RF; u=_S(3.*t); s.location=(x+.10,y-.02,z+.50-.10*max(0,u)); s.rotation_euler=(math.radians(-22-9*u),math.radians(4),.2); s.keyframe_insert('location',frame=fr); s.keyframe_insert('rotation_euler',frame=fr)
     dogrusal(s); [patates(*(lambda a,b:(a,b,karik(a,b)+.02))(-.35+.55*R_(i).random(),-.45+.5*R_(i+50).random()),.040,i) for i in range(26)]; cuval_(-1.05,-.05,karik(-1.05,0)-.05,.21,.44); g=adam('kiz2',-.75,.75,-20,karik(-.75,.75)); oynat(g,T,nefes(2)+[('spine03','X',lambda t:4*_S(2.6*t))])

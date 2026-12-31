@@ -40,7 +40,7 @@ def battaniye(x,y,z,L,w,T,mat=None,dolu=True,nef=1.):
         return np.array(o,np.float32)
     o=mesh('bt',S(0),F,[mat or mm('batt',lambda:pbr('batt','knitted_fleece',3.,(.34,.28,.24),uv='obj',kir=.4))]); o.modifiers.new('k','SOLIDIFY').thickness=.012; o.location=(x,y,z); anahtar(o,S,max(4,int(T*2)),T); return o
 def c5(T):
-    z=pencereonu(T); model('medical_box',(.74,1.10,z+.018),.62,(0,0,-16)); kutu(1.08,1.00,z+.03,.075,.045,.06,duz('ilk',(.62,.60,.55),.7),'ilac',pah=.003); si=halka([(0.001,0),(.019,0),(.020,.004),(.020,.052),(.011,.062),(.011,.070),(.013,.070),(.013,.080),(.001,.081)],28,0,duz('sise',(.22,.10,.03),.08,Specular_IOR_Level=.8),'sise'); si.location=(1.17,1.05,z); si2=halka([(0.001,0),(.017,0),(.018,.003),(.018,.045),(.010,.053),(.010,.066),(.001,.067)],28,0,duz('sise2',(.60,.62,.60),.10),'sise'); si2.location=(.42,1.00,z)
+    z=pencereonu(T); model('medical_box',(.74,1.10,z+.018),.62,(0,0,-16));  si=halka([(0.001,0),(.019,0),(.020,.004),(.020,.052),(.011,.062),(.011,.070),(.013,.070),(.013,.080),(.001,.081)],28,0,duz('sise',(.22,.10,.03),.08,Specular_IOR_Level=.8),'sise'); si.location=(1.17,1.05,z); si2=halka([(0.001,0),(.017,0),(.018,.003),(.018,.045),(.010,.053),(.010,.066),(.001,.067)],28,0,duz('sise2',(.60,.62,.60),.10),'sise'); si2.location=(.42,1.00,z)
     kamera([(0,(.30,.32,z+.40)),(T,(.52,.38,z+.31))],[(0,(.76,1.08,z+.06)),(T,(.78,1.08,z+.06))],mm=45,f=2.4,T=T); return .7
 def c6(T):
     """uc mum sirayla soner: 6 Ekim, 20 Aralik, 30 Aralik"""

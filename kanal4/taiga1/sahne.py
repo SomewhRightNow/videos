@@ -42,7 +42,7 @@ def w13(T):
 def e3(T):
     p,z,e=kisset(T,ev_=dict(isik=.8),tohum=5,n=175,bos=lambda x,y:math.hypot(x*.8,y+4)<11.5 or (0<x+.35*y+11<5 and y<0)); odunyigini(3.5,-1.4,z(3.5,-1.4),5,2,rot=90,kar=True); kamera([(0,(8.8,-15.5,2.0)),(T,(6.0,-17.0,2.2))],[(0,(-.4,0,1.5)),(T,(.2,0,1.5))],mm=35,f=4.,T=T); return p
 def e3b(T):
-    p,z,e=kisset(T,ev_=dict(isik=.9),ince=(-2,8,-10,-3),tohum=5); x,y=2.4,-6.4; h=z(x,y)-.05; odunyigini(x,y,h,4,2,.44,rot=22,kar=True,tohum=4); g=grup(lambda:model('wooden_axe_03'),(x+.42,y-.52,h+.24),0)[1]; g.rotation_euler=(math.radians(-24),math.radians(10),math.radians(-20)); kutuk((x+.62,y-.28,h-.1),(x+.62,y-.28,h+.30),.19,kar_ort(odun_mal('kt',(.5,.42,.35),'pine_bark',1.2),.9,1.05,5.) or bpy.data.materials['kt'],odun_mal('ktu',(1.1,.9,.66)),9,18)
+    p,z,e=kisset(T,ev_=dict(isik=.9),ince=(-2,8,-10,-3),tohum=5); x,y=2.4,-6.4; h=z(x,y)-.05; odunyigini(x,y,h,4,2,.44,rot=22,kar=True,tohum=4); g=grup(lambda:model('wooden_axe_03'),(x+.34,y-.36,h+.52),0)[1]; g.rotation_mode='QUATERNION'; g.rotation_quaternion=V((0,0,1)).rotation_difference(V((.62-.34,-.28+.36,-.25)).normalized()); kutuk((x+.62,y-.28,h-.1),(x+.62,y-.28,h+.30),.19,kar_ort(odun_mal('kt',(.5,.42,.35),'pine_bark',1.2),.9,1.05,5.) or bpy.data.materials['kt'],odun_mal('ktu',(1.1,.9,.66)),9,18)
     alan((x-2,y-2.4,2.4),(x,y,.2),26,1.5,(.6,.75,1.)); kamera([(0,(x-1.35,y-2.5,h+.85)),(T,(x-1.0,y-2.3,h+.78))],[(0,(x+.25,y,h+.22))],mm=40,f=2.6,T=T); return p
 def e5(T):
     p,z,e=kisset(T,ev_=dict(isik=1.),tohum=7,n=210,bos=lambda x,y:math.hypot(x*.8,y+3)<10.5); kamera([(0,(11,-19,9.5)),(T,(5.5,-22.5,8.6))],[(0,(-2.2,1,1.2)),(T,(-2.6,1,1.4))],mm=33,f=8.,T=T); return p
