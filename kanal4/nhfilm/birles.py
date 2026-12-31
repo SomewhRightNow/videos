@@ -4,14 +4,18 @@ sys.path.insert(0,'/home/user/Filmler/kanal4/nhfilm'); from cekimler import C,F,
 W,H=2560,1440; P='/dev/shm/uf/p'; G=np.stack(np.meshgrid(np.arange(1600,dtype=np.float32),np.arange(900,dtype=np.float32)),-1)
 def oku(ad,f):
     y=f'{P}/{ad}/{f:04d}'; a=cv2.imread(y+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32); al=a[...,3:]/255; a[...,:3]*=al; ch={c:v for p in OpenEXR.File(y+'.exr',separate_channels=True).parts for c,v in p.channels.items()}; k=[c for c in ch if '.Vector.' in c]; g=lambda e:next(ch[c].pixels for c in k if c.endswith(e)).astype(np.float32)
-    s=np.stack([g('Z'),-g('W')],-1); m=(al[...,0]>.5).astype(np.float32); s=np.nan_to_num(s)*m[...,None]
+    s=np.stack([-g('Z'),g('W')],-1); m=(al[...,0]>.5).astype(np.float32); s=np.nan_to_num(s)*m[...,None]
     if a.shape[0]!=900: q=1600/a.shape[1]; a=cv2.resize(a,(1600,900),interpolation=cv2.INTER_CUBIC); s=cv2.resize(s,(1600,900),interpolation=cv2.INTER_NEAREST)*q; m=cv2.resize(m,(1600,900),interpolation=cv2.INTER_NEAREST); al=a[...,3:]/255
     b,w=s,m                                                        # vektoru arka plana dogru yay
     for r in(5,15,45): B=cv2.blur(b,(r,r)); Q=cv2.blur(w,(r,r)); s=np.where((m>0)[...,None],s,np.where((Q>1e-3)[...,None],B/np.maximum(Q,1e-3)[...,None],s)); m=np.maximum(m,(Q>1e-3).astype(np.float32)); b,w=s*m[...,None],m
     return a,s
-def ara(A,B,k,ADIM):                                                    # A: (goruntu, sonraki kareye vektor)
+def ara(A,B,k,ADIM):                                                    # iki yonlu, ivmeli ara kare: hedef pikselden kaynaga sabit nokta aramasi
     if not k: return A[0]
-    u=k/ADIM; v=A[1]*ADIM; x=cv2.remap(A[0],G-v*u,None,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); z=cv2.remap(B[0],G+v*(1-u),None,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); return x*(1-u)+z*u
+    u=k/ADIM; R=lambda I,g: cv2.remap(I,g,None,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    v0,v1=A[1]*ADIM,B[1]*ADIM; w1=R(v1,G+v0); w1=R(v1,G+(v0+w1)/2); w0=R(v0,G-v1); w0=R(v0,G-(v1+w0)/2); dA=v0*u+(w1-v0)*u*u/2; q=1-u; dB=v1*q-(v1-w0)*q*q/2
+    pa,pb=G-dA,G+dB
+    for _ in range(4): pa=G-R(dA,pa); pb=G+R(dB,pb)
+    x=cv2.remap(A[0],pa,None,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); z=cv2.remap(B[0],pb,None,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); t=np.clip((u-.5)*1.6+.5,0,1); return x*(1-t)+z*t
 def zemin(c,n,t0=0):
     if not c['zemin']: yield from (np.zeros((H,W,3),np.uint8) for _ in range(n)); return
     i,b,*q=c['zemin']; q=q[0] if q else {}; z=q.get('zum',1.06); p=subprocess.Popen(['ffmpeg','-v','error','-ss',str(b+t0),'-i',f'/dev/shm/uf/v/{i}.mp4','-vf',f"{'hflip,' if q.get('ters') else ''}setpts={1/q.get('hiz',1.)}*PTS,fps={F},scale={int(W*z)//2*2}:-2:flags=lanczos,crop={W}:{H}:(iw-{W})*{q.get('ox',.5)}:(ih-{H})*{q.get('oy',.5)},{q.get('vf','null')},format=bgr24",'-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=W*H*3); s=None

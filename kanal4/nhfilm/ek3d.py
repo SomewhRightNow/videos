@@ -1,6 +1,6 @@
 # ek3d.py : gemi (g1 ufukta siluet, g2 direkler, g3 ay isigi) ve kargo ambari (kg). blender -b -P ek3d.py -- <ad> kare k | yap
 import bpy,sys,math,os,mathutils,random
-V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=dict(g1=8,g2=6,g3=8,kg=4)[ad]; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
+V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=dict(g1=8,g2=8,g3=8,kg=8)[ad]; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
 SN=dict(g1=5.8,g2=5.,g3=4.3,kg=5.4)[ad]; n=round(SN*F)
 s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.denoising_prefilter='FAST'; s.cycles.denoising_quality='BALANCED'; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.05; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.render.resolution_percentage=100 if ad in('a1','p1','n1','n2') else 82; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
 def yuk(p):
