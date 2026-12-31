@@ -1,0 +1,131 @@
+# film.py : taiga1 kurgu (2560x1440, 24 kare/sn). film.py parca i n -> /dev/shm/taiga/f/p<i>.mp4 ; film.py birlestir ; film.py kare t1,t2,... (deneme kareleri /dev/shm/taiga/k/film_<t>.jpg)
+# 3D sahne (720p, Blender) buyutme + hafif keskinlik; gercek goruntu kendi hizinda; yazilar HyperFrames PNG; film_finish son gecis
+import sys,os,subprocess,json,math,numpy as np,cv2
+sys.path[:0]=['/home/user/Filmler/kanal4/taiga1','/home/user/Filmler/_engine/tools']; from plan import cekim as film,SON; from yazi import Y; from film_finish import chain
+cv2.setNumThreads(1); W,H,F=2560,1440,24; S='/dev/shm/taiga/s'; V='/dev/shm/taiga/mk/v'; C=film(); TEMIZ=os.environ.get('TEMIZ')
+#        giris sn, kirpma (merkez x,y 0..1 ; oran), renk (gama, doygunluk)
+MK={35055:(4.,.42,.50,.86,.52,.75),24596:(2.,.45,.5,.92,1.,.7),26581:(3.,.56,.55,.9,.95,.8),4390:(1.,.5,.5,1.,1.12,.5),38516:(4.,.5,.5,1.,.9,.7),24697:(7.,.5,.5,1.,.95,.8),35078:(10.,.4,.5,.95,1.,.85),
+ 6926:(2.4,.46,.42,.9,.93,.85),16129:(8.,.5,.5,1.,.95,.8),41380:(6.,.5,.5,1.,1.,.8),21856:(6.,.5,.5,1.,.92,.85),7090:(3.,.5,.5,1.,.95,.85),28343:(4.,.5,.5,1.,.95,.7),10086:(10.,.45,.5,1.,.85,.6),11145:(5.,.5,.5,1.,.92,.75),
+ 10070:(12.,.5,.5,1.,.88,.6),45669:(4.,.5,.5,1.,1.05,.9),46100:(3.,.5,.45,1.,1.15,.8),10244:(15.,.5,.5,1.,.86,.6),6952:(5.,.5,.5,1.,.8,.6),25136:(4.,.5,.5,1.,.88,.7),19240:(6.,.5,.5,1.,.85,.6),27029:(8.,.5,.5,1.,.9,.75),
+ 4154:(1.,.5,.5,1.,1.,.75),17165:(5.5,.5,.5,1.,.92,.8),34951:(5.,.42,.55,.84,.5,.75),48989:(8.,.5,.5,1.,.9,.75),9773:(.3,.5,.5,1.,.9,.7),34873:(2.,.55,.55,.9,1.15,.8),6965:(5.,.5,.5,1.,.92,.8)}
+def kaynak(c):
+    if c['tur']=='s':
+        return f"{S}/{c['ad']}.mp4",0.,''
+    g=MK[c['ad']]; f=f"{V}/{c['ad']}.mp4"; w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().split(',')[:2])
+    cw=min(w,h*16/9)*g[3]; ch=cw*9/16; x=min(max(0,g[1]*w-cw/2),w-cw); y=min(max(0,g[2]*h-ch/2),h-ch); return f,g[0],f'crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},eq=gamma={g[4]}:saturation={g[5]},'
+_en={}
+def en(f):
+    if f not in _en: _en[f]=int(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(','))
+    return _en[f]
+def oku(c,ilk,n):                                               # 720p 3D: buyut + keskinlestir ; su eklenmis 1440p ve gercek goruntu: oldugu gibi
+    f,ss,vf=kaynak(c); s3=c['tur']=='s' and en(f)<2000; w,h=(1280,720) if s3 else (W,H)
+    p=subprocess.Popen(['ffmpeg','-v','error','-ss',f"{ss+ilk/F:.4f}",'-i',f,'-an','-vf',f'{vf}fps={F},scale={w}:{h}:flags=lanczos,format=bgr24','-frames:v',str(n),'-threads','2','-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=w*h*3); son=None
+    for i in range(n):
+        b=p.stdout.read(w*h*3)
+        if len(b)==w*h*3:
+            son=np.frombuffer(b,np.uint8).reshape(h,w,3)
+            if s3: son=cv2.resize(son,(W,H),interpolation=cv2.INTER_LANCZOS4); son=cv2.addWeighted(son,1.55,cv2.GaussianBlur(son,(5,5),0),-.55,0)
+        elif i<n-3: print('KISA',c['ad'],i,n,flush=True)
+        if son is None: raise SystemExit(f"KARE YOK {c['ad']} {ilk}")
+        yield son
+    p.stdout.close(); p.wait()
+IC=set('n4 g11 i1 i2 i3 i4 r1 r5 r8 l1 l2 l4 l5 l8 d2 d6 d10 d11 c2 c3 c4 c5 c6 c8 c9 c10 c11 c12 w3 w5 w8 w12 e4'.split())   # toz: yalniz ic mekan
+KAR=dict(n2=1.,n3=.8,n5=.9,n6=.7,n7=.8,n8=.9,w13=.9,d4=1.,d5=.5,c13=.5,c14=.8,w1=.35,w7=.4,w11b=.6,e1=1.,e2=.8,e3=.8,e3b=.8,e5=1.1,e6=1.2,d1=1.2); GECE=set('n2 n3 n5 n6 n7 n8 w13 d4 c14 e1 e2 e3 e3b e5 e6 w11b'.split())   # dusen kar (2B, uc derinlik): miktar
+_K={}
+def kar(kare,c,t):
+    g=KAR.get(c['ad'])
+    if not g or c['tur']!='s': return kare
+    if c['ad'] not in _K:
+        R=np.random.default_rng(sum(map(ord,c['ad']))*31); L=[]
+        for n,r0,r1,h0,h1,op in ((150,1.4,2.6,110,190,150),(60,2.8,5.0,230,370,120),(9,13,26,560,820,34)):
+            for _ in range(int(n*g)): L.append((R.uniform(0,W),R.uniform(0,H),R.uniform(r0,r1),R.uniform(h0,h1),R.uniform(-.24,.02),R.uniform(0,6.3),R.uniform(.5,1.5),op*R.uniform(.6,1.)))
+        _K[c['ad']]=L
+    k=(.62 if c['ad'] in GECE else 1.); f=kare.copy(); rk=np.array([1.,.93,.84],np.float32) if c['ad'] in GECE else np.ones(3,np.float32)
+    for x,y,r,h,e,fz,hz,op in _K[c['ad']]:
+        Y_=(y+h*t)%(H+120)-60; X=(x+e*h*t+(7+r)*np.sin(hz*t*1.7+fz))%(W+120)-60; q=int(r*2.4)+2; a,b=int(X),int(Y_)
+        if a-q<0 or b-q<0 or a+q+1>W or b+q+1>H: continue
+        xx=np.arange(-q,q+1,dtype=np.float32); d=((xx-(X-a))[None]**2+((xx-(Y_-b))[:,None]/1.18)**2)/(r*r); m=(np.exp(-d*.9) if r<8 else 1/(1+np.exp((d-1.3)*4)))*op*k
+        p=f[b-q:b+q+1,a-q:a+q+1].astype(np.float32); p+=m[...,None]*rk*(1-p/275).clip(0,1); f[b-q:b+q+1,a-q:a+q+1]=np.clip(p,0,255)
+    return f
+ISIK={35055:(.47,.60),34951:(.40,.70)}; _iz={}                              # gece hava cekiminde uzaktaki tek pencere: goruntuye optik akisla baglanir
+def iz(c):
+    ad=c['ad']; p=f'/dev/shm/taiga/iz_{ad}.json'
+    if ad not in _iz:
+        if not os.path.exists(p):
+            n=round((c['b']-c['a'])*F)+2; f,ss,vf=kaynak(c); r=subprocess.run(['ffmpeg','-v','error','-ss',f'{ss:.4f}','-i',f,'-an','-vf',f"{vf.split(',eq=')[0]},eq=contrast=1.6,fps={F},scale=960:540,format=gray",'-frames:v',str(n),'-f','rawvideo','-'],capture_output=True).stdout; G=np.frombuffer(r,np.uint8).reshape(-1,540,960)
+            x,y=ISIK[ad][0]*960,ISIK[ad][1]*540; o=[(x,y)]; g0=np.stack(np.meshgrid(np.arange(-90,91,18),np.arange(-60,61,15)),-1).reshape(-1,1,2).astype(np.float32)
+            for A,B in zip(G,G[1:]):
+                P0=g0+np.float32([x,y]); P1,st,_=cv2.calcOpticalFlowPyrLK(A,B,P0,None,winSize=(31,31),maxLevel=3); d=(P1-P0)[st[:,0]==1].reshape(-1,2); m=np.median(d,0) if len(d) else (0,0); x+=float(m[0]); y+=float(m[1]); o.append((x,y))
+            q=np.array(o); k=np.ones(9)/9; q=np.stack([np.convolve(np.pad(q[:,i],4,'edge'),k,'valid') for i in (0,1)],1); json.dump((q/[960,540]).tolist(),open(p+'.t','w')); os.rename(p+'.t',p)
+        _iz[ad]=json.load(open(p))
+    return _iz[ad]
+def isik(kare,c,t):
+    if c['ad'] not in ISIK: return kare
+    L=iz(c); x,y=L[min(len(L)-1,int(t*F))]; X,Y_=x*W,y*H; f=kare.copy(); q=300; a,b=int(X),int(Y_); a=min(max(a,q),W-q-1); b=min(max(b,q),H-q-1); xx=np.arange(-q,q+1,dtype=np.float32); d2=((xx-(X-a))[None]**2+(xx-(Y_-b))[:,None]**2)
+    u=.88+.08*math.sin(t*7.3)+.05*math.sin(t*12.9+1.); m=(np.exp(-d2/(2*4.6**2))*255+np.exp(-d2/(2*20**2))*95+np.exp(-d2/(2*88**2))*46)*u; p=f[b-q:b+q+1,a-q:a+q+1].astype(np.float32); p+=m[...,None]*np.array([.30,.66,1.],np.float32); f[b-q:b+q+1,a-q:a+q+1]=np.clip(p,0,255); return f
+_T={}
+def toz(kare,c,t):                                              # havada suzulen toz (2B, yumusak + odak disi): 3D sahnelerde, yagmurda yok
+    if c['ad'] not in IC: return kare
+    if c['ad'] not in _T:
+        R=np.random.default_rng(sum(map(ord,c['ad']))*7+len(c['ad'])); n=44; ac=R.uniform(-.5,.5)+np.pi*R.integers(0,2); _T[c['ad']]=[(R.uniform(-60,W+60),R.uniform(-60,H+60),(sp:=(R.uniform(8,26) if k>5 else R.uniform(26,60)))*np.cos(ac+R.normal()*.5),sp*np.sin(ac+R.normal()*.5)-R.uniform(0,8),(R.uniform(1.3,2.9) if k>5 else R.uniform(11,24)),(R.uniform(50,150) if k>5 else R.uniform(9,20)),R.uniform(0,6.3),R.uniform(.5,1.7)) for k in range(n)]
+    f=kare.copy()
+    for x,y,vx,vy,r,g,fz,hz in _T[c['ad']]:
+        X=x+vx*t+9*np.sin(hz*t+fz); Y=y+vy*t+7*np.cos(hz*.8*t+fz); q=int(r*2.6)+2; a,b=int(X),int(Y)
+        if a-q<0 or b-q<0 or a+q+1>W or b+q+1>H: continue
+        xx=np.arange(-q,q+1,dtype=np.float32); d=((xx-(X-a))[None]**2+(xx-(Y-b))[:,None]**2)/(r*r); m=np.exp(-d*.9) if r<6 else 1/(1+np.exp((d-1.4)*5)); m*=g*(.55+.45*np.sin(hz*2.1*t+fz*3)); p=f[b-q:b+q+1,a-q:a+q+1].astype(np.float32); p+=m[...,None]*np.array([.62,.84,1.],np.float32)*(1-p/330); f[b-q:b+q+1,a-q:a+q+1]=np.clip(p,0,255)
+    return f
+def golge(kare,a,guc=.62):                                              # yazinin arkasina yumusak koyuluk (her zeminde okunsun)
+    m=cv2.resize(a,(W//16,H//16),interpolation=cv2.INTER_AREA).astype(np.float32)/255; m=cv2.dilate(m,np.ones((7,9),np.uint8)); m=cv2.GaussianBlur(cv2.copyMakeBorder(m,24,24,24,24,cv2.BORDER_REPLICATE),(0,0),6.5)[24:-24,24:-24]; m=np.clip(m*1.15,0,1)*guc
+    r=np.flatnonzero((m>.004).any(1)); c=np.flatnonzero((m>.004).any(0))
+    if not len(r): return kare
+    s=np.s_[r[0]*16:r[-1]*16+16,c[0]*16:c[-1]*16+16]; g=cv2.resize(m[r[0]:r[-1]+1,c[0]:c[-1]+1],((c[-1]-c[0]+1)*16,(r[-1]-r[0]+1)*16),interpolation=cv2.INTER_CUBIC); kare=kare.copy(); kare[s]=(kare[s]*(1-np.clip(g,0,1)[...,None])+.5).astype(np.uint8); return kare
+from functools import lru_cache
+_bil=lru_cache(None)(lambda ad:json.load(open(f'/dev/shm/taiga/yazi/{ad}/bilgi.json')))
+_png=lru_cache(2)(lambda ad,h,j:cv2.imread(f'/dev/shm/taiga/yazi/{ad}/{h}_{j:04d}.png',cv2.IMREAD_UNCHANGED))
+def yazi(kare,k):
+    if TEMIZ: return kare
+    for y in Y:
+        i=k-round(y['t']*F)
+        if 0<=i<round((y['b']-y['t'])*F):
+            B=_bil(y['ad']); j=min(i,B['g']-1) if i<B['c'] else i; q=_png(y['ad'],'g' if j<B['g'] else 'c',j)
+            if q is None: raise SystemExit(f"YAZI KARESI YOK {y['ad']} {j}")
+            a=q[...,3]; r=np.flatnonzero(a.any(1)); c=np.flatnonzero(a.any(0))
+            if not len(r): continue
+            kare=golge(kare,a,.84 if y.get('tur')=='soz' else .62)
+            s=np.s_[r[0]:r[-1]+1,c[0]:c[-1]+1]; al=a[s][...,None].astype(np.float32)/255; kare=kare.copy() if not kare.flags.writeable else kare; kare[s]=(kare[s]*(1-al)+q[s][...,:3]*al+.5).astype(np.uint8)
+    return kare
+_yy,_xx=np.mgrid[0:H,0:W].astype(np.float32); _r=np.hypot((_xx-W/2)/(W/2),(_yy-H/2)/(H/2))/2**.5; KM=cv2.merge([np.clip(np.cos(np.arctan(_r*.53))**4*255+.5,0,255).astype(np.uint8)]*3); del _yy,_xx,_r
+def bitis(s=.8):                                                # film_finish ile ayni gorunum: egri, sicak isik/soguk golge, isima, gren (kenar karartmasi yok)
+    return (f"[0:v]format=gbrp,curves=all='0/0 0.25/{.25-.03*s:.3f} 0.75/{.75+.03*s:.3f} 1/1',colorbalance=rs={-.03*s:.3f}:bs={.04*s:.3f}:rh={.02*s:.3f}:bh={-.03*s:.3f},split[base][hl];"
+            f"[hl]scale=640:360:flags=area,format=gbrp,lutrgb=r='if(gt(val,225),val,0)':g='if(gt(val,215),val*0.45,0)':b='if(gt(val,230),val*0.25,0)',gblur=sigma={18*s/4:.2f},scale={W}:{H}:flags=bicubic,format=gbrp[glow];"
+            f"[base][glow]blend=all_mode=screen:all_opacity={.18*s:.2f},format=yuv420p,noise=c0s={int(5*s)}:c0f=t+u:c1s={int(2*s)}:c1f=t+u:c2s={int(2*s)}:c2f=t+u[v]")
+import cagri
+CAGRI=[(43.2,4.1,'MORE TRUE STORIES LIKE THIS',480,900),(533.9,6.4,"FIND OUT HOW THIS WINTER ENDS",480,900)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
+def abone(kare,t):
+    for s,n,u,x,y in CAGRI:
+        if TEMIZ or not s<=t<s+n: continue
+        g=cagri.gir(t-s,n); o=np.asarray(cagri.ciz(900,u,t-s,.78)); X=W-x-450; Y0=int(y+(1-g)*60); q=kare[Y0:Y0+o.shape[0],X:X+900]; a=o[...,3:].astype(np.float32)/255*g; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
+    return kare
+def isle(k,kare,yz=True):                                               # giris ve cikista kisa isik gecisi
+    t=k/F
+    kare=cv2.multiply(kare,KM,scale=1/255.); kare=abone(yazi(kare,k).copy() if yz else kare,t)
+    if t>SON-.7: kare=(kare*max(0,(SON-t)/.7)).astype(np.uint8)
+    return kare
+def aralik(k0,k1):
+    for c in C:
+        a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
+        if u<v:
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(f,c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
+if __name__=='__main__':
+    m=sys.argv[1]; O='/dev/shm/taiga/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
+    if m=='kare':
+        for t in map(float,sys.argv[2].split(',')):
+            k=int(t*F)
+            for _,f in aralik(k,k+1): cv2.imwrite(f'/dev/shm/taiga/k/film_{t:g}.jpg',f)
+    if m in('parca','on'):                                       # on t0 t1 -> /dev/shm/taiga/f/pon.mp4 (on izleme parcasi)
+        i,n=(int(sys.argv[2]),int(sys.argv[3])) if m=='parca' else (sys.argv[4] if len(sys.argv)>4 else 'on',0); a,b=(N*i//n,N*(i+1)//n) if n else (round(float(sys.argv[2])*F),round(float(sys.argv[3])*F))
+        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-filter_complex',bitis(.8),'-map','[v]','-c:v','libx264','-preset','veryfast','-crf','17','-maxrate','28M','-bufsize','56M','-threads','2','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',f'{O}/p{i}.tmp.mp4'],stdin=subprocess.PIPE)
+        for k,f in aralik(a,b): p.stdin.write(f.tobytes())
+        p.stdin.close(); p.wait(); os.rename(f'{O}/p{i}.tmp.mp4',f'{O}/p{i}.mp4'); print('PARCA',i,b-a,flush=True)
+    if m=='birlestir':
+        n=int(sys.argv[2]); open(O+'/l.txt','w').write(''.join(f"file 'p{i}.mp4'\n" for i in range(n))); subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-i',O+'/l.txt','-c','copy',O+'/v.mp4'],check=True); print('BIRLESTI')
