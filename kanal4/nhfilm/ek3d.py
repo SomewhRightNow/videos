@@ -1,8 +1,8 @@
 # ek3d.py : gemi (g1 ufukta siluet, g2 direkler, g3 ay isigi) ve kargo ambari (kg). blender -b -P ek3d.py -- <ad> kare k | yap
 import bpy,sys,math,os,mathutils,random
-V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=4; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
+V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=dict(g1=8,g2=6,g3=8,kg=4)[ad]; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
 SN=dict(g1=5.8,g2=5.,g3=4.3,kg=5.4)[ad]; n=round(SN*F)
-s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
+s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.denoising_prefilter='FAST'; s.cycles.denoising_quality='BALANCED'; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.05; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.render.resolution_percentage=100 if ad in('a1','p1','n1','n2') else 82; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
 def yuk(p):
     e=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); N=[o for o in bpy.data.objects if o not in e]; k=bpy.data.objects.new('kok',None); s.collection.objects.link(k)
     for o in N:
@@ -17,10 +17,11 @@ if ad!='kg':
     if ad=='g1': gun(8,7,3.,(1,.55,.25)); g.inputs[0].default_value=(.32,.20,.13,1); g.inputs[1].default_value=.5
     if ad=='g2': gun(-120,32,4.2,(1,.93,.82)); g.inputs[0].default_value=(.34,.46,.62,1); g.inputs[1].default_value=.7
     if ad=='g3': gun(-10,30,1.4,(.6,.74,1)); g.inputs[0].default_value=(.02,.035,.06,1); g.inputs[1].default_value=.7
+    if ad!='g2': bpy.ops.mesh.primitive_plane_add(size=900,location=(0,0,0)); bpy.context.object.is_holdout=True
     for f in range(-1,n+5):
         t=f/F; v=t/SN; D.rotation_euler=(math.radians(2.2*math.sin(t*.9)),math.radians(1.1*math.sin(t*1.25+1)),yon+math.radians(dict(g1=24,g2=15,g3=-30)[ad])); D.location=((-1+ 2*v)*3 if ad!='g2' else 0,0,.18*math.sin(t*1.25)); D.keyframe_insert('rotation_euler',frame=f); D.keyframe_insert('location',frame=f)
         if ad=='g1': p,h,z=(0,-88,3.2),(9,0,5.2),52
-        if ad=='g3': p,h,z=(0,-74,3.0),(-7,0,7),46
+        if ad=='g3': p,h,z=(0,-74,3.0),(-2,0,11),46
         if ad=='g2': p,h,z=(-13+6*v,-15+1.5*v,2.6+1.2*v),(1.5,0,13-1.5*v),24
         k.location=p; k.rotation_euler=bk(p,h); k.data.lens=z; k.keyframe_insert('location',frame=f); k.keyframe_insert('rotation_euler',frame=f)
 else:                                              # kargo ambari: dar tunel, tavanda isik seritleri, sabitlenmis koliler
