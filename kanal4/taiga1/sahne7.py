@@ -33,14 +33,22 @@ def isaret(x,y,z,r,renk=(1,.55,.20),guc=30.,T=None,nab=.18):
     if T: 
         for fr in range(int(T*RF)+3): q=1+nab*_S(5.5*fr/RF); o.scale=(q,)*3; o.keyframe_insert('scale',frame=fr)
     return o
-def palli(e,T,R=5.3):
+def palli(e,T,R=5.3,kanat=True):
     """donen pervane: saydam disk + bulanik kanat dilimleri"""
-    m=duz('pld',(.03,.03,.035),.6); bs(m).inputs['Alpha'].default_value=.20; k=duz('plk',(.02,.02,.022),.6); bs(k).inputs['Alpha'].default_value=.50; h=bpy.data.objects.new('ph',None); bpy.context.scene.collection.objects.link(h); h.parent=e; h.location=(0,0,1.74)
+    m=duz('pld',(.03,.03,.035),.6); bs(m).inputs['Alpha'].default_value=.20 if kanat else .07; k=duz('plk',(.02,.02,.022),.6); bs(k).inputs['Alpha'].default_value=.50; h=bpy.data.objects.new('ph',None); bpy.context.scene.collection.objects.link(h); h.parent=e; h.location=(0,0,1.74)
     def dilim(a0,a1,mm_,z): n=28; q=mesh('dl',[(0,0,z)]+[(R*math.cos(a0+(a1-a0)*i/n),R*math.sin(a0+(a1-a0)*i/n),z) for i in range(n+1)],[(0,1+i,2+i) for i in range(n)],[mm_]); q.parent=h; q.visible_shadow=False
     dilim(0,6.2832,m,0)
+    if not kanat: return h                                      # kanatlar film.py pervane() ile her 24 fps kareye ayri cizilir
     for i in range(3): dilim(i*2.0944,i*2.0944+.17,k,.01+.004*i)
     for fr in range(int(T*RF)+3): h.rotation_euler=(0,0,1.31*fr); h.keyframe_insert('rotation_euler',frame=fr)
     dogrusal(h)
+def rotoryaz(h,T,ad,R=5.3):
+    """pervane duzleminin 4 noktasi + gobek, 24 fps ekran konumu -> json (cizmeden cikar)"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    import json; s=bpy.context.scene; O=[]
+    for i in range(int(T*24)+3):
+        f=i/24*RF; s.frame_set(int(f),subframe=f-int(f)); bpy.context.view_layer.update(); M=h.matrix_world; O.append([(lambda q:(q.x,1-q.y))(wc(s,s.camera,M@V((R*a,R*b,0)))) for a,b in ((1,0),(0,1),(-1,0),(0,-1),(0,0))])
+    json.dump(O,open(f'/dev/shm/taiga/{ad}_rotor.json','w')); print('ROTOR',len(O),flush=True); os._exit(0)
 def haritaisik(gece):
     if gece: s=basla(None,1.,zemin=(.010,.017,.036)); gunes(1.25,(.70,.35,-.42),(.50,.66,1.),2.); return .9
     s=basla(None,1.,zemin=(.42,.52,.66)); gunes(4.6,(-.62,.45,-.42),(1.,.88,.70),1.); return .35
@@ -95,9 +103,9 @@ def c14(T):
         grup(f,(x,y,z(x,y)-.1),r); nokta2(x,y-4.,z(x,y)+1.8,160,(1,.52,.20),.5)
     P,F=boru([(4.5,50,z(4,50)),(4.5,50,z(4,50)+7)],.09,8); mesh('dr',P,F,[wd]); isaret(4.5,50,z(4,50)+7,.20,(1,.85,.62),90.); nokta2(4.5,49.6,z(4,50)+6.6,900,(1,.82,.58),.3); alan((-3.4,-2.,3.),(-.5,.5,1.),26,1.4,(.55,.72,1.)); kamera([(0,(.75,-2.9,1.75)),(T,(.35,-2.3,1.66))],[(0,(.8,12,-1.2)),(T,(1.2,14,-1.8))],mm=30,f=4.,odak=[(0,3.6),(1.4,3.6),(T,30.)],T=T); return p+.35
 def w1(T):
-    p,z=nehirset(T,'kis',n=380,ince=(-4,8,-10,2)); e=helikopter((0,0,0),-32,T,1.); palli(e,T); x0,y0=nehirx(17),17.
+    p,z=nehirset(T,'kis',n=380,ince=(-4,8,-10,2)); e=helikopter((0,0,0),-32,T,1.); ph_=palli(e,T,kanat=False); x0,y0=nehirx(17),17.
     for fr in range(int(T*RF)+3): t=fr/RF; u=ease(t,0,T*.95); e.location=(x0+1.2*(1-u),y0+3*(1-u),znehir(x0,y0)+1.45+4.2*(1-u)); e.rotation_euler=(math.radians(-5*(1-u)),math.radians(2*_S(1.7*t)),math.radians(-32-10*(1-u))); e.keyframe_insert('location',frame=fr); e.keyframe_insert('rotation_euler',frame=fr)
-    dogrusal(e); gx,gy=2.0,-1.0; g=adam('ag_ayak',gx,gy,172,z(gx,gy)); oynat(g,T,nefes(1)+[('spine03','X',lambda t:3+2*_S(5*t))]); q=cuval_(gx+.75,gy+.1,z(gx+.75,gy+.1)-.03,.21,.42); kamera([(0,(gx+1.4,gy-5.2,z(gx,gy)+1.35)),(T,(gx+1.0,gy-4.3,z(gx,gy)+1.40))],[(0,(x0*.6,10,2.2)),(T,(x0*.7,10,1.15))],mm=30,f=4.,odak=[(0,5.)],T=T); return p
+    dogrusal(e); gx,gy=2.0,-1.0; g=adam('ag_ayak',gx,gy,172,z(gx,gy)); oynat(g,T,nefes(1)+[('spine03','X',lambda t:3+2*_S(5*t))]); q=cuval_(gx+.75,gy+.1,z(gx+.75,gy+.1)-.03,.21,.42); kamera([(0,(gx+1.4,gy-5.2,z(gx,gy)+1.35)),(T,(gx+1.0,gy-4.3,z(gx,gy)+1.40))],[(0,(x0*.6,10,2.2)),(T,(x0*.7,10,1.15))],mm=30,f=4.,odak=[(0,5.)],T=T); os.environ.get('ROTOR') and rotoryaz(ph_,T,'w1'); return p
 def w7(T):
     """buzdaki delik, kova"""
     x,y=nehirx(0)+.4,0.; h=znehir(x,y); cuk=lambda a,b:-.55*max(0,1-(math.hypot(a-x,b-y)/.40)**6) if math.hypot(a-x,b-y)<.40 else .05*math.exp(-((math.hypot(a-x,b-y)-.48)/.10)**2); p,z=nehirset(T,'kis',ince=(x-1.8,x+1.8,-1.8,1.8),iz=cuk,n=330); su=duz('su',(.010,.022,.028),.04,Specular_IOR_Level=.8); q=kutu(x,y,h-.20,.95,.95,.02,su,'su')
