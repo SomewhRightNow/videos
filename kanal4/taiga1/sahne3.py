@@ -129,13 +129,33 @@ def r5(T):
     for i in range(26): dik((R.uniform(-9,9),R.uniform(-16,-8.5),-.05),R.uniform(9,16),i)
     for x,y,t0,f in ((-.10,-1.9,0,.86),(.42,-2.9,1.6,.82),(-.48,-3.7,3.,.88)): g=adam('asker',x,y,0,0); tufekle(g); yurut(g,T,18,f,None,t0,None,kol=7.)
     kamera([(0,(.08,.62,.62)),(T,(.02,.50,.70))],[(0,(-.02,-3,.55)),(T,(-.02,-6,.85))],mm=30,f=4.,odak=[(0,2.6),(T,5.)],T=T); return .6
+def kundak(e):
+    """besikte bebek: kirisik yun ortu (govdeye oturur, kenari iceri kivrik), boyunda acik renk kivrim, basta kukuleta; bas -x ucunda (anneden yana), yuz yukari ve kukuletanin icinde"""
+    ort=mm('besort',lambda:pbr('besort','rough_linen',5.,(.50,.37,.26),uv='obj')); ak=mm('besak',lambda:pbr('besak','rough_linen',7.,(.78,.70,.58),uv='obj')); ten=mm('besten',lambda:duz('besten',(.72,.42,.31),.55)); nu,nv=110,64; vs=[];fs=[]
+    for a in range(nu+1):
+        u=a/nu; x=-.155+.47*u; g=(.62+.38*math.sin(math.pi*min(1,u*1.25+.08)))*(1-.55*max(0,u-.55)/.45)
+        for b in range(nv+1):
+            v=b/nv*2-1; y=v*.150; h=.115*g*max(0,1-abs(v)**2.3)**.62; k=NZ.noise(V((x*9+y*13,y*6-x*5,1.7))); k2=NZ.noise(V((x*26-y*17,y*21,4.1))); kir=.016*(1-abs(k))**5*(.5+.5*u)+.0045*k2; diz=.028*math.exp(-((x-.10)/.05)**2-((y-.035)/.04)**2)+.022*math.exp(-((x-.13)/.05)**2-((y+.045)/.04)**2); vs.append((x,y,.098+h+kir+diz*(1-abs(v)**3)))
+    for a in range(nu):
+        for b in range(nv): q0=a*(nv+1)+b; fs.append((q0,q0+nv+1,q0+nv+2,q0+1))
+    q=mesh('ortu',vs,fs,[ort]); q.modifiers.new('k','SOLIDIFY').thickness=.006; q.parent=e
+    P,F=boru([(-.150+.006*math.sin(b*1.7),(b/14*2-1)*.128,.108+.098*max(0,1-abs(b/14*2-1)**2.3)**.62+.004*math.sin(b*2.3)) for b in range(15)],.0135,10); q=mesh('kivrim',P,F,[ak]); q.parent=e
+    vs=[];fs=[];nu,nv=40,44                                      # kukuleta: +z'ye acik kure, agiz kenari kalin, tepesi sivri
+    for a in range(nu+1):
+        w=.62+(math.pi-.62)*a/nu
+        for b in range(nv):
+            p=2*math.pi*b/nv; r=.070*(1+.05*NZ.noise(V((math.cos(p)*2.2,math.sin(p)*2.2,w*3)))+.022*math.sin(p*9+w*4)*math.sin(w)); ax=r*math.sin(w)*math.cos(p); vs.append((ax*1.10-(.020*max(0,-math.cos(p))*math.sin(w)**2),r*math.sin(w)*math.sin(p)*.96,r*math.cos(w)))
+    for a in range(nu):
+        for b in range(nv): fs.append((a*nv+b,(a+1)*nv+b,(a+1)*nv+(b+1)%nv,a*nv+(b+1)%nv))
+    q=mesh('kuku',vs,fs,[ak]); m=q.modifiers.new('k','SOLIDIFY'); m.thickness=.007; m.offset=1; q.location=(-.215,0,.172); q.rotation_euler=(0,.42,0); q.parent=e
+    v,f=kure(1,28,20); q=mesh('yuz',[(a*.056,b*.053,c*.056) for a,b,c in v],f,[ten]); q.location=(-.210,0,.176); q.parent=e; v,f=kure(.0085,12,8); q=mesh('burun',v,f,[ten]); q.location=(-.200,0,.2325); q.parent=e
 def besik(x,y,z,T,mat=None,sall=7.,ip=True,H_=2.0):
     e=bpy.data.objects.new('besik',None); bpy.context.scene.collection.objects.link(e); n=30;k=24; vs=[]
     for i in range(k+1):
         u=i/k*2-1; w=.20*(1-abs(u)**3.2*.35); d=.17*(1-abs(u)**4*.55); vs+=[(u*.40,w*math.cos(math.pi+math.pi*j/n),d*math.sin(math.pi+math.pi*j/n)*1.0+.17) for j in range(n+1)]
     fs=[(i*(n+1)+j,i*(n+1)+j+1,(i+1)*(n+1)+j+1,(i+1)*(n+1)+j) for i in range(k) for j in range(n)]; o=mesh('bsk',vs,fs,[mat or HUS()]); o.modifiers.new('k','SOLIDIFY').thickness=.008; o.parent=e
     P,F=boru([vs[i*(n+1)] for i in range(k+1)]+[vs[i*(n+1)+n] for i in range(k,-1,-1)]+[vs[0]],.010,8); q=mesh('kn',P,F,[HUSI()]); q.parent=e
-    v,f=kure(1,30,18); q=mesh('kundak',[(a*.25-.02,b*.125*(1-.2*a),c*.095+.13) for a,b,c in v],f,[KETEN()]); q.parent=e; v,f=kure(.062,24,16); q=mesh('bas',v,f,[mm('basb',lambda:pbr('basb','rough_linen',6.,(.60,.50,.42),uv='obj'))]); q.location=(.245,0,.175); q.parent=e; P,F=boru([(-.2+.1*i,.13*math.cos(i*3.14),.20) for i in range(5)],.008,6); q=mesh('sarg',P,F,[IP()]); q.parent=e
+    kundak(e)
     if ip:
         for a in (-1,1):
             for b in (-1,1): P,F=boru([(a*.36,b*.17,.17),(a*.10,b*.02,H_-.55)],.0055,6); q=mesh('ip',P,F,[IP()]); q.parent=e

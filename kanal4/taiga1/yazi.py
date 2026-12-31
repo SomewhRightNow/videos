@@ -67,7 +67,7 @@ def govde(y):
     if u=='buyuk': H=f'<div class="c"></div><div class="m"><div class="b" style="font-size:132px">{y["m"]}</div></div>'; ciz(f'{g} .c',t); yuk(f'{g} .b',t+.10)
     if u=='buyuk2': H=f'<div class="m"><div class="b" style="font-size:132px">{y["m"]}</div></div><div class="m"><div class="b s2" style="font-size:230px;color:#FFC068">{y["k"]}</div></div>'; yuk(f'{g} .b:not(.s2)',t); yuk(f'{g} .s2',t+.75)
     if u=='isim':
-        for q,(z,n,m) in enumerate(y['o']): H+=f'<div class="r" id="{a}{q}" style="margin:14px 0"><div class="b" style="font-size:112px;min-width:640px">{n}</div><div class="k" style="font-size:62px">{m}</div></div>'; J.append(f"tl.fromTo('#{a}{q}',{{opacity:0,x:-60,filter:'blur(14px)'}},{{opacity:1,x:0,filter:'blur(0px)',duration:.6,ease:'power4.out'}},{z:.3f});")
+        for q,(z,n,m) in enumerate(y['o']): H+=f'<div class="r" id="{a}{q}" style="margin:14px 0"><div class="b" style="font-size:112px;min-width:540px">{n}</div><div class="k" style="font-size:56px">{m}</div></div>'; J.append(f"tl.fromTo('#{a}{q}',{{opacity:0,x:-60,filter:'blur(14px)'}},{{opacity:1,x:0,filter:'blur(0px)',duration:.6,ease:'power4.out'}},{z:.3f});")
     if u=='alt': H=f'<div class="m"><div class="b">{y["m"]}</div></div><div class="c"></div><div class="k">{y["k"]}</div>'; yuk(f'{g} .b',t); ciz(f'{g} .c',t+.12); gel(f'{g} .k',t+.32)
     if u=='num': H=f'<div class="n" style="margin-bottom:{40 if y["n"]>999 else 0}px">0</div><div class="b">{y["m"]}</div><div class="c"></div><div class="k">{y["k"]}</div>'; say(f'{g} .n',t,y['n'],1.15 if y['n']>99 else .5); gel(f'{g} .k',t+.6); ciz(f'{g} .c',t+.4); J.append(f"tl.fromTo('{g} .b',{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.5,ease:'power3.out'}},{t+.25:.3f});")
     if u=='liste':

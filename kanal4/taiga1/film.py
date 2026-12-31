@@ -75,10 +75,12 @@ def pervane(kare,c,k):                                          # w1: gercek hiz
             a=2*math.pi*(6.4*k/F+b/3+(j/(n-1)-.5)*.115); g=np.array([(r*math.cos(a)-y*math.sin(a),r*math.sin(a)+y*math.cos(a)) for r,y in ((.35,-.17),(R,-.20),(R,.20),(.35,.17))],np.float32); q=cv2.perspectiveTransform(g[None],M)[0]-[x0,y0]; t=np.zeros(m.shape,np.uint8); cv2.fillConvexPoly(t,np.round(q*16).astype(np.int32),255,cv2.LINE_AA,4); m+=t/255*(.55+.45*math.cos((j/(n-1)-.5)*2.6))
     a=np.clip(cv2.GaussianBlur(m,(0,0),2.2)/n*3.1,0,.62)[...,None]; f=kare.copy(); z=f[y0:y1,x0:x1].astype(np.float32); f[y0:y1,x0:x1]=np.clip(z*(1-a)+a*np.float32([58,54,50]),0,255).astype(np.uint8); return f
 _pv={}
-_ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24).items()}   # sahne aydinlatma (gama)
+_ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24,c9=1.5,s4=1.5,n3=1.18,i1=1.28,w12=1.38,c10=1.3,s1=1.15,d9=1.25,c6=1.25,e6=1.2,c12=1.3,n6=1.2,d11=1.25,w8=1.15,d4=1.12,c4=1.15,l8=1.12,n5=1.2,n8=1.2,w10=1.2,e5=1.2,w13=1.15,d6=1.12,e3=1.15,e4=1.1,n7=1.12,g8=1.15,l2=1.3,r8=1.12).items()}   # sahne aydinlatma (gama): telefonda karanlik kalmasin
 def itis(kare,c,t):                                             # n0: aydinlat + kamera durunca yavas yaklasma
     if c['ad'] not in _ay: return kare
-    kare=cv2.LUT(kare,_ay[c['ad']]); u=max(0.,min(1.,(t-2.6)/3.7)); z=1+.075*u*u*(3-2*u)*1.
+    kare=cv2.LUT(kare,_ay[c['ad']])
+    if c['ad']!='n0': return kare
+    u=max(0.,min(1.,(t-2.6)/3.7)); z=1+.075*u*u*(3-2*u)*1.
     if z<1.0005: return kare
     X,Y_=W*.5,H*.40; return cv2.warpAffine(kare,np.float32([[z,0,X*(1-z)],[0,z,Y_*(1-z)]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def kiyafet(kare,c):                                            # w6: ziyaretcilerin mavi/sari kiyafetini notr kahve-gri tona cek (karin maviligine dokunmaz)
@@ -146,7 +148,7 @@ def yazi(kare,k):
             if q is None: raise SystemExit(f"YAZI KARESI YOK {y['ad']} {j}")
             a=q[...,3]; r=np.flatnonzero(a.any(1)); c=np.flatnonzero(a.any(0))
             if not len(r): continue
-            kare=golge(kare,a,.84 if y.get('tur')=='soz' else .62)
+            kare=golge(kare,a,.84 if y.get('tur') in ('soz','isim') else .62)
             s=np.s_[r[0]:r[-1]+1,c[0]:c[-1]+1]; al=a[s][...,None].astype(np.float32)/255; kare=kare.copy() if not kare.flags.writeable else kare; kare[s]=(kare[s]*(1-al)+q[s][...,:3]*al+.5).astype(np.uint8)
     return kare
 _yy,_xx=np.mgrid[0:H,0:W].astype(np.float32); _r=np.hypot((_xx-W/2)/(W/2),(_yy-H/2)/(H/2))/2**.5; KM=cv2.merge([np.clip(np.cos(np.arctan(_r*.53))**4*255+.5,0,255).astype(np.uint8)]*3); del _yy,_xx,_r
