@@ -17,6 +17,7 @@ y=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','set_.py'); k=ope
 p=KOK+'/kod/taiga1/set_.py'; s=open(p,encoding='utf-8').read(); a='    if ic:\n        kutu(0,0,z+.05'
 if '# lnt' not in s:
     assert s.count(a)==1 and blok.isascii(),'set_.py beklenen gibi degil, buluta haber ver'
+    for u,v in (('(d-c)*.62,cw,.06,.028,fr)', '(d-c)*.62,cw,.068,.028,fr)'), ('z+d+.03,w+.2,.16,.08,fr)', 'z+d+.03,w+.2,.172,.08,fr)')): assert s.count(u)==1,u; s=s.replace(u,v)   # cakisan tahtalar (siyah kare)
     s=s.replace(a,blok+a,1); open(p,'w',encoding='utf-8',newline='\n').write(s)
 print('1) kumas yolu ve kapi ustu duzeltildi',flush=True)
 def cizilen():

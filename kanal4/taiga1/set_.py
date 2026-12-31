@@ -47,12 +47,12 @@ def ev(W=5.2,D=4.2,S=11,r=.13,ton=(.62,.50,.40),uct=(1.0,.8,.6),pen=((.3,1.25,.9
         for zz in (.25,.75): q=kutu(w/2,-.035,c+(d-c)*zz,w*.94,.03,.10,t,'kb',pah=.006); q.parent=K
         P,F=boru([(w*.88,-.05,c+(d-c)*.52),(w*.88,-.11,c+(d-c)*.50),(w*.88,-.05,c+(d-c)*.44)],.012,8); q=mesh('kulp',P,F,[mm('demir',lambda:duz('demir',(.04,.04,.045),.5,Metallic=.8))]); q.parent=K; K.rotation_euler=(0,0,-math.radians(ac))
         for x in (a-.05,b+.05): kutu(x,-D/2-.10,z+(c+d)/2,.08,.16,d-c+.1,fr)
-        kutu((a+b)/2,-D/2-.10,z+d+.03,w+.2,.16,.08,fr)
+        kutu((a+b)/2,-D/2-.10,z+d+.03,w+.2,.172,.08,fr)
     for i,(a,b,c,d) in enumerate(pen):
         cw=b-a; kal=min(.08,cw*.2)
         for zz in (c-.02,d+.02): kutu((a+b)/2,-D/2-.12,z+zz,cw+.12,.10,kal,fr)
         for x in (a-.02,b+.02): kutu(x,-D/2-.12,z+(c+d)/2,kal*.8,.09,d-c+.1,fr)
-        if cw>.5: kutu((a+b)/2,-D/2-.12,z+(c+d)/2,.032,.06,d-c,fr); kutu((a+b)/2,-D/2-.12,z+c+(d-c)*.62,cw,.06,.028,fr)
+        if cw>.5: kutu((a+b)/2,-D/2-.12,z+(c+d)/2,.032,.06,d-c,fr); kutu((a+b)/2,-D/2-.12,z+c+(d-c)*.62,cw,.068,.028,fr)
         if not ic and isik: cm=duz('cam',(1,.6,.25),.3,Emission_Strength=5.5*isik); bs(cm).inputs['Emission Color'].default_value=(1,.47,.15,1); kutu((a+b)/2,-D/2+.05,z+(c+d)/2,cw,.02,d-c,cm,'cam'); nokta2((a+b)/2,-D/2-.7,z+(c+d)/2-.1,48*isik*cw,(1,.50,.18),.3)
         if ic and pencam: cm=mm('camm',camm); kutu((a+b)/2,-D/2-.05,z+(c+d)/2,cw,.004,d-c,cm,'cam')
     for a,b,c,d in B:                                            # kapi/pencere ustu-alti: kesilen tomruktan kalan bosluga tahta (kara delik gorunmesin)
