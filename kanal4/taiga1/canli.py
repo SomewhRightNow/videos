@@ -3,6 +3,7 @@ from orman import *
 from mathutils import Quaternion as Q_
 def adam(ad,x,y,rot=0.,z=0.,olcek=1.,egik=0.):
     with bpy.data.libraries.load(f'/dev/shm/taiga/kisi/{ad}.blend') as (f,t): t.objects=[ad,ad+'_rig']
+    [setattr(i,'filepath','/dev/shm/taiga/ph/'+i.filepath.replace(chr(92),'/').split('/taiga/ph/')[1]) for i in bpy.data.images if '/taiga/ph/' in i.filepath.replace(chr(92),'/')]   # Windows'ta doku yolu (paket.py bastaki yolu cevirir)
     o,g=t.objects; [bpy.context.scene.collection.objects.link(q) for q in (g,o)]; g.location=(x,y,z); g.rotation_euler=(math.radians(egik),0,math.radians(rot)); g.scale=(olcek,)*3; g.hide_render=True; g['em']=o['el']; cilt(o); return g
 _S=lambda s:math.sin(s)
 def oynat(g,T,L):

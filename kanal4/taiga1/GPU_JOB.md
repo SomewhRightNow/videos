@@ -1,6 +1,11 @@
 # TAIGA1 (Sibirya filmi) - EKRAN KARTI ISI (31.12.2026)
 Bu dosyayi okuyan YEREL Claude Code oturumu (Windows, C:\Filmler, AMD RX 9070 XT) tek is yapar: Sibirya filminin EKSIK 3D sahnelerini Blender Cycles ile ekran kartinda cizip GitHub'a gondermek. Kurgu, ses, kapak bulutta. Kullanici Turkce konusur, kisa durum ver, ara adimlar icin izin sorma.
 
+## DUZELTME 31.12 (kullanici "duzeltmeyi yap" derse, bir kez)
+Insanlarin kumas dokusu Windows'ta bulunamadigi icin giysiler pembe/duz cikti. Yapilacak tek is:
+`git -C C:\Filmler\ws pull` , sonra `<python> C:\Filmler\ws\kanal4\taiga1\gpu\duzelt.py`
+gpu_isci.py'yi DURDURMA. Betik o an cizilen sahnenin bitmesini bekler (en cok birkac dakika), kumasi yanlis sahneleri siler; gpu_isci.py eksikleri bitirince onlari kendisi yeniden cizer. gpu_isci.py calismiyorsa (HEPSI BITTI yazip kapandiysa) yeniden baslat. Kullaniciya betigin son iki satirini soyle.
+
 ## Kullanicinin istegi (aynen uy)
 - "En bastan yapma. Geriden donuk olarak tara. Eksik olan yerleri tamamla sadece. Ekran kartini cok yorma."
 - Bu yuzden: biten sahne yeniden CIZILMEZ (betik bakar), sira filmin SONUNDAN basa dogrudur (bulut bastan sona gidiyor, ortada bulusulur), her kareden sonra kart dinlendirilir, ayni anda TEK Blender calisir.
