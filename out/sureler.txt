@@ -7,3 +7,4 @@ r4_14b45 49 kare 8.8 dk
 d8_14b45 49 kare 8.4 dk
 w1_14b45 49 kare 8.4 dk
 g3_14b65 49 kare 9.7 dk
+r4_14b65 49 kare 18.2 dk
