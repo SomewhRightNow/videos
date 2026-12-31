@@ -27,8 +27,12 @@ if ad!='kg':
 else:                                              # kargo ambari: dar tunel, tavanda isik seritleri, sabitlenmis koliler
     random.seed(4); mt=lambda ad,c,r,m:(lambda q:(setattr(q,'use_nodes',True),q.node_tree.nodes['Principled BSDF'].inputs['Base Color'].__setattr__('default_value',(*c,1)),q.node_tree.nodes['Principled BSDF'].inputs['Roughness'].__setattr__('default_value',r),q.node_tree.nodes['Principled BSDF'].inputs['Metallic'].__setattr__('default_value',m),q)[-1])(bpy.data.materials.new(ad))
     met=mt('m',(.42,.44,.46),.36,.9); pan=mt('p',(.52,.54,.55),.55,.1); kr=mt('k',(.05,.05,.055),.5,.4); sar=mt('s',(.75,.42,.03),.7,0)
+    zm=mt('z',(.10,.105,.11),.42,.75)
+    for M_,ko,ac,ol in((pan,(.10,.11,.12),(.34,.36,.37),1.6),(zm,(.03,.032,.035),(.17,.175,.18),3.5)):   # kir, cizik, yuzey dalgasi
+        nt=M_.node_tree; N_=nt.nodes; L_=nt.links; pb=N_['Principled BSDF']; tc=N_.new('ShaderNodeTexCoord'); no=N_.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=ol; no.inputs['Detail'].default_value=9; no.inputs['Roughness'].default_value=.7; L_.new(tc.outputs['Object'],no.inputs['Vector']); cr=N_.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.36; cr.color_ramp.elements[1].position=.62; cr.color_ramp.elements[0].color=(*ko,1); cr.color_ramp.elements[1].color=(*ac,1); L_.new(no.outputs[0],cr.inputs[0]); L_.new(cr.outputs[0],pb.inputs['Base Color'])
+        mr=N_.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=.7; mr.inputs['To Max'].default_value=.28; L_.new(no.outputs[0],mr.inputs[0]); L_.new(mr.outputs[0],pb.inputs['Roughness']); bu=N_.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.12; L_.new(no.outputs[0],bu.inputs['Height']); L_.new(bu.outputs[0],pb.inputs['Normal'])
     def kutu(p,o,m): bpy.ops.mesh.primitive_cube_add(size=1,location=p); q=bpy.context.object; q.scale=o; q.data.materials.append(m); return q
-    kutu((0,12,-.06),(5.2,34,.12),pan)
+    [kutu((0,-4+i*1.5,-.06),(5.2,1.47,.12),zm) for i in range(23)]; kutu((0,29.5,1.3),(5.4,.1,2.7),pan)
     import bmesh; b=bmesh.new(); N=22; R=[(2.62*math.cos(math.pi*i/N),2.5*math.sin(math.pi*i/N)**.8 if 0<i<N else 0) for i in range(N+1)]; vs=[[b.verts.new((x,y,z)) for x,z in R] for y in(-6,30)]; [b.faces.new((vs[0][i],vs[0][i+1],vs[1][i+1],vs[1][i])) for i in range(N)]; me=bpy.data.meshes.new('t'); b.to_mesh(me); o=bpy.data.objects.new('t',me); s.collection.objects.link(o); me.materials.append(pan); [setattr(p,'use_smooth',True) for p in me.polygons]
     for y in range(-5,30,1):                      # kaburgalar
         cu=bpy.data.curves.new('k','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.045; sp=cu.splines.new('POLY'); sp.points.add(N); [setattr(sp.points[i],'co',(R[i][0]*.985,y,R[i][1]*.985,1)) for i in range(N+1)]; o=bpy.data.objects.new('k',cu); s.collection.objects.link(o); cu.materials.append(met)
@@ -39,14 +43,12 @@ else:                                              # kargo ambari: dar tunel, ta
             for ka in range(3 if i%3 else 2):
                 for j in range(2):
                     q=src.copy(); q.parent=None; s.collection.objects.link(q); e=.62+random.random()*.14; q.scale=(e/dm.x,e/dm.y,.52/dm.z); q.location=(sd*(.95+j*.72)+random.uniform(-.03,.03),.2+i*2.6+random.uniform(-.06,.06)+(.75 if (j+ka)%2 else 0)*.2,.07+ka*.525); q.rotation_euler=(0,0,random.uniform(-.08,.08)+random.choice((0,math.pi/2,math.pi))); TIT.append((q,q.location.copy()))
-            for y in(-.18,.32): 
-                h=.12+.525*(3 if i%3 else 2); kutu((sd*1.31,.2+i*2.6+y,h),(1.55,.05,.012),sar); [kutu((sd*1.31+u,.2+i*2.6+y,h/2),(.012,.05,h),sar) for u in(-.775,.775)]
-    for i in range(9): m=bpy.data.materials.new('i'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.86,.93,1,1); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=9 if i!=3 else 2; q=kutu((0,-1+i*2.9,2.36),(.16,1.5,.03),m); alan((0,-1+i*2.9,2.3),(0,-1+i*2.9,0),60 if i!=3 else 12,1.,(.86,.93,1))
-    alan((0,29,1.2),(0,0,1),320,2.4,(1,.62,.3)); g.inputs[1].default_value=.02
+    for i in range(9): m=bpy.data.materials.new('i'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.86,.93,1,1); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=6 if i%2 else .25; q=kutu((0,-1+i*2.9,2.36),(.16,1.5,.03),m); alan((0,-1+i*2.9,2.3),(0,-1+i*2.9,0),20 if i%2 else .8,1.,(.86,.93,1))
+    alan((0,28.6,1.5),(0,0,1),420,1.6,(1,.55,.22)); alan((-.3,-4.2,2.),(0,2,.8),45,.6,(.75,.86,1)); g.inputs[1].default_value=.02
     m=bpy.data.materials.new('sis'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); vo=nt.nodes.new('ShaderNodeVolumePrincipled'); vo.inputs['Density'].default_value=.028; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(vo.outputs[0],ou.inputs['Volume']); None
     k.data.dof.use_dof=True; k.data.dof.aperture_fstop=2.4; k.data.dof.focus_distance=5
     for f in range(-1,n+5):
-        t=f/F; v=t/SN; p=(.10*math.sin(t*.8),-3.4+3.0*v,1.15+.10*v); k.location=p; q=bk(p,(.1,9,1.0)); k.rotation_euler=(q[0]+.004*math.sin(t*7.1),q[1]+.012*math.sin(t*1.1),q[2]+.003*math.sin(t*5.3)); k.data.lens=24; k.keyframe_insert('location',frame=f); k.keyframe_insert('rotation_euler',frame=f)
+        t=f/F; v=t/SN; p=(.16+.10*math.sin(t*.8),-3.4+3.0*v,.62+.16*v); k.location=p; q=bk(p,(-.25,9,1.15)); k.rotation_euler=(q[0]+.004*math.sin(t*7.1),q[1]+.012*math.sin(t*1.1),q[2]+.003*math.sin(t*5.3)); k.data.lens=24; k.keyframe_insert('location',frame=f); k.keyframe_insert('rotation_euler',frame=f)
 I=s.render.image_settings; fs=[round(float(x)*F) for x in a[2].split(',')] if a[1]=='kare' else range(0,n+ADIM,ADIM)
 for f in fs:
     y=f'{O}/{f:04d}'
