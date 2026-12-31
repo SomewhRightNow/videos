@@ -39,6 +39,16 @@ def pencere(kare,c,t):
     B=_pb[ad]; k=min(len(B)-1,int(t*F)); T=c['b']-c['a']; z=1.12; dx=(.5-t/T)*90; M=np.float32([[2*z,0,W/2-1280*z+dx],[0,2*z,H/2-720*z+190]]); arka=cv2.warpAffine(B[k],M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); arka=cv2.GaussianBlur(arka,(0,0),5).astype(np.float32)*np.float32([1.12,1.06,1.02])+10
     f=kare.astype(np.float32); rb=np.maximum(f[...,0],f[...,2]); g=f[...,1]; m=np.clip((g-rb*1.02-10)/46,0,1); m=cv2.GaussianBlur(m,(0,0),1.6)[...,None]; q=f.copy(); q[...,1]=np.minimum(g,rb*1.03)                  # yesil sizintisini al
     return np.clip(q*(1-m)+arka*m,0,255).astype(np.uint8)
+GOK=dict(r2=(9680,.5,(184,178,170),.95)); _gb={}                  # duz gri 3D gogun yerine gercek bulut: (klip, giris, gok rengi BGR, guc)
+def gok(kare,c,t):
+    ad=c['ad']
+    if ad not in GOK: return kare
+    kl,ss,rk,guc=GOK[ad]
+    if ad not in _gb:
+        n=round((c['b']-c['a'])*F)+2; r=subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-i',f'{V}/{kl}.mp4','-an','-vf',f'fps={F},scale=1280:720,format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],capture_output=True).stdout; _gb[ad]=np.frombuffer(r,np.uint8).reshape(-1,720,1280,3)
+    B=_gb[ad]; b=cv2.resize(B[min(len(B)-1,int(t*F))],(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32); g0=np.median(kare[40:200,200:-200].reshape(-1,3),0).astype(np.float32); f=kare.astype(np.float32)
+    L=f.mean(2); Lg=float(g0.mean()); sert=(np.abs(f-g0).max(2)<12).astype(np.uint8); sert=cv2.morphologyEx(sert,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); yak=cv2.dilate(sert,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(47,47)))
+    m=np.clip((L-48)/(Lg-4-48),0,1)*yak*(np.abs(f[...,2]-f[...,0]+float(g0[0]-g0[2])*np.clip(L/Lg,0,1))<20); m=np.maximum(m,sert)[...,None]*guc; b=b/np.float32(rk)*g0*.90; q=f-m*g0+m*b; q=np.where((m>.12),np.minimum(q,np.maximum(b*1.04,40)),q); return np.clip(q,0,255).astype(np.uint8)
 IC=set('n4 g11 i1 i2 i3 i4 r1 r5 r8 l1 l2 l4 l5 l8 d2 d6 d10 d11 c2 c3 c4 c5 c6 c8 c9 c10 c11 c12 w3 w5 w8 w12 e4'.split())   # toz: yalniz ic mekan
 KAR=dict(n2=1.,n3=.8,n5=.9,n6=.7,n7=.8,n8=.9,w13=.9,d4=1.,d5=.5,c13=.5,c14=.8,w1=.35,w7=.4,w11b=.6,e1=1.,e2=.8,e3=.8,e3b=.8,e5=1.1,e6=1.2,d1=1.2); GECE=set('n2 n3 n5 n6 n7 n8 w13 d4 c14 e1 e2 e3 e3b e5 e6 w11b'.split())   # dusen kar (2B, uc derinlik): miktar
 _K={}
@@ -125,7 +135,7 @@ def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
         if u<v:
-            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(pencere(f,c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(f,c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
 if __name__=='__main__':
     m=sys.argv[1]; O='/dev/shm/taiga/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
     if m=='kare':
