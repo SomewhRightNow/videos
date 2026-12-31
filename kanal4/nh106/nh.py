@@ -44,11 +44,13 @@ def baslik(S,z0=300,z1=150,ters=False):
 def koy(k,o,y,al=1.): y=int(y); q=k[max(0,y):y+o.shape[0]]; o=o[max(0,-y):][:q.shape[0]]; a=o[...,3:].astype(np.float32)/255*al; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
 ez=lambda x:1-(1-min(1,max(0,x)))**3
 ETI=[(4.62,8.2,('TOKYO','12:50 AM · JAN 1, 2027'),300,150,False),(9.96,13.4,('LOS ANGELES','5:50 PM · DEC 31, 2026'),270,150,True),(wz(2,'thirty')-.05,17.55,('37 FLIGHTS',),330,150,False),(wz(2,'thirty',1)-.05,19.85,('35 MINUTES',),330,150,False)]
+GR=(np.clip((np.arange(1500,H)-1500)/260,0,1)*.93)[:,None,None]
 def kare(k,f):
     t=k/F; f=f.copy()
     if t<2.33: koy(f,baslik(('LANDS LAST YEAR?',),260),150)
     for a,b,S,z0,z1,te in ETI:
         if a<=t<b: u=min(ez((t-a)/.2),ez((b-t)/.12)); koy(f,baslik(S,z0,z1,te),270+(1-u)*30,u)
+    if t>=33.3: g=GR; f[1500:]=(f[1500:]*(1-g*min(1,(t-33.3)/.1))).astype(np.uint8)
     if t>=4.55:
         for i,(c,e) in enumerate(KP):
             if c[0][1]-.03<=t<e: v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),1800 if 25.2<t<29 else 1720,min(1,.4+u)); break
