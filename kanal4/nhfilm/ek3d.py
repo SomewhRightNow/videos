@@ -1,6 +1,6 @@
 # ek3d.py : gemi (g1 ufukta siluet, g2 direkler, g3 ay isigi) ve kargo ambari (kg). blender -b -P ek3d.py -- <ad> kare k | yap
 import bpy,sys,math,os,mathutils,random
-V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=dict(g1=8,g2=8,g3=8,kg=8)[ad]; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
+V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=dict(g1=8,g2=8,g3=8,kg=12)[ad]; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
 SN=dict(g1=5.8,g2=5.,g3=4.3,kg=5.4)[ad]; n=round(SN*F)
 s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.denoising_prefilter='FAST'; s.cycles.denoising_quality='BALANCED'; s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.05; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.render.resolution_percentage=100 if ad in('a1','p1','n1','n2') else 82; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
 def yuk(p):
@@ -29,7 +29,7 @@ else:                                              # kargo ambari: dar tunel, ta
     met=mt('m',(.42,.44,.46),.36,.9); pan=mt('p',(.52,.54,.55),.55,.1); kr=mt('k',(.05,.05,.055),.5,.4); sar=mt('s',(.75,.42,.03),.7,0)
     zm=mt('z',(.10,.105,.11),.42,.75)
     for M_,ko,ac,ol in((pan,(.10,.11,.12),(.34,.36,.37),1.6),(zm,(.03,.032,.035),(.17,.175,.18),3.5)):   # kir, cizik, yuzey dalgasi
-        nt=M_.node_tree; N_=nt.nodes; L_=nt.links; pb=N_['Principled BSDF']; tc=N_.new('ShaderNodeTexCoord'); no=N_.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=ol; no.inputs['Detail'].default_value=9; no.inputs['Roughness'].default_value=.7; L_.new(tc.outputs['Object'],no.inputs['Vector']); cr=N_.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.36; cr.color_ramp.elements[1].position=.62; cr.color_ramp.elements[0].color=(*ko,1); cr.color_ramp.elements[1].color=(*ac,1); L_.new(no.outputs[0],cr.inputs[0]); L_.new(cr.outputs[0],pb.inputs['Base Color'])
+        nt=M_.node_tree; N_=nt.nodes; L_=nt.links; pb=N_['Principled BSDF']; tc=N_.new('ShaderNodeTexCoord'); no=N_.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=ol; no.inputs['Detail'].default_value=4; no.inputs['Roughness'].default_value=.7; L_.new(tc.outputs['Object'],no.inputs['Vector']); cr=N_.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.36; cr.color_ramp.elements[1].position=.62; cr.color_ramp.elements[0].color=(*ko,1); cr.color_ramp.elements[1].color=(*ac,1); L_.new(no.outputs[0],cr.inputs[0]); L_.new(cr.outputs[0],pb.inputs['Base Color'])
         mr=N_.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=.7; mr.inputs['To Max'].default_value=.28; L_.new(no.outputs[0],mr.inputs[0]); L_.new(mr.outputs[0],pb.inputs['Roughness']); bu=N_.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.12; L_.new(no.outputs[0],bu.inputs['Height']); L_.new(bu.outputs[0],pb.inputs['Normal'])
     def kutu(p,o,m): bpy.ops.mesh.primitive_cube_add(size=1,location=p); q=bpy.context.object; q.scale=o; q.data.materials.append(m); return q
     [kutu((0,-4+i*1.5,-.06),(5.2,1.47,.12),zm) for i in range(23)]; kutu((0,29.5,1.3),(5.4,.1,2.7),pan)
@@ -49,6 +49,7 @@ else:                                              # kargo ambari: dar tunel, ta
     k.data.dof.use_dof=True; k.data.dof.aperture_fstop=2.4; k.data.dof.focus_distance=5
     for f in range(-1,n+5):
         t=f/F; v=t/SN; p=(.16+.10*math.sin(t*.8),-3.4+3.0*v,.62+.16*v); k.location=p; q=bk(p,(-.25,9,1.15)); k.rotation_euler=(q[0]+.004*math.sin(t*7.1),q[1]+.012*math.sin(t*1.1),q[2]+.003*math.sin(t*5.3)); k.data.lens=24; k.keyframe_insert('location',frame=f); k.keyframe_insert('rotation_euler',frame=f)
+if ad=='kg': s.render.resolution_percentage=68; s.cycles.max_bounces=3; s.cycles.samples=8; s.cycles.light_sampling_threshold=.05
 I=s.render.image_settings; fs=[round(float(x)*F) for x in a[2].split(',')] if a[1]=='kare' else range(0,n+ADIM,ADIM)
 for f in fs:
     y=f'{O}/{f:04d}'

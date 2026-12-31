@@ -23,7 +23,7 @@ def koy(k,o,x,y,al=1.):
     x,y=int(x),int(y); q=k[max(0,y):y+o.shape[0],max(0,x):x+o.shape[1]]; o=o[max(0,-y):,max(0,-x):][:q.shape[0],:q.shape[1]]; a=o[...,3:].astype(np.float32)/255*al; q[:]=(q*(1-a)+o[...,2::-1]*a+.5).astype(np.uint8)
 def w(u,k,n=0,i=None): return B[u]+[a for j,s in enumerate(Z[u]['sat']) if i in(None,j) for q,a,b in s['w'] if re.sub(r'\W','',q.lower()).startswith(k)][n]
 ORT='o'
-YZ=[(15.65,17.4,('TOKYO','12:50 AM'),110,1030),(26.2,29.1,('LOS ANGELES','5:50 PM'),110,1030),(w('u2','thirty')-.05,40.5,('37 FLIGHTS','INTO LAST YEAR'),130,560),(w('u2','thirty',1)-.05,53.9,('35 MINUTES',''),130,1060),(59.9,65.1,('1522',"MAGELLAN'S LAST SHIP"),1560,960),(134.4,137.1,('2011','ONE COUNTRY CHANGED ITS MIND'),110,1030),(158.8,162.1,('AMERICAN SAMOA',''),110,1090)]
+YZ=[(15.65,17.4,('TOKYO','12:50 AM'),110,1030),(26.2,29.1,('LOS ANGELES','5:50 PM'),110,1030),(w('u2','thirty')-.05,40.5,('37 FLIGHTS','INTO LAST YEAR'),130,560),(w('u2','thirty',1)-.05,53.9,('35 MINUTES',''),130,1060),(59.9,65.1,('1522',"MAGELLAN'S LAST SHIP"),1400,960),(134.4,137.1,('2011','ONE COUNTRY CHANGED ITS MIND'),110,1030)]
 def saat(t):                                                   # dilim: 10:50 -> 17:50, 7 dilim
     a,b=182.6,187.3; k=min(1,max(0,(t-a)/(b-a))); d=round((10*60+50)+420*k); h=d//60; return f"{(h-1)%12+1}:{d%60:02d} {'AM' if h<12 else 'PM'}",f'+{int(7*k+.02)} TIME ZONES'
 def ust(k,f):
