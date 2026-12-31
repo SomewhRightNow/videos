@@ -1,3 +1,8 @@
+## 31.12 SIBIRYA GPU 2. DENEME HAZIR (kullanıcı PC'ye yazacak)
+- gpu-taiga2 sonucu: 5b40 sadık ama ellerde uydurma nesne/leke; 14b45 ve 14b65 çok gerçekçi ama içerik değişti (fazladan kişi, bisiklet, bayrak, modern kıyafet); pervane üçünde de bozuk -> 2D katman bulutta eklenecek.
+- NEDEN: ComfyUI denoise gürültü oranı DEĞİL. sigma = shift*t/(1+(shift-1)*t); shift 5'te 0.45 -> 0.83, 0.65 -> 0.93, 0.35 -> 0.74, 0.25 -> 0.63.
+- Yeni paket: dal gpu-in-taiga3 (14b25 + 14b35, 8 klip, ~70 dk, model indirme yok), sonuç dalı gpu-taiga3. Sonuç gelince büyük karede + harekette karşılaştır, ayar seç, sonra bütün film paketi.
+
 ## 31.12 17:45 UTC TAIGA1 KALITE TURU (kullanici: '3D sahnelerde hatalar var, helikopter, insan yuruyusleri; ekran karti yapsin, HD')
 - Film v1 bitti (8:39, denetimler GECTI, izleme kopyasi gonderildi) ama kullanici insanlari/helikopteri begenmedi. YUKLEME YOK.
 - PC denemesi: dal gpu-in-taiga2 (GPU_JOB.md), sonuc dali gpu-taiga2; arac _engine/tools/gercekci_gpu.py (Wan video->video, 3 ayar x 4 klip). Sonuca gore butun film.
