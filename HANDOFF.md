@@ -1,6 +1,7 @@
 ## 31.12 17:45 UTC TAIGA1 KALITE TURU (kullanici: '3D sahnelerde hatalar var, helikopter, insan yuruyusleri; ekran karti yapsin, HD')
 - Film v1 bitti (8:39, denetimler GECTI, izleme kopyasi gonderildi) ama kullanici insanlari/helikopteri begenmedi. YUKLEME YOK.
 - PC denemesi: dal gpu-in-taiga2 (GPU_JOB.md), sonuc dali gpu-taiga2; arac _engine/tools/gercekci_gpu.py (Wan video->video, 3 ayar x 4 klip). Sonuca gore butun film.
+- YAPILDI 18:10: canli.py yurut() olculmus eklem egrileriyle yeniden (ayak kaymasi 0, dar adim, kol acik), etek() yirtilma duzeltildi, deneme: yurudene.py. g3 r3 r4 r5 r7 c1 yeniden CIZILECEK (PC, bir sonraki pakette).
 - Bulutta duzeltilecek hareketler: yurut() genis ve sert adim, sirtta kollar kaybolur (g3 r3 r4 r5 r7 c1 c13); ayni el pozu (g10 g11 d8 d9 d12 r6 r8 w11b); t2 pervane/kuyruk gorunmuyor; w5 yuz kafatasi gibi; r6 kurek elde degil; r1/c6 alev kenari tirtikli; s1 agac halesi.
 
 ## 31.12 15:40 UTC TAIGA1 PC KUSURLARI (bulut)
