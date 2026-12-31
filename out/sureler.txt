@@ -1,3 +1,4 @@
 g3_5b40 50 kare 3.3 dk
 r4_5b40 50 kare 3.4 dk
 d8_5b40 49 kare 4.0 dk
+w1_5b40 49 kare 4.1 dk
