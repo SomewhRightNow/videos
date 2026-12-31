@@ -149,3 +149,6 @@ Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak tak
 ## 30.12 YÜKLEME YARDIMCILARI
 - `_engine/tools/lfs_dal.sh <dal> - "<mesaj>" ad.mp4=/yol ad.jpg=/yol ...`: çalışma ağacına dokunmadan tek commit'lik yükleme dalı kurar (mp4 LFS, diğerleri düz). Önce `mkdir -p /dev/shm/k`. Sonra `git push --force-with-lease=<dal>:<eski sha> origin <dal>`; media.githubusercontent.com bağlantısı 200 + doğru boyut vermeli.
 - `_engine/tools/baslik_denet.py "<başlık>" --konu "a,b" --aciklama "<ilk satır>"`: başlık hedefleme denetimi (konu ilk 40 karakterde mi).
+
+## 31.12 İSABET ORANI ARACI
+- `_niche/isabet.py ara|kanal|rapor` (~6 dk, arka planda): 18 konu ailesinde 90 günden genç kanalların yüzde kaçı 1B/10B/100B izlenmeyi geçiyor. gece.py'nin tamamlayıcısı: gece.py 'ne patladı', isabet.py 'deneyenlerin kaçı tuttu' sorusunu cevaplar. Konu önermeden önce ikisi de bakılır.
