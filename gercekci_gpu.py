@@ -36,7 +36,7 @@ def main():
                 if H['status'].get('status_str')=='error': print('HATA',ad,json.dumps(H['status'])[-1500:],flush=True); H=None; break
                 if H['status'].get('completed'): break
             if not H: continue
-            T=tempfile.mkdtemp(); I=[i for n in H['outputs'].values() for i in n.get('images',[])]
+            T=tempfile.mkdtemp(); I=[i for n in H['outputs'].values() for i in n.get('images',[]) if i['filename'].endswith('.png')]
             for j,i in enumerate(I): open(f'{T}/{j:04d}.png','wb').write(iste('/view?'+urllib.parse.urlencode({k:i[k] for k in ('filename','subfolder','type')})))
             subprocess.run([FF,'-y','-v','error','-framerate','24','-i',T+'/%04d.png','-c:v','libx264','-crf','12','-preset','slow','-pix_fmt','yuv420p',h],check=True); shutil.rmtree(T,ignore_errors=True)
             s=f'{ad} {len(I)} kare {(time.time()-t0)/60:.1f} dk'; print(s,flush=True); open(O+'/sureler.txt','a',encoding='utf-8').write(s+'\n')

@@ -1,0 +1,29 @@
+TAIGA2 DENEME - PC NOTLARI (31.12)
+12/12 klip uretildi, hepsi 49 kare / 24 fps. Hata ve bellek sorunu yok, 25 dk siniri asilmadi. Filmin tamami BASLATILMADI.
+Kontrol: her klipte her 3. kareye (17 kare) kucuk boyda bakildi; tam boy kare kare izlenmedi.
+
+SURE: 5b40 3.3-4.1 dk, 14b45 7.8-8.8 dk, 14b65 9.7 dk. Son uc 14b65 klibi 18-21 dk surdu: adim basi ~67 sn -> ~200 sn.
+  Yavaslama ComfyUI onceligi 'Idle' yapildiktan ve kullanici 'pc kasiyor' dedikten sonra goruldu; kesin nedeni olculmedi.
+
+SONUC
+5b40  : sahneye en sadik ayar, gercekcilik artisi orta.
+  g3 iyi (kumas, canta, yuruyus dogal); sapkalar kaybolmus. Ucuncu adamin kiyafet tonu klip icinde koyudan aciga kayiyor.
+  w1 iyi; pervane var ama bazi karelerde kayboluyor. Kadinin basortusu sac/bere gibi.
+  r4 zayif: sisli agaclar lekeli, pantolon hala sort gibi.
+  d8 zayif: ellerde olmayan nesneler (mor levha), yasli kadinin basortusu migfer/sapka gibi, yuzu degismis.
+14b45 : goruntu cok gercekci ama icerik degisiyor.
+  g3 kiyafet modern/parlak; 2. ve 3. adamin sac rengi klip ortasinda degisiyor.
+  r4 migfer eklenmis, fazladan asker var, sis azalmis.
+  d8 pembe basortulu kadin ERKEK olmus, arkada BISIKLETLER var.
+  w1 pervane govdeden KOPUK, havada leke gibi; ilk kareden sonra bagli degil.
+14b65 : en gercekci, icerik en cok degisen; bu haliyle kullanilmaz.
+  g3 4 yerine 6 kisi, modern kiyafet. r4 agaclarda mavi-beyaz BAYRAK ipleri, sis az.
+  d8 kisiler dogru ve eller duzgun; ama pembe basortu yok, modern cit/tarla.
+  w1 helikopter modern, pervane klibin ortasinda kayboluyor; kadin etek yerine kisa mont ve bereyle, comlek sepet olmus.
+
+ONERI (denenmedi): 14b icin den 0.25-0.35; isteme kisi sayisi, donem ve kiyafet rengi net yazilsin
+  ('exactly three people', 'no modern objects'). cfg 1 oldugu icin negatif istem etkisiz.
+  Pervaneyi Wan'a birakmayin: sonradan ayri 2D katman olarak ekleyin.
+
+BETIK DUZELTMESI: gercekci_gpu.py cikti listesine LoadVideo'nun girdi mp4'unu de katiyordu (50 kare, ilk 'png' bozuk).
+  Yalniz .png alacak sekilde duzeltildi. Ilk iki klip (g3_5b40, r4_5b40) eski betikle uretildi, 49 kareleri tam.
