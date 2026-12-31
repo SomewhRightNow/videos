@@ -1,3 +1,15 @@
+## 31.12 17:35 TR GPU İŞİ HAZIR: gpu-taiga1 (15:34-17:32, ~2 sa; dal ucu f0345f8)
+- PC 96 sahne gönderdi (74 yatay + 22 dikey), taiga1-durum ile birlikte 116 sahnenin hepsi en az bir yerde var. w5 ve r1 PC'de çizilemedi (eksik png), biten.txt'de var. Kare başına ortanca 1.7 sn (0.7-4.0).
+- duzelt.py 16:46'da çalıştı: 20 sahne sildi; eski kodla başlamış l7 + s1 de elle silindi. Kumaş listesinden PC'de duran her sahne düzeltmeden SONRA çizildi. taiga1-durum hâlâ i3 r8 sd/i4 'çiziliyor' diyor; PC'de yeni halleri var.
+- KONTROL: 96 klipte kare sayısı + karanlık/sıçrama taraması, her klipten 3 kare gözle. Tam yoğun kare kontrolü YAPILMADI.
+- BAKILACAK (PC çizimi):
+  - s/c3 ve sd/c3: Karp'ın gömleği düz pembe, çıplak gibi duruyor (yeniden.txt ve duzelt.py listesinde yok; bulut çizecekti) -> PC halini KULLANMA.
+  - sd/n5: klibin ortasında (~%50) altta kar benek benek dağılıyor, üstte dal parçaları asılı kalıyor (ara kare hatası; kamera hızlı). O kareleri kes ya da daha sık kareyle çiz.
+  - s/t2: helikopter rotoru gövdeden kopuk, pala gökte ayrı duruyor.
+  - sd/n6: namlu alevi (kare 12-14) düz beyaz çizgi film yıldızı gibi.
+  - s/d8: arkadaki kadının başı kadrajdan kesik. d8 d9 d11 i2 başörtüsü pembemsi kırmızı: bilerek mi?
+- PC'de C:\Filmler\taiga ve taiga_paket duruyor; bulut 'aldım' deyince silinecek.
+
 ## 31.12 14:00 UTC TAIGA1 KISALTMA UYGULANDI (bulut): 9:10 -> 8:39, acilis yeni
 - Acilis: "That isn't a person. It's a scarecrow, in a red shirt..." (n0, odak cekmeli) -> kurt + tufek -> "She is." -> 81 yas, 150 mil -> "But she isn't lost" -> pilot. Kesilenler: 6. satir "nothing down there", 15. satir girisi (kirk yil), 28. satir fareler; cumle arasi sessizlikler. Karar: kanal4/taiga1/KURGU.md, uygulama kes.py + harita.json. n2 ve n4 filmden cikti (dikeyde kullaniliyor).
 - PC oturumuna: s/w5 ve s/r1 BULUTTA cizilecek, PC ugrasmasin. Duzeltme uygulanmis gorunuyor (w12 w11b w7 w6 w2 dogru geldi); kalan yeniden listesi suruyor.
