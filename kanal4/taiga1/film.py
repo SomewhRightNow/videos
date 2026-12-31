@@ -69,7 +69,7 @@ _al={}
 def pervane(kare,c,k):                                          # w1: gercek hizda donen bulanik pervane (3 kanat, ~6.4 dev/sn, 1/48 sn pozlama) ; k = sahne karesi
     if c['ad']!='w1' or not os.path.exists('/dev/shm/taiga/w1_rotor.json'): return kare
     if 'p' not in _pv: _pv['p']=json.load(open('/dev/shm/taiga/w1_rotor.json'))
-    h,w=kare.shape[:2]; P=np.float32(_pv['p'][min(max(k,0),len(_pv['p'])-1)])*[w,h]; R=5.3; M=cv2.getPerspectiveTransform(np.float32([(R,0),(0,R),(-R,0),(0,-R)]),np.float32(P[:4])); x0,y0=np.maximum(P.min(0)-40,0).astype(int); x1,y1=np.minimum(P.max(0)+40,(w,h)).astype(int); m=np.zeros((y1-y0,x1-x0),np.float32); n=40
+    h,w=kare.shape[:2]; P=np.float32(_pv['p'][min(max(k,0),len(_pv['p'])-1)])*[w,h]; R=5.3; M=cv2.getPerspectiveTransform(np.float32([(R,0),(0,R),(-R,0),(0,-R)]),np.float32(P[:4])); D=cv2.perspectiveTransform(np.float32([[(1.02*R*math.cos(i*.262),1.02*R*math.sin(i*.262)) for i in range(24)]]),M)[0]; x0,y0=np.maximum(D.min(0)-12,0).astype(int); x1,y1=np.minimum(D.max(0)+12,(w,h)).astype(int); m=np.zeros((y1-y0,x1-x0),np.float32); n=40
     for b in range(3):
         for j in range(n):
             a=2*math.pi*(6.4*k/F+b/3+(j/(n-1)-.5)*.115); g=np.array([(r*math.cos(a)-y*math.sin(a),r*math.sin(a)+y*math.cos(a)) for r,y in ((.35,-.17),(R,-.20),(R,.20),(.35,.17))],np.float32); q=cv2.perspectiveTransform(g[None],M)[0]-[x0,y0]; t=np.zeros(m.shape,np.uint8); cv2.fillConvexPoly(t,np.round(q*16).astype(np.int32),255,cv2.LINE_AA,4); m+=t/255*(.55+.45*math.cos((j/(n-1)-.5)*2.6))

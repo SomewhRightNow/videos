@@ -38,7 +38,7 @@ def l6(T):
         a=R.uniform(0,6.28); d=R.random()**.6*.040; s=R.uniform(.0011,.0026); x,y=d*math.cos(a),d*math.sin(a); h=max(0,.0135*(1-d/.034))*R.uniform(.55,1.); o=ornek(me,x,y,h+s*.5,1.,0); o.scale=(s*R.uniform(.85,1.2),s*R.uniform(.85,1.2),s*R.uniform(.8,1.15)); o.rotation_euler=(R.uniform(-.6,.6),R.uniform(-.6,.6),R.uniform(0,6.28))
     kutu(0,0,-.05,1.,1.,.10,KTAHTA(),'t'); alan((-.10,.13,.11),(0,0,0),.20,.05,(1,.88,.70)); alan((.14,-.02,.05),(0,0,.005),.05,.06,(.55,.72,1.)); alan((.02,.16,.03),(0,0,.006),.085,.04,(1,1,1))
     for i in range(16): o=ornek(me,0,0,0,1.,0); s=R.uniform(.0014,.0022); o.scale=(s,)*3; x,y=R.uniform(-.012,.012),R.uniform(-.010,.010); t0=R.uniform(0,T*.75); kf(o,'location',[(t0,(x,y,.075)),(t0+.5,(x*1.2,y*1.2,.0125))],'LINEAR'); o.rotation_euler=(R.random()*3,R.random()*3,0); kf(o,'rotation_euler',[(t0,(0,0,0)),(t0+.5,(5,4,2))],'LINEAR')
-    kamera([(0,(-.055,-.085,.050)),(T*.55,(-.018,-.050,.022)),(T,(.012,-.030,.0125))],[(0,(0,0,.006)),(T,(.002,.004,.0085))],mm=60,f=26.,T=T,sars=.6); return .6
+    kamera([(0,(-.055,-.085,.050)),(T*.55,(-.022,-.056,.029)),(T,(.012,-.043,.0225))],[(0,(0,0,.006)),(T,(.002,-.004,.0105))],mm=60,f=70.,T=T,sars=.6); return .6
 def l8(T):
     """kapi acilir: bahce bembeyaz (haziran kari)"""
     basla(None,1.,zemin=(.55,.62,.72)); wd=KTAHTA(); kr=mm('krk',lambda:duz('krk',(.02,.016,.013),1.)); [kutu(*q,kr) for q in ((0,-1.6,2.45,4,3.4,.05),(-1.9,-1.6,1.1,.05,3.4,2.8),(1.9,-1.6,1.1,.05,3.4,2.8),(0,-3.2,1.1,4,.05,2.8),(0,-1.6,-.03,4,3.4,.06))]; [kutu(x,0,1.2,1.35,.14,2.5,wd,'dv') for x in (-1.2,1.2)]; kutu(0,0,2.2,1.2,.14,.55,wd); [kutu(x,.0,.98,.09,.2,1.96,TAHTA()) for x in (-.55,.55)]
@@ -55,10 +55,12 @@ def d2(T):
     kamera([(0,(.42,.12,z+.36)),(T,(.62,.22,z+.30))],[(0,(.62,1.05,z+.09)),(T,(.72,1.08,z+.10))],mm=36,f=2.,odak=[(0,.92)],T=T); return .7
 def d5(T):
     """kabugu soyulmus hus govdesi, kabuk seridi kivrilir"""
-    basla('snowy_forest',.55,40,arka=.8); m=hus('hus'); ic=mm('icag',lambda:hus('icag',True,.7)); n=200; k=260; vs=[(.16*math.cos(6.2832*i/n)*(1+.02*nz(i*.09,j*.03,1.)),.16*math.sin(6.2832*i/n),-.6+j*2./260) for j in range(k+1) for i in range(n)]; fs=[];mi=[]
-    for j in range(k):
-        for i in range(n): a=6.2832*(i+.5)/n; h=j/k; s=(abs((a-4.55+.12*math.sin(h*9)))<.62+.20*math.sin(h*7+1) and .22<h<.80+.05*math.sin(i*.3)); fs.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i)); mi.append(1 if s else 0)
-    mesh('gv',vs,fs,[m,ic],None,mi)
+    basla('snowy_forest',.55,40,arka=.8); m=hus('hus'); ic=mm('icag',lambda:hus('icag',True,.7)); n=200; k=260; vs=[(.16*math.cos(6.2832*i/n)*(1+.02*nz(i*.09,j*.03,1.)),.16*math.sin(6.2832*i/n),-.6+j*2./260) for j in range(k+1) for i in range(n)]; fs=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(k) for i in range(n)]
+    mesh('gv',vs,fs,[ic]); N,L=nodlar(m); at=N('ShaderNodeAttribute'); at.attribute_name='sinir'; tc=N('ShaderNodeTexCoord'); no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=55.; no.inputs['Detail'].default_value=6.; L(tc.outputs['Object'],no.inputs['Vector']); m1=N('ShaderNodeMath'); m1.operation='MULTIPLY_ADD'; m1.inputs[1].default_value=.09; m1.inputs[2].default_value=-.045; L(no.outputs[0],m1.inputs[0]); ad=N('ShaderNodeMath'); L(at.outputs['Fac'],ad.inputs[0]); L(m1.outputs[0],ad.inputs[1]); gt=N('ShaderNodeMath'); gt.operation='GREATER_THAN'; gt.inputs[1].default_value=0.; L(ad.outputs[0],gt.inputs[0]); L(gt.outputs[0],bs(m).inputs['Alpha'])
+    o=mesh('kbk',[(x*1.022,y*1.022,z) for x,y,z in vs],fs,[m]); w=[]
+    for j in range(k+1):
+        for i in range(n): a=6.2832*i/n; h=j/k; w.append(-min(.62+.20*math.sin(h*7+1)-abs(a-4.55+.12*math.sin(h*9)),(h-.22)*8,(.80+.05*math.sin(i*.3)*.4-h)*8))
+    o.data.attributes.new('sinir','FLOAT','POINT').data.foreach_set('value',np.array(w,np.float32))
     def S(u):
         o=[]; ac=.25+.9*u
         for j in range(41):
