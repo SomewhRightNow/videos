@@ -49,7 +49,7 @@ def kt1(T):
 def kt3(T):
     """televizyon isiginda YANDAN yuz ve sakal (kenar isigi, gozler golgede): basini iki yana sallar (hosuna gitti ama bu degil)"""
     oda(T,'yeni',pen=((.9,1.5,1.0,1.5),),dis=(.06,.10,.22),disg=.8,yag=10.,dolgu=4.); g=adam('karp',.10,.35,-82,0); oynat(g,T,nefes(1)+[('head','Y',lambda t:-3*ease(t,.2,.8)),('head','Z',lambda t:17*_S(2.6*max(0,t-.35))*ease(t,.35,.7)),('head','X',lambda t:6*ease(t,.2,.9))])
-    alan((-1.35,.62,1.32),(.05,.35,1.50),30,.42,(.60,.79,1.)); L=bpy.context.scene.collection.objects[-1]; q=L.data; R=R_(6); e0=q.energy; [(setattr(q,'energy',e0*(.6+.8*R.random())),q.keyframe_insert('energy',frame=k)) for k in range(0,int(T*RF)+2,max(1,RF//4))]
+    alan((-1.35,.62,1.32),(.05,.35,1.50),46,.42,(.60,.79,1.)); L=bpy.context.scene.collection.objects[-1]; q=L.data; R=R_(6); e0=q.energy; [(setattr(q,'energy',e0*(.6+.8*R.random())),q.keyframe_insert('energy',frame=k)) for k in range(0,int(T*RF)+2,max(1,RF//4))]
     alan((1.5,1.0,2.0),(.10,.35,1.5),9,.4,(1,.62,.32)); kamera([(0,(-.16,-1.40,1.46)),(T,(-.10,-1.12,1.49))],[(0,(-.04,.35,1.47)),(T,(-.03,.35,1.50))],mm=44,f=2.2,odak=[(0,1.75),(T,1.47)],T=T); return .5
 def kt4(T):
     """cok yakin: burusan naylon yuzeyi, ne oldugu belli degil"""
