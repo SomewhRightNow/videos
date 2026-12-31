@@ -1,4 +1,4 @@
-F=24; ADIM=3; NV='eq=brightness=-.10:contrast=1.02:saturation=.55,colorbalance=rs=-.10:bs=.12:rm=-.12:bm=.08:rh=-.08:bh=.05'
+F=24; ADIM=4; NV='eq=brightness=-.10:contrast=1.02:saturation=.55,colorbalance=rs=-.10:bs=.12:rm=-.12:bm=.08:rh=-.08:bh=.05'
 AY=(.62,.74,1.); GB=(1.,.62,.34); BY=(1,.95,.88)
 GEC=dict(alt=(.012,.018,.032),ufuk=(.05,.075,.12),ust=(.006,.010,.022),gece=1.3,fener=1,ex=.9)
 SEH=dict(alt=(.055,.036,.020),ufuk=(.05,.04,.032),ust=(.006,.010,.022),gece=1.3,fener=1,ex=.9)
