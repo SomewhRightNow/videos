@@ -110,11 +110,38 @@ def ekmek(x,y,z,s=1.,rot=0.):
     o=mesh('ekmek',vs,f,[m]); 
     for k in (-1,0,1): P,F=boru([(k*.060*s+.018*s*q,(-.055+.022*i)*s,.0785*s*math.sqrt(max(0,1-(k*.06/.155)**2-((-.055+.022*i)/.098)**2))) for i,q in enumerate((-1,-.6,0,.4,.8,1))],.0055*s,8); w=mesh('kes',P,F,[mm('kesm',lambda:duz('kesm',(.62,.42,.22),.9))]); w.parent=o
     o.location=(x,y,z+.033*s); o.rotation_euler=(0,0,math.radians(rot)); return o
+def ekmek2(x,y,z,s=1.,rot=0.):
+    """yakin plan somun: yarilmis bicak izleri (gercek oyuk + kalkik dudak), catlak kabuk, un serpintisi"""
+    v,f=kure(1,320,190); vs=[]; kes=[]
+    for a,b,c in v:
+        X=a*.155*s*(1+.05*nz(a,b,2.2,1)); Y=b*.098*s*(1+.05*nz(b,c,2.2,4)); Z=max(-.42,c)*.078*s*(1+.06*nz(a,c,3.,7)); k_=0.; h=0.
+        if c>.15:
+            for k in (-1,0,1):
+                q=Y/(.075*s); cx=k*.066*s+.020*s*q+.004*s*nz(q,k,2.,5); d=(X-cx)/s; et=max(0,1-abs(q)**4); ic=math.exp(-(d/.0125)**2)*et; h+=-.0135*ic+.0060*math.exp(-((d-.0215)/.0055)**2)*et+.0030*math.exp(-((d+.020)/.006)**2)*et; k_=max(k_,min(1,1.5*math.exp(-(d/.0115)**2)*et))
+        p=.0016*nz(a*3,b*3,4.,2)+.0010*nz(a*3,c*3+b*2,11.,3)+k_*.0030*nz(a*9,b*9,9.,8); n=V((a/.155,b/.098,c/.078)).normalized(); r=(h+p)*s; vs.append((X+n.x*r,Y+n.y*r,Z+n.z*r)); kes.append(k_)
+    m=duz('ekmek2',(.36,.17,.06),.78); b=bs(m); N,L=nodlar(m); at=N('ShaderNodeAttribute'); at.attribute_name='kes'; g=N('ShaderNodeNewGeometry'); sp=N('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'],sp.inputs[0]); tc=N('ShaderNodeTexCoord')
+    def gur(sc,det=8,ro=.62): n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=det; n.inputs['Roughness'].default_value=ro; L(tc.outputs['Object'],n.inputs['Vector']); return n.outputs[0]
+    def mat_(op,a,b_,c=None):
+        q=N('ShaderNodeMath'); q.operation=op
+        for i,w in enumerate((a,b_,c)):
+            if w is None: continue
+            if isinstance(w,(int,float)): q.inputs[i].default_value=w
+            else: L(w,q.inputs[i])
+        return q.outputs[0]
+    def rampa(gir,*E):
+        r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position,e[0].color=E[0][0],(*E[0][1],1); e[1].position,e[1].color=E[-1][0],(*E[-1][1],1)
+        for p,c in E[1:-1]: x_=e.new(p); x_.color=(*c,1)
+        L(gir,r.inputs[0]); return r.outputs[0]
+    def kar_(o,a,b_): q=N('ShaderNodeMix'); q.data_type='RGBA'; L(o,q.inputs[0]) ; L(a,q.inputs[6]); (L(b_,q.inputs[7]) if not isinstance(b_,tuple) else setattr(q.inputs[7],'default_value',(*b_,1))); return q.outputs[2]
+    n1,n2,n3=gur(14),gur(70,6),gur(260,4); u=mat_('MULTIPLY_ADD',n1,.85,mat_('MULTIPLY_ADD',sp.outputs[2],.55,mat_('MULTIPLY',n2,.30))); kab=rampa(u,(.42,(.56,.34,.15)),(.74,(.40,.17,.052)),(1.02,(.22,.075,.022)),(1.30,(.11,.034,.012)))
+    ic=rampa(n2,(.30,(.52,.32,.15)),(.70,(.78,.58,.34))); r1=kar_(at.outputs['Fac'],kab,ic); un=mat_('MULTIPLY',mat_('MULTIPLY',mat_('GREATER_THAN',mat_('MULTIPLY_ADD',n3,.55,mat_('MULTIPLY',gur(9,3),.75)),.70),.62),mat_('SMOOTH_MIN',sp.outputs[2],1.,.1)); un=mat_('MAXIMUM',un,0.); L(kar_(un,r1,(.80,.74,.64)),b.inputs['Base Color'])
+    vo=N('ShaderNodeTexVoronoi'); vo.feature='DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value=30; L(tc.outputs['Object'],vo.inputs['Vector']); cat=mat_('MULTIPLY',mat_('SMOOTH_MIN',vo.outputs[0],.06,.02),6.); bu=N('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0022; bu.inputs['Strength'].default_value=.8; L(mat_('ADD',mat_('MULTIPLY',cat,.45),mat_('MULTIPLY_ADD',n2,.8,mat_('MULTIPLY',n3,.35))),bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
+    o=mesh('ekmek',vs,f,[m]); A=o.data.attributes.new('kes','FLOAT','POINT'); A.data.foreach_set('value',kes); o.location=(x,y,z+.033*s); o.rotation_euler=(0,0,math.radians(rot)); return o
 def i3(T):
-    oda(T,'eski',pen=(),ort=(.006,.005,.005),dolgu=26.); soba(-1.35,1.2,0,300.,T,1.2,1.,1.); masa(.35,.15,1.1,.62); kisa_kumas(.35,.12,.768,.55,.40,KETEN(),2,rot=8); e=ekmek(.35,.12,.785,1.,20); kf(e,'location',[(0,(-.02,-.02,.822)),(T*.55,(.52,.18,.822)),(T,(.55,.20,.822))]); g=adam('karp_otur',1.30,.45,-62,0); oynat(g,T,nefes(.5)+[('head','X',lambda t:-6*ease(t,2.6,3.8))]); h=adam('jeo1',-.62,-.62,120,0); oynat(h,T,nefes(2.)); sedir(1.35,.55,.62,.62,.43); nokta2(-.75,-.9,1.35,42,(1,.45,.16),.3)
+    oda(T,'eski',pen=(),ort=(.006,.005,.005),dolgu=26.); soba(-1.35,1.2,0,300.,T,1.2,1.,1.); masa(.35,.15,1.1,.62); kisa_kumas(.35,.12,.768,.55,.40,KETEN(),2,rot=8); e=ekmek2(.35,.12,.785,1.,20); kf(e,'location',[(0,(-.02,-.02,.822)),(T*.55,(.52,.18,.822)),(T,(.55,.20,.822))]); g=adam('karp_otur',1.30,.45,-62,0); oynat(g,T,nefes(.5)+[('head','X',lambda t:-6*ease(t,2.6,3.8))]); h=adam('jeo1',-.62,-.62,120,0); oynat(h,T,nefes(2.)); sedir(1.35,.55,.62,.62,.43); nokta2(-.75,-.9,1.35,42,(1,.45,.16),.3)
     kamera([(0,(-.55,-1.85,1.32)),(T,(.05,-1.65,1.22))],[(0,(.45,.2,.86)),(T,(.62,.25,.90))],mm=34,f=2.4,T=T); return .9
 def i4(T):
-    oda(T,'eski',pen=(),ort=(.004,.0035,.004)); masa(0,0,1.2,.7); kisa_kumas(0,-.02,.768,.60,.44,KETEN(),4,rot=-6); ekmek(-.04,-.05,.785,1.,-14); l=nokta2(-1.25,-.15,1.15,55,(1,.45,.15),.12); titre(l,T,55,.2,2); nokta2(1.2,1.0,1.6,9,(1,.5,.2),.4)
+    oda(T,'eski',pen=(),ort=(.004,.0035,.004)); masa(0,0,1.2,.7); kisa_kumas(0,-.02,.768,.60,.44,KETEN(),4,rot=-6); ekmek2(-.04,-.05,.785,1.,-14); l=nokta2(-1.25,-.15,1.15,55,(1,.45,.15),.12); titre(l,T,55,.2,2); nokta2(1.2,1.0,1.6,9,(1,.5,.2),.4)
     for ad,x,y,r in (('ag_ayak',.62,1.05,8),('kiz1',-.42,1.10,-10)): g=adam(ad,x,y,r,0); oynat(g,T,nefes(x*4)+[('spine03','X',lambda t:-7*ease(t,.4,1.5))])
     kamera([(0,(-.38,-1.05,1.02)),(T,(-.22,-.95,1.0))],[(0,(0,.05,.86))],mm=42,f=2.,odak=[(0,1.05)],T=T); return .75
 def r1(T):
