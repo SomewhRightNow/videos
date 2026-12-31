@@ -37,8 +37,15 @@ def n7(T):
     p,z,e=kisset(T,ev_=dict(isik=1.),ince=(-7,3,-13,-5)); x,y=-3.0,-9.0; korkuluk(x,y,z(x,y),T); alan((x-3.5,y-3.2,3.2),(x,y,1.3),40,2.,(.60,.75,1.)); kamera([(0,(-5.0,-12.8,1.25)),(T,(-3.9,-12.4,1.40))],[(0,(-2.5,-8.4,1.30)),(T,(-2.3,-8.4,1.34))],mm=38,f=2.4,odak=[(0,3.9)],T=T); return p
 def n8(T):
     p,z,e=kisset(T,ev_=dict(isik=1.),n=230,bos=lambda x,y:math.hypot(x*.8,y+4)<11 or (abs(x)<2.6 and -20<y<0)); korkuluk(-3.,-9.,z(-3,-9),T); kamera([(0,(-1.2,-17,4.2)),(T,(-1.8,-30,14.5))],[(0,(-.6,0,1.6)),(T,(-.3,2,1.2))],mm=32,f=8,T=T); return p
+def icizemin(z0):
+    """kulube icine giren kari indir, pencere ustu/alti bosluga tahta koy (yakin plan)"""
+    for o in bpy.data.objects:
+        if o.type=='MESH' and len(o.data.vertices)>2000 and max(o.dimensions.x,o.dimensions.y)>25 and not o.name.startswith(('cati','agac')):
+            for v in o.data.vertices:
+                if abs(v.co.x)<2.45 and abs(v.co.y)<1.95: v.co.z-=.7
+    t=TAHTA(); kutu(.775,-2.12,z0+1.75+.18,1.14,.12,.24,t,'lento',pah=.01); kutu(.775,-2.12,z0+.95-.12,1.14,.12,.14,t,'lento',pah=.01)
 def w13(T):
-    p,z,z0=pencereli(T); kamera([(0,(1.02,-3.0,z0+1.42)),(T*.4,(.9,-7.,2.3)),(T,(-2.4,-25,11.5))],[(0,(.95,-1.2,z0+1.32)),(T*.4,(.7,-1.6,1.5)),(T,(0,1,1.4))],mm=30,f=5.,T=T); nokta2(.78,-2.6,z0+1.25,16,(1,.50,.18),.3); nokta2(.8,.2,z0+1.6,60,(1,.50,.18),.3); return p
+    p,z,z0=pencereli(T); icizemin(z0); kamera([(0,(1.02,-3.0,z0+1.42)),(T*.4,(.9,-7.,2.3)),(T,(-2.4,-25,11.5))],[(0,(.95,-1.2,z0+1.32)),(T*.4,(.7,-1.6,1.5)),(T,(0,1,1.4))],mm=30,f=5.,T=T); nokta2(.78,-2.6,z0+1.25,16,(1,.50,.18),.3); nokta2(.8,.2,z0+1.6,60,(1,.50,.18),.3); return p
 def e3(T):
     p,z,e=kisset(T,ev_=dict(isik=.8),tohum=5,n=175,bos=lambda x,y:math.hypot(x*.8,y+4)<11.5 or (0<x+.35*y+11<5 and y<0)); odunyigini(3.5,-1.4,z(3.5,-1.4),5,2,rot=90,kar=True); kamera([(0,(8.8,-15.5,2.0)),(T,(6.0,-17.0,2.2))],[(0,(-.4,0,1.5)),(T,(.2,0,1.5))],mm=35,f=4.,T=T); return p
 def e3b(T):
