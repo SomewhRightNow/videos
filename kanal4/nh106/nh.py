@@ -5,7 +5,7 @@ from functools import lru_cache; from PIL import Image,ImageDraw,ImageFont,Image
 W,H,F=1440,2560,24; X='/dev/shm/hb'; Z=json.load(open(X+'/kv/nh106_z.json'))['sat']; tot=35.0; N=round(tot*F); IG=os.environ.get('IG')=='1'; m=sys.argv[1]
 fn=lru_cache(None)(lambda n,z:ImageFont.truetype('/home/user/Filmler/fonts/'+n,z)); wz=lambda i,k,n=0:[a for q,a,b in Z[i]['w'] if q.lower().startswith(k)][n]
 # cekim, kaynak basi, film basi, (yatay odak 0-1)
-P=[('t1',0,0),('t2',0,2.33),('30023',1.,4.58,.27),('28012',1.2,6.62,.55),('rota',0,8.2),('7374',2.2,9.92,.5),('4183',.5,11.45,.3),('cok',0,13.4),('samoa',0,17.6),('40101',1.0,19.9,.5),('ufuk',0,22.),('cizgi',0,25.25),('gecis',0,28.95),('t3',0,30.45),('45741',5.2,32.2,.72),('t4',0,33.35)]
+P=[('t1',0,0),('t2',0,2.33),('30023',1.,4.58,.27),('kalkis',0,6.62),('rota',0,8.2),('7374',2.2,9.92,.5),('4183',.5,11.45,.3),('cok',0,13.4),('samoa',0,17.6),('6909',2.,19.9,.95),('ufuk',0,22.),('cizgi',0,25.25),('gecis',0,28.95),('t3',0,30.45),('45741',9.15,32.2,.78),('t4',0,33.35)]
 CZ=[(*p[:3],(P[i+1][2] if i+1<len(P) else tot),p[3] if len(p)>3 else None) for i,p in enumerate(P)]
 CAG=(tot-3.1,9.); DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}; UST='REAL STORIES. EVERY DAY.' if IG else "DON'T MISS THE NEXT ONE"
 nr=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
@@ -89,8 +89,8 @@ if m=='ses':
         if son: [ek('mechanical/mechanical-switch-light',t0,.34,.9) for t0 in son]
     tik(0,1.45,(.8,1.4)); tik(B['t2'],B['t2']+1.45,(B['t2']+.8,B['t2']+1.4)); tik(B['t3']+.3,B['t3']+1.4,(B['t3']+1.3,)); tik(B['t4'],tot-.02)
     ek('booms-and-bass/boom-drop-strong',.02,.4); ek('booms-and-bass/boom-hit-soft',wz(0,'twenty',1)-.02,.4)
-    gur(B['30023'],B['28012'],200,900,.12,th=2); gur(B['28012'],B['rota'],70,1700,.75,.3,.3,3); gur(B['rota'],B['7374'],120,700,.25,th=4); gur(B['7374'],B['4183'],70,2200,.7,.1,.3,5); gur(B['4183'],B['cok'],150,700,.12,th=6); gur(B['40101'],B['ufuk'],90,600,.5,th=7); gur(B['ufuk'],B['cizgi'],90,800,.42,th=8); gur(B['gecis'],B['t3'],90,1400,.6,.1,.1,9)
-    [ek('whooshes/whoosh-fast-soft',B[a]-.1,.14) for a in ('30023','28012','rota','7374','samoa','40101','45741')]; [ek('whooshes/whoosh-fast-soft',B['cok']+.18*k,.07,1.2+.05*k) for k in range(9)]
+    gur(B['30023'],B['kalkis'],200,900,.12,th=2); gur(B['kalkis'],B['rota'],70,1700,.75,.3,.3,3); gur(B['rota'],B['7374'],120,700,.25,th=4); gur(B['7374'],B['4183'],70,2200,.7,.1,.3,5); gur(B['4183'],B['cok'],150,700,.12,th=6); gur(B['6909'],B['ufuk'],90,600,.5,th=7); gur(B['ufuk'],B['cizgi'],90,800,.42,th=8); gur(B['gecis'],B['t3'],90,1400,.6,.1,.1,9)
+    [ek('whooshes/whoosh-fast-soft',B[a]-.1,.14) for a in ('30023','kalkis','rota','7374','samoa','6909','45741')]; [ek('whooshes/whoosh-fast-soft',B['cok']+.18*k,.07,1.2+.05*k) for k in range(9)]
     ek('risers-and-fallers/riser-2s-soft',wz(4,'line')-2.,.36); ek('booms-and-bass/boom-drop-strong',wz(4,'line'),.42); ek('shimmers/shimmer-medium-soft',wz(4,'line'),.24); ek('impacts/impact-deep-soft',B['cizgi']+.9,.3); ek('impacts/impact-deep-soft',B['cizgi']+2.45,.3)
     ek('reverse-whooshes/reverse-whoosh-medium-soft',B['t3']-.5,.3) if os.path.exists(SK+'/reverse-whooshes/reverse-whoosh-medium-soft.wav') else None
     for d in (0,.35,.7): kat(np.random.default_rng(int(d*99)).standard_normal(int(.7*sr))*np.exp(-np.arange(int(.7*sr))/sr*6),B['45741']+.1+d,.09)
