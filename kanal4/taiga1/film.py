@@ -75,6 +75,12 @@ def pervane(kare,c,k):                                          # w1: gercek hiz
             a=2*math.pi*(6.4*k/F+b/3+(j/(n-1)-.5)*.115); g=np.array([(r*math.cos(a)-y*math.sin(a),r*math.sin(a)+y*math.cos(a)) for r,y in ((.35,-.17),(R,-.20),(R,.20),(.35,.17))],np.float32); q=cv2.perspectiveTransform(g[None],M)[0]-[x0,y0]; t=np.zeros(m.shape,np.uint8); cv2.fillConvexPoly(t,np.round(q*16).astype(np.int32),255,cv2.LINE_AA,4); m+=t/255*(.55+.45*math.cos((j/(n-1)-.5)*2.6))
     a=np.clip(cv2.GaussianBlur(m,(0,0),2.2)/n*3.1,0,.62)[...,None]; f=kare.copy(); z=f[y0:y1,x0:x1].astype(np.float32); f[y0:y1,x0:x1]=np.clip(z*(1-a)+a*np.float32([58,54,50]),0,255).astype(np.uint8); return f
 _pv={}
+_ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24).items()}   # sahne aydinlatma (gama)
+def itis(kare,c,t):                                             # n0: aydinlat + kamera durunca yavas yaklasma
+    if c['ad'] not in _ay: return kare
+    kare=cv2.LUT(kare,_ay[c['ad']]); u=max(0.,min(1.,(t-2.6)/3.7)); z=1+.075*u*u*(3-2*u)*1.
+    if z<1.0005: return kare
+    X,Y_=W*.5,H*.40; return cv2.warpAffine(kare,np.float32([[z,0,X*(1-z)],[0,z,Y_*(1-z)]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def kiyafet(kare,c):                                            # w6: ziyaretcilerin mavi/sari kiyafetini notr kahve-gri tona cek (karin maviligine dokunmaz)
     if c['ad'] not in ('w6',): return kare
     f=kare.astype(np.float32); g=(f*np.float32([.114,.587,.299])).sum(2,keepdims=True); return np.clip(g+(f-g)*.72,0,255).astype(np.uint8)      # PC kumasi duzeldi (31.12): yalniz hafif soldur
@@ -164,7 +170,7 @@ def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
         if u<v:
-            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(pervane(alev(kiyafet(f,c),c,u+j-a+round(c['of']*F)),c,u+j-a+round(c['of']*F)),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(pervane(alev(kiyafet(itis(f,c,(u+j)/F-c['a']),c),c,u+j-a+round(c['of']*F)),c,u+j-a+round(c['of']*F)),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
 if __name__=='__main__':
     m=sys.argv[1]; O='/dev/shm/taiga/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
     if m=='kare':
