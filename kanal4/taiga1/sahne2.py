@@ -85,8 +85,8 @@ def r3(T):
     kamera([(0,(.35,-7.4,1.15)),(T,(.25,-5.9,1.2))],[(0,(-.1,-1.5,.95)),(T,(-.2,4.2,1.0))],mm=36,f=2.8,T=T,sars=1.2); return p-.2
 def r4(T):
     p,z=yazset(T,'kapali',yol=None,otk=(-6,6,-9,10),otn=1700,n=260,tohum=12,aln=lambda x,y:abs(x)<1.3 and y<8 or abs(x)<3.4 and y<1)
-    for x,y,t0,f in ((-1.1,3.2,0,.8),(.55,4.6,1.7,.84),(-.2,6.8,3.,.78),(1.7,6.0,4.4,.82)): g=adam('asker',x,y,2,z(x,y)); tufekle(g); yurut(g,T,17,f,None,t0,z,kol=7.)
-    kamera([(0,(.5,-5.6,1.0)),(T,(.3,-6.1,1.05))],[(0,(-.1,3,1.15)),(T,(-.1,1,1.12))],mm=48,f=2.8,odak=[(0,8.8),(T,6.6)],T=T,sars=1.3); return p-.35
+    for ad_,x,y,t0,f,ol in (('asker',-1.15,-1.6,0,.80,1.),('asker2',.75,-.2,1.7,.84,1.03),('asker',-.25,2.6,3.,.78,.97),('asker2',1.9,3.6,4.4,.82,1.),('asker',-1.9,5.2,5.6,.80,1.02)): g=adam(ad_,x,y,180,z(x,y),ol); tufekle(g); yurut(g,T,17,f,None,t0,z,kol=7.)
+    kamera([(0,(.10,-5.4,.72)),(T,(.05,-3.6,.95))],[(0,(-.1,3,1.30)),(T,(-.1,5,1.25))],mm=36,f=2.8,odak=[(0,4.2),(T,4.6)],T=T,sars=1.6); return p-.35
 def r7(T):
     zz=lambda x,y:zorman(x,y)*.6+.30*x+max(0,y)*.05; p=isikk('alaca'); yer(zz,yermal()); agaclar(0); orman(zz,(-40,40,3.5,60),190,boy=(12,24),tohum=8); ot(zz,(-9,9,-5,4),500,lambda x,y:abs(y)<.4,egrelti=.2)
     for i,(ad,x,t0,f) in enumerate((('karp_yuru',1.5,0,.8),('ogul',-.0,1.3,.85),('akulina',-1.5,2.4,.82),('cocuk',-2.6,3.6,1.))): g=adam(ad,x,0,90,zz(x,0)); yukle(g,*((.24,.56,.28,.95) if ad!='cocuk' else (.13,.28,.17,.62))); yurut(g,T,18,f,None,t0,zz,kol=2.)
