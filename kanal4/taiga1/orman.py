@@ -50,7 +50,7 @@ def kutuk(a,b,r,mat,uc=None,tohum=0,n=14,ad='kutuk'):
     a,b=V(a),V(b); d=b-a; L=d.length; d.normalize(); u=d.orthogonal().normalized(); w=d.cross(u); m=max(3,int(L/.35)); R=R_(tohum); f=R.uniform(0,50); vs=[];uv=[];fs=[]
     for i in range(m+1):
         t=i/m; c=a+d*(L*t)+u*.03*NZ.noise(V((t*L*.6,f,0)))+w*.03*NZ.noise(V((t*L*.6,f,9)))
-        for j in range(n+1): q=2*math.pi*j/n; rr=r*(1+.05*NZ.noise(V((t*L*1.3,math.cos(q)+f,math.sin(q))))); vs.append(c+u*rr*math.cos(q)+w*rr*math.sin(q)); uv.append((t*L*.55+f,j/n*r*6.28*.9+f))
+        for j in range(n+1): q=2*math.pi*j/n; rr=r*(1+.05*NZ.noise(V((t*L*1.3,math.cos(q)+f,math.sin(q))))); vs.append(c+u*rr*math.cos(q)+w*rr*math.sin(q)); uv.append((j/n*r*6.28*.9+f,t*L*.45+f))
     for i in range(m):
         for j in range(n): k=i*(n+1)+j; fs.append((k,k+1,k+n+2,k+n+1))
     mi=[0]*len(fs); k0=len(vs)
