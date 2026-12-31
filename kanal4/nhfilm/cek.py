@@ -10,6 +10,7 @@ E=r.color_ramp.elements; E[0].position=.30; E[0].color=(*c['alt'],1); E[1].posit
 for k,(az,el,gc,rk,ac) in enumerate(c['gun']): l=bpy.data.lights.new(f'g{k}','SUN'); l.energy=gc; l.color=rk; l.angle=math.radians(ac); o=bpy.data.objects.new(f'g{k}',l); s.collection.objects.link(o); az,el=math.radians(az),math.radians(el); o.rotation_euler=V((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler()   # az: 0 burun yonu, + saga
 def isik(p,rk,gc,b=.12): l=bpy.data.lights.new('i','POINT'); l.energy=gc; l.color=rk; l.shadow_soft_size=b; o=bpy.data.objects.new('i',l); s.collection.objects.link(o); o.parent=d; o.location=p; return l
 if c.get('gece'): isik((-29.9,-13.9,4.2),(1,.05,.03),90); isik((29.9,-13.9,4.2),(.05,1,.25),90)
+[isik((x,14.5,-1.6),(1,.95,.85),260,.25) for x in(-2.4,2.4)] if c.get('far') else 0
 fl=isik((0,11.1,5.2),(1,.06,.04),0,.2) if c.get('fener') else None
 k=bpy.data.objects.new('c',bpy.data.cameras.new('c')); s.collection.objects.link(k); s.camera=k; k.data.clip_end=5000; T=c['sn']
 if c.get('odak'): k.data.dof.use_dof=True; k.data.dof.aperture_fstop=c['odak'][1]; k.data.dof.focus_distance=c['odak'][0]
@@ -26,4 +27,4 @@ for f in fs:
     if a[1]!='kare' and os.path.exists(y+'.exr'): continue
     s.frame_set(f)
     if fl: fl.energy=900 if (f//ADIM)%9==0 else 0
-I.media_type='MULTI_LAYER_IMAGE'; I.color_depth='16'; I.exr_codec='DWAA'; s.render.filepath=y+'_t.exr'; bpy.ops.render.render(write_still=True); I.media_type='IMAGE'; I.file_format='PNG'; I.color_mode='RGBA'; I.color_depth='8'; I.compression=20; bpy.data.images['Render Result'].save_render(y+'.png'); os.rename(y+'_t.exr',y+'.exr'); print('KARE',ad,f,flush=True)
+    I.media_type='MULTI_LAYER_IMAGE'; I.color_depth='16'; I.exr_codec='DWAA'; s.render.filepath=y+'_t.exr'; bpy.ops.render.render(write_still=True); I.media_type='IMAGE'; I.file_format='PNG'; I.color_mode='RGBA'; I.color_depth='8'; I.compression=20; bpy.data.images['Render Result'].save_render(y+'.png'); os.rename(y+'_t.exr',y+'.exr'); print('KARE',ad,f,flush=True)

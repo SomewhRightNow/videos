@@ -3,7 +3,7 @@ import bpy,sys,math,os
 sys.path.insert(0,'/home/user/Filmler/kanal4/nhfilm'); import ac3d
 Y='/dev/shm/uf/m/787-8/Models/787-8.ac'
 def kur(teker=False,gece=0.,fan=True):
-    R=ac3d.yukle(Y,lambda o:o['ad'] not in('l.surge','r.surge','cargo_inside','fog') and (teker or not any(k in o['par']+o['ad'] for k in('NoseGear','RightGear','LeftGear','NoseWheel','NGear'))) and not(fan and o['ad'] in('eng1fan','eng2fan')) and 'windows-light' not in o['ad'])
+    R=ac3d.yukle(Y,lambda o:o['ad'] not in('l.surge','r.surge','cargo_inside','cargo_door','fog') and (teker or not any(k in o['par']+o['ad'] for k in('NoseGear','RightGear','LeftGear','NoseWheel','NGear'))) and not(fan and o['ad'] in('eng1fan','eng2fan')) and 'windows-light' not in o['ad'])
     k=bpy.data.objects.new('ucak',None); bpy.context.collection.objects.link(k)
     for o in R: o.parent=k
     k.rotation_euler=(0,0,-math.pi/2); d=bpy.data.objects.new('ucak_dis',None); bpy.context.collection.objects.link(d); k.parent=d
@@ -41,7 +41,7 @@ def boya():
                     w2,h2=W*r,Hh*r; rr=int(w2*.75); p0=(int(cx-w2),int(cy-h2)); p1=(int(cx+w2),int(cy+h2)); cv2.rectangle(im,(p0[0]+rr,p0[1]),(p1[0]-rr,p1[1]),c,-1); cv2.rectangle(im,(p0[0],p0[1]+rr),(p1[0],p1[1]-rr),c,-1)
                     for u,v in((p0[0]+rr,p0[1]+rr),(p1[0]-rr,p0[1]+rr),(p0[0]+rr,p1[1]-rr),(p1[0]-rr,p1[1]-rr)): cv2.circle(im,(u,v),rr,c,-1,cv2.LINE_AA)
     for xs,(y0,y1) in(((383,742,1289,1580),(349,416)),((437,730,1277,1636),(884,948))):      # kapilar: ince derz
-        for x in xs: x0,x1=(x-20)*q,(x+22)*q; cv2.rectangle(o,(x0,y0*q),(x1,y1*q),(168,166,162),3,cv2.LINE_AA); cv2.circle(o,((x0+x1)//2,(y0+24)*q),14,(60,54,48),-1,cv2.LINE_AA)
+        for x in xs: x0,x1=(x-16)*q,(x+16)*q; cv2.rectangle(o,(x0,y0*q),(x1,y1*q),(168,166,162),3,cv2.LINE_AA); cv2.circle(o,((x0+x1)//2,(y0+24)*q),9,(60,54,48),-1,cv2.LINE_AA)
     for x in range(0,2048,96):                                                              # govde panel derzleri
         for y0,y1 in((285,545),(810,1105)): cv2.line(o,(x*q,y0*q),(x*q,y1*q),(222,221,219),2,cv2.LINE_AA)
     E=o[1110*q:1512*q,0:740*q]; hs=cv2.cvtColor(E,cv2.COLOR_BGR2HSV); mk=cv2.dilate((hs[...,1]>25).astype(np.uint8),np.ones((41,41))); E[mk>0]=(242,242,242)      # motor amblemi silinir

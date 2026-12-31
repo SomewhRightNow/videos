@@ -3,7 +3,7 @@ import cv2,numpy as np,OpenEXR,sys,subprocess
 sys.path.insert(0,'/home/user/Filmler/kanal4/nhfilm'); from cekimler import C,F,ADIM
 W,H=2560,1440; P='/dev/shm/uf/p'; G=np.stack(np.meshgrid(np.arange(1600,dtype=np.float32),np.arange(900,dtype=np.float32)),-1)
 def oku(ad,f):
-    y=f'{P}/{ad}/{f:04d}'; a=cv2.imread(y+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32); al=a[...,3:]/255; a[...,:3]*=al; ch=OpenEXR.File(y+'.exr',separate_channels=True).channels(); k=[c for c in ch if '.Vector.' in c]; g=lambda e:next(ch[c].pixels for c in k if c.endswith(e)).astype(np.float32)
+    y=f'{P}/{ad}/{f:04d}'; a=cv2.imread(y+'.png',cv2.IMREAD_UNCHANGED).astype(np.float32); al=a[...,3:]/255; a[...,:3]*=al; ch={c:v for p in OpenEXR.File(y+'.exr',separate_channels=True).parts for c,v in p.channels.items()}; k=[c for c in ch if '.Vector.' in c]; g=lambda e:next(ch[c].pixels for c in k if c.endswith(e)).astype(np.float32)
     s=np.stack([g('Z'),-g('W')],-1); m=(al[...,0]>.5).astype(np.float32); s=np.nan_to_num(s)*m[...,None]
     b,w=s,m                                                        # vektoru arka plana dogru yay
     for r in(5,15,45): B=cv2.blur(b,(r,r)); Q=cv2.blur(w,(r,r)); s=np.where((m>0)[...,None],s,np.where((Q>1e-3)[...,None],B/np.maximum(Q,1e-3)[...,None],s)); m=np.maximum(m,(Q>1e-3).astype(np.float32)); b,w=s*m[...,None],m
