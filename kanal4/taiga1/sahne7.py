@@ -156,7 +156,7 @@ def g4(T):
     if os.environ.get('INCE'): print('KARE isin',sorted(XS)[-6:],'...',sorted(XS)[:2])
     x0=float(np.percentile([a[0] for a in XS],80)) if XS else .21
     r.location=(x0+.032,.0,.925); r.rotation_euler=(math.radians(0),math.radians(6),math.radians(90)); bagla(r,g,'spine05')
-    alan((1.7,-1.2,1.9),(.2,0,.95),46,.7,(1,.90,.74)); alan((.9,1.8,1.3),(.2,0,.95),14,.5,(.7,.85,1.)); kamera([(0,(1.10,-.66,1.13)),(T,(.86,-.34,1.05))],[(0,(x0-.02,.02,.93)),(T,(x0,.0,.915))],mm=44,f=2.2,T=T); return p+.35
+    alan((1.7,-1.2,1.9),(.2,0,.95),46,.7,(1,.90,.74)); alan((.9,1.8,1.3),(.2,0,.95),14,.5,(.7,.85,1.)); kamera([(0,(1.10,-.66,1.13)),(T,(.92,-.42,1.08))],[(0,(x0-.02,.03,.935)),(T,(x0,.02,.93))],mm=44,f=2.2,T=T); return p+.35
 def vagon(T,tren=True):
     """pencere kenari: icerisi los, disarida manzara akar"""
     basla(None,1.,zemin=(.045,.040,.040)); ic=duz('ic',(.34,.30,.25) if tren else (.62,.63,.64),.55); cr=duz('cr',(.42,.40,.38),.3,Metallic=.7) if tren else duz('cr',(.72,.72,.72),.5); W,H=(1.15,.78) if tren else (.30,.42); z0=1.28

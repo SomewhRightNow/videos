@@ -47,10 +47,10 @@ def kt1(T):
     basla('forest_slope',.55,200,arka=1.); o=poset(T,.40,1.75,t0=.0); o.rotation_euler=(math.radians(-90),0,0); o.scale=(.95,2.1,1.); o.location=(.02,-.30,-.09); gunes(2.2,(.45,.75,-.6),(1,.86,.66),3.); alan((-.5,-.05,.5),(.05,-.7,.1),5.,.5,(1,.90,.78)); g=adam('karp',.02,-.86,176,-1.42); koyugiysi(g); oynat(g,T,nefes(1)+[('spine03','X',lambda t:10*ease(t,.0,T)),('head','X',lambda t:6),('head','Z',lambda t:10*_S(1.7*t))]); agaclar(0); [dik((x,y,-1.5),h,i+3) for i,(x,y,h) in enumerate(((-2.0,-4,8),(1.3,-5,10),(3.0,-4.4,9),(-3.6,-6,12),(.4,-7.5,12)))]
     kamera([(0,(.02,.17,-.02)),(T,(.0,.09,-.02))],[(0,(.0,-1,.0)),(T,(.02,-1,.03))],mm=24,f=9.,odak=[(0,.62)],T=T,sars=1.4); return .75
 def kt3(T):
-    """televizyon isiginda yuz ve sakal: basini iki yana sallar (hosuna gitti ama bu degil)"""
-    oda(T,'yeni',pen=((.9,1.5,1.0,1.5),),dis=(.06,.10,.22),disg=.8,yag=10.,dolgu=5.); g=adam('karp',.05,.35,0,0); oynat(g,T,nefes(1)+[('head','Y',lambda t:-3*ease(t,.2,.8)),('head','Z',lambda t:11*_S(2.1*max(0,t-.5))*ease(t,.5,.9)),('head','X',lambda t:5*ease(t,.2,.9))])
-    alan((-.55,-.75,1.10),(.05,.35,1.50),17,.40,(.62,.80,1.)); L=bpy.context.scene.collection.objects[-1]; q=L.data; R=R_(6); e0=q.energy; [(setattr(q,'energy',e0*(.55+.9*R.random())),q.keyframe_insert('energy',frame=k)) for k in range(0,int(T*RF)+2,max(1,RF//4))]
-    alan((1.4,.9,1.9),(.05,.35,1.5),8,.4,(1,.62,.32)); kamera([(0,(-.42,-1.35,1.42)),(T,(-.30,-1.10,1.46))],[(0,(.05,.35,1.44)),(T,(.05,.35,1.47))],mm=42,f=2.2,odak=[(0,1.72),(T,1.48)],T=T); return .5
+    """televizyon isiginda YANDAN yuz ve sakal (kenar isigi, gozler golgede): basini iki yana sallar (hosuna gitti ama bu degil)"""
+    oda(T,'yeni',pen=((.9,1.5,1.0,1.5),),dis=(.06,.10,.22),disg=.8,yag=10.,dolgu=4.); g=adam('karp',.10,.35,-82,0); oynat(g,T,nefes(1)+[('head','Y',lambda t:-3*ease(t,.2,.8)),('head','Z',lambda t:17*_S(2.6*max(0,t-.35))*ease(t,.35,.7)),('head','X',lambda t:6*ease(t,.2,.9))])
+    alan((-1.35,.62,1.32),(.05,.35,1.50),30,.42,(.60,.79,1.)); L=bpy.context.scene.collection.objects[-1]; q=L.data; R=R_(6); e0=q.energy; [(setattr(q,'energy',e0*(.6+.8*R.random())),q.keyframe_insert('energy',frame=k)) for k in range(0,int(T*RF)+2,max(1,RF//4))]
+    alan((1.5,1.0,2.0),(.10,.35,1.5),9,.4,(1,.62,.32)); kamera([(0,(-.16,-1.40,1.46)),(T,(-.10,-1.12,1.49))],[(0,(-.04,.35,1.47)),(T,(-.03,.35,1.50))],mm=44,f=2.2,odak=[(0,1.75),(T,1.47)],T=T); return .5
 def kt4(T):
     """cok yakin: burusan naylon yuzeyi, ne oldugu belli degil"""
     basla(None,1.,zemin=(.020,.024,.034)); o=poset(T,1.,1.,t0=.0); o.rotation_euler=(.25,.3,.2); alan((.30,-.10,.42),(0,0,.15),5.,.10,(1,.80,.50)); alan((-.32,-.16,.30),(0,0,.15),5.,.10,(.45,.68,1.)); alan((.0,.42,.34),(0,0,.15),8.,.22,(1,.95,.88))
