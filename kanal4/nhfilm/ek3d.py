@@ -2,7 +2,7 @@
 import bpy,sys,math,os,mathutils,random
 V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=4; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
 SN=dict(g1=5.7,g2=5.,g3=3.9,kg=5.4)[ad]; n=round(SN*F)
-s.render.engine='CYCLES'; s.cycles.samples=24 if ad=='kg' else 16; s.cycles.use_denoising=True; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
+s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
 def yuk(p):
     e=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); N=[o for o in bpy.data.objects if o not in e]; k=bpy.data.objects.new('kok',None); s.collection.objects.link(k)
     for o in N:
@@ -42,7 +42,7 @@ else:                                              # kargo ambari: dar tunel, ta
                 h=.12+.525*(3 if i%3 else 2); kutu((sd*1.31,.2+i*2.6+y,h),(1.55,.05,.012),sar); [kutu((sd*1.31+u,.2+i*2.6+y,h/2),(.012,.05,h),sar) for u in(-.775,.775)]
     for i in range(9): m=bpy.data.materials.new('i'); m.use_nodes=True; m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.86,.93,1,1); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=9 if i!=3 else 2; q=kutu((0,-1+i*2.9,2.36),(.16,1.5,.03),m); alan((0,-1+i*2.9,2.3),(0,-1+i*2.9,0),60 if i!=3 else 12,1.,(.86,.93,1))
     alan((0,29,1.2),(0,0,1),320,2.4,(1,.62,.3)); g.inputs[1].default_value=.02
-    m=bpy.data.materials.new('sis'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); vo=nt.nodes.new('ShaderNodeVolumePrincipled'); vo.inputs['Density'].default_value=.028; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(vo.outputs[0],ou.inputs['Volume']); kutu((0,12,1.3),(5.4,37,2.8),m)
+    m=bpy.data.materials.new('sis'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); vo=nt.nodes.new('ShaderNodeVolumePrincipled'); vo.inputs['Density'].default_value=.028; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(vo.outputs[0],ou.inputs['Volume']); None
     k.data.dof.use_dof=True; k.data.dof.aperture_fstop=2.4; k.data.dof.focus_distance=5
     for f in range(-1,n+5):
         t=f/F; v=t/SN; p=(.10*math.sin(t*.8),-3.4+3.0*v,1.15+.10*v); k.location=p; q=bk(p,(.1,9,1.0)); k.rotation_euler=(q[0]+.004*math.sin(t*7.1),q[1]+.012*math.sin(t*1.1),q[2]+.003*math.sin(t*5.3)); k.data.lens=24; k.keyframe_insert('location',frame=f); k.keyframe_insert('rotation_euler',frame=f)
