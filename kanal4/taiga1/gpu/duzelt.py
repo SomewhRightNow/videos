@@ -12,7 +12,13 @@ p=KOK+'/kod/taiga1/canli.py'; s=open(p,encoding='utf-8').read(); a='    o,g=t.ob
 if 'DOKU_YOLU' not in s:
     assert s.count(a)==1,'canli.py beklenen gibi degil, buluta haber ver'
     s=s.replace(a,'    '+D+'   # DOKU_YOLU\n'+a,1); open(p,'w',encoding='utf-8',newline='\n').write(s)
-print('1) yol duzeltildi',flush=True)
+# 1b) kapi/pencere ustundeki kara bosluk: tomruk (ws klonundaki set_.py'den ayni satirlar)
+y=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','set_.py'); k=open(y,encoding='utf-8').read(); i=k.index('    for a,b,c,d in B:'); blok=k[i:k.index('    if ic:\n',i)]
+p=KOK+'/kod/taiga1/set_.py'; s=open(p,encoding='utf-8').read(); a='    if ic:\n        kutu(0,0,z+.05'
+if '# lnt' not in s:
+    assert s.count(a)==1 and blok.isascii(),'set_.py beklenen gibi degil, buluta haber ver'
+    s=s.replace(a,blok+a,1); open(p,'w',encoding='utf-8',newline='\n').write(s)
+print('1) kumas yolu ve kapi ustu duzeltildi',flush=True)
 def cizilen():
     o=None
     for x in open(KOK+'/gunluk.txt',encoding='utf-8',errors='replace'):

@@ -55,6 +55,11 @@ def ev(W=5.2,D=4.2,S=11,r=.13,ton=(.62,.50,.40),uct=(1.0,.8,.6),pen=((.3,1.25,.9
         if cw>.5: kutu((a+b)/2,-D/2-.12,z+(c+d)/2,.032,.06,d-c,fr); kutu((a+b)/2,-D/2-.12,z+c+(d-c)*.62,cw,.06,.028,fr)
         if not ic and isik: cm=duz('cam',(1,.6,.25),.3,Emission_Strength=5.5*isik); bs(cm).inputs['Emission Color'].default_value=(1,.47,.15,1); kutu((a+b)/2,-D/2+.05,z+(c+d)/2,cw,.02,d-c,cm,'cam'); nokta2((a+b)/2,-D/2-.7,z+(c+d)/2-.1,48*isik*cw,(1,.50,.18),.3)
         if ic and pencam: cm=mm('camm',camm); kutu((a+b)/2,-D/2-.05,z+(c+d)/2,cw,.004,d-c,cm,'cam')
+    for a,b,c,d in B:                                            # kapi/pencere ustu-alti: kesilen tomruktan kalan bosluga tahta (kara delik gorunmesin)
+        K_=[q for q in (z+r+i*2*r*.93 for i in range(S)) if c<q<d]
+        if not K_: continue
+        for u0,u1 in ((z+d+.05,max(K_)+r*.98),(min(K_)-r*.98,z+c-.05)):
+            if u1-u0>.02: kutuk((a-.03,-D/2-.045,(u0+u1)/2),(b+.03,-D/2-.045,(u0+u1)/2),(u1-u0)/2+.018,wd,uc,77)   # lnt
     if ic:
         kutu(0,0,z+.05,W-.1,D-.1,.06,t); kutu(0,0,h+.02,W+.1,D+.1,.05,t)
     if boru_: kutuk((W*.3,D*.14,h+.4),(W*.3,D*.14,h+yuk+.75),.09,mm('sboru',lambda:duz('sboru',(.05,.05,.055),.5,Metallic=.7)),None,5); kutuk((W*.3,D*.14,h+yuk+.75),(W*.3,D*.14,h+yuk+.80),.13,mm('sboru',None),None,5)
