@@ -1131,7 +1131,7 @@ Ders: ipte/halatta sarkan insan çekimi (vinç, tırmanış) küçük ekranda as
 ## 30.12 YÜKLEME KAYDI: door1 kısası 'kapi'
 The World Amazes, -LB1eZGYa0s (Short, 27 sn, 1440x2560), 'This Lighthouse Keeper Has One Second. Why Isn't He Moving? 👀', kategori 28, 20 etiket, herkese açık 30.12 18:46 UTC, bölge engeli yok. Başlık BAŞLIK HEDEFLEME kuralına göre değişti (ilk 40 karakterde 'Lighthouse Keeper'); eski: 'He Has One Second. So Why Isn't He Moving?'.
 
-## 31.12 KANAL4 nh106 'This Flight Takes Off in 2027 and Lands in 2026' Short (yüklenmedi, kullanıcı 'yükle' deyince)
+## 31.12 KANAL4 nh106 'This Flight Takes Off in 2027 and Lands in 2026' Short YÜKLENDİ dzOZazXN-w0 (31.12, public, 9 dil başlık + 9 altyazı, kapak)
 - Kaynak: X @pusholder 2138715019386741165 (ANA NH106 Tokyo 00:50 1 Oca 2027 -> LA 17:50 31 Ara 2026). Doğrulama: Euronews + CBS (AirNav: en az 37 uçuş, en kısa 35 dk), Aerospace Global News (tarife). 35 sn, 1440x2560.
 - kanal4/nh106: metin.py, ses_oku.py (Zonos3 Wyatt), kure.js (three.js küre: rota, 37 uçuş, Samoa, tarih çizgisi perdesi, uçak modeli), tablo.js (yapraklı havaalanı tablosu, yeniden kullanılabilir), ciz.sh <çekim> <sn> [tek kare], nh.py (ses/kare/yap/kapak), KUNYE.txt. Tamamı ~20 dk'da üretildi, ekran kartsız.
 - Mixkit kullanıldı: 30023 7374 4183 6909 45741. Müzik: Cipher (Kevin MacLeod CC BY).
