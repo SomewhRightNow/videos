@@ -68,7 +68,7 @@ def ort(k,a,b,s):
     if k=='T':
         gurultu(a,b,50,360,.36,tohum=s,mod=dalg(.8,.3)); t=a+.15
         while t<b-.3: [ek('impacts/impact-medium-firm',t+d,.13,hiz=.8) for d in (0,.13,.42,.55) if t+d<b-.1]; t+=1.18
-ORT='''n0 N|35055 N|n2 N|t1 N|n3 n|n4 If|n5 N|n6 N|n7 N|n8 N|24596 h|26581 n|4390 C|38516 n|24697 H|35078 h|6926 H|t2 H|16129 h|41380 d|g1 dh|g2 D|g3 D|g4 D|g5 D|g6 D|g7 d|g8 d|g9 d|g10 D|g11 I|i1 I|i2 I|i3 F|21856 F|i4 f|7090 F
+ORT='''n0 N|35055 N|n2 N|t1 N|n3 n|n4 If|n5 N|n6 N|n7 N|n8 N|24596 h|26581 n|35822 C|38516 n|24697 H|35078 h|6926 H|t2 H|16129 h|41380 d|g1 dh|g2 D|g3 D|g4 D|g5 D|g6 D|g7 d|g8 d|g9 d|g10 D|g11 I|i1 I|i2 I|i3 F|21856 F|i4 f|7090 F
 r1 If|28343 n|r2 D|r3 D|10086 n|11145 R|r4 D|r5 d|r6 Kf|t3 V|r7 K|r8 If|10070 n|l1 I|l2 I|l3 d|l4 I|l5 I|l6 V|45669 K|s1 K|s2 V|46100 K|s4 K|l7 D|l8 S|d1 S|10244 S|d2 I|d3 N|d4 N|d5 n|d6 I|d7 d|d8 D|d9 Kf|d10 I|d11 I|6952 H|d12 D|d13 D
 c1 D|c2 I|c3 V|25136 R|c4 n|c5 I|c6 I|c7 V|c8 I|c9 In|19240 n|c10 In|c11 n|c12 I|c13 N|t4 N|c14 N|27029 n|w1 H|w2 P|w3 T|4154 C|17165 n|w5 If|w6 N|w7 N|w8 I|34951 N|w10 N|t5 d|w11 D|w11b nR|w12 If|w13 N
 e1 N|48989 D|9773 D|e2 N|e3 N|34873 N|e3b N|e4 F|6965 If|e5 N|e6 N'''
