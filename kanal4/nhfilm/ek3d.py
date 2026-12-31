@@ -1,7 +1,7 @@
 # ek3d.py : gemi (g1 ufukta siluet, g2 direkler, g3 ay isigi) ve kargo ambari (kg). blender -b -P ek3d.py -- <ad> kare k | yap
 import bpy,sys,math,os,mathutils,random
 V=mathutils.Vector; a=sys.argv[sys.argv.index('--')+1:]; ad=a[0]; F=24; ADIM=4; O=f'/dev/shm/uf/p/{ad}'; os.makedirs(O,exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; PH='/dev/shm/uf/ph/'
-SN=dict(g1=5.7,g2=5.,g3=3.9,kg=5.4)[ad]; n=round(SN*F)
+SN=dict(g1=5.8,g2=5.,g3=4.3,kg=5.4)[ad]; n=round(SN*F)
 s.render.engine='CYCLES'; s.cycles.samples=10; s.cycles.use_denoising=True; s.cycles.max_bounces=6; s.render.use_persistent_data=True; s.render.film_transparent=ad!='kg'; s.render.resolution_x,s.render.resolution_y=1600,900; s.render.fps=F; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_layers[0].use_pass_vector=True
 def yuk(p):
     e=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); N=[o for o in bpy.data.objects if o not in e]; k=bpy.data.objects.new('kok',None); s.collection.objects.link(k)
