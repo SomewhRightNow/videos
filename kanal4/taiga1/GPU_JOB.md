@@ -1,6 +1,12 @@
 # TAIGA1 (Sibirya filmi) - EKRAN KARTI ISI (31.12.2026)
 Bu dosyayi okuyan YEREL Claude Code oturumu (Windows, C:\Filmler, AMD RX 9070 XT) tek is yapar: Sibirya filminin EKSIK 3D sahnelerini Blender Cycles ile ekran kartinda cizip GitHub'a gondermek. Kurgu, ses, kapak bulutta. Kullanici Turkce konusur, kisa durum ver, ara adimlar icin izin sorma.
 
+## GENEL KOMUT (kullanici "Sibirya filmine devam et" / "GENEL KOMUTU uygula" derse; istedigi kadar tekrar edebilir)
+1. `git -C C:\Filmler\ws pull`
+2. `<python> C:\Filmler\ws\kanal4\taiga1\gpu\duzelt.py` (daha once uygulandiysa kendisi "ZATEN UYGULANMIS" der ve hicbir seye dokunmaz)
+3. gpu_isci.py calisiyor mu bak (gunluk.txt'nin son satiri son 10 dakikadan yeni mi). Calisiyorsa DOKUNMA; calismiyorsa arka planda baslat.
+4. Kullaniciya uc satir soyle: duzeltme uygulandi mi, kac sahne kaldi, hata var mi (gunluk.txt'de HATA / GONDERILEMEDI). Baska hicbir sey yapma, yayin/yukleme yapma.
+
 ## DUZELTME 31.12 (kullanici "duzeltmeyi yap" derse, bir kez)
 Insanlarin kumas dokusu Windows'ta bulunamadigi icin giysiler pembe/duz cikti. Yapilacak tek is:
 `git -C C:\Filmler\ws pull` , sonra `<python> C:\Filmler\ws\kanal4\taiga1\gpu\duzelt.py`
