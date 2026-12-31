@@ -20,10 +20,20 @@ def torbali(T,sik):
 def c2(T):
     torbali(T,.75); alan((.95,1.75,1.45),(.72,1.08,.9),22,.30,(1,.95,.85)); alan((-.3,.4,1.5),(.72,1.08,.9),12,.3,(1,.78,.55)); alan((1.7,.5,1.3),(.72,1.08,.9),8,.2,(.6,.78,1.)); g=adam('karp',.62,2.05,0,-.30) if 0 else None
     kamera([(0,(.36,.30,1.05)),(T,(.62,.38,.98))],[(0,(.72,1.08,.90)),(T,(.72,1.08,.87))],mm=48,f=2.8,T=T); return .7
+def koyugiysi(g,renk=(.20,.155,.11)):
+    """acik havada keten gomlek ten gibi parliyordu: kumasi koyu cuval rengine cek"""
+    H=[o for o in bpy.data.objects if o.type=='MESH' and (o.parent==g or any(m.type=='ARMATURE' and m.object==g for m in o.modifiers))]
+    print('GIYSI',[(o.name,[m.name for m in o.data.materials if m]) for o in H],flush=True)
+    for o in H:
+        for i,m in enumerate(o.data.materials):
+            if m and not any(k in (o.name+m.name).lower() for k in ('skin','ten','goz','eye','hair','sac','sakal','kil','dis','teeth','kas','brow')):
+                m=o.data.materials[i]=m.copy(); b=bs(m); q=b.inputs['Base Color']
+                if q.is_linked: N,L=nodlar(m); src=q.links[0].from_socket; h=N('ShaderNodeMix'); h.data_type='RGBA'; h.blend_type='MULTIPLY'; h.inputs[0].default_value=1.; L(src,h.inputs[6]); h.inputs[7].default_value=(*renk,1); L(h.outputs[2],q)
+                else: q.default_value=(*renk,1)
 def c3(T):
-    """kameranin giremeyecegi yer: torbanin ICINDEN disari"""
-    basla('forest_slope',.8,200,arka=1.); o=poset(T,.8,1.5); o.rotation_euler=(math.radians(90),0,0); o.location=(0,.20,.0); gunes(3.,(-.4,-.5,-.6),(1,.86,.66),3.); g=adam('karp',.05,-.72,176,-1.46); oynat(g,T,nefes(1)+[('head','Z',lambda t:9*_S(1.3*t)),('head','X',lambda t:-6+4*_S(.9*t))]); agaclar(0); [dik((x,y,-1.5),h,i) for i,(x,y,h) in enumerate(((-2.2,-4,8),(1.6,-5,10),(3.4,-4.4,9),(-4,-6,12),(.2,-7.5,12)))]
-    kamera([(0,(.01,.125,.0)),(T,(.0,.06,.01))],[(0,(.02,-1,.05)),(T,(.03,-1,.06))],mm=20,f=9.,odak=[(0,.50)],T=T); return .5
+    """kameranin giremeyecegi yer: torbanin ICINDEN disari (kapali dip onda: her sey burusuk naylonun arkasinda)"""
+    basla('forest_slope',.55,200,arka=1.); o=poset(T,.42,1.62); o.rotation_euler=(math.radians(-90),0,0); o.location=(.02,-.28,-.075); gunes(2.2,(.45,.75,-.6),(1,.86,.66),3.); alan((-.5,-.05,.5),(.05,-.7,.1),4.5,.5,(1,.90,.78)); g=adam('karp',.03,-.74,176,-1.43); koyugiysi(g); oynat(g,T,nefes(1)+[('head','Z',lambda t:9*_S(1.3*t)),('head','X',lambda t:9+4*_S(.9*t)),('spine03','X',lambda t:7*ease(t,.2,T*.8))]); agaclar(0); [dik((x,y,-1.5),h,i) for i,(x,y,h) in enumerate(((-2.2,-4,8),(1.6,-5,10),(3.4,-4.4,9),(-4,-6,12),(.2,-7.5,12)))]
+    kamera([(0,(.01,.145,-.02)),(T,(.0,.085,-.03))],[(0,(.02,-1,.05)),(T,(.03,-1,.06))],mm=22,f=9.,odak=[(0,.62)],T=T); return .7
 def c4(T):
     """kampta ranza + lamba: hasta adam"""
     oda(T,'yeni',pen=((-.45,.35,1.0,1.55),),dis=(.06,.10,.22),disg=.8,yag=14.,dolgu=9.); kutu(-1.35,1.25,.45,1.95,.85,.08,TAHTA(),'y'); kisa_kumas(-1.35,1.22,.50,1.9,.80,BEZ(),3,kir=.02); g=adam('yatan',-.62,1.24,90,.62,1.,-90); oynat(g,T,[('spine03','X',lambda t:-2.2*_S(3.1*t)),('head','Z',lambda t:3*_S(1.1*t))]); [g.pose.bones[b].__setattr__('scale',(.01,.01,.01)) for b in ('lowerarm01.L','lowerarm01.R')]; bt=battaniye(-1.12,1.24,.56,1.42,.90,T); bt.rotation_euler=(0,0,math.pi); v,f=kure(1,28,18); q=mesh('yst',[(a*.17,b*.28,c*.07) for a,b,c in v],f,[BEZ()]); q.location=(-2.17,1.24,.55); alan((-1.2,-.6,1.85),(-1.4,1.2,.6),16,.8,(1,.72,.45)); masa(.55,1.35,.6,.5); model('vintage_oil_lamp',(.45,1.35,.765),.42); l=nokta2(.45,1.33,1.02,34,(1,.52,.20),.05); titre(l,T,34,.10,2); g=adam('ag_otur',-.35,.42,128,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(-.35,.42,0),1.)

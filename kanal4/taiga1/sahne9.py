@@ -42,9 +42,10 @@ def kt2(T):
     cx,cz=(lo[0]+hi[0])/2-(hi[0]-lo[0])*.10,(lo[2]+hi[2])/2; o=kutu(cx,lo[1]+.004,cz,(hi[0]-lo[0])*.58,.006,(hi[2]-lo[2])*.66,m,pah=.002); alan((cx,lo[1]-.05,cz),(0,-1.,1.1),34,.45,(.62,.80,1.)); g=adam('karp',-.20,.10,180,0); oynat(g,T,nefes(1)+[('head','X',lambda t:5*ease(t,.3,1.2)),('head','Z',lambda t:4*_S(1.4*t))])
     kamera([(0,(.62,-1.75,1.50)),(T,(.42,-1.45,1.46))],[(0,(.0,1.3,1.08)),(T,(.0,1.3,1.10))],mm=30,f=2.8,odak=[(0,3.1),(T,2.8)],T=T); return .6
 def kt1(T):
-    """ilk kare: bilinmeyen saydam seyin ICINDEN, one egilen adam"""
-    basla('forest_slope',.8,200,arka=1.); o=poset(T,1.,1.55,t0=.0); o.rotation_euler=(math.radians(90),0,.35); o.location=(0,.23,.0); gunes(3.,(-.4,-.5,-.6),(1,.86,.66),3.); g=adam('karp',.03,-.92,176,-1.46); oynat(g,T,nefes(1)+[('spine03','X',lambda t:9*ease(t,.1,T)),('head','Z',lambda t:12*_S(1.7*t))]); agaclar(0); [dik((x,y,-1.5),h,i+3) for i,(x,y,h) in enumerate(((-2.0,-4,8),(1.3,-5,10),(3.0,-4.4,9),(-3.6,-6,12),(.4,-7.5,12)))]
-    kamera([(0,(.02,.20,-.02)),(T,(.0,.09,.0))],[(0,(.0,-1,.02)),(T,(.02,-1,.05))],mm=22,f=7.,odak=[(0,.62)],T=T,sars=1.4); return .45
+    """ilk kare: bilinmeyen saydam seyin ICINDEN, one egilen adam (kapali naylon dip onda)"""
+    from sahne6 import koyugiysi
+    basla('forest_slope',.55,200,arka=1.); o=poset(T,.40,1.75,t0=.0); o.rotation_euler=(math.radians(-90),0,0); o.scale=(.95,2.1,1.); o.location=(.02,-.30,-.09); gunes(2.2,(.45,.75,-.6),(1,.86,.66),3.); alan((-.5,-.05,.5),(.05,-.7,.1),5.,.5,(1,.90,.78)); g=adam('karp',.02,-.86,176,-1.42); koyugiysi(g); oynat(g,T,nefes(1)+[('spine03','X',lambda t:10*ease(t,.0,T)),('head','X',lambda t:6),('head','Z',lambda t:10*_S(1.7*t))]); agaclar(0); [dik((x,y,-1.5),h,i+3) for i,(x,y,h) in enumerate(((-2.0,-4,8),(1.3,-5,10),(3.0,-4.4,9),(-3.6,-6,12),(.4,-7.5,12)))]
+    kamera([(0,(.02,.17,-.02)),(T,(.0,.09,-.02))],[(0,(.0,-1,.0)),(T,(.02,-1,.03))],mm=24,f=9.,odak=[(0,.62)],T=T,sars=1.4); return .75
 def kt3(T):
     """televizyon isiginda yuz ve sakal: basini iki yana sallar (hosuna gitti ama bu degil)"""
     oda(T,'yeni',pen=((.9,1.5,1.0,1.5),),dis=(.06,.10,.22),disg=.8,yag=10.,dolgu=5.); g=adam('karp',.05,.35,0,0); oynat(g,T,nefes(1)+[('head','Y',lambda t:-3*ease(t,.2,.8)),('head','Z',lambda t:11*_S(2.1*max(0,t-.5))*ease(t,.5,.9)),('head','X',lambda t:5*ease(t,.2,.9))])
