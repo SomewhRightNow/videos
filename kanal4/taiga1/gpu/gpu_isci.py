@@ -23,7 +23,7 @@ def ciz(i,**k):
     with open(KOK+f"/shm/{'sd' if i['dik'] else 's'}/{i['ad']}.log",'a') as l: return subprocess.run([BL,'-b','--factory-startup','--python',KOK+'/kod/taiga1/ana.py','--',i['ad'],str(i['T'])],env=ortam(i,**k),stdin=subprocess.DEVNULL,stdout=l,stderr=subprocess.STDOUT,**GIZLI).returncode
 IS=json.load(open(KOK+'/is.json'))
 if sys.argv[1:]==['dene']:
-    i=dict(next(x for x in IS if x['ad']=='n7' and not x['dik'])); t=time.time(); D=KOK+'/shm/s/n7'; shutil.rmtree(D,ignore_errors=True); rc=ciz(i,TEK='2'); P=glob.glob(D+'/*.png'); L=open(KOK+'/shm/s/n7.log').read()[-2500:]
+    i=dict(next(x for x in IS if x['ad']=='n7' and not x['dik'])); t=time.time(); D=KOK+'/shm/s/n7'; shutil.rmtree(D,ignore_errors=True); rc=ciz(i,TEK='2'); P=glob.glob(D+'/*.png'); L=open(KOK+'/shm/s/n7.log',encoding='utf-8',errors='replace').read()[-2500:]
     if rc==7 or not P: print(L); sys.exit('DENEME OLMADI: yukaridaki satirlara bak (EKRAN KARTI YOK yaziyorsa surucu guncellenmeli)')
     import cv2; g=cv2.imread(P[0]); cv2.imwrite(KOK+'/shm/deneme.png',g); print([s for s in L.splitlines() if 'KART' in s or 'KARE' in s]); yaz('DENEME TAMAM, toplam',round(time.time()-t),'sn, ortalama parlaklik',round(float(g.mean()),1),'(5-90 arasi olmali)'); shutil.rmtree(D,ignore_errors=True); sys.exit()
 atla={}
@@ -39,5 +39,5 @@ while True:
     t1=time.time(); r=subprocess.run([sys.executable,KOK+'/kod/taiga1/ara.py',ad,str(i['T'])],env=ortam(i),capture_output=True,text=True,encoding='utf-8',errors='replace',**GIZLI)
     if os.path.exists(D+'.mp4') and 'ARA' in r.stdout:
         shutil.rmtree(D,ignore_errors=True); s=gonder(i,anah(H[1]) if len(H)>1 else None); yaz('bitti',anah(i),'cizim',round(t1-t),'sn (kare basina',round((t1-t)/n,1),') ara',round(time.time()-t1),'sn','gonderildi' if s else 'BEKLIYOR')
-    else: atla[anah(i)]=atla.get(anah(i),0)+1; yaz('HATA',anah(i),r.stderr[-400:],open(f'{D}.log').read()[-600:])
+    else: atla[anah(i)]=atla.get(anah(i),0)+1; yaz('HATA',anah(i),r.stderr[-400:],open(f'{D}.log',encoding='utf-8',errors='replace').read()[-600:])
     time.sleep(10)
