@@ -54,7 +54,7 @@ def d7(T):
     kamera([(0,(-.42,-.60,z+.13)),(T*.6,(-.50,-.72,z+.36)),(T,(-.42,-.70,z+.46))],[(0,(0,0,z+.10)),(T*.6,(.02,0,z+.47)),(T,(.03,0,z+.58))],mm=40,f=1.8,T=T); return p
 def d8(T):
     p,z,e=cavdarli(T,otn=500); g=adam('ogul2',.95,.55,-58,karik(.95,.55)); oynat(g,T,nefes(1)+[('upperarm01.R','X',lambda t:7*_S(2.4*t))]); g=adam('kiz2',-1.0,.75,52,karik(-1.,.75)); oynat(g,T,nefes(2)+[('upperarm01.L','X',lambda t:6*_S(2.*t))]); g=adam('ag_ayak',.1,1.9,4,karik(.1,1.9)); oynat(g,T,nefes(3))
-    kamera([(0,(-1.7,-3.3,z+1.15)),(T,(.9,-3.3,z+.92))],[(0,(0,.1,z+.66)),(T,(.02,.05,z+.70))],mm=36,f=2.6,T=T); return p
+    kamera([(0,(-1.7,-3.45,z+1.12)),(T,(.9,-3.45,z+.95))],[(0,(0,.1,z+.84)),(T,(.02,.05,z+.86))],mm=32,f=2.6,T=T); return p
 def d9(T):
     p,z,e=cavdarli(T,'gece',otn=200); l=nokta2(.0,.55,z+.62,48,(1,.50,.18),.06); titre(l,T,48,.18,3); 
     q=grup(lambda:model('vintage_oil_lamp',(0,0,0),.42),(.05,.62,karik(0,.62)))[1]
