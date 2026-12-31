@@ -55,10 +55,12 @@ def haritaisik(gece):
 def t1(T):
     p=haritaisik(1); o,yk=harita('genis',1,1.7,.75,.20); z=yk(0,0); isaret(0,0,z+.05,.030,guc=70.,T=T); nokta2(0,0,z+.16,3.2,(1,.55,.20),.03); kamera([(0,(-.9,-3.6,z+1.7)),(T,(-3.4,-15.5,z+11.5))],[(0,(0,.15,z)),(T,(.6,2.,z-.2))],mm=34,f=None,T=T,sars=.5); return p+.3
 def t2(T):
-    p=haritaisik(0); o,yk=harita('yakin',2,1.05,0.,0.,birim=1.); bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.50,.60,.72,1); Y=lambda t:-13.+t*1.35; X=lambda t:-6.+t*.95; h=2.35; e=helikopter((0,0,0),0,T,.0135); palli(e,T); 
+    p=haritaisik(0); o,yk=harita('yakin',2,1.05,0.,0.,birim=1.); bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.50,.60,.72,1); Y=lambda t:-13.+t*1.35; X=lambda t:-6.+t*.95; h=2.35; e=helikopter((0,0,0),0,T,.0135); h_=palli(e,T,kanat=False)     # kanatlar film.py/kisa.py pervane() ile
     L=[]
     for fr in range(int(T*RF)+3): t=fr/RF; x,y=X(t),Y(t); e.location=(x,y,h+.035*_S(.9*t)); e.rotation_euler=(math.radians(5),math.radians(5+3*_S(.8*t)),math.radians(180-35+3*_S(.5*t))); e.keyframe_insert('location',frame=fr); e.keyframe_insert('rotation_euler',frame=fr); L.append((t,(x-.27-.03*t,y-.44+.02*t,h+.115+.012*t)))
-    dogrusal(e); kamera(L,[(t,(X(t)+.10,Y(t)+.26,h-.045)) for t,_ in L],mm=30,f=None,T=T,sars=.6,yumusak=False); return p
+    dogrusal(e); kamera(L,[(t,(X(t)+.10,Y(t)+.26,h-.045)) for t,_ in L],mm=30,f=None,T=T,sars=.6,yumusak=False)
+    if os.environ.get('ROTOR'): rotoryaz(h_,T,'t2'+('d' if os.environ.get('DIK') else ''))
+    return p
 def t3(T):
     p=haritaisik(0); o,yk=harita('yakin',2,1.05,.0,0.,birim=1.); Z=yk(0,0); P=[(0,0),(-.9,-1.0),(-2.0,-1.7),(-3.1,-2.9),(-4.4,-3.6),(-5.4,-4.9),(-6.8,-5.7)]; rota(P,yk,.030,(1,.46,.12),T,.15,T-.5,7.,.05); isaret(0,0,Z+.07,.08,guc=12.,T=T); x,y=P[-1]; q=isaret(x,y,yk(x,y)+.08,.09,guc=16.,T=T); gos(q,T-.6); kamera([(0,(3.0,-6.2,Z+3.6)),(T,(-1.0,-13.2,Z+5.6))],[(0,(-.6,-.4,Z+.1)),(T,(-4.6,-3.6,Z+.5))],mm=32,f=None,T=T,sars=.5); return p
 def t4(T):

@@ -1,5 +1,5 @@
 # isci.py <no> [sahne...] : plandaki 3D sahneleri cizer (kilitli, kaldigi yerden devam) -> ara.py -> /dev/shm/taiga/s/<ad>.mp4 ; plan her sahnede yeniden okunur
-import subprocess,os,sys,json,glob,time
+import subprocess,os,sys,json,glob,time,shutil
 P='/home/user/Filmler/kanal4/taiga1'; sys.path.insert(0,P); S='/dev/shm/taiga/s'; YE='/home/user/taiga_tmp/s'; os.makedirs(S,exist_ok=True); no=sys.argv[1]; TH=os.environ.get('TH','2')
 from plan import DIS
 def plan(): return [c for c in json.loads(subprocess.run([sys.executable,'-c',f'import json,sys;sys.path.insert(0,"{P}");from plan import cekim;print(json.dumps(cekim()))'],capture_output=True,text=True).stdout) if c['tur']=='s']
@@ -17,6 +17,7 @@ while True:
         if len(glob.glob(f'{S}/{ad}/[0-9]*.exr'))>=n: break
     t1=time.time(); r=subprocess.run(['nice','-n','5','python3',f'{P}/ara.py',ad,str(T)],env=e,capture_output=True,text=True); ok=os.path.exists(f'{S}/{ad}.mp4') and 'ARA' in r.stdout
     if ok:
+        shutil.copy(f'{S}/{ad}.mp4',f'{YE}/{ad}.tmp'); os.replace(f'{YE}/{ad}.tmp',f'{YE}/{ad}.mp4')      # yedek HEMEN diske (31.12: /dev/shm silinince 12 sahne kayboldu)
         for x in glob.glob(f'{S}/{ad}/*.exr')+glob.glob(f'{S}/{ad}/*.png'): os.remove(x)
     else: atla.add(ad)
     print('SAHNE' if ok else 'HATA',ad,T,'sn',n,'kare','cizim',round(t1-t),'ara',round(time.time()-t1),r.stderr[-300:] if not ok else '',flush=True); os.rmdir(k)

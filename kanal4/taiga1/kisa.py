@@ -1,6 +1,6 @@
 # taiga1 dikey kisalari (1440x2560, 24 kare/sn) : kisa.py <kurt|torba> ses | kare t1,t2 | yap | kapak    (IG=1 -> Instagram kopyasi)  -> /dev/shm/taiga/cikti/kisa_<ad>.mp4
 import sys,os,re,json,difflib,subprocess,numpy as np,soundfile as sf,cv2
-sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools','/home/user/Filmler/kanal4/taiga1']; from functools import lru_cache; from PIL import Image,ImageDraw,ImageFont,ImageFilter; import cagri
+sys.path[:0]=['/home/user/Filmler/kanal4/ball1','/home/user/Filmler/_engine/tools','/home/user/Filmler/kanal4/taiga1']; from functools import lru_cache; from PIL import Image,ImageDraw,ImageFont,ImageFilter; import cagri,katman
 import importlib.util as iu
 def yukle_(n): s=iu.spec_from_file_location(n,f'/home/user/Filmler/kanal4/taiga1/{n}.py'); m=iu.module_from_spec(s); s.loader.exec_module(m); return m
 km=yukle_('kisa_metin'); kp=yukle_('kisa_plan'); cv2.setNumThreads(2); W,H,F=1440,2560,24; O='/dev/shm/taiga/cikti'; os.makedirs(O,exist_ok=True); FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,z))
@@ -79,7 +79,7 @@ def kareler(k0=0,k1=N):
     for ad,g,a,b in CZ:
         u,v=round(a*F),round(b*F); p,q=max(u,k0),min(v,k1)
         if p<q:
-            for j,f in enumerate(oku(ad,g+(p-u)/F,q-p)): yield p+j,kare(p+j,f)
+            for j,f in enumerate(oku(ad,g+(p-u)/F,q-p)): yield p+j,kare(p+j,katman.dikey(f,ad,round(g*F)+p-u+j))
 if m=='kare':
     for t in map(float,sys.argv[3].split(',')):
         for k,f in kareler(int(t*F),int(t*F)+1): cv2.imwrite(f'/dev/shm/taiga/k/ks_{AD}_{t:g}.jpg',f)

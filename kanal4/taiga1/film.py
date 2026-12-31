@@ -66,15 +66,8 @@ def alev(kare,c,k):                                             # n6: 3D yildiz 
         q+=g*(govde[...,None]*np.float32([120,215,300])+hale[...,None]*np.float32([26,74,128]))
     a=max(0,k-11); s_=26+5.2*a; dum=sum(np.exp(-((ya-22*math.sin(j*2.1+a*.07))**2+(al-60-34*j-3.2*a)**2)/(2*(s_*(.8+.25*j))**2)) for j in range(3))*.34*min(1,a/3)*max(0,1-a/36); q=q*(1-dum[...,None]*.55)+dum[...,None]*np.float32([92,84,80]); f[Y0:Y1,X0:X1]=np.clip(q,0,255).astype(np.uint8); return f
 _al={}
-def pervane(kare,c,k):                                          # w1: gercek hizda donen bulanik pervane (3 kanat, ~6.4 dev/sn, 1/48 sn pozlama) ; k = sahne karesi
-    if c['ad']!='w1' or not os.path.exists('/dev/shm/taiga/w1_rotor.json'): return kare
-    if 'p' not in _pv: _pv['p']=json.load(open('/dev/shm/taiga/w1_rotor.json'))
-    h,w=kare.shape[:2]; P=np.float32(_pv['p'][min(max(k,0),len(_pv['p'])-1)])*[w,h]; R=5.3; M=cv2.getPerspectiveTransform(np.float32([(R,0),(0,R),(-R,0),(0,-R)]),np.float32(P[:4])); D=cv2.perspectiveTransform(np.float32([[(1.02*R*math.cos(i*.262),1.02*R*math.sin(i*.262)) for i in range(24)]]),M)[0]; x0,y0=np.maximum(D.min(0)-12,0).astype(int); x1,y1=np.minimum(D.max(0)+12,(w,h)).astype(int); m=np.zeros((y1-y0,x1-x0),np.float32); n=40
-    for b in range(3):
-        for j in range(n):
-            a=2*math.pi*(6.4*k/F+b/3+(j/(n-1)-.5)*.115); g=np.array([(r*math.cos(a)-y*math.sin(a),r*math.sin(a)+y*math.cos(a)) for r,y in ((.35,-.17),(R,-.20),(R,.20),(.35,.17))],np.float32); q=cv2.perspectiveTransform(g[None],M)[0]-[x0,y0]; t=np.zeros(m.shape,np.uint8); cv2.fillConvexPoly(t,np.round(q*16).astype(np.int32),255,cv2.LINE_AA,4); m+=t/255*(.55+.45*math.cos((j/(n-1)-.5)*2.6))
-    a=np.clip(cv2.GaussianBlur(m,(0,0),2.2)/n*3.1,0,.62)[...,None]; f=kare.copy(); z=f[y0:y1,x0:x1].astype(np.float32); f[y0:y1,x0:x1]=np.clip(z*(1-a)+a*np.float32([58,54,50]),0,255).astype(np.uint8); return f
-_pv={}
+import katman
+def pervane(kare,c,k): return katman.pervane(kare,c['ad'],k) if c['ad'] in ('w1','t2') else kare                 # helikopter pervanesi (katman.py)
 _ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24,c9=1.5,s4=1.5,n3=1.18,i1=1.28,w12=1.38,c10=1.3,s1=1.15,d9=1.25,c6=1.25,e6=1.2,c12=1.3,n6=1.2,d11=1.25,w8=1.15,d4=1.12,c4=1.15,l8=1.12,n5=1.2,n8=1.2,w10=1.2,e5=1.2,w13=1.15,d6=1.12,e3=1.15,e4=1.1,n7=1.12,g8=1.15,l2=1.3,r8=1.12,g11=1.3,i2=1.1,i3=1.12,r6=1.12).items()}   # sahne aydinlatma (gama): telefonda karanlik kalmasin
 def itis(kare,c,t):                                             # n0: aydinlat + kamera durunca yavas yaklasma
     if c['ad'] not in _ay: return kare
