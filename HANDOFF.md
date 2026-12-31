@@ -1,3 +1,8 @@
+## 31.12 15:40 UTC TAIGA1 PC KUSURLARI (bulut)
+- Bulut makinesi 15:24'te yeniden basladi, /dev/shm silindi: yedeksiz kalan sahneler (n5 g4 g7 g8 i3 i4 r1 r8 l6 d5 c3 w1 w5) bulutta yeniden ciziliyor. isci.py artik her sahneyi biter bitmez /home/user/taiga_tmp/s'ye kopyalar. 3B veri: gpu-in-taiga1 dalindaki veri.tar.xz.* -> /dev/shm/taiga (hr kisi ph heli.png) + dokular.py; gsap: npm pack gsap@3.15.0.
+- n6 (yatay+dikey) COZULDU: katman.py _alev (yildiz siliniyor, yumusak alev+duman). t2 COZULDU: pervane katman.py ile (ROTOR=1 -> t2_rotor.json). d8: kamera duzeltildi, ciziliyor. sd/n5: 9 kare/sn ile ciziliyor. sd/kt3: yandan yeniden kuruldu. c3: PC hali kullanilmiyor. g4: tabanca kilifin icine alindi, ciziliyor.
+- Sira: eksikler (/home/user/taiga_tmp/eksik.sh) -> film.py parca/birlestir + mix.wav -> kontrol -> teslim. YUKLEME YOK.
+
 ## 31.12 17:35 TR GPU İŞİ HAZIR: gpu-taiga1 (15:34-17:32, ~2 sa; dal ucu f0345f8)
 - PC 96 sahne gönderdi (74 yatay + 22 dikey), taiga1-durum ile birlikte 116 sahnenin hepsi en az bir yerde var. w5 ve r1 PC'de çizilemedi (eksik png), biten.txt'de var. Kare başına ortanca 1.7 sn (0.7-4.0).
 - duzelt.py 16:46'da çalıştı: 20 sahne sildi; eski kodla başlamış l7 + s1 de elle silindi. Kumaş listesinden PC'de duran her sahne düzeltmeden SONRA çizildi. taiga1-durum hâlâ i3 r8 sd/i4 'çiziliyor' diyor; PC'de yeni halleri var.
