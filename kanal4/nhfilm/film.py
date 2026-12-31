@@ -9,7 +9,7 @@ tot=round(T-ARA+2.3,2); N=round(tot*F)
 # (cekim, film basi, kaynak basi) ; rakam = gercek klip
 P=[('a1',0,0),('p1',4.35,0),('k1',7.95,0),('b1',11.95,0),('20061',15.55,1.),('t1',17.45,0),('n1',20.95,0),('rota',23.0,0),('n2',26.0,0),('t2',29.2,0),('51542',32.0,1.5),('cok',35.2,0),('kg',40.6,0),('2876',45.7,2.),('ada',48.3,0),('k3',54.0,0),('30223',57.3,3.),('g1',59.6,0),('g2',65.2,0),('d1',70.0,0),('20341',73.7,1.),('d2',77.3,0),('d3',81.2,0),('g3',84.9,0),('7491',89.0,3.),('bati1',92.3,0),('bati2',97.3,0),('dogu',102.8,0),('b2',107.1,0),('bos',110.7,0),('ufuk',115.5,0),('cizgi',120.3,0),('gecis',124.6,0),('sekil',128.3,0),('2218',134.2,2.),('kay1',137.2,0),('1575',142.9,1.),('1774',146.2,1.),('48732',149.2,1.),('t5',151.3,0),('kay2',154.0,0),('1305',158.5,1.),('1086',162.2,2.),('samoa',166.1,0),('c1',172.5,0),('t6',177.0,0),('dilim',182.0,0),('karsi',187.6,0),('t3',190.1,0),('b3',192.0,0),('ters',193.6,0),('31695',197.0,.2),('t7',200.9,0),('45743',205.2,.6),('e1',208.4,0)]
 CZ=[(a,s,(P[i+1][1] if i+1<len(P) else tot),k) for i,(a,s,k) in enumerate(P)]; S0={a:s for a,s,_,_ in CZ}
-CAG=[(53.9,4.6,"WANT THE ANSWER? STAY WITH US"),(tot-5.4,9.,"A NEW TRUE STORY EVERY DAY")]
+CAG=[(53.9,4.6,"WANT THE ANSWER? STAY WITH US"),(tot-5.4,9.,"MORE TRUE STORIES LIKE THIS")]
 fn=lru_cache(None)(lambda n,z:ImageFont.truetype('/home/user/Filmler/fonts/'+n,z)); ez=lambda x:1-(1-min(1,max(0,x)))**3
 def goz(im,r,a): s=Image.new('RGBA',im.size,(0,0,0,0)); s.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(r)).point(lambda v:int(v*a))); s.alpha_composite(im); return s
 @lru_cache(64)
