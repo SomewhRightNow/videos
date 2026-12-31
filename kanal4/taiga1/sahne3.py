@@ -48,7 +48,7 @@ def huzme(a,b,r0,r1,guc=.05,renk=(1,.92,.78)):
             else: L(v_,q.inputs[i])
         return q.outputs[0]
     g=N('ShaderNodeNewGeometry'); dt=N('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; L(g.outputs['Normal'],dt.inputs[0]); L(g.outputs['Incoming'],dt.inputs[1]); fc=f('POWER',f('ABSOLUTE',dt.outputs['Value']),2.6); uvn=N('ShaderNodeUVMap'); uvn.uv_map='uv'; sp=N('ShaderNodeSeparateXYZ'); L(uvn.outputs[0],sp.inputs[0]); so=f('POWER',f('SUBTRACT',1.,sp.outputs[1]),.8)
-    tc=N('ShaderNodeTexCoord'); no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=2.6; no.inputs['Detail'].default_value=3; L(tc.outputs['Object'],no.inputs['Vector']); L(f('MULTIPLY',f('MULTIPLY',fc,so),f('MULTIPLY',f('ADD',.35,no.outputs[0]),guc)),e.inputs[1]); L(e.outputs[0],ad.inputs[0]); L(t.outputs[0],ad.inputs[1]); L(ad.outputs[0],out.inputs[0]); o=mesh('hz',vs,fs,[m],uv); o.visible_shadow=o.visible_diffuse=o.visible_glossy=False; m.cycles.emission_sampling='NONE'
+    tc=N('ShaderNodeTexCoord'); no=N('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=2.6; no.inputs['Detail'].default_value=3; L(tc.outputs['Object'],no.inputs['Vector']); L(f('MULTIPLY',f('MULTIPLY',fc,so),f('MULTIPLY',f('ADD',.35,no.outputs[0]),guc*.42)),e.inputs[1]); L(e.outputs[0],ad.inputs[0]); L(t.outputs[0],ad.inputs[1]); L(ad.outputs[0],out.inputs[0]); o=mesh('hz',vs,fs,[m],uv); o.visible_shadow=o.visible_diffuse=o.visible_glossy=False; m.cycles.emission_sampling='NONE'
 def masa(x,y,w=1.05,d=.66,h=.74,mat=None,rot=0):
     m=mat or KTAHTA()
     def f():

@@ -80,7 +80,7 @@ def kisi(ad,poz,cins=0.,yas=.93,kas=.35,kilo=.55,boy=1.55,giysi=None,tohum=1,kar
         aysec=np.zeros(len(P),bool); tz_=0.
         for sd,gg in (('L',1),('R',-1)):
             k,ff=cikar(bod&(f<(.235 if g_['ayak']=='cizme' else .12))&(R[:,0]*gg>0)); o=mesh('c'+sd,P[k],ff,[mt(g_['ayak'])]); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary]); bm.normal_update(); bm.to_mesh(o.data); bm.free(); m=o.modifiers.new('d','DISPLACE'); m.strength=.036 if g_['ayak']=='cizme' else .030; m.mid_level=0; m=o.modifiers.new('v','REMESH'); m.mode='VOXEL'; m.voxel_size=.009; m=o.modifiers.new('s','SMOOTH'); m.factor=.5; m.iterations=22; o=uygula(o); o.data.materials.clear(); o.data.materials.append(mt(g_['ayak'])); o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool)); L.append(o)
-    k,ff=cikar(bod&((bas|(f>.80)&~kol)|el|has('lowerarm02')|aysec)); t=mesh('ten',P[k],ff,[TN],1); L.append(uygula(t))
+    k,ff=cikar(bod&((bas|(f>.80)&~kol)|el|has('lowerarm02')|aysec)); t=mesh('ten',P[k],ff,[TN],1); L.append(uygula(t)); TENO=L[-1]
     hb=bod&bas; kafa=P[bod&has('head')]; 
     if g_['bas'].startswith('ortu'):                              # bas ortusu: sac yardimcisi + bas kabugu, omuza dokulur
         from mathutils.bvhtree import BVHTree
@@ -100,6 +100,11 @@ def kisi(ad,poz,cins=0.,yas=.93,kas=.35,kilo=.55,boy=1.55,giysi=None,tohum=1,kar
         ac=lambda i:abs((i+.5)/ns*2*math.pi-(2*math.pi if (i+.5)/ns>.5 else 0)); fs=[(0,1+i,1+(i+1)%ns) for i in range(ns)]+[(1+j*ns+i,1+(j+1)*ns+i,1+(j+1)*ns+(i+1)%ns,1+j*ns+(i+1)%ns) for j in range(nr_-1) for i in range(ns) if not (hz[j]<ge+.050 and hz[j]>hc+.004 and ac(i)<1.02*math.sqrt(max(0.,1-((hz[j]-(ge+.05+hc)/2)/((ge+.05-hc)/2+.004))**2))+.25)]
         P0=P; P=np.array(vs,f32); kull=sorted({i for f_ in fs for i in f_}); ye={a:i for i,a in enumerate(kull)}; pi=lambda i:1. if i==0 or (i-1)//ns<15 else (.5 if (i-1)//ns<20 else 0.)
         o=kumas('ortu',np.array(kull),[tuple(ye[i] for i in f_) for f_ in fs],pi,.0,lambda v:.001,0,[mt(g_['bas'][5:])],sert=(14,14,5,.4),kal=.005,kare=kare+4); P=P0; L.append(o)
+        for v in TENO.data.vertices:                                # ortunun altindaki kafatasi iceri: kumasi delmesin
+            r_=np.array(v.co)-c0; hh=r_@up
+            if hh<hc+.02: continue
+            w=max(min(1,max(0,(hh-ge-.045)/.02)),min(1,max(0,(-(r_@on)-.005)/.03)))
+            if w>0: r_=r_*(1-.13*w); v.co=tuple(c0+r_-up*(.012*w if hh>ge+.045 else 0))
     rn=np.random.default_rng(3+tohum); FA=fz(hb); Q=np.array([P[list(t)].mean(0) for t in FA]); nr=np.array([np.cross(P[t[2]]-P[t[0]],P[t[-1]]-P[t[1]]) for t in FA]); ar_=np.linalg.norm(nr,axis=1); nr/=ar_[:,None]+1e-12; S=[];Fk=[]
     def tel(mask,n,uz,yon,kal=.0006,dag=.22,dus=.28):
         ix=np.where(mask)[0]; pr_=ar_[ix]/ar_[ix].sum()
