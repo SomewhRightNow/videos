@@ -1,3 +1,6 @@
+## 31.12 TAIGA1 EKSİK DOSYA (PC): s/w5 ve s/r1 çizilemedi
+- Pakette shm/k/mektup.png (w5) ve shm/k/yazim.png (r1) yok, Blender 'Cannot read' deyip duruyor. Ya bu iki png PC'ye gönderilsin (gpu-in-taiga1 dalı) ya da w5 ve r1 bulutta çizilsin. Diğer sahnelerde hata yok.
+
 ## 31.12 TAIGA1 KURGU İSTEĞİ (kullanıcı, PC oturumundan): 'video uzun olmasına rağmen gereksiz şeyler bulunuyorsa kısaltabilirsin, akıcı olması adına, ve açılış meraklı olmalı'
 - Karar: gereksiz yer varsa KISALT (süre hedefi vermedi), akıcı olsun, açılış merak uyandırsın. Uygulama bulutta (kurgu + ses orada). Aşağıdakiler PC oturumunun ÖNERİSİ, kullanıcı onaylamadı; script.py + plan.py okunarak yazıldı, kurgu izlenmedi.
 - AÇILIŞ önerisi (yeni ses gerekmez, yalnız hook satır sırası): 1) 'Somewhere in this forest, tonight, there's a light on.' 2) kurt + tüfek + korkuluk satırı 3) 'There isn't.' 4) 'There's no road to it...' (kadın, 81) 5) 'And here's what I don't get...' 6) 'So what's out there?...'. Şimdi kurt 16. saniyede; böyle ~4. saniyede gelir, 'her' kim sorusu açık kalır. Çekimler n5 n6 n7 n8 sesle birlikte öne taşınır.
