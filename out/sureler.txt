@@ -4,3 +4,4 @@ d8_5b40 49 kare 4.0 dk
 w1_5b40 49 kare 4.1 dk
 g3_14b45 49 kare 7.8 dk
 r4_14b45 49 kare 8.8 dk
+d8_14b45 49 kare 8.4 dk
