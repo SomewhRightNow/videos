@@ -1,0 +1,52 @@
+{
+ "klip": [
+  {
+   "ad": "g3",
+   "dosya5": "g3_5b.mp4",
+   "dosya14": "g3_14b.mp4",
+   "tohum": 11,
+   "istem": "Cinematic live-action film still, shot on 35mm film, natural light, realistic people with natural human proportions, realistic skin, real worn wool and linen clothing with fabric folds, sharp fine detail. Four geologists in 1970s field clothes with canvas rucksacks walk away from the camera uphill through a green Siberian forest, natural walking gait, boots stepping firmly on grass, dense spruce trees, soft daylight."
+  },
+  {
+   "ad": "r4",
+   "dosya5": "r4_5b.mp4",
+   "dosya14": "r4_14b.mp4",
+   "tohum": 12,
+   "istem": "Cinematic live-action film still, shot on 35mm film, natural light, realistic people with natural human proportions, realistic skin, real worn wool and linen clothing with fabric folds, sharp fine detail. Seen from behind, men in 1940s wool uniforms with old bolt-action rifles slung on their backs walk slowly through a foggy spruce forest, natural walking gait, tall leather boots, grey mist."
+  },
+  {
+   "ad": "d8",
+   "dosya5": "d8_5b.mp4",
+   "dosya14": "d8_14b.mp4",
+   "tohum": 13,
+   "istem": "Cinematic live-action film still, shot on 35mm film, natural light, realistic people with natural human proportions, realistic skin, real worn wool and linen clothing with fabric folds, sharp fine detail. Three peasants in rough homespun clothes, an old woman in a grey headscarf standing, a woman in a pink headscarf and a bearded man crouching, watch over a single stalk of rye inside a small round fence of twigs in a vegetable garden, daylight."
+  },
+  {
+   "ad": "w1",
+   "dosya5": "w1_5b.mp4",
+   "dosya14": "w1_14b.mp4",
+   "tohum": 14,
+   "istem": "Cinematic live-action film still, shot on 35mm film, natural light, realistic people with natural human proportions, realistic skin, real worn wool and linen clothing with fabric folds, sharp fine detail. A small blue and white helicopter with a turning main rotor and tail boom hovers above a frozen snowy river between spruce trees, a woman in a long dark skirt and headscarf stands in front seen from behind, overcast winter light."
+  }
+ ],
+ "ayar": [
+  {
+   "ad": "5b40",
+   "model": "5b",
+   "den": 0.4,
+   "adim": 4
+  },
+  {
+   "ad": "14b45",
+   "model": "14b",
+   "den": 0.45,
+   "adim": 4
+  },
+  {
+   "ad": "14b65",
+   "model": "14b",
+   "den": 0.65,
+   "adim": 5
+  }
+ ]
+}
