@@ -23,7 +23,7 @@ def al(f):
 H,W=cv2.imread(f'{D}/{F[0]:04d}.png').shape[:2]; C=ctypes.CDLL('/dev/shm/taiga/splat.so'); fp=lambda a:a.ctypes.data_as(ctypes.POINTER(ctypes.c_float)); fl=ctypes.c_float; K3=np.ones((3,3),np.uint8); K9=np.ones((11,11),np.uint8); K5=np.ones((7,7),np.uint8); KNR=ad.rstrip('_') in ('l1','l5','d10','c2','c3')   # calisma odasi: odak disi kenarlarda tirtik -> dar bantta ortanca
 def sac(I,v,u): o=np.empty((H,W,3),np.float32); w=np.empty((H,W),np.float32); z=np.empty((H,W),np.float32); e=np.empty((H,W),np.float32); C.splat(fp(I),fp(v[0]),fp(v[1]),fp(v[2]),H,W,fl(u),fp(o),fp(w),fp(z),fp(e)); return o,w,z,e
 def kare(t,I=None):
-    p=min(max(t*RF,0),F[-1]-1e-4); k=int(p); u=p-k; A,va=al(k); A=A if I is None else I[k]
+    p=round(min(max(t*RF,0),F[-1]-1e-4),5); k=int(p); u=p-k; A,va=al(k); A=A if I is None else I[k]
     if u<1e-3: return A,va[2]
     B,vb=al(k+1); B=B if I is None else I[k+1]; a=sac(A,va,u); b=sac(B,vb,u-1); o=np.empty((H,W,3),np.float32); m=np.empty((H,W),np.uint8); C.birles(fp(a[0]),fp(a[1]),fp(a[2]),fp(b[0]),fp(b[1]),fp(b[2]),fp(a[3]),fp(b[3]),H*W,fl(u),fp(o),m.ctypes.data_as(ctypes.POINTER(ctypes.c_ubyte)))
     zc=np.minimum(np.minimum(a[2],b[2]),1e5); zm=cv2.medianBlur(zc,5); y=((zc>zm*1.6+.5)).astype(np.uint8)      # yuzeyin acilan araliklarindan sizan arka plan noktalari = delik say
