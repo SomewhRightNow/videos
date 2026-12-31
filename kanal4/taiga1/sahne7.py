@@ -135,7 +135,7 @@ def w6(T):
     dogrusal(g); oynat(g,T,nefes(1)); r1=adam('jeo2',1.35,-5.6,195,z(1.35,-5.6)); oynat(r1,T,nefes(2)); r2=adam('jeo4',.35,-5.9,176,z(.35,-5.9)); oynat(r2,T,nefes(3)); kamera([(0,(2.2,-8.9,1.65)),(T,(1.7,-8.2,1.6))],[(0,(-.55,-2.4,1.05)),(T,(-.6,-2.3,1.05))],mm=38,f=3.2,odak=[(0,7.)],T=T); return p
 # ------------------------------------------------ TABANCA + YOLCULUK
 def g4(T):
-    yol=lambda x,y:.03*nz(x,y,.8)+.0*x; p=isikk('yaz'); yer(yol,yermal(1.),(-3,3,-6,12)); agaclar(0); orman(yol,(-24,24,-14,44),260,lambda x,y:abs(x)<1.7,boy=(9,19),tohum=5); ot(yol,(-7,7,-7,14),4200,lambda x,y:abs(x)<.55,egrelti=.10); g=adam('jeo1',0,0,180,0); yurut(g,T,24.,.95,(0,1.,0) if 0 else None,0.,None,10.); d=mm('deri',lambda:pbr('deri','brown_leather',3.,(.42,.28,.18),uv='obj'))
+    yol=lambda x,y:.03*nz(x,y,.8)+.0*x; p=isikk('yaz'); yer(yol,yermal(1.),(-3,3,-6,12)); agaclar(0); orman(yol,(-24,24,-14,44),260,lambda x,y:abs(x)<1.7,boy=(9,19),tohum=5); ot(yol,(-7,7,-7,14),4200,lambda x,y:abs(x)<.55,egrelti=.10); g=adam('jeo1',0,0,180,0); oynat(g,T,nefes(1.)+[('spine05','Z',lambda t:3.5*_S(.9*t)),('spine03','Z',lambda t:-5*ease(t,.8,2.4))]); d=mm('deri',lambda:pbr('deri','brown_leather',3.,(.42,.28,.18),uv='obj'))
     def f():
         V_=[];n=36
         for j in range(20):
@@ -144,10 +144,19 @@ def g4(T):
         for o in bpy.data.objects:
             if o.name.startswith('service_pistol') and o.type=='MESH' and (o.name.split('.')[0].endswith('_b') or 'magazine' in o.name or 'bullet' in o.name): o.hide_render=True
     r=grup(f,(0,0,0),0)[1]
-    for o in bpy.data.objects:
-        if o.name.startswith('service_pistol') and o.parent==r: o.rotation_euler=(o.rotation_euler[0],math.radians(90),0) if 0 else o.rotation_euler
-    bpy.context.view_layer.update(); r.location=yerel(g,(-.205,-.02,.92)); r.rotation_euler=(0,math.radians(5),math.radians(90)); kr=halka([(.158,-.024),(.166,-.024),(.166,.024),(.158,.024)],56,0,d,'kmr'); kr.location=yerel(g,(0,.02,.955)); kr.scale=(1.12,.88,1); bagla(kr,g,'spine05'); bagla(r,g,'spine05')
-    alan((1.7,1.6,1.9),(.2,2.2,.95),70,.7,(1,.90,.74)); yy=lambda t:1.137*t; kamera([(t,(1.02-.12*t/T,-.62+.10*t/T+yy(t),1.06-.04*t/T)) for t in np.linspace(0,T,9)],[(t,(.17,.03+yy(t),.93)) for t in np.linspace(0,T,9)],mm=40,f=2.4,T=T,sars=1.6,yumusak=False); return p+.35
+    tp=bpy.data.objects.new('tp',None); bpy.context.scene.collection.objects.link(tp); tp.parent=r; tp.rotation_euler=(0,math.radians(90),0); tp.location=(-.045,0,.018)
+    for o in list(bpy.data.objects):
+        if o.name.startswith('service_pistol') and o.parent==r: m_=o.matrix_local.copy(); o.parent=tp; o.matrix_local=m_
+    for o in r.children_recursive: o.hide_viewport=o.hide_viewport
+    sc=bpy.context.scene; sc.frame_set(0); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); en=set(r.children_recursive); XS=[]
+    for zz in np.linspace(.74,1.00,14):
+        for yy_ in (-.045,-.02,0,.02,.045):
+            h=sc.ray_cast(dg,V((.9,yy_,float(zz))),V((-1,0,0)))
+            if h[0] and h[4].name not in {q.name for q in en}: XS.append((h[1].x,round(float(zz),2),yy_,h[4].name))
+    if os.environ.get('INCE'): print('KARE isin',sorted(XS)[-6:],'...',sorted(XS)[:2])
+    x0=float(np.percentile([a[0] for a in XS],80)) if XS else .21
+    r.location=(x0+.032,.0,.925); r.rotation_euler=(math.radians(0),math.radians(6),math.radians(90)); bagla(r,g,'spine05')
+    alan((1.7,-1.2,1.9),(.2,0,.95),46,.7,(1,.90,.74)); alan((.9,1.8,1.3),(.2,0,.95),14,.5,(.7,.85,1.)); kamera([(0,(1.10,-.66,1.13)),(T,(.86,-.34,1.05))],[(0,(x0-.02,.02,.93)),(T,(x0,.0,.915))],mm=44,f=2.2,T=T); return p+.35
 def vagon(T,tren=True):
     """pencere kenari: icerisi los, disarida manzara akar"""
     basla(None,1.,zemin=(.045,.040,.040)); ic=duz('ic',(.34,.30,.25) if tren else (.62,.63,.64),.55); cr=duz('cr',(.42,.40,.38),.3,Metallic=.7) if tren else duz('cr',(.72,.72,.72),.5); W,H=(1.15,.78) if tren else (.30,.42); z0=1.28
