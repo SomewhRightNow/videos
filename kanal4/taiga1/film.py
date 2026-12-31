@@ -75,7 +75,7 @@ def pervane(kare,c,k):                                          # w1: gercek hiz
             a=2*math.pi*(6.4*k/F+b/3+(j/(n-1)-.5)*.115); g=np.array([(r*math.cos(a)-y*math.sin(a),r*math.sin(a)+y*math.cos(a)) for r,y in ((.35,-.17),(R,-.20),(R,.20),(.35,.17))],np.float32); q=cv2.perspectiveTransform(g[None],M)[0]-[x0,y0]; t=np.zeros(m.shape,np.uint8); cv2.fillConvexPoly(t,np.round(q*16).astype(np.int32),255,cv2.LINE_AA,4); m+=t/255*(.55+.45*math.cos((j/(n-1)-.5)*2.6))
     a=np.clip(cv2.GaussianBlur(m,(0,0),2.2)/n*3.1,0,.62)[...,None]; f=kare.copy(); z=f[y0:y1,x0:x1].astype(np.float32); f[y0:y1,x0:x1]=np.clip(z*(1-a)+a*np.float32([58,54,50]),0,255).astype(np.uint8); return f
 _pv={}
-_ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24,c9=1.5,s4=1.5,n3=1.18,i1=1.28,w12=1.38,c10=1.3,s1=1.15,d9=1.25,c6=1.25,e6=1.2,c12=1.3,n6=1.2,d11=1.25,w8=1.15,d4=1.12,c4=1.15,l8=1.12,n5=1.2,n8=1.2,w10=1.2,e5=1.2,w13=1.15,d6=1.12,e3=1.15,e4=1.1,n7=1.12,g8=1.15,l2=1.3,r8=1.12).items()}   # sahne aydinlatma (gama): telefonda karanlik kalmasin
+_ay={k:np.clip(255*(np.arange(256)/255)**(1/g),0,255).astype(np.uint8) for k,g in dict(n0=1.24,c9=1.5,s4=1.5,n3=1.18,i1=1.28,w12=1.38,c10=1.3,s1=1.15,d9=1.25,c6=1.25,e6=1.2,c12=1.3,n6=1.2,d11=1.25,w8=1.15,d4=1.12,c4=1.15,l8=1.12,n5=1.2,n8=1.2,w10=1.2,e5=1.2,w13=1.15,d6=1.12,e3=1.15,e4=1.1,n7=1.12,g8=1.15,l2=1.3,r8=1.12,g11=1.3,i2=1.1,i3=1.12,r6=1.12).items()}   # sahne aydinlatma (gama): telefonda karanlik kalmasin
 def itis(kare,c,t):                                             # n0: aydinlat + kamera durunca yavas yaklasma
     if c['ad'] not in _ay: return kare
     kare=cv2.LUT(kare,_ay[c['ad']])
