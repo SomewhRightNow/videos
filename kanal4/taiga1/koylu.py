@@ -172,6 +172,7 @@ K=dict(
  karp_otur=(oturan,dict(cins=1.,yas=.9,boy=1.68,kilo=.35),dict(ust='cuval',etek='cuval',ub=.42,pan='kahve',ayak='ciplak',bas='sac',sakal=True)),
  karp_yuru=(tasir,dict(cins=1.,yas=.55,boy=1.72,kilo=.4),dict(ust='gri',etek='gri',ub=.42,pan='kahve',ayak='cizme',bas='bere:gri',sakal=True,kir=0)),
  akulina=(lambda d:tasir(d,-1),dict(yas=.5,boy=1.6),dict(ust='kahve',etek='mavi',bas='ortu:kizilort',ayak='cizme')),
+ akulina2=(ayakta,dict(yas=.5,boy=1.6),dict(ust='kahve',etek='mavi',bas='ortu:kizilort',ayak='cizme')),
  kiz1=(dua,dict(yas=.6,kilo=.4),dict(ust='kahve',etek='kahve',bas='ortu:basort')),kiz2=(comel,dict(yas=.55,kilo=.4),dict(ust='mavi',etek='kahve',bas='ortu:kizilort')),
  cocuk=(yurur,dict(cins=1.,yas=.30,boy=1.18,kilo=.4),dict(ust='gri',etek='gri',ub=.36,pan='kahve',ayak='cizme',bas='bere:gri')),
  ogul=(ayakta,dict(cins=1.,yas=.6,boy=1.70,kilo=.4),dict(ust='gri',etek='gri',ub=.40,pan='kahve',ayak='ciplak',bas='sac',sakal=True,kir=0)),
@@ -180,7 +181,7 @@ K=dict(
  jeo2=(lambda d:yurur(d,-1,12),dict(cins=1.,yas=.55,boy=1.80,kilo=.5),dict(ust='lacivert',etek='lacivert',ub=.36,pan='haki',ayak='cizme',bas='bere:lacivert',kalin=.02)),
  jeo3=(ayakta,dict(cins=1.,yas=.55,boy=1.78,kilo=.55),dict(ust='turuncu',etek='turuncu',ub=.36,pan='lacivert',ayak='cizme',bas='sac',kir=0,kalin=.02)),
  jeo4=(ayakta,dict(cins=0.,yas=.55,boy=1.68,kilo=.5),dict(ust='haki',etek='haki',ub=.36,pan='lacivert',ayak='cizme',bas='ortu:haki',kalin=.02)),
- asker=(tufek,dict(cins=1.,yas=.55,boy=1.78,kilo=.5),dict(ust='haki',etek='haki',ub=.55,pan='haki',ayak='cizme',bas='bere:haki',kalin=.02)),
+ asker2=(ayakta,dict(cins=1.,yas=.55,boy=1.78,kilo=.5),dict(ust='haki',etek='haki',ub=.55,pan='haki',ayak='cizme',bas='bere:haki',kalin=.02)),asker=(yurur,dict(cins=1.,yas=.55,boy=1.78,kilo=.5),dict(ust='haki',etek='haki',ub=.55,pan='haki',ayak='cizme',bas='bere:haki',kalin=.02)),
  yatan=(yatan,dict(cins=1.,yas=.85,boy=1.68,kilo=.35),dict(ust='gri',etek='gri',ub=.36,pan='kahve',ayak='ciplak',bas='sac',sakal=True)))
 if __name__=='__main__':
     os.makedirs('/dev/shm/taiga/kisi',exist_ok=True)

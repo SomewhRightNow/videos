@@ -1,5 +1,5 @@
 # esya.py : taiga1 esyalari (hus kabugu, ayakkabi, cavdar, patates, soba, dokuma, kutu, hac, kayak, korkuluk...)
-from canli import *
+from canli import *; from canli import _S
 def isikli(ad,renk,guc,taban=(.02,.02,.02)): return parla(ad,renk,guc,taban)
 def hus(ad='hus',ic=False,sc=1.):
     """hus kabugu: krem-gri, yatay koyu cizikler; ic yuz sicak bal rengi"""
@@ -12,7 +12,7 @@ def mm(ad,f):
     if ad not in _M: _M[ad]=f()
     return _M[ad]
 HUS=lambda:mm('hus',hus); HUSI=lambda:mm('husi',lambda:hus('husi',True)); TAHTA=lambda:mm('tahta',lambda:pbr('tahta','weathered_brown_planks',.9,(.62,.52,.44),kir=.4,uv='obj')); KTAHTA=lambda:mm('ktahta',lambda:pbr('ktahta','weathered_brown_planks',1.3,(.30,.22,.16),kir=.6,uv='obj'))
-TAS=lambda:mm('tas',lambda:pbr('tas','rock_boulder_dry',.9,(.62,.58,.55),kir=.5,uv='obj')); BEZ=lambda:mm('bez',lambda:pbr('bez','hessian_230',5.,(.62,.52,.40),kir=.3,uv='obj',puruz=.95)); IP=lambda:mm('ip',lambda:duz('ip',(.32,.24,.15),.9)); KETEN=lambda:mm('keten',lambda:pbr('keten','rough_linen',5.,(.55,.47,.38),kir=.35,uv='obj',puruz=.95))
+TAS=lambda:mm('tas',lambda:pbr('tas','rock_boulder_dry',.9,(.62,.58,.55),kir=.5,uv='obj')); BEZ=lambda:mm('bez',lambda:pbr('bez','hessian_230',5.,(.40,.33,.25),kir=.55,uv='obj',puruz=.95)); IP=lambda:mm('ip',lambda:duz('ip',(.32,.24,.15),.9)); KETEN=lambda:mm('keten',lambda:pbr('keten','rough_linen',5.,(.55,.47,.38),kir=.35,uv='obj',puruz=.95))
 def silindir(x,y,z,r,h,mat,n=40,ust=None,ad='sil',don=0.,ince=.004,kapak=True,yama=False):
     """hus kabugu kap: ince cidarli, dikis bindirmeli"""
     vs=[];fs=[]; ks=7
@@ -167,3 +167,7 @@ def bayrak(x,y,z,mat,en=.62,boy=.72,T=6,ruz=1.):
         o=mesh('gomlek',P(0,a),F_,[mat]); m=o.modifiers.new('k','SOLIDIFY'); m.thickness=.005; o.location=(x,y,z); n=max(2,int(T*max(6,RF)))
         anahtar(o,lambda u,a=a:P(u*T,a),n,T); L.append(o)
     return L
+
+def kase(x,y,z,r=.085,h=.052,mat=None):
+    """oyma ahsap kase"""
+    m=mat or mm('kasem',lambda:pbr('kasem','weathered_brown_planks',2.2,(.85,.62,.42),uv='obj',puruz=.55)); o=halka([(0.001,.010),(r*.45,.012),(r*.75,.024),(r*.93,h*.92),(r*.97,h),(r*1.0,h*.97),(r*.90,h*.55),(r*.62,.010),(r*.45,.002),(r*.42,0),(.001,0)],56,0,m,'kase'); o.location=(x,y,z); return o

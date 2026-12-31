@@ -4,6 +4,8 @@ sys.path.insert(0,'/home/user/Filmler/kanal4/taiga1'); from fener import *; impo
 RF=int(os.environ.get('RF','6')); kit.RF=RF; K='/dev/shm/taiga'
 def ciz(ad,T,S=8,poz=0.,W=1280,H=720,sic=4,tek=None,kare24=False,gec=2):
     if os.environ.get('DIK'): W,H=H,W
+    if os.environ.get('KUC'): W,H=W//2,H//2
+    if os.environ.get('TEK'): tek=[float(x) for x in os.environ['TEK'].split(',')]
     S=int(os.environ.get('SPP',S)); sic=int(os.environ.get('SIC',sic))
     s=bpy.context.scene; r=s.render; r.engine='CYCLES'; c=s.cycles; c.samples=S; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'; c.max_bounces=max(sic,gec); c.diffuse_bounces=min(3,sic); c.glossy_bounces=min(3,sic); c.transmission_bounces=gec; c.transparent_max_bounces=6; c.use_adaptive_sampling=False; c.use_light_tree=True; c.sample_clamp_indirect=4; c.caustics_reflective=c.caustics_refractive=False; c.blur_glossy=1.; r.use_persistent_data=True; r.use_motion_blur=False; r.resolution_x=W; r.resolution_y=H; c.seed=0
     r.threads_mode='FIXED'; r.threads=int(os.environ.get('TH','2')); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=poz; v=s.view_layers[0]; v.use_pass_vector=True; v.use_pass_z=True; r.fps=RF
