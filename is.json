@@ -1,0 +1,42 @@
+{
+ "klip": [
+  {
+   "ad": "g3",
+   "dosya14": "g3_14b.mp4",
+   "tohum": 11,
+   "istem": "Cinematic live-action footage shot on 35mm film, natural light, real human beings with natural proportions and realistic skin, real worn wool and linen cloth with folds, sharp fine detail. Exactly four men, seen from behind, walk away uphill through a green Siberian forest in 1978. The nearest man wears a khaki canvas jacket with the hood up, blue trousers, tall dark rubber boots and a grey-green square canvas rucksack. The second man wears a blue wool jacket, a blue knitted cap, khaki trousers and boots, no rucksack. The two men ahead wear khaki jackets with grey rucksacks, close together. Natural walking gait, boots stepping firmly on short grass, a fallen log on the left, dark spruce trees, soft muted daylight. Wilderness, nobody else, plain unbranded old clothes."
+  },
+  {
+   "ad": "r4",
+   "dosya14": "r4_14b.mp4",
+   "tohum": 12,
+   "istem": "Cinematic live-action footage shot on 35mm film, natural light, real human beings with natural proportions and realistic skin, real worn wool and linen cloth with folds, sharp fine detail. Exactly five men, seen from behind, walk slowly in thick grey fog through a spruce forest in the 1930s. All five wear the same olive-green wool tunic with a belt, olive-green trousers tucked into tall brown leather boots, and a soft olive-green cloth field cap. Each has one old wooden bolt-action rifle slung on his back. Natural walking gait, short grass, low bushes, pale misty trees fading into fog. Wilderness, nobody else."
+  },
+  {
+   "ad": "d8",
+   "dosya14": "d8_14b.mp4",
+   "tohum": 13,
+   "istem": "Cinematic live-action footage shot on 35mm film, natural light, real human beings with natural proportions and realistic skin, real worn wool and linen cloth with folds, sharp fine detail. Exactly three Russian peasants in a vegetable garden in the remote Siberian forest in the 1960s. On the left a young woman crouches, wearing a salmon-pink cloth headscarf tied under her chin, a faded blue homespun jacket and a brown skirt. In the middle an old woman stands, wearing a grey cloth headscarf and a long grey homespun dress. On the right a barefoot man with long dark hair and a long dark beard crouches, wearing a tan homespun shirt and brown trousers. Their hands are empty and open, held toward one thin stalk of rye growing inside a small round fence of rough twigs. Dark soil, rows of small green potato plants, meadow and forest edge behind. Wilderness, nobody else."
+  },
+  {
+   "ad": "w1",
+   "dosya14": "w1_14b.mp4",
+   "tohum": 14,
+   "istem": "Cinematic live-action footage shot on 35mm film, natural light, real human beings with natural proportions and realistic skin, real worn wool and linen cloth with folds, sharp fine detail. A small old helicopter with a dark blue body, a thin orange stripe, a white roof, a white tail boom, a red tail fin and landing skids hovers low above a frozen snowy river. Its rotor spins too fast to be seen, the sky above it is empty and clean. In front, seen from behind, one old woman stands still, wearing a dark cloth headscarf, a dark wool jacket and a long dark skirt down to the ground, a brown clay pot beside her on the snow. Snow-covered spruce trees, cold grey overcast winter light, haze. Wilderness, nobody else."
+  }
+ ],
+ "ayar": [
+  {
+   "ad": "14b25",
+   "model": "14b",
+   "den": 0.25,
+   "adim": 4
+  },
+  {
+   "ad": "14b35",
+   "model": "14b",
+   "den": 0.35,
+   "adim": 4
+  }
+ ]
+}
