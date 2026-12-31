@@ -45,7 +45,7 @@ def palli(e,T,R=5.3,kanat=True):
 def rotoryaz(h,T,ad,R=5.3):
     """pervane duzleminin 4 noktasi + gobek, 24 fps ekran konumu -> json (cizmeden cikar)"""
     from bpy_extras.object_utils import world_to_camera_view as wc
-    import json; s=bpy.context.scene; O=[]
+    import json; s=bpy.context.scene; O=[]; s.render.resolution_x,s.render.resolution_y=(720,1280) if os.environ.get('DIK') else (1280,720)   # kadraj orani cizimle ayni olmali
     for i in range(int(T*24)+3):
         f=i/24*RF; s.frame_set(int(f),subframe=f-int(f)); bpy.context.view_layer.update(); M=h.matrix_world; O.append([(lambda q:(q.x,1-q.y))(wc(s,s.camera,M@V((R*a,R*b,0)))) for a,b in ((1,0),(0,1),(-1,0),(0,-1),(0,0))])
     json.dump(O,open(f'/dev/shm/taiga/{ad}_rotor.json','w')); print('ROTOR',len(O),flush=True); os._exit(0)
