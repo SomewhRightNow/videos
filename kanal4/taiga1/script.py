@@ -1,14 +1,14 @@
 # The World Amazes - taiga1: the light in the forest (Agafia Lykova). Own script; facts in FACTS.md. Bolum = acik soru.
 L = [
 # 0 KANCA: neden hala orada?
-('hook', "Somewhere in this forest, tonight, there's a light on."),
-('hook', "There's no road to it. The nearest village is about a hundred and fifty miles away. And sitting next to that light, there's a woman. She's eighty-one years old, and there's nobody else in the house."),
-('hook', "A few weeks ago, a wolf came right up to her door. So she fired a gun to scare it, and she put a red shirt on a scarecrow, so the wolf would think there was somebody else out there."),
-('hook', "There isn't."),
-('hook', "And here's what I don't get. She isn't lost. She's seen our world. People have begged her to come and live in a warm house, with neighbours. She went, she had a look, and then she came back to this."),
+('hook', "That isn't a person. It's a scarecrow, in a red shirt. And it's not there for the birds."),
+('hook', "A few weeks ago, a wolf came right up to this door. So the woman inside fired a gun, and then she put that out there, so the wolf would think she wasn't alone."),
+('hook', "She is."),
+('hook', "She's eighty-one. That light is hers. There's no road to it, and the nearest village is about a hundred and fifty miles away."),
+('hook', "But she isn't lost. She's seen our world. People have begged her to come and live in it. She went, she had a look, and then she came back to this."),
 ('hook', "So what's out there? It starts with a pilot, looking down at something that shouldn't exist."),
 # 1 BAHCE: kim ekti?
-('garden', "It's the summer of 1978. A helicopter's flying over the mountains in the south of Siberia, looking for somewhere to land a team of geologists. And there's nothing down there. Just trees, for days, in every direction."),
+('garden', "It's the summer of 1978. A helicopter's flying over the mountains in the south of Siberia, looking for somewhere to land a team of geologists. Just trees, for days, in every direction."),
 ('garden', "Then, high up on a slope, the pilot sees straight lines. Somebody's dug a garden. But nobody lives here. So who's growing potatoes?"),
 ('garden', "Four of the geologists pack some presents and start walking uphill. And just in case, the woman in charge checks the pistol on her hip."),
 ('garden', "First, they find a path. Then a walking stick, leaning on a tree. And then there's a hut. It's black with age, and the only window's about the size of a pocket. And the door opens."),
@@ -18,7 +18,7 @@ L = [
 ('garden', "So what do you have to be running from, to raise children who've never seen bread?"),
 # 2 KACIS: neden, nasil gizlendiler?
 ('run', "His name was Karp Lykov, and his family were Old Believers, Russian Christians who'd been keeping out of everybody's way for three hundred years. In the nineteen thirties, that stopped working. A patrol shot his brother, right in front of him. So Karp took his wife, Akulina, and their children, and some seeds, and disappeared into the forest."),
-('run', "You'll often hear that nobody saw them again for forty years. That's not quite true. In the autumn of 1945, a group of armed men walked out of the trees, looking for deserters from the army. They asked a few questions, and they left."),
+('run', "In the autumn of 1945, a group of armed men walked out of the trees, looking for deserters from the army. They asked a few questions, and they left."),
 ('run', "But for Karp, that was enough. The moment they were over the hill, the family was digging up the potatoes. In three weeks, they carried everything they had up into the mountains. The food, the tools, and a baby girl."),
 ('run', "Her name was Agafia. And she's the one sitting next to that light tonight."),
 ('run', "So how do you grow up in a place where you can't buy one single thing?"),
@@ -33,7 +33,7 @@ L = [
 ('seed', "On the sixteenth of February, 1961, she died. Her last words were, how will you manage without me? Remember that date, because it comes back."),
 ('seed', "That spring, they ate straw. They ate bark, and their leather shoes. And the rye was gone, every seed of it. So even if they lived, there'd never be any grain again."),
 ('seed', "And then, in the middle of the peas, something came up that nobody had planted. One single stalk of rye."),
-('seed', "They built a fence around it, and they guarded it, day and night, from the mice and the chipmunks. Five grown people, standing guard over one plant."),
+('seed', "They built a fence around it, and they guarded it, day and night. Five grown people, standing guard over one plant."),
 ('seed', "It gave them eighteen grains. They wrapped them in a dry cloth, put them in a tiny box, and hung it from the ceiling, like treasure. And it was four years before they let themselves cook any."),
 ('seed', "So those are the people the geologists found in that hut. And now there was salt, and medicine, and a helicopter. You'd think the hard part was over."),
 ('seed', "Three years later, three of them were dead."),

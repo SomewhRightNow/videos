@@ -1,713 +1,702 @@
 1
-00:00:00,000 --> 00:00:04,108
-Em algum lugar desta floresta,
-esta noite, há uma luz acesa.
+00:00:00,300 --> 00:00:04,088
+Isto não é uma pessoa. É um
+espantalho, de camisa vermelha.
 
 2
-00:00:04,148 --> 00:00:05,538
-Não há estrada até lá.
+00:00:04,098 --> 00:00:06,534
+E não está ali por causa dos pássaros.
 
 3
-00:00:05,548 --> 00:00:09,738
-A aldeia mais próxima fica a uns
-duzentos e cinquenta quilômetros.
+00:00:06,574 --> 00:00:09,515
+Há poucas semanas, um lobo
+chegou até esta porta.
 
 4
-00:00:09,748 --> 00:00:14,129
-E sentada ao lado dessa luz há uma
-mulher. Ela tem oitenta e um anos,
+00:00:09,525 --> 00:00:13,491
+Então a mulher lá dentro deu um
+tiro, e depois pôs aquilo lá fora,
 
 5
-00:00:14,139 --> 00:00:16,038
-e não há mais ninguém na casa.
+00:00:13,501 --> 00:00:16,201
+para o lobo achar que
+ela não estava sozinha.
 
 6
-00:00:16,078 --> 00:00:19,420
-Há poucas semanas, um lobo
-chegou até a porta dela.
+00:00:16,241 --> 00:00:17,171
+Ela está.
 
 7
-00:00:19,430 --> 00:00:25,006
-Então ela deu um tiro para assustá-lo e
-vestiu um espantalho com uma camisa vermelha,
+00:00:17,211 --> 00:00:20,883
+Ela tem oitenta e um anos. Aquela
+luz é dela. Não há estrada até lá,
 
 8
-00:00:25,016 --> 00:00:27,898
-para o lobo achar que
-havia mais alguém ali.
+00:00:20,893 --> 00:00:24,565
+e a aldeia mais próxima fica a uns
+duzentos e cinquenta quilômetros.
 
 9
-00:00:27,938 --> 00:00:33,532
-Não há. E é isto que eu não entendo. Ela
-não está perdida. Ela viu o nosso mundo.
+00:00:24,605 --> 00:00:27,738
+Mas ela não está perdida.
+Ela viu o nosso mundo.
 
 10
-00:00:33,542 --> 00:00:38,194
-Imploraram para que viesse morar
-numa casa aquecida, com vizinhos.
+00:00:27,748 --> 00:00:30,816
+Imploraram para que viesse
+morar nele. Ela foi,
 
 11
-00:00:38,204 --> 00:00:41,726
-Ela foi, deu uma olhada e
-depois voltou para isto.
+00:00:30,826 --> 00:00:33,501
+deu uma olhada e depois voltou para isto.
 
 12
-00:00:41,766 --> 00:00:44,306
+00:00:33,541 --> 00:00:35,911
 Então o que há lá? Tudo
 começa com um piloto,
 
 13
-00:00:44,316 --> 00:00:47,479
+00:00:35,921 --> 00:00:38,873
 olhando para baixo e vendo
 algo que não deveria existir.
 
 14
-00:00:47,519 --> 00:00:53,156
+00:00:38,913 --> 00:00:44,579
 É o verão de 1978. Um helicóptero
 sobrevoa as montanhas do sul da Sibéria,
 
 15
-00:00:53,166 --> 00:00:57,353
-procurando um lugar para
-pousar uma equipe de geólogos.
+00:00:44,589 --> 00:00:49,719
+procurando um lugar para pousar uma
+equipe de geólogos. Só árvores,
 
 16
-00:00:57,363 --> 00:01:02,619
-E não há nada lá embaixo. Só árvores,
+00:00:49,729 --> 00:00:52,097
 por dias, em todas as direções.
 
 17
-00:01:02,659 --> 00:01:06,317
+00:00:52,137 --> 00:00:55,795
 Então, no alto de uma encosta,
 o piloto vê linhas retas.
 
 18
-00:01:06,327 --> 00:01:09,330
+00:00:55,805 --> 00:00:58,808
 Alguém cavou uma horta.
 Mas ninguém mora aqui.
 
 19
-00:01:09,340 --> 00:01:11,557
+00:00:58,818 --> 00:01:01,035
 Então quem está plantando batatas?
 
 20
-00:01:11,597 --> 00:01:15,515
+00:01:01,075 --> 00:01:04,814
 Quatro dos geólogos juntam uns
 presentes e começam a subir. E,
 
 21
-00:01:15,525 --> 00:01:16,782
+00:01:04,824 --> 00:01:06,024
 por via das dúvidas,
 
 22
-00:01:16,792 --> 00:01:20,457
+00:01:06,034 --> 00:01:09,531
 a mulher que comanda o grupo
 confere a pistola na cintura.
 
 23
-00:01:20,497 --> 00:01:25,351
+00:01:09,571 --> 00:01:14,251
 Primeiro, encontram uma trilha. Depois
 um cajado, encostado numa árvore.
 
 24
-00:01:25,361 --> 00:01:28,323
+00:01:14,261 --> 00:01:17,117
 E então uma cabana. Está
 preta de tão velha,
 
 25
-00:01:28,333 --> 00:01:32,444
+00:01:17,127 --> 00:01:21,090
 e a única janela é do tamanho
 de um bolso. E a porta se abre.
 
 26
-00:01:32,484 --> 00:01:36,123
+00:01:21,130 --> 00:01:24,690
 Sai um velho, descalço, com
 uma camisa feita de saco.
 
 27
-00:01:36,133 --> 00:01:40,942
+00:01:24,700 --> 00:01:29,406
 Por cerca de um minuto, ninguém diz
 uma palavra. Então ela tenta. Olá,
 
 28
-00:01:40,952 --> 00:01:45,141
+00:01:29,416 --> 00:01:33,515
 vovô. Viemos fazer uma visita.
 Ele pensa um pouco e diz: bem,
 
 29
-00:01:45,151 --> 00:01:47,413
+00:01:33,525 --> 00:01:35,738
 já que vieram, é melhor entrarem.
 
 30
-00:01:47,453 --> 00:01:51,144
+00:01:35,778 --> 00:01:39,375
 Lá dentro está um breu, e
 então alguém começa a chorar.
 
 31
-00:01:51,154 --> 00:01:52,759
+00:01:39,385 --> 00:01:40,949
 São as duas filhas dele.
 
 32
-00:01:52,769 --> 00:01:57,873
+00:01:40,959 --> 00:01:45,933
 Uma delas reza em voz alta que isso deve
 ser um castigo pelos pecados deles.
 
 33
-00:01:57,913 --> 00:02:02,164
+00:01:45,973 --> 00:01:50,155
 Mais tarde, junto ao fogo,
 os geólogos oferecem pão.
 
 34
-00:02:02,174 --> 00:02:06,588
+00:01:50,165 --> 00:01:54,507
 Vocês já comeram isto? E o
 velho diz: eu já. Elas não.
 
 35
-00:02:06,598 --> 00:02:08,309
+00:01:54,517 --> 00:01:56,200
 Elas nunca nem viram.
 
 36
-00:02:08,349 --> 00:02:13,815
+00:01:56,240 --> 00:02:01,702
 Então do que é preciso estar fugindo
 para criar filhos que nunca viram pão?
 
 37
-00:02:13,855 --> 00:02:18,240
+00:02:01,742 --> 00:02:06,171
 Ele se chamava Karp Lykov, e a
 família era de Velhos Crentes,
 
 38
-00:02:18,250 --> 00:02:22,634
+00:02:06,181 --> 00:02:10,610
 cristãos russos que havia trezentos
 anos evitavam todo mundo.
 
 39
-00:02:22,644 --> 00:02:25,516
+00:02:10,620 --> 00:02:13,521
 Nos anos 1930, isso deixou de funcionar.
 
 40
-00:02:25,526 --> 00:02:29,766
+00:02:13,531 --> 00:02:17,815
 Uma patrulha matou o irmão dele
 a tiros, bem na sua frente.
 
 41
-00:02:29,776 --> 00:02:34,449
+00:02:17,825 --> 00:02:22,545
 Então Karp pegou a esposa, Akulina,
 os filhos e algumas sementes,
 
 42
-00:02:34,459 --> 00:02:36,322
+00:02:22,555 --> 00:02:24,437
 e desapareceu na floresta.
 
 43
-00:02:36,362 --> 00:02:41,615
-Costumam dizer que ninguém os viu por
-quarenta anos. Não é bem verdade.
-
-44
-00:02:41,625 --> 00:02:46,878
+00:02:24,477 --> 00:02:29,039
 No outono de 1945, um grupo de homens
 armados saiu do meio das árvores,
 
-45
-00:02:46,888 --> 00:02:49,399
+44
+00:02:29,049 --> 00:02:31,228
 procurando desertores do exército.
 
-46
-00:02:49,409 --> 00:02:52,438
+45
+00:02:31,238 --> 00:02:33,868
 Fizeram algumas perguntas e foram embora.
 
-47
-00:02:52,478 --> 00:02:57,019
+46
+00:02:33,908 --> 00:02:38,375
 Mas para Karp aquilo bastou. Assim
 que eles sumiram atrás do morro,
 
-48
-00:02:57,029 --> 00:03:01,230
+47
+00:02:38,385 --> 00:02:42,519
 a família já estava desenterrando
 as batatas. Em três semanas,
 
-49
-00:03:01,240 --> 00:03:04,897
+48
+00:02:42,529 --> 00:02:46,127
 carregaram tudo o que tinham
 montanha acima. A comida,
 
-50
-00:03:04,907 --> 00:03:06,663
+49
+00:02:46,137 --> 00:02:47,865
 as ferramentas e uma bebê.
 
-51
-00:03:06,703 --> 00:03:08,066
+50
+00:02:47,905 --> 00:02:49,193
 Ela se chamava Agafia.
 
-52
-00:03:08,076 --> 00:03:11,623
+51
+00:02:49,203 --> 00:02:52,557
 E é ela quem está sentada ao
 lado daquela luz esta noite.
 
-53
-00:03:11,663 --> 00:03:15,906
+52
+00:02:52,597 --> 00:02:56,840
 Então como se cresce num lugar onde
 não dá para comprar uma única coisa?
 
-54
-00:03:15,946 --> 00:03:19,687
+53
+00:02:56,880 --> 00:03:00,537
 Basicamente, você vê as coisas
 acabarem. Os sapatos acabam,
 
-55
-00:03:19,697 --> 00:03:23,247
+54
+00:03:00,547 --> 00:03:04,018
 e você faz sapatos de casca
 de bétula. As roupas acabam,
 
-56
-00:03:23,257 --> 00:03:25,663
+55
+00:03:04,028 --> 00:03:06,380
 e você planta cânhamo, tece e remenda.
 
-57
-00:03:25,673 --> 00:03:27,952
+56
+00:03:06,390 --> 00:03:08,617
 Depois as panelas furam de ferrugem.
 
-58
-00:03:27,962 --> 00:03:32,656
+57
+00:03:08,627 --> 00:03:13,217
 E dá para fazer quase tudo de casca de
 bétula, menos algo em que cozinhar.
 
-59
-00:03:32,696 --> 00:03:35,692
+58
+00:03:13,257 --> 00:03:16,211
 E não tinham sal. Nem
 um grão. Anos depois,
 
-60
-00:03:35,702 --> 00:03:40,794
+59
+00:03:16,221 --> 00:03:21,244
 perguntaram a Karp o que tinha sido
 mais difícil, e ele não disse o frio.
 
-61
-00:03:40,804 --> 00:03:45,048
+60
+00:03:21,254 --> 00:03:25,435
 Disse o sal. Mas eles percebiam
 as coisas. No fim dos anos 1950,
 
-62
-00:03:45,058 --> 00:03:48,964
+61
+00:03:25,445 --> 00:03:29,292
 algumas estrelas começaram a
 se mover. Agafia viu primeiro.
 
-63
-00:03:48,974 --> 00:03:51,353
+62
+00:03:29,302 --> 00:03:31,645
 E o pai tinha uma teoria. Ele disse:
 
-64
-00:03:51,363 --> 00:03:56,000
+63
+00:03:31,655 --> 00:03:36,222
 as pessoas devem ter inventado alguma
 coisa e estão mandando para cima
 
-65
-00:03:56,010 --> 00:03:57,792
+64
+00:03:36,232 --> 00:03:37,987
 fogos que parecem estrelas.
 
-66
-00:03:57,802 --> 00:04:00,513
+65
+00:03:37,997 --> 00:03:40,667
 O filho disse que ele tinha enlouquecido.
 
-67
-00:04:00,553 --> 00:04:03,537
+66
+00:03:40,707 --> 00:03:43,691
 Ele tinha acabado de entender os
 satélites, de uma plantação de batatas.
 
-68
-00:04:03,577 --> 00:04:07,185
+67
+00:03:43,731 --> 00:03:47,274
 Então eles tinham batatas,
 centeio e uns aos outros,
 
-69
-00:04:07,195 --> 00:04:12,056
+68
+00:03:47,284 --> 00:03:52,056
 e isso bastava por pouco. Até que
 numa manhã de junho abriram a porta,
 
-70
-00:04:12,066 --> 00:04:13,726
+69
+00:03:52,066 --> 00:03:53,696
 e a horta estava branca.
 
-71
-00:04:13,766 --> 00:04:19,133
+70
+00:03:53,736 --> 00:03:58,963
 Era neve, e depois uma geada que matou
 quase tudo o que tinham plantado.
 
-72
-00:04:19,143 --> 00:04:23,988
+71
+00:03:58,973 --> 00:04:03,692
 No meio daquele inverno não restava
 quase nada, e Akulina, a mãe,
 
-73
-00:04:23,998 --> 00:04:26,826
+72
+00:04:03,702 --> 00:04:06,456
 estava dando a comida dela aos filhos.
 
-74
-00:04:26,866 --> 00:04:32,300
+73
+00:04:06,496 --> 00:04:11,886
 No dia 16 de fevereiro de 1961, ela
 morreu. Suas últimas palavras foram:
 
-75
-00:04:32,310 --> 00:04:37,442
+74
+00:04:11,896 --> 00:04:16,986
 como vocês vão se virar sem mim?
 Guarde essa data, porque ela volta.
 
-76
-00:04:37,482 --> 00:04:39,481
+75
+00:04:17,026 --> 00:04:18,990
 Naquela primavera, comeram palha.
 
-77
-00:04:39,491 --> 00:04:42,830
+76
+00:04:19,000 --> 00:04:22,280
 Comeram casca de árvore e os
 próprios sapatos de couro.
 
-78
-00:04:42,840 --> 00:04:46,179
+77
+00:04:22,290 --> 00:04:25,569
 E o centeio tinha acabado,
 até a última semente. Então,
 
-79
-00:04:46,189 --> 00:04:49,162
+78
+00:04:25,579 --> 00:04:28,500
 mesmo que sobrevivessem,
 nunca mais haveria grão.
 
-80
-00:04:49,202 --> 00:04:53,899
+79
+00:04:28,540 --> 00:04:33,237
 E então, no meio das ervilhas, nasceu
 algo que ninguém tinha plantado.
 
-81
-00:04:53,909 --> 00:04:55,445
+80
+00:04:33,247 --> 00:04:34,783
 Um único pé de centeio.
 
-82
-00:04:55,485 --> 00:04:59,942
+81
+00:04:34,823 --> 00:04:39,269
 Fizeram uma cerca em volta
-e o vigiaram dia e noite,
+e o vigiaram dia e noite.
 
-83
-00:04:59,952 --> 00:05:02,519
-contra os ratos e os esquilos.
-
-84
-00:05:02,529 --> 00:05:06,385
+82
+00:04:39,279 --> 00:04:43,126
 Cinco adultos montando
 guarda por uma planta.
 
-85
-00:05:06,425 --> 00:05:10,231
+83
+00:04:43,166 --> 00:04:46,896
 Ela deu dezoito grãos. Eles
 embrulharam num pano seco,
 
-86
-00:05:10,241 --> 00:05:14,471
+84
+00:04:46,906 --> 00:04:51,052
 puseram numa caixinha e penduraram
 no teto, como um tesouro.
 
-87
-00:05:14,481 --> 00:05:18,217
+85
+00:04:51,062 --> 00:04:54,723
 E levou quatro anos até se
 permitirem cozinhar algum.
 
-88
-00:05:18,257 --> 00:05:22,780
+86
+00:04:54,763 --> 00:04:59,205
 Então foram essas as pessoas que os
 geólogos encontraram naquela cabana.
 
-89
-00:05:22,790 --> 00:05:25,613
+87
+00:04:59,215 --> 00:05:01,987
 E agora havia sal,
 remédios e um helicóptero.
 
-90
-00:05:25,623 --> 00:05:28,257
+88
+00:05:01,997 --> 00:05:04,584
 Parecia que a parte difícil tinha acabado.
 
-91
-00:05:28,297 --> 00:05:31,057
+89
+00:05:04,624 --> 00:05:07,244
 Três anos depois, três
 deles estavam mortos.
 
-92
-00:05:31,097 --> 00:05:35,946
+90
+00:05:07,284 --> 00:05:12,023
 No começo, tudo vai muito bem. Eles
 descem para visitar o acampamento.
 
-93
-00:05:35,956 --> 00:05:40,597
+91
+00:05:12,033 --> 00:05:16,568
 E o que mais espanta Karp não é uma
 máquina. É uma sacola plástica.
 
-94
-00:05:40,607 --> 00:05:44,692
+92
+00:05:16,578 --> 00:05:20,570
 Senhor, ele diz, o que foram
 inventar. É vidro, mas amassa.
 
-95
-00:05:44,732 --> 00:05:49,055
+93
+00:05:20,610 --> 00:05:24,782
 Então, no outono de 1981, o
 irmão de Agafia, Dmitry, adoece.
 
-96
-00:05:49,065 --> 00:05:50,138
+94
+00:05:24,792 --> 00:05:25,828
 São os pulmões.
 
-97
-00:05:50,148 --> 00:05:54,904
+95
+00:05:25,838 --> 00:05:30,428
 Os geólogos se oferecem para levá-lo
 de helicóptero a um hospital,
 
-98
-00:05:54,914 --> 00:05:57,792
+96
+00:05:30,438 --> 00:05:33,216
 e ele diz não. Isso não nos é permitido.
 
-99
-00:05:57,832 --> 00:06:01,375
+97
+00:05:33,256 --> 00:05:36,729
 Ele morre em 6 de outubro.
 Savin, o irmão mais velho,
 
-100
-00:06:01,385 --> 00:06:05,800
+98
+00:05:36,739 --> 00:05:41,066
 morre em 20 de dezembro. E a irmã
 deles, Natalia, dez dias depois.
 
-101
-00:06:05,840 --> 00:06:09,894
+99
+00:05:41,106 --> 00:05:45,016
 Então fomos nós? Um médico que
 estudou a família achava que sim.
 
-102
-00:06:09,904 --> 00:06:14,148
+100
+00:05:45,026 --> 00:05:49,119
 Tinham ficado sozinhos por tanto
 tempo que seus corpos nunca haviam
 
-103
-00:06:14,158 --> 00:06:15,862
+101
+00:05:49,129 --> 00:05:50,773
 conhecido os nossos germes.
 
-104
-00:06:15,872 --> 00:06:19,418
+102
+00:05:50,783 --> 00:05:54,203
 Outros dizem que foi uma vida
 inteira com aquela comida,
 
-105
-00:06:19,428 --> 00:06:21,894
+103
+00:05:54,213 --> 00:05:56,592
 e ninguém consegue provar. Mas, no fim,
 
-106
-00:06:21,904 --> 00:06:25,958
+104
+00:05:56,602 --> 00:06:00,511
 Natalia olhou para a irmã mais
 nova e disse: tenho pena de você.
 
-107
-00:06:25,968 --> 00:06:27,418
+105
+00:06:00,521 --> 00:06:01,920
 Você vai ficar sozinha.
 
-108
-00:06:27,458 --> 00:06:31,214
+106
+00:06:01,960 --> 00:06:05,627
 Levou pouco mais de seis
 anos. Numa manhã de inverno,
 
-109
-00:06:31,224 --> 00:06:36,258
+107
+00:06:05,637 --> 00:06:10,552
 Agafia acorda antes de clarear, porque
 a cabana está silenciosa demais.
 
-110
-00:06:36,268 --> 00:06:39,456
+108
+00:06:10,562 --> 00:06:13,674
 O pai parou de respirar.
 E é 16 de fevereiro.
 
-111
-00:06:39,466 --> 00:06:42,724
+109
+00:06:13,684 --> 00:06:16,865
 Vinte e sete anos depois
 da mãe, no mesmo dia.
 
-112
-00:06:42,764 --> 00:06:43,901
+110
+00:06:16,905 --> 00:06:18,017
 Então ela reza.
 
-113
-00:06:43,911 --> 00:06:49,103
+111
+00:06:18,027 --> 00:06:23,102
 Pega um par de esquis e parte pelo
 rio congelado para avisar alguém.
 
-114
-00:06:49,113 --> 00:06:54,381
+112
+00:06:23,112 --> 00:06:28,261
 São vinte e cinco quilômetros, e ela
 leva oito horas. E quando chega,
 
-115
-00:06:54,391 --> 00:06:59,277
+113
+00:06:28,271 --> 00:06:33,047
 todos dizem a mesma coisa. Você
 não pode voltar para lá sozinha.
 
-116
-00:06:59,317 --> 00:07:03,894
+114
+00:06:33,087 --> 00:06:37,458
 E era de esperar que ela concordasse.
 Porque, alguns anos antes,
 
-117
-00:07:03,904 --> 00:07:08,123
+115
+00:06:37,468 --> 00:06:41,496
 ela tinha feito algo que ninguém
 esperava. O pai disse não,
 
-118
-00:07:08,133 --> 00:07:12,997
+116
+00:06:41,506 --> 00:06:46,151
 e ela foi mesmo assim. Disse a ele:
 quero ver como as pessoas vivem.
 
-119
-00:07:13,037 --> 00:07:17,482
+117
+00:06:46,191 --> 00:06:50,511
 Ela pegou um avião, depois um trem.
 E não conseguia acreditar na cidade.
 
-120
-00:07:17,492 --> 00:07:20,143
+118
+00:06:50,521 --> 00:06:53,098
 Há tanta gente quanto
 mosquitos, ela disse.
 
-121
-00:07:20,153 --> 00:07:22,865
+119
+00:06:53,108 --> 00:06:55,744
 Imagine quantas batatas
 eles devem precisar.
 
-122
-00:07:22,905 --> 00:07:27,044
+120
+00:06:55,784 --> 00:06:59,678
 Ela adorou. Até escreveu
 que, quando o pai se fosse,
 
-123
-00:07:27,054 --> 00:07:32,629
+121
+00:06:59,688 --> 00:07:04,934
 iria morar com os parentes. Então,
 quando ele morreu, vieram buscá-la.
 
-124
-00:07:32,639 --> 00:07:34,065
+122
+00:07:04,944 --> 00:07:06,286
 E ela não quis ir.
 
-125
-00:07:34,105 --> 00:07:35,747
+123
+00:07:06,326 --> 00:07:07,924
 Se você perguntar por quê,
 
-126
-00:07:35,757 --> 00:07:39,242
+124
+00:07:07,934 --> 00:07:11,326
 ela dirá que o nosso ar e a
 nossa água a deixam doente.
 
-127
-00:07:39,252 --> 00:07:43,880
+125
+00:07:11,336 --> 00:07:15,842
 E que o pai nunca lhe deu a bênção
 para partir, e sem ela, ela não parte.
 
-128
-00:07:43,920 --> 00:07:48,733
+126
+00:07:15,882 --> 00:07:20,431
 Mas eu acho que há outra coisa, e
 tem a ver com onde está aquela luz.
 
-129
-00:07:48,743 --> 00:07:52,228
+127
+00:07:20,441 --> 00:07:23,735
 Porque não é a cabana que
 os geólogos encontraram.
 
-130
-00:07:52,268 --> 00:07:57,335
+128
+00:07:23,775 --> 00:07:28,716
 Pouco antes de o pai morrer, Agafia
 levou os dois para a beira do rio,
 
-131
-00:07:57,345 --> 00:08:01,977
+129
+00:07:28,726 --> 00:07:33,242
 para um lugar onde uma velha horta
 tinha voltado a ser floresta.
 
-132
-00:08:01,987 --> 00:08:06,401
+130
+00:07:33,252 --> 00:07:37,556
 Era o lugar de onde tinham fugido
 em 1945. É onde ela nasceu.
 
-133
-00:08:06,441 --> 00:08:10,669
+131
+00:07:37,596 --> 00:07:41,743
 Então todas aquelas pessoas dizendo
 para ela voltar para casa tinham
 
-134
-00:08:10,679 --> 00:08:12,102
+132
+00:07:41,753 --> 00:07:43,149
 entendido ao contrário.
 
-135
-00:08:12,112 --> 00:08:15,904
+133
+00:07:43,159 --> 00:07:46,878
 Olhamos para aquela luz e vemos
 alguém perdido numa floresta.
 
-136
-00:08:15,914 --> 00:08:19,705
+134
+00:07:46,888 --> 00:07:50,607
 E ela é a única nesta história
 que sabe exatamente onde está.
 
-137
-00:08:19,745 --> 00:08:22,694
+135
+00:07:50,647 --> 00:07:53,482
 Hoje ela tem uma casa
 mais nova e um telefone,
 
-138
-00:08:22,704 --> 00:08:25,395
+136
+00:07:53,492 --> 00:07:56,079
 e os guardas florestais passam para vê-la.
 
-139
-00:08:25,405 --> 00:08:28,739
+137
+00:07:56,089 --> 00:07:59,295
 Mas este ano a floresta não
 foi gentil. Em setembro,
 
-140
-00:08:28,749 --> 00:08:32,727
+138
+00:07:59,305 --> 00:08:03,129
 um urso avançou contra ela e
 parou a uns vinte metros. Depois,
 
-141
-00:08:32,737 --> 00:08:35,557
+139
+00:08:03,139 --> 00:08:05,850
 o homem que a ajudava
 teve que ir para casa.
 
-142
-00:08:35,597 --> 00:08:38,289
+140
+00:08:05,890 --> 00:08:08,493
 Então, enquanto terminamos este filme,
 
-143
-00:08:38,299 --> 00:08:42,200
+141
+00:08:08,503 --> 00:08:12,276
 nos últimos dias de dezembro
 de 2026, ela está sozinha.
 
-144
-00:08:42,210 --> 00:08:46,182
+142
+00:08:12,286 --> 00:08:16,127
 Faz vinte graus negativos, e
 ela tenta economizar lenha.
 
-145
-00:08:46,192 --> 00:08:51,017
+143
+00:08:16,137 --> 00:08:20,803
 O padre disse para ela se agasalhar
 bem e manter os gatos por perto.
 
-146
-00:08:51,057 --> 00:08:53,663
+144
+00:08:20,843 --> 00:08:23,379
 Estão procurando alguém
 para ficar com ela.
 
-147
-00:08:53,673 --> 00:08:57,009
+145
+00:08:23,389 --> 00:08:26,636
 Vamos continuar de olho naquela
 luz. Então inscreva-se,
 
-148
-00:08:57,019 --> 00:08:59,382
+146
+00:08:26,646 --> 00:08:28,945
 e contaremos como termina este inverno.
 
-149
-00:08:59,422 --> 00:09:04,944
+147
+00:08:28,985 --> 00:08:34,432
 E me diga uma coisa. Se você tivesse
 crescido lá e depois visto tudo isto,
 
-150
-00:09:04,954 --> 00:09:07,112
+148
+00:08:34,442 --> 00:08:36,570
 o que teria feito você ficar?
 

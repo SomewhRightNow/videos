@@ -1,12 +1,12 @@
 # taiga1 altyazi cevirileri 2/3
 T2={
-'de':"""Irgendwo in diesem Wald brennt heute Nacht ein Licht.
-Es führt keine Straße dorthin. Das nächste Dorf ist rund zweihundertfünfzig Kilometer entfernt. Und neben diesem Licht sitzt eine Frau. Sie ist einundachtzig, und außer ihr ist niemand im Haus.
-Vor ein paar Wochen kam ein Wolf bis an ihre Tür. Also schoss sie, um ihn zu verscheuchen, und zog einer Vogelscheuche ein rotes Hemd an, damit der Wolf denkt, da draußen sei noch jemand.
-Ist aber nicht.
-Und das verstehe ich nicht. Sie hat sich nicht verirrt. Sie hat unsere Welt gesehen. Man hat sie angefleht, in ein warmes Haus zu ziehen, mit Nachbarn. Sie ging hin, sah es sich an, und dann kam sie hierher zurück.
+'de':"""Das ist kein Mensch. Es ist eine Vogelscheuche in einem roten Hemd. Und sie steht nicht wegen der Vögel da.
+Vor ein paar Wochen kam ein Wolf bis an diese Tür. Also gab die Frau im Haus einen Schuss ab und stellte dann das da draußen auf, damit der Wolf denkt, sie sei nicht allein.
+Sie ist es.
+Sie ist einundachtzig. Das Licht gehört ihr. Es führt keine Straße dorthin, und das nächste Dorf ist rund zweihundertfünfzig Kilometer entfernt.
+Aber sie hat sich nicht verirrt. Sie hat unsere Welt gesehen. Man hat sie angefleht, dort zu leben. Sie ging hin, sah es sich an, und dann kam sie hierher zurück.
 Was ist also da draußen? Es beginnt mit einem Piloten, der hinunterschaut und etwas sieht, das es nicht geben dürfte.
-Es ist der Sommer 1978. Ein Hubschrauber fliegt über die Berge im Süden Sibiriens und sucht einen Landeplatz für ein Team von Geologen. Und da unten ist nichts. Nur Bäume, tagelang, in jede Richtung.
+Es ist der Sommer 1978. Ein Hubschrauber fliegt über die Berge im Süden Sibiriens und sucht einen Landeplatz für ein Team von Geologen. Nur Bäume, tagelang, in jede Richtung.
 Dann, hoch oben an einem Hang, sieht der Pilot gerade Linien. Jemand hat einen Garten angelegt. Aber hier lebt niemand. Wer baut dann Kartoffeln an?
 Vier der Geologen packen ein paar Geschenke ein und gehen bergauf. Und für alle Fälle prüft die Leiterin die Pistole an ihrer Hüfte.
 Zuerst finden sie einen Pfad. Dann einen Gehstock, an einen Baum gelehnt. Und dann eine Hütte. Sie ist schwarz vor Alter, und das einzige Fenster ist so groß wie eine Hosentasche. Und die Tür geht auf.
@@ -15,7 +15,7 @@ Drinnen ist es stockdunkel, und dann fängt jemand an zu weinen. Es sind seine z
 Später am Feuer bieten die Geologen ihnen Brot an. Habt ihr das schon mal gegessen? Und der alte Mann sagt: Ich schon. Sie nicht. Sie haben es noch nie gesehen.
 Wovor muss man also fliehen, um Kinder großzuziehen, die nie Brot gesehen haben?
 Er hieß Karp Lykow, und seine Familie waren Altgläubige, russische Christen, die sich seit dreihundert Jahren von allen fernhielten. In den Dreißigerjahren funktionierte das nicht mehr. Eine Patrouille erschoss seinen Bruder, direkt vor seinen Augen. Also nahm Karp seine Frau Akulina, die Kinder und etwas Saatgut und verschwand im Wald.
-Man hört oft, dass sie vierzig Jahre lang niemand mehr sah. Das stimmt nicht ganz. Im Herbst 1945 trat eine Gruppe Bewaffneter aus den Bäumen, auf der Suche nach Deserteuren. Sie stellten ein paar Fragen und gingen wieder.
+Im Herbst 1945 trat eine Gruppe Bewaffneter aus den Bäumen, auf der Suche nach Deserteuren. Sie stellten ein paar Fragen und gingen wieder.
 Aber für Karp reichte das. Kaum waren sie über den Hügel, grub die Familie die Kartoffeln aus. In drei Wochen trugen sie alles, was sie hatten, hinauf in die Berge. Das Essen, die Werkzeuge und ein kleines Mädchen.
 Sie hieß Agafja. Und sie ist es, die heute Nacht neben diesem Licht sitzt.
 Wie wächst man also an einem Ort auf, wo man nicht eine einzige Sache kaufen kann?
@@ -28,7 +28,7 @@ Es war Schnee, und dann ein Frost, der fast alles tötete, was sie gepflanzt hat
 Am 16. Februar 1961 starb sie. Ihre letzten Worte waren: Wie werdet ihr ohne mich zurechtkommen? Merk dir dieses Datum, denn es kommt wieder.
 In jenem Frühjahr aßen sie Stroh. Sie aßen Rinde und ihre Lederschuhe. Und der Roggen war weg, jedes einzelne Korn. Selbst wenn sie überlebten, würde es also nie wieder Getreide geben.
 Und dann wuchs mitten in den Erbsen etwas, das niemand gepflanzt hatte. Ein einziger Roggenhalm.
-Sie bauten einen Zaun darum und bewachten ihn Tag und Nacht vor Mäusen und Streifenhörnchen. Fünf erwachsene Menschen, die bei einer einzigen Pflanze Wache hielten.
+Sie bauten einen Zaun darum und bewachten ihn Tag und Nacht. Fünf erwachsene Menschen, die bei einer einzigen Pflanze Wache hielten.
 Er gab ihnen achtzehn Körner. Sie wickelten sie in ein trockenes Tuch, legten sie in ein winziges Kästchen und hängten es an die Decke, wie einen Schatz. Und es dauerte vier Jahre, bis sie sich erlaubten, etwas davon zu kochen.
 Das sind also die Menschen, die die Geologen in dieser Hütte fanden. Und jetzt gab es Salz und Medizin und einen Hubschrauber. Man sollte meinen, das Schwerste sei vorbei.
 Drei Jahre später waren drei von ihnen tot.
@@ -49,13 +49,13 @@ Heute hat sie ein neueres Haus und ein Telefon, und die Ranger schauen nach ihr.
 Während wir diesen Film fertigstellen, in den letzten Dezembertagen 2026, ist sie also allein. Es sind minus zwanzig Grad, und sie versucht, Brennholz zu sparen. Ihr Priester sagte ihr, sie solle sich warm anziehen und die Katzen nah bei sich halten.
 Man sucht jemanden, der zu ihr geht und bei ihr bleibt. Wir behalten dieses Licht im Auge. Also abonniere, und wir erzählen dir, wie dieser Winter ausgeht.
 Und sag mir eins. Wenn du da draußen aufgewachsen wärst und dann all das hier gesehen hättest, was hätte dich zum Bleiben gebracht?""",
-'fr':"""Quelque part dans cette forêt, cette nuit, il y a une lumière allumée.
-Aucune route n'y mène. Le village le plus proche est à environ deux cent cinquante kilomètres. Et assise à côté de cette lumière, il y a une femme. Elle a quatre-vingt-un ans, et il n'y a personne d'autre dans la maison.
-Il y a quelques semaines, un loup est venu jusqu'à sa porte. Alors elle a tiré un coup de feu pour l'effrayer, et elle a mis une chemise rouge à un épouvantail, pour que le loup croie qu'il y avait quelqu'un d'autre.
-Il n'y a personne.
-Et voilà ce que je ne comprends pas. Elle n'est pas perdue. Elle a vu notre monde. On l'a suppliée de venir vivre dans une maison chauffée, avec des voisins. Elle y est allée, elle a regardé, et puis elle est revenue à ça.
+'fr':"""Ce n'est pas une personne. C'est un épouvantail, en chemise rouge. Et il n'est pas là pour les oiseaux.
+Il y a quelques semaines, un loup est venu jusqu'à cette porte. Alors la femme à l'intérieur a tiré un coup de feu, puis elle a mis ça dehors, pour que le loup croie qu'elle n'était pas seule.
+Elle l'est.
+Elle a quatre-vingt-un ans. Cette lumière est la sienne. Aucune route n'y mène, et le village le plus proche est à environ deux cent cinquante kilomètres.
+Mais elle n'est pas perdue. Elle a vu notre monde. On l'a suppliée de venir y vivre. Elle y est allée, elle a regardé, et puis elle est revenue à ça.
 Alors qu'est-ce qu'il y a là-bas ? Tout commence avec un pilote qui regarde en bas et voit quelque chose qui ne devrait pas exister.
-C'est l'été 1978. Un hélicoptère survole les montagnes du sud de la Sibérie, à la recherche d'un endroit où déposer une équipe de géologues. Et il n'y a rien en bas. Que des arbres, pendant des jours, dans toutes les directions.
+C'est l'été 1978. Un hélicoptère survole les montagnes du sud de la Sibérie, à la recherche d'un endroit où déposer une équipe de géologues. Que des arbres, pendant des jours, dans toutes les directions.
 Puis, en haut d'une pente, le pilote voit des lignes droites. Quelqu'un a creusé un jardin. Mais personne ne vit ici. Alors qui fait pousser des pommes de terre ?
 Quatre des géologues prennent quelques cadeaux et se mettent à grimper. Et au cas où, la femme qui dirige l'équipe vérifie le pistolet à sa hanche.
 D'abord, ils trouvent un sentier. Puis un bâton de marche, appuyé contre un arbre. Et puis une cabane. Elle est noire de vieillesse, et sa seule fenêtre a la taille d'une poche. Et la porte s'ouvre.
@@ -64,7 +64,7 @@ Il fait noir comme dans un four, et puis quelqu'un se met à pleurer. Ce sont se
 Plus tard, près du feu, les géologues leur offrent du pain. Vous en avez déjà mangé ? Et le vieil homme dit : moi, oui. Elles, non. Elles n'en ont même jamais vu.
 Alors que faut-il fuir pour élever des enfants qui n'ont jamais vu de pain ?
 Il s'appelait Karp Lykov, et sa famille était de vieux-croyants, des chrétiens russes qui se tenaient à l'écart de tout le monde depuis trois cents ans. Dans les années trente, ça n'a plus suffi. Une patrouille a abattu son frère, juste devant lui. Alors Karp a pris sa femme, Akoulina, leurs enfants, quelques graines, et il a disparu dans la forêt.
-On entend souvent que personne ne les a revus pendant quarante ans. Ce n'est pas tout à fait vrai. À l'automne 1945, un groupe d'hommes armés est sorti des arbres, à la recherche de déserteurs. Ils ont posé quelques questions, et ils sont repartis.
+À l'automne 1945, un groupe d'hommes armés est sorti des arbres, à la recherche de déserteurs. Ils ont posé quelques questions, et ils sont repartis.
 Mais pour Karp, c'était assez. À peine avaient-ils passé la colline que la famille déterrait les pommes de terre. En trois semaines, ils ont tout porté là-haut, dans la montagne. La nourriture, les outils, et une petite fille.
 Elle s'appelait Agafia. Et c'est elle qui est assise près de cette lumière cette nuit.
 Alors comment grandit-on dans un endroit où l'on ne peut pas acheter une seule chose ?
@@ -77,7 +77,7 @@ C'était de la neige, puis un gel qui a tué presque tout ce qu'ils avaient plan
 Le 16 février 1961, elle est morte. Ses derniers mots ont été : comment allez-vous faire sans moi ? Retiens cette date, parce qu'elle revient.
 Ce printemps-là, ils ont mangé de la paille. Ils ont mangé de l'écorce, et leurs chaussures en cuir. Et le seigle avait disparu, jusqu'à la dernière graine. Même s'ils survivaient, il n'y aurait donc plus jamais de céréales.
 Et puis, au milieu des pois, quelque chose a poussé que personne n'avait planté. Un seul épi de seigle.
-Ils ont construit une clôture autour et l'ont gardé, jour et nuit, contre les souris et les tamias. Cinq adultes montant la garde pour une seule plante.
+Ils ont construit une clôture autour et l'ont gardé, jour et nuit. Cinq adultes montant la garde pour une seule plante.
 Il leur a donné dix-huit grains. Ils les ont enveloppés dans un tissu sec, mis dans une minuscule boîte et suspendus au plafond, comme un trésor. Et il a fallu quatre ans avant qu'ils s'autorisent à en cuire.
 Voilà donc les gens que les géologues ont trouvés dans cette cabane. Et maintenant il y avait du sel, des médicaments et un hélicoptère. On croirait que le plus dur était passé.
 Trois ans plus tard, trois d'entre eux étaient morts.
@@ -98,13 +98,13 @@ Aujourd'hui, elle a une maison plus récente et un téléphone, et les gardes pa
 Alors, pendant que nous terminons ce film, dans les derniers jours de décembre 2026, elle est seule. Il fait moins vingt, et elle essaie d'économiser le bois. Son prêtre lui a dit de bien se couvrir et de garder les chats près d'elle.
 On cherche quelqu'un pour aller vivre à ses côtés. Nous garderons un œil sur cette lumière. Alors abonne-toi, et nous te raconterons comment finit cet hiver.
 Et dis-moi une chose. Si tu avais grandi là-bas, et qu'ensuite tu avais vu tout ça, qu'est-ce qui t'aurait fait rester ?""",
-'id':"""Di suatu tempat di hutan ini, malam ini, ada sebuah lampu yang menyala.
-Tidak ada jalan ke sana. Desa terdekat jaraknya sekitar dua ratus lima puluh kilometer. Dan di samping lampu itu duduk seorang perempuan. Usianya delapan puluh satu tahun, dan tidak ada orang lain di rumah itu.
-Beberapa minggu lalu, seekor serigala datang sampai ke pintunya. Jadi ia menembakkan senapan untuk menakutinya, lalu memakaikan kemeja merah pada orang-orangan, supaya serigala itu mengira ada orang lain di sana.
-Tidak ada.
-Dan inilah yang tidak kupahami. Ia tidak tersesat. Ia pernah melihat dunia kita. Orang-orang memohon agar ia tinggal di rumah yang hangat, dengan tetangga. Ia pergi, ia melihat-lihat, lalu ia kembali ke sini.
+'id':"""Itu bukan orang. Itu orang-orangan sawah, berkemeja merah. Dan ia tidak dipasang untuk mengusir burung.
+Beberapa minggu lalu, seekor serigala datang sampai ke pintu ini. Jadi perempuan di dalam menembakkan senapan, lalu memasang itu di luar, supaya serigala mengira ia tidak sendirian.
+Ia sendirian.
+Usianya delapan puluh satu tahun. Lampu itu miliknya. Tidak ada jalan ke sana, dan desa terdekat jaraknya sekitar dua ratus lima puluh kilometer.
+Tapi ia tidak tersesat. Ia pernah melihat dunia kita. Orang-orang memohon agar ia tinggal di sana. Ia pergi, ia melihat-lihat, lalu ia kembali ke sini.
 Jadi ada apa di luar sana? Semuanya dimulai dari seorang pilot yang melihat ke bawah dan menemukan sesuatu yang seharusnya tidak ada.
-Musim panas 1978. Sebuah helikopter terbang di atas pegunungan di selatan Siberia, mencari tempat untuk mendaratkan tim ahli geologi. Dan di bawah sana tidak ada apa-apa. Hanya pohon, berhari-hari, ke segala arah.
+Musim panas 1978. Sebuah helikopter terbang di atas pegunungan di selatan Siberia, mencari tempat untuk mendaratkan tim ahli geologi. Hanya pohon, berhari-hari, ke segala arah.
 Lalu, tinggi di sebuah lereng, pilot melihat garis-garis lurus. Seseorang telah membuat kebun. Tapi tidak ada yang tinggal di sini. Jadi siapa yang menanam kentang?
 Empat ahli geologi mengemas beberapa hadiah dan mulai mendaki. Dan untuk berjaga-jaga, perempuan yang memimpin memeriksa pistol di pinggangnya.
 Pertama, mereka menemukan jalan setapak. Lalu sebuah tongkat, bersandar di pohon. Dan kemudian sebuah gubuk. Warnanya hitam karena tua, dan satu-satunya jendela hanya seukuran saku. Lalu pintunya terbuka.
@@ -113,7 +113,7 @@ Di dalam gelap gulita, lalu ada yang mulai menangis. Itu kedua putrinya. Salah s
 Kemudian, di dekat api, para ahli geologi menawari mereka roti. Pernah makan ini? Dan lelaki tua itu berkata, aku pernah. Mereka belum. Mereka bahkan belum pernah melihatnya.
 Jadi apa yang harus kau hindari, sampai membesarkan anak-anak yang belum pernah melihat roti?
 Namanya Karp Lykov, dan keluarganya adalah kaum Percaya Lama, orang Kristen Rusia yang sudah tiga ratus tahun menjauh dari semua orang. Pada tahun 1930-an, cara itu tak lagi berhasil. Sebuah patroli menembak saudaranya, tepat di depan matanya. Maka Karp membawa istrinya, Akulina, anak-anak mereka, dan beberapa benih, lalu menghilang ke dalam hutan.
-Kau akan sering mendengar bahwa tak ada yang melihat mereka lagi selama empat puluh tahun. Itu tidak sepenuhnya benar. Pada musim gugur 1945, sekelompok pria bersenjata muncul dari pepohonan, mencari tentara yang membelot. Mereka bertanya beberapa hal, lalu pergi.
+Pada musim gugur 1945, sekelompok pria bersenjata muncul dari pepohonan, mencari tentara yang membelot. Mereka bertanya beberapa hal, lalu pergi.
 Tapi bagi Karp, itu sudah cukup. Begitu mereka lenyap di balik bukit, keluarga itu langsung menggali kentang. Dalam tiga minggu, mereka memikul semua yang mereka punya naik ke gunung. Makanan, perkakas, dan seorang bayi perempuan.
 Namanya Agafia. Dan dialah yang duduk di samping lampu itu malam ini.
 Jadi bagaimana rasanya tumbuh di tempat di mana kau tak bisa membeli satu barang pun?
@@ -126,7 +126,7 @@ Itu salju, lalu embun beku yang membunuh hampir semua yang mereka tanam. Di teng
 Pada 16 Februari 1961, ia meninggal. Kata-kata terakhirnya: bagaimana kalian akan bertahan tanpaku? Ingat tanggal itu, karena ia akan kembali.
 Musim semi itu, mereka makan jerami. Mereka makan kulit kayu, dan sepatu kulit mereka. Dan gandum hitamnya habis, sampai benih terakhir. Jadi kalaupun mereka selamat, takkan pernah ada gandum lagi.
 Lalu, di tengah-tengah kacang polong, tumbuh sesuatu yang tak ditanam siapa pun. Satu batang gandum hitam.
-Mereka membangun pagar di sekelilingnya dan menjaganya siang dan malam, dari tikus dan tupai. Lima orang dewasa, berjaga demi satu tanaman.
+Mereka membangun pagar di sekelilingnya dan menjaganya siang dan malam. Lima orang dewasa, berjaga demi satu tanaman.
 Tanaman itu memberi mereka delapan belas butir. Mereka membungkusnya dengan kain kering, menaruhnya di kotak mungil, dan menggantungnya di langit-langit, seperti harta karun. Dan butuh empat tahun sebelum mereka mengizinkan diri memasaknya.
 Jadi itulah orang-orang yang ditemukan para ahli geologi di gubuk itu. Dan sekarang ada garam, obat, dan helikopter. Kau pasti mengira bagian tersulit sudah lewat.
 Tiga tahun kemudian, tiga dari mereka meninggal.

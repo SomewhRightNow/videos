@@ -1,12 +1,12 @@
 # taiga1 altyazi cevirileri 1/3: satir sirasi script.py ile ayni (49 satir)
 T1={
-'tr':"""Bu gece, bu ormanın bir yerinde bir ışık yanıyor.
-Oraya giden yol yok. En yakın köy yaklaşık iki yüz elli kilometre uzakta. Ve o ışığın yanında bir kadın oturuyor. Seksen bir yaşında ve evde ondan başka kimse yok.
-Birkaç hafta önce bir kurt kapısına kadar geldi. O da korkutmak için tüfekle ateş etti ve bir korkuluğa kırmızı gömlek giydirdi ki kurt orada başka biri var sansın.
-Yok.
-İşte benim anlamadığım şu. Kaybolmuş değil. Bizim dünyamızı gördü. İnsanlar ona gel, sıcak bir evde, komşularınla yaşa diye yalvardı. Gitti, baktı ve sonra buraya geri döndü.
+'tr':"""Bu bir insan değil. Bu bir korkuluk, üstünde kırmızı bir gömlek var. Ve kuşlar için orada değil.
+Birkaç hafta önce bir kurt bu kapıya kadar geldi. İçerideki kadın tüfekle ateş etti, sonra da şunu dışarı dikti ki kurt yalnız olmadığını sansın.
+Ama yalnız.
+Seksen bir yaşında. O ışık onun. Oraya giden yol yok ve en yakın köy yaklaşık iki yüz elli kilometre uzakta.
+Ama kaybolmuş değil. Bizim dünyamızı gördü. İnsanlar gelip orada yaşasın diye yalvardı. Gitti, baktı ve sonra buraya geri döndü.
 Peki orada ne var? Hikâye, aşağı bakıp orada olmaması gereken bir şey gören bir pilotla başlıyor.
-1978 yazı. Bir helikopter Sibirya'nın güneyindeki dağların üstünde uçuyor, bir jeolog ekibini indirecek yer arıyor. Aşağıda hiçbir şey yok. Hangi yöne baksan günlerce ağaç.
+1978 yazı. Bir helikopter Sibirya'nın güneyindeki dağların üstünde uçuyor, bir jeolog ekibini indirecek yer arıyor. Hangi yöne baksan günlerce ağaç.
 Sonra, yamacın yukarısında pilot düz çizgiler görüyor. Biri bahçe kazmış. Ama burada kimse yaşamıyor. O zaman patatesleri kim yetiştiriyor?
 Jeologlardan dördü birkaç hediye alıp yokuş yukarı yürümeye başlıyor. Ve ne olur ne olmaz diye, ekibin başındaki kadın belindeki tabancayı yokluyor.
 Önce bir patika buluyorlar. Sonra ağaca dayanmış bir baston. Ve sonra bir kulübe. Yıllardan kararmış, tek penceresi bir cep kadar. Ve kapı açılıyor.
@@ -15,7 +15,7 @@ Yaşlı bir adam çıkıyor. Yalınayak, üstünde çuvaldan bir gömlek. Bir da
 Daha sonra ateşin başında jeologlar onlara ekmek uzatıyor. Hiç bundan yediniz mi? Yaşlı adam, ben yedim diyor. Onlar yemedi. Hayatlarında görmediler bile.
 Peki insan neyden kaçar ki ekmeği hiç görmemiş çocuklar büyütsün?
 Adı Karp Lıkov'du. Ailesi Eski İnananlar'dandı, üç yüz yıldır herkesten uzak durmaya çalışan Rus Hristiyanlar. 1930'larda bu artık işe yaramadı. Bir devriye kardeşini gözünün önünde vurdu. Karp da karısı Akulina'yı, çocuklarını ve biraz tohum aldı ve ormanda kayboldu.
-Kırk yıl boyunca onları kimsenin görmediğini çok duyarsın. Bu pek doğru değil. 1945 sonbaharında ağaçların arasından silahlı bir grup çıktı, asker kaçağı arıyorlardı. Birkaç soru sorup gittiler.
+1945 sonbaharında ağaçların arasından silahlı bir grup çıktı, asker kaçağı arıyorlardı. Birkaç soru sorup gittiler.
 Ama Karp için bu yetti. Adamlar tepeyi aşar aşmaz aile patatesleri sökmeye başladı. Üç haftada nesi var nesi yoksa dağların yukarısına taşıdılar. Yiyeceği, aletleri ve bir kız bebeği.
 Adı Agafya'ydı. Bu gece o ışığın yanında oturan da o.
 Peki tek bir şey bile satın alamadığın bir yerde nasıl büyünür?
@@ -28,7 +28,7 @@ Kardı. Ardından gelen don, ektikleri neredeyse her şeyi öldürdü. O kışı
 16 Şubat 1961'de öldü. Son sözleri şuydu: Bensiz nasıl yapacaksınız? O tarihi aklında tut, çünkü geri dönecek.
 O bahar saman yediler. Ağaç kabuğu ve deri ayakkabılarını yediler. Çavdar da bitmişti, tek tohum kalmamıştı. Yani hayatta kalsalar bile bir daha asla tahılları olmayacaktı.
 Sonra bezelyelerin ortasında kimsenin ekmediği bir şey çıktı. Tek bir çavdar sapı.
-Etrafına çit çektiler ve gece gündüz farelerden, sincaplardan korudular. Beş koca insan tek bir bitkinin başında nöbet tuttu.
+Etrafına çit çektiler ve gece gündüz korudular. Beş koca insan tek bir bitkinin başında nöbet tuttu.
 Onlara on sekiz tane verdi. Kuru bir beze sarıp minicik bir kutuya koydular ve hazine gibi tavana astılar. İlk kez pişirmelerine ise dört yıl vardı.
 İşte jeologların o kulübede bulduğu insanlar bunlardı. Artık tuz vardı, ilaç vardı, helikopter vardı. Zor kısım bitti sanırsın.
 Üç yıl sonra üçü ölmüştü.
@@ -49,13 +49,13 @@ Bugünlerde daha yeni bir evi ve bir telefonu var, korucular da uğrayıp bakıy
 Bu filmi bitirirken, Aralık 2026'nın son günlerinde, tek başına. Dışarısı eksi yirmi ve odununu idareli kullanıyor. Rahibi ona sıkı giyin, kedileri de yanından ayırma dedi.
 Yanına gidip kalacak birini arıyorlar. O ışığı izlemeye devam edeceğiz. Abone ol, bu kışın nasıl bittiğini anlatalım.
 Bir de şunu söyle. Orada büyümüş olsaydın ve sonra bütün bunları görseydin, seni burada ne tutardı?""",
-'pt':"""Em algum lugar desta floresta, esta noite, há uma luz acesa.
-Não há estrada até lá. A aldeia mais próxima fica a uns duzentos e cinquenta quilômetros. E sentada ao lado dessa luz há uma mulher. Ela tem oitenta e um anos, e não há mais ninguém na casa.
-Há poucas semanas, um lobo chegou até a porta dela. Então ela deu um tiro para assustá-lo e vestiu um espantalho com uma camisa vermelha, para o lobo achar que havia mais alguém ali.
-Não há.
-E é isto que eu não entendo. Ela não está perdida. Ela viu o nosso mundo. Imploraram para que viesse morar numa casa aquecida, com vizinhos. Ela foi, deu uma olhada e depois voltou para isto.
+'pt':"""Isto não é uma pessoa. É um espantalho, de camisa vermelha. E não está ali por causa dos pássaros.
+Há poucas semanas, um lobo chegou até esta porta. Então a mulher lá dentro deu um tiro, e depois pôs aquilo lá fora, para o lobo achar que ela não estava sozinha.
+Ela está.
+Ela tem oitenta e um anos. Aquela luz é dela. Não há estrada até lá, e a aldeia mais próxima fica a uns duzentos e cinquenta quilômetros.
+Mas ela não está perdida. Ela viu o nosso mundo. Imploraram para que viesse morar nele. Ela foi, deu uma olhada e depois voltou para isto.
 Então o que há lá? Tudo começa com um piloto, olhando para baixo e vendo algo que não deveria existir.
-É o verão de 1978. Um helicóptero sobrevoa as montanhas do sul da Sibéria, procurando um lugar para pousar uma equipe de geólogos. E não há nada lá embaixo. Só árvores, por dias, em todas as direções.
+É o verão de 1978. Um helicóptero sobrevoa as montanhas do sul da Sibéria, procurando um lugar para pousar uma equipe de geólogos. Só árvores, por dias, em todas as direções.
 Então, no alto de uma encosta, o piloto vê linhas retas. Alguém cavou uma horta. Mas ninguém mora aqui. Então quem está plantando batatas?
 Quatro dos geólogos juntam uns presentes e começam a subir. E, por via das dúvidas, a mulher que comanda o grupo confere a pistola na cintura.
 Primeiro, encontram uma trilha. Depois um cajado, encostado numa árvore. E então uma cabana. Está preta de tão velha, e a única janela é do tamanho de um bolso. E a porta se abre.
@@ -64,7 +64,7 @@ Lá dentro está um breu, e então alguém começa a chorar. São as duas filhas
 Mais tarde, junto ao fogo, os geólogos oferecem pão. Vocês já comeram isto? E o velho diz: eu já. Elas não. Elas nunca nem viram.
 Então do que é preciso estar fugindo para criar filhos que nunca viram pão?
 Ele se chamava Karp Lykov, e a família era de Velhos Crentes, cristãos russos que havia trezentos anos evitavam todo mundo. Nos anos 1930, isso deixou de funcionar. Uma patrulha matou o irmão dele a tiros, bem na sua frente. Então Karp pegou a esposa, Akulina, os filhos e algumas sementes, e desapareceu na floresta.
-Costumam dizer que ninguém os viu por quarenta anos. Não é bem verdade. No outono de 1945, um grupo de homens armados saiu do meio das árvores, procurando desertores do exército. Fizeram algumas perguntas e foram embora.
+No outono de 1945, um grupo de homens armados saiu do meio das árvores, procurando desertores do exército. Fizeram algumas perguntas e foram embora.
 Mas para Karp aquilo bastou. Assim que eles sumiram atrás do morro, a família já estava desenterrando as batatas. Em três semanas, carregaram tudo o que tinham montanha acima. A comida, as ferramentas e uma bebê.
 Ela se chamava Agafia. E é ela quem está sentada ao lado daquela luz esta noite.
 Então como se cresce num lugar onde não dá para comprar uma única coisa?
@@ -77,7 +77,7 @@ Era neve, e depois uma geada que matou quase tudo o que tinham plantado. No meio
 No dia 16 de fevereiro de 1961, ela morreu. Suas últimas palavras foram: como vocês vão se virar sem mim? Guarde essa data, porque ela volta.
 Naquela primavera, comeram palha. Comeram casca de árvore e os próprios sapatos de couro. E o centeio tinha acabado, até a última semente. Então, mesmo que sobrevivessem, nunca mais haveria grão.
 E então, no meio das ervilhas, nasceu algo que ninguém tinha plantado. Um único pé de centeio.
-Fizeram uma cerca em volta e o vigiaram dia e noite, contra os ratos e os esquilos. Cinco adultos montando guarda por uma planta.
+Fizeram uma cerca em volta e o vigiaram dia e noite. Cinco adultos montando guarda por uma planta.
 Ela deu dezoito grãos. Eles embrulharam num pano seco, puseram numa caixinha e penduraram no teto, como um tesouro. E levou quatro anos até se permitirem cozinhar algum.
 Então foram essas as pessoas que os geólogos encontraram naquela cabana. E agora havia sal, remédios e um helicóptero. Parecia que a parte difícil tinha acabado.
 Três anos depois, três deles estavam mortos.
@@ -98,13 +98,13 @@ Hoje ela tem uma casa mais nova e um telefone, e os guardas florestais passam pa
 Então, enquanto terminamos este filme, nos últimos dias de dezembro de 2026, ela está sozinha. Faz vinte graus negativos, e ela tenta economizar lenha. O padre disse para ela se agasalhar bem e manter os gatos por perto.
 Estão procurando alguém para ficar com ela. Vamos continuar de olho naquela luz. Então inscreva-se, e contaremos como termina este inverno.
 E me diga uma coisa. Se você tivesse crescido lá e depois visto tudo isto, o que teria feito você ficar?""",
-'es':"""En algún lugar de este bosque, esta noite, hay una luz encendida.
-No hay carretera. El pueblo más cercano está a unos doscientos cincuenta kilómetros. Y sentada junto a esa luz hay una mujer. Tiene ochenta y un años, y no hay nadie más en la casa.
-Hace unas semanas, un lobo llegó hasta su puerta. Así que disparó para asustarlo y le puso una camisa roja a un espantapájaros, para que el lobo creyera que había alguien más.
-No lo hay.
-Y esto es lo que no entiendo. No está perdida. Ha visto nuestro mundo. Le han rogado que venga a vivir a una casa caliente, con vecinos. Fue, echó un vistazo y luego volvió a esto.
+'es':"""Eso no es una persona. Es un espantapájaros, con una camisa roja. Y no está ahí por los pájaros.
+Hace unas semanas, un lobo llegó hasta esta puerta. Así que la mujer de dentro disparó, y luego puso eso ahí fuera, para que el lobo creyera que no estaba sola.
+Lo está.
+Tiene ochenta y un años. Esa luz es suya. No hay carretera, y el pueblo más cercano está a unos doscientos cincuenta kilómetros.
+Pero no está perdida. Ha visto nuestro mundo. Le han rogado que venga a vivir en él. Fue, echó un vistazo y luego volvió a esto.
 Entonces, ¿qué hay ahí fuera? Todo empieza con un piloto que mira hacia abajo y ve algo que no debería existir.
-Es el verano de 1978. Un helicóptero sobrevuela las montañas del sur de Siberia, buscando dónde dejar a un equipo de geólogos. Y ahí abajo no hay nada. Solo árboles, durante días, en todas direcciones.
+Es el verano de 1978. Un helicóptero sobrevuela las montañas del sur de Siberia, buscando dónde dejar a un equipo de geólogos. Solo árboles, durante días, en todas direcciones.
 Entonces, en lo alto de una ladera, el piloto ve líneas rectas. Alguien ha cavado un huerto. Pero aquí no vive nadie. Entonces, ¿quién cultiva patatas?
 Cuatro de los geólogos cogen unos regalos y empiezan a subir. Y, por si acaso, la mujer al mando comprueba la pistola que lleva en la cadera.
 Primero encuentran un sendero. Luego un bastón, apoyado en un árbol. Y después una cabaña. Está negra de vieja, y la única ventana es del tamaño de un bolsillo. Y la puerta se abre.
@@ -113,7 +113,7 @@ Dentro está oscuro como boca de lobo, y entonces alguien empieza a llorar. Son 
 Más tarde, junto al fuego, los geólogos les ofrecen pan. ¿Han comido esto alguna vez? Y el anciano dice: yo sí. Ellas no. Ni siquiera lo han visto nunca.
 Entonces, ¿de qué hay que estar huyendo para criar hijos que nunca han visto el pan?
 Se llamaba Karp Lykov, y su familia eran viejos creyentes, cristianos rusos que llevaban trescientos años apartándose de todos. En los años treinta, eso dejó de funcionar. Una patrulla mató a tiros a su hermano delante de él. Así que Karp cogió a su mujer, Akulina, a sus hijos y unas semillas, y desapareció en el bosque.
-A menudo oirás que nadie volvió a verlos en cuarenta años. No es del todo cierto. En el otoño de 1945, un grupo de hombres armados salió de entre los árboles, buscando desertores del ejército. Hicieron unas preguntas y se fueron.
+En el otoño de 1945, un grupo de hombres armados salió de entre los árboles, buscando desertores del ejército. Hicieron unas preguntas y se fueron.
 Pero para Karp fue suficiente. En cuanto cruzaron la colina, la familia ya estaba desenterrando las patatas. En tres semanas llevaron todo lo que tenían montaña arriba. La comida, las herramientas y una niña recién nacida.
 Se llamaba Agafia. Y es ella quien está sentada junto a esa luz esta noche.
 Entonces, ¿cómo se crece en un lugar donde no puedes comprar absolutamente nada?
@@ -126,7 +126,7 @@ Era nieve, y después una helada que mató casi todo lo que habían plantado. A 
 El 16 de febrero de 1961 murió. Sus últimas palabras fueron: ¿cómo os las arreglaréis sin mí? Recuerda esa fecha, porque vuelve.
 Aquella primavera comieron paja. Comieron corteza y sus zapatos de cuero. Y el centeno se había acabado, hasta la última semilla. Así que, aunque sobrevivieran, nunca más habría grano.
 Y entonces, en medio de los guisantes, salió algo que nadie había plantado. Un solo tallo de centeno.
-Lo rodearon con una cerca y lo vigilaron día y noche, contra los ratones y las ardillas. Cinco adultos haciendo guardia por una planta.
+Lo rodearon con una cerca y lo vigilaron día y noche. Cinco adultos haciendo guardia por una planta.
 Les dio dieciocho granos. Los envolvieron en un paño seco, los pusieron en una cajita y la colgaron del techo, como un tesoro. Y pasaron cuatro años antes de que se permitieran cocinar alguno.
 Esas son las personas que los geólogos encontraron en aquella cabaña. Y ahora había sal, medicinas y un helicóptero. Uno pensaría que lo difícil había terminado.
 Tres años después, tres de ellos habían muerto.

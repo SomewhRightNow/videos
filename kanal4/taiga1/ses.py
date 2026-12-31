@@ -19,7 +19,7 @@ def gurultu(t0,t1,lo,hi,g,fi=.12,fo=.12,tohum=1,mod=None):
 def bant(m,lo,hi,tohum):
     u=-(-m//4800)*4800; x=np.random.default_rng(tohum).standard_normal(u); Fq=np.fft.rfft(x); fr=np.fft.rfftfreq(u,1/sr); Fq*=1/(1+(lo/np.maximum(fr,1))**4)/(1+(fr/hi)**4); x=np.fft.irfft(Fq,u)[:m]; return x/(np.sqrt((x**2).mean())+1e-9)
 C=cekim(); B={c['ad']:(c['a'],c['b']) for c in C}; q_=np.sin; P=2*np.pi
-bs=lambda ad,d=0.:B[ad][0]+d
+OFS={c['ad']:c['of'] for c in C}; bs=lambda ad,d=0.:B[ad][0]+d-OFS.get(ad,0.)
 dalg=lambda h,d,f=0.: (lambda s:1-d+d*(.5+.5*q_(P*h*s+f+1.3*q_(P*h*.37*s))))
 def pervane(a,b,g,uzak=False):                                 # Mi-8: 5 pala, ~16 Hz
     p=lambda s:.25+.75*np.maximum(0,q_(P*16.*s))**3
@@ -68,7 +68,7 @@ def ort(k,a,b,s):
     if k=='T':
         gurultu(a,b,50,360,.36,tohum=s,mod=dalg(.8,.3)); t=a+.15
         while t<b-.3: [ek('impacts/impact-medium-firm',t+d,.13,hiz=.8) for d in (0,.13,.42,.55) if t+d<b-.1]; t+=1.18
-ORT='''35055 N|n2 N|t1 N|n3 n|n4 If|n5 N|n6 N|n7 N|n8 N|24596 h|26581 n|4390 C|38516 n|24697 H|35078 h|6926 H|t2 H|16129 h|41380 d|g1 dh|g2 D|g3 D|g4 D|g5 D|g6 D|g7 d|g8 d|g9 d|g10 D|g11 I|i1 I|i2 I|i3 F|21856 F|i4 f|7090 F
+ORT='''n0 N|35055 N|n2 N|t1 N|n3 n|n4 If|n5 N|n6 N|n7 N|n8 N|24596 h|26581 n|4390 C|38516 n|24697 H|35078 h|6926 H|t2 H|16129 h|41380 d|g1 dh|g2 D|g3 D|g4 D|g5 D|g6 D|g7 d|g8 d|g9 d|g10 D|g11 I|i1 I|i2 I|i3 F|21856 F|i4 f|7090 F
 r1 If|28343 n|r2 D|r3 D|10086 n|11145 R|r4 D|r5 d|r6 Kf|t3 V|r7 K|r8 If|10070 n|l1 I|l2 I|l3 d|l4 I|l5 I|l6 V|45669 K|s1 K|s2 V|46100 K|s4 K|l7 D|l8 S|d1 S|10244 S|d2 I|d3 N|d4 N|d5 n|d6 I|d7 d|d8 D|d9 Kf|d10 I|d11 I|6952 H|d12 D|d13 D
 c1 D|c2 I|c3 V|25136 R|c4 n|c5 I|c6 I|c7 V|c8 I|c9 In|19240 n|c10 In|c11 n|c12 I|c13 N|t4 N|c14 N|27029 n|w1 H|w2 P|w3 T|4154 C|17165 n|w5 If|w6 N|w7 N|w8 I|34951 N|w10 N|t5 d|w11 D|w11b nR|w12 If|w13 N
 e1 N|48989 D|9773 D|e2 N|e3 N|34873 N|e3b N|e4 F|6965 If|e5 N|e6 N'''
@@ -79,15 +79,16 @@ for n,c in enumerate(C):
 for p,c in zip(C,C[1:]):
     if c['tur']!=p['tur']: ek('whooshes/whoosh-fast-soft',c['a']-.10,.07)
 # acilis
-ek('booms-and-bass/boom-hit-soft',w(0,'light')-.05,.46); ek('shimmers/shimmer-long-soft',w(0,'light'),.16); ek('whooshes/whoosh-slow-soft',bs('t1',-.2),.26); ek('data/data-countup-short',w(1,'hundred')-.1,.20); ek('impacts/impact-deep-soft',w(1,'miles'),.34); ek('impacts/impact-deep-firm',w(1,'eighty'),.34); ek('booms-and-bass/boom-hit-soft',w(1,'nobody'),.36)
-[adim(bs('n5',.3+.44*k),.20) for k in range(5)]; ek('booms-and-bass/bass-rumble-short',w(2,'wolf')-.1,.34); tufek(w(2,'fired')+.12,1.); ek('foley/foley-fabric-slide',w(2,'red')-.1,.30,hiz=.8); ek('booms-and-bass/boom-drop-strong',w(3,"isn't")+.1,.50)
-ek('whooshes/whoosh-slow-medium',bs('24596' if '24596' in B else 24596),.18); ek('reverse-whooshes/reverse-whoosh-medium-strong',w(4,'then')-1.1,.24); ek('booms-and-bass/boom-hit-strong',w(4,'then')+.15,.40); ek('impacts/impact-deep-firm',w(4,'then')+.9,.34); ek('risers-and-fallers/riser-2s-soft',w(5,"shouldn't")-1.7,.28)
+ek('booms-and-bass/bass-rumble-short',.05,.30); ek('booms-and-bass/boom-hit-soft',w(0,'person')-.03,.46); ek('whooshes/whoosh-slow-soft',w(0,'scarecrow')-.45,.30); ek('booms-and-bass/boom-drop-soft',w(0,'scarecrow')-.03,.46); [ek('foley/foley-fabric-slide',t,.22,hiz=.7) for t in (1.7,3.5,5.3)]; ek('impacts/impact-deep-soft',w(0,'birds')-.05,.34)
+ek('booms-and-bass/bass-rumble-short',w(1,'wolf')-.1,.36); [adim(6.5+.52*k,.20) for k in range(6)]; tufek(w(1,'fired')+.12,1.); ek('foley/foley-fabric-slide',w(1,'put')-.1,.30,hiz=.8); ek('booms-and-bass/boom-drop-strong',w(2,'is')+.02,.50); ek('impacts/impact-deep-firm',w(3,'eighty')-.03,.34); ek('shimmers/shimmer-long-soft',w(3,'light'),.16)
+ek('whooshes/whoosh-slow-soft',bs('t1',-.2),.26); ek('data/data-countup-short',w(3,'hundred')-.1,.20); ek('impacts/impact-deep-soft',w(3,'miles'),.34); ek('whooshes/whoosh-slow-medium',B[24596][0],.18); ek('booms-and-bass/boom-hit-soft',w(4,"isn't"),.34)
+ek('reverse-whooshes/reverse-whoosh-medium-strong',w(4,'then')-1.1,.24); ek('booms-and-bass/boom-hit-strong',w(4,'then')+.15,.40); ek('impacts/impact-deep-firm',w(4,'then')+.9,.34); ek('risers-and-fallers/riser-2s-soft',w(5,"shouldn't")-1.7,.28)
 # bahce
 ek('impacts/impact-deep-firm',w(6,'summer')-.1,.30); ek('whooshes/whoosh-slow-medium',bs('t2',.2),.24); ek('booms-and-bass/boom-hit-soft',w(7,'straight'),.42); ek('impacts/impact-deep-firm',w(7,'who'),.32); yuru(bs('g3',.2),B['g3'][1],.62,.24,False); yuru(*B['g4'],.60,.26,False); ek('mechanical/mechanical-latch-light',w(8,'pistol')-.05,.36); yuru(*B['g5'],.66,.16,False)
 ek('foley/foley-wood-touch',w(9,'stick'),.34,hiz=.7); ek('booms-and-bass/boom-hit-soft',w(9,'hut'),.36); ek('foley/foley-wood-touch',w(9,'pocket')-.1,.2); ek('risers-and-fallers/riser-1s-soft',w(9,'door')-1.,.24); ek('foley/foley-wood-slide',w(9,'opens')-.35,.65,hiz=.32); ek('mechanical/mechanical-latch-heavy',w(9,'opens')-.45,.34,hiz=.6); ek('booms-and-bass/bass-sub-drop-medium',w(9,'opens')+.1,.36)
 [adim(bs('g9',.5+.9*k),.10,False) for k in range(2)]; ek('foley/foley-wood-touch',bs('g11',.5),.26,hiz=.55); ek('booms-and-bass/boom-drop-soft',w(11,'dark')-.1,.40); ek('reverse-whooshes/reverse-whoosh-medium-soft',w(11,'cry')-1.,.20); ek('foley/foley-fabric-slide',w(12,'bread')-.2,.30,hiz=.7); ek('booms-and-bass/boom-hit-soft',w(12,"haven't"),.36); ek('booms-and-bass/boom-hit-strong',w(13,'running'),.36)
 # kacis
-ek('impacts/impact-deep-firm',w(14,'karp')-.05,.32); tufek(w(14,'shot')+.05,.75); yuru(*B['r2'],.58,.24,False); yuru(*B['r3'],.60,.22,False); ek('whooshes/whoosh-slow-soft',w(14,'disappeared')-.2,.28); ek('booms-and-bass/boom-hit-soft',w(15,"that's"),.36); ek('booms-and-bass/boom-hit-strong',w(15,'armed')-.05,.40); yuru(*B['r4'],.54,.30,False); [adim(bs('r5',.2+.5*k),.30-.03*k,False) for k in range(6)]
+ek('impacts/impact-deep-firm',w(14,'karp')-.05,.32); tufek(w(14,'shot')+.05,.75); yuru(*B['r2'],.58,.24,False); yuru(*B['r3'],.60,.22,False); ek('whooshes/whoosh-slow-soft',w(14,'disappeared')-.2,.28); ek('booms-and-bass/boom-hit-strong',w(15,'armed')-.05,.40); yuru(*B['r4'],.54,.30,False); [adim(bs('r5',.2+.5*k),.30-.03*k,False) for k in range(6)]
 [(ek('impacts/impact-medium-soft',bs('r6',.5+.95*k),.22,hiz=.8),adim(bs('r6',.72+.95*k),.34,False)) for k in range(6)]; ek('whooshes/whoosh-slow-medium',bs('t3',-.1),.24); ek('data/data-progress-short',bs('t3',.4),.14); yuru(*B['r7'],.62,.22,False); [ek('foley/foley-wood-slide',bs('r8',.3+1.15*k),.12,hiz=.35) for k in range(4)]; ek('shimmers/shimmer-medium-soft',w(17,'agafia'),.22); ek('booms-and-bass/boom-hit-soft',w(18,'cannot') if any(q.lower().startswith('cannot') for q,_,_ in Z[18]['w']) else w(18,'buy'),.32)
 # yasam
 ek('foley/foley-paper-slide',bs('l1',1.),.30,hiz=.6); [ek('foley/foley-wood-touch',bs('l2',.3+.62*k),.30,hiz=.75+.06*(k%2)) for k in range(7)]; ek('impacts/impact-light-firm',w(19,'rust'),.26,hiz=.7); ek('cinematic-hits/cinematic-metal-big',w(19,'rust')+.05,.12); ek('foley/foley-paper-touch',bs('l4',.6),.3); ek('booms-and-bass/boom-hit-strong',w(20,'salt')-.03,.38); ek('shimmers/shimmer-medium-sparkle',bs('l6',.2),.16); ek('booms-and-bass/boom-hit-soft',w(20,'salt',1),.42)
@@ -118,7 +119,7 @@ def yukle(ad,ss,d,db):
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(ss),'-t',str(d),'-i',f'/dev/shm/taiga/muz/{ad}.mp3','-ac','1','-ar',str(sr),'-af','acompressor=threshold=-26dB:ratio=2.2:attack=30:release=400','-f','f32le','-'],capture_output=True).stdout,np.float32).copy(); assert len(a)>d*sr*.98,(ad,len(a)/sr,d); return a/(np.sqrt((a**2).mean())+1e-9)*.10*10**(db/20)
 for ad,a,b,ss,db in M:
     x=yukle(ad,ss,b-a,db); m=len(x); fo=2.; e=np.minimum(1,np.arange(m)/(1.6*sr if a>0 else .2*sr))*np.minimum(1,(m-np.arange(m))/(fo*sr)); k=int(a*sr); q=min(m,N-k); mus[k:k+q]+=(x*e)[:q]
-for t,d in ((w(3,"isn't")+.1,.7),(w(9,'opens')+.2,.8),(w(13,'bread')+.2,.5),(w(23,'white')+.2,.6),(w(25,'died')+.2,.8),(w(31,'dead')+.15,.9),(w(35,'alone')+.3,.6),(w(36,'quiet')+.2,.8),(w(40,"wouldn't")+.5,.6),(w(44,'exactly')+.6,.5)):   # sessizlik anlari
+for t,d in ((w(2,'is')+.1,.7),(w(9,'opens')+.2,.8),(w(13,'bread')+.2,.5),(w(23,'white')+.2,.6),(w(25,'died')+.2,.8),(w(31,'dead')+.15,.9),(w(35,'alone')+.3,.6),(w(36,'quiet')+.2,.8),(w(40,"wouldn't")+.5,.6),(w(44,'exactly')+.6,.5)):   # sessizlik anlari
     a,b=int(t*sr),int((t+d)*sr); r=int(.22*sr); g=np.ones(N,np.float32); g[a:b]=.18; g[a-r:a]=np.linspace(1,.18,r); g[b:b+r]=np.linspace(.18,1,r); mus*=g
 mus[-int(2.5*sr):]*=np.linspace(1,0,int(2.5*sr)); y=mus+fx*.85; y/=max(1.,np.abs(y).max()/.95); sf.write('/dev/shm/taiga/yatak.wav',y,sr)
 db=lambda x:round(float(20*np.log10(np.sqrt((x**2).mean())+1e-9)),1); print('yatak',round(len(y)/sr,1),'fx tepe',round(float(np.abs(fx).max()),2),'fx rms',db(fx),'muz rms',db(mus)); print('10 sn fx/muz',' '.join(f'{db(fx[i*10*sr:(i+1)*10*sr]):.0f}/{db(mus[i*10*sr:(i+1)*10*sr]):.0f}' for i in range(55)))

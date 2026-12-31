@@ -4,45 +4,50 @@ D='/dev/shm/taiga/yazi'; HF='/dev/shm/film12/hf'
 # tur: num(sayac) | alt(alt bant) | soz(alinti) | buyuk(tek satir) ; t: giris, b: cikis (sn, film saati)
 Z={z['i']:z for z in json.load(open('/dev/shm/taiga/zaman.json'))['sat']}
 def w(i,k,n=0): return [a for q,a,b in Z[i]['w'] if q.lower().strip('.,?!"').startswith(k)][n]
-SURE=551
+SURE=520
 E=lambda ad,t,b:dict(ad=ad,t=t,b=b,tur='etiket',m='3D RECREATION')
-Y=[E('rec1',4.25,15.9),
- dict(ad='mil',t=w(1,'hundred')-.15,b=w(1,'and',1)-.1,tur='num',n=150,m='MILES',k='TO THE NEAREST VILLAGE'),
- dict(ad='y81',t=w(1,"she's")+.1,b=15.95,tur='num',n=81,m='YEARS OLD',k='AND NOBODY ELSE IN THE HOUSE'),
- dict(ad='sor',t=w(4,'then')+.15,b=43.0,tur='buyuk2',m='SHE CAME BACK.',k='WHY?'),
- dict(ad='yaz',t=w(6,'summer')-.1,b=51.8,tur='alt',m='SUMMER 1978',k='THE ABAKAN VALLEY, SIBERIA'),
- E('rec2',68.6,79.9),
- dict(ad='gel',t=w(10,'since'),b=109.4,tur='soz',m='“Since you’ve come, you’d better come in.”',k='KARP LYKOV'),
- E('rec3',109.9,117.6),
- dict(ad='karp',t=w(14,'karp')-.1,b=138.8,tur='alt',m='KARP LYKOV',k='OLD BELIEVER'),
- dict(ad='yuz3',t=w(14,'three')-.1,b=143.6,tur='num',n=300,m='YEARS',k='OF STAYING OUT OF THE WAY'),
- dict(ad='g45',t=w(15,'autumn')-.1,b=169.2,tur='alt',m='AUTUMN 1945',k='ARMED MEN, LOOKING FOR DESERTERS'),
- dict(ad='h3',t=w(16,'three')-.1,b=183.7,tur='num',n=3,m='WEEKS',k='TO CARRY EVERYTHING UPHILL'),
- dict(ad='aga',t=w(17,'agafia')-.1,b=191.5,tur='alt',m='AGAFIA',k='BORN 1945'),
- E('rec4',196.0,206.4),
- dict(ad='tuz',t=w(20,'salt')-.1,b=216.1,tur='alt',m='NO SALT',k='NOT A GRAIN'),
+_H=json.load(open('/home/user/Filmler/kanal4/taiga1/harita.json'))
+def h(t):                                                     # eski film saati -> yeni (kes.py haritasi)
+    for a,b,p in _H['M']:
+        if t<=b: return round(p+max(0,t-a),3)
+    a,b,p=_H['M'][-1]; return round(p+t-a,3)
+Y=[E('rec1',.6,6.1),
+ dict(ad='mil',t=w(3,'hundred')-.35,b=w(4,'but')-.12,tur='num',n=150,m='MILES',k='TO THE NEAREST VILLAGE'),
+ dict(ad='y81',t=w(3,'eighty')-.05,b=w(3,"there's")-.1,tur='num',n=81,m='YEARS OLD',k='AND STILL OUT THERE'),
+ dict(ad='sor',t=w(4,'then')+.15,b=w(5,'what')+1.1,tur='buyuk2',m='SHE CAME BACK.',k='WHY?'),
+ dict(ad='yaz',t=w(6,'summer')-.1,b=h(51.8),tur='alt',m='SUMMER 1978',k='THE ABAKAN VALLEY, SIBERIA'),
+ E('rec2',h(68.6),h(79.9)),
+ dict(ad='gel',t=w(10,'since'),b=h(109.4),tur='soz',m='“Since you’ve come, you’d better come in.”',k='KARP LYKOV'),
+ E('rec3',h(109.9),h(117.6)),
+ dict(ad='karp',t=w(14,'karp')-.1,b=h(138.8),tur='alt',m='KARP LYKOV',k='OLD BELIEVER'),
+ dict(ad='yuz3',t=w(14,'three')-.1,b=h(143.6),tur='num',n=300,m='YEARS',k='OF STAYING OUT OF THE WAY'),
+ dict(ad='g45',t=w(15,'autumn')-.1,b=h(169.2),tur='alt',m='AUTUMN 1945',k='ARMED MEN, LOOKING FOR DESERTERS'),
+ dict(ad='h3',t=w(16,'three')-.1,b=h(183.7),tur='num',n=3,m='WEEKS',k='TO CARRY EVERYTHING UPHILL'),
+ dict(ad='aga',t=w(17,'agafia')-.1,b=h(191.5),tur='alt',m='AGAFIA',k='BORN 1945'),
+ E('rec4',h(196.0),h(206.4)),
+ dict(ad='tuz',t=w(20,'salt')-.1,b=h(216.1),tur='alt',m='NO SALT',k='NOT A GRAIN'),
  dict(ad='uydu',t=w(21,'people')-.1,b=w(21,'stars',1)+1.1,tur='soz',m='“People must have thought something up.”',k='KARP, WATCHING THE STARS MOVE'),
- dict(ad='haz',t=w(23,'june')-.1,b=253.3,tur='alt',m='JUNE',k='THE GARDEN IS WHITE'),
+ dict(ad='haz',t=w(23,'june')-.1,b=h(253.3),tur='alt',m='JUNE',k='THE GARDEN IS WHITE'),
  dict(ad='s61',t=w(25,'sixteenth')-.15,b=w(25,'her')-.1,tur='alt',m='FEBRUARY 16, 1961',k='AKULINA DIES'),
  dict(ad='nas',t=w(25,'how')-.05,b=w(25,'remember')+2.0,tur='soz',m='“How will you manage without me?”',k='HER LAST WORDS'),
- dict(ad='cav',t=w(27,'single')-.35,b=297.6,tur='num',n=1,m='STALK OF RYE',k='IN A FIELD OF PEAS'),
- dict(ad='g18',t=w(29,'eighteen')-.1,b=310.4,tur='num',n=18,m='GRAINS',k='ALL THE RYE THEY HAD'),
- dict(ad='y4',t=w(29,'four')-.1,b=318.1,tur='num',n=4,m='YEARS',k='BEFORE THEY COOKED ANY'),
- E('rec5',331.2,340.6),
- dict(ad='cam',t=w(32,"it's",1)-.05 if sum(q.lower().startswith("it's") for q,_,_ in Z[32]['w'])>1 else w(32,'glass')-.2,b=345.5,tur='soz',m='“It’s glass, but it crumples.”',k='KARP, HOLDING A PLASTIC BAG'),
- dict(ad='g81',t=w(33,'autumn')-.1,b=349.2,tur='alt',m='AUTUMN 1981',k='THREE YEARS AFTER THE HELICOPTER'),
- dict(ad='uc',t=w(34,'sixth')-.3,b=367.7,tur='isim',o=[(w(34,'sixth')-.2,'DMITRY','OCTOBER 6'),(w(34,'savin')-.05,'SAVIN','DECEMBER 20'),(w(34,'natalia')-.05,'NATALIA','DECEMBER 30')]),
- dict(ad='uzg',t=w(35,'feel')-.2,b=388.2,tur='soz',m='“I feel sorry for you. You’re going to be left alone.”',k='NATALIA, TO HER LITTLE SISTER'),
- dict(ad='s88',t=w(36,'sixteenth')-.15,b=402.5,tur='alt',m='FEBRUARY 16, 1988',k='27 YEARS AFTER HER MOTHER, TO THE DAY'),
- dict(ad='kay',t=w(37,'fifteen')-.1,b=414.5,tur='liste',o=[(w(37,'fifteen')-.05,15,'MILES'),(w(37,'eight')-.05,8,'HOURS')]),
- dict(ad='gor',t=w(38,'want')-.2,b=433.9,tur='soz',m='“I want to see how people live.”',k='AGAFIA, TO HER FATHER'),
- dict(ad='siv',t=w(39,'mosquitoes')-1.6,b=440.9,tur='soz',m='“As many people as mosquitoes.”',k='AGAFIA, IN THE CITY'),
- dict(ad='eri',t=w(43,'river')-.1,b=481.4,tur='alt',m='THE ERINAT RIVER',k='1987'),
- dict(ad='dog',t=w(43,'where',1)-.1 if sum(q.lower().startswith('where') for q,_,_ in Z[43]['w'])>1 else w(43,'born')-.6,b=489.0,tur='alt',m='WHERE SHE WAS BORN',k='THE PLACE THEY RAN FROM IN 1945'),
- E('rec6',499.8,505.6),
- dict(ad='ayi',t=w(45,'twenty')-.1,b=513.1,tur='num',n=20,m='METRES',k='FROM A CHARGING BEAR, SEPTEMBER 2026'),
- dict(ad='ara',t=w(46,'december')-.6,b=521.3,tur='alt',m='DECEMBER 2026',k='ALONE, TWENTY BELOW'),
- dict(ad='soru',t=w(48,'if')-.1,b=550.0,tur='soru',m='WHAT WOULD HAVE|MADE YOU STAY?',k='TELL ME IN THE COMMENTS')]
+ dict(ad='cav',t=w(27,'single')-.35,b=h(297.6),tur='num',n=1,m='STALK OF RYE',k='IN A FIELD OF PEAS'),
+ dict(ad='g18',t=w(29,'eighteen')-.1,b=h(310.4),tur='num',n=18,m='GRAINS',k='ALL THE RYE THEY HAD'),
+ dict(ad='y4',t=w(29,'four')-.1,b=h(318.1),tur='num',n=4,m='YEARS',k='BEFORE THEY COOKED ANY'),
+ E('rec5',h(331.2),h(340.6)),
+ dict(ad='cam',t=w(32,"it's",1)-.05 if sum(q.lower().startswith("it's") for q,_,_ in Z[32]['w'])>1 else w(32,'glass')-.2,b=h(345.5),tur='soz',m='“It’s glass, but it crumples.”',k='KARP, HOLDING A PLASTIC BAG'),
+ dict(ad='g81',t=w(33,'autumn')-.1,b=h(349.2),tur='alt',m='AUTUMN 1981',k='THREE YEARS AFTER THE HELICOPTER'),
+ dict(ad='uc',t=w(34,'sixth')-.3,b=h(367.7),tur='isim',o=[(w(34,'sixth')-.2,'DMITRY','OCTOBER 6'),(w(34,'savin')-.05,'SAVIN','DECEMBER 20'),(w(34,'natalia')-.05,'NATALIA','DECEMBER 30')]),
+ dict(ad='uzg',t=w(35,'feel')-.2,b=h(388.2),tur='soz',m='“I feel sorry for you. You’re going to be left alone.”',k='NATALIA, TO HER LITTLE SISTER'),
+ dict(ad='s88',t=w(36,'sixteenth')-.15,b=h(402.5),tur='alt',m='FEBRUARY 16, 1988',k='27 YEARS AFTER HER MOTHER, TO THE DAY'),
+ dict(ad='kay',t=w(37,'fifteen')-.1,b=h(414.5),tur='liste',o=[(w(37,'fifteen')-.05,15,'MILES'),(w(37,'eight')-.05,8,'HOURS')]),
+ dict(ad='gor',t=w(38,'want')-.2,b=h(433.9),tur='soz',m='“I want to see how people live.”',k='AGAFIA, TO HER FATHER'),
+ dict(ad='siv',t=w(39,'mosquitoes')-1.6,b=h(440.9),tur='soz',m='“As many people as mosquitoes.”',k='AGAFIA, IN THE CITY'),
+ dict(ad='eri',t=w(43,'river')-.1,b=h(481.4),tur='alt',m='THE ERINAT RIVER',k='1987'),
+ dict(ad='dog',t=w(43,'where',1)-.1 if sum(q.lower().startswith('where') for q,_,_ in Z[43]['w'])>1 else w(43,'born')-.6,b=h(489.0),tur='alt',m='WHERE SHE WAS BORN',k='THE PLACE THEY RAN FROM IN 1945'),
+ E('rec6',h(499.8),h(505.6)),
+ dict(ad='ayi',t=w(45,'twenty')-.1,b=h(513.1),tur='num',n=20,m='METRES',k='FROM A CHARGING BEAR, SEPTEMBER 2026'),
+ dict(ad='ara',t=w(46,'december')-.6,b=h(521.3),tur='alt',m='DECEMBER 2026',k='ALONE, TWENTY BELOW'),
+ dict(ad='soru',t=w(48,'if')-.1,b=h(550.0),tur='soru',m='WHAT WOULD HAVE|MADE YOU STAY?',k='TELL ME IN THE COMMENTS')]
 CSS='''@font-face{font-family:O;src:url(Outfit-Bold.ttf)}@font-face{font-family:C;src:url(CormorantItalic-400.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent;overflow:hidden}#root{position:absolute;inset:0;font-family:O;color:#F6EFE2;text-shadow:0 6px 46px rgba(0,0,0,.72),0 2px 8px rgba(0,0,0,.55)}
 .g{position:absolute;left:150px;bottom:150px;opacity:0}.m{padding:10px 0;white-space:nowrap}.m>div{display:inline-block}

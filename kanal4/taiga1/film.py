@@ -10,7 +10,7 @@ MK={35055:(4.,.42,.50,.86,.52,.75),24596:(2.,.45,.5,.92,1.,.7),26581:(3.,.56,.55
  4154:(1.,.5,.5,1.,1.,.75),17165:(5.5,.5,.5,1.,.92,.8),34951:(5.,.42,.55,.84,.5,.75),48989:(8.,.5,.5,1.,.9,.75),9773:(.3,.5,.5,1.,.9,.7),34873:(2.,.55,.55,.9,1.15,.8),6965:(5.,.5,.5,1.,.92,.8)}
 def kaynak(c):
     if c['tur']=='s':
-        return f"{S}/{c['ad']}.mp4",0.,''
+        return f"{S}/{c['ad']}.mp4",c.get('of',0.),''
     g=MK[c['ad']]; f=f"{V}/{c['ad']}.mp4"; w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().split(',')[:2])
     cw=min(w,h*16/9)*g[3]; ch=cw*9/16; x=min(max(0,g[1]*w-cw/2),w-cw); y=min(max(0,g[2]*h-ch/2),h-ch); return f,g[0],f'crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},eq=gamma={g[4]}:saturation={g[5]},'
 _en={}
@@ -151,7 +151,7 @@ def bitis(s=.8):                                                # film_finish il
             f"[hl]scale=640:360:flags=area,format=gbrp,lutrgb=r='if(gt(val,225),val,0)':g='if(gt(val,215),val*0.45,0)':b='if(gt(val,230),val*0.25,0)',gblur=sigma={18*s/4:.2f},scale={W}:{H}:flags=bicubic,format=gbrp[glow];"
             f"[base][glow]blend=all_mode=screen:all_opacity={.18*s:.2f},format=yuv420p,noise=c0s={int(5*s)}:c0f=t+u:c1s={int(2*s)}:c1f=t+u:c2s={int(2*s)}:c2f=t+u[v]")
 import cagri
-CAGRI=[(43.2,4.1,'MORE TRUE STORIES LIKE THIS',480,900),(533.9,6.4,"FIND OUT HOW THIS WINTER ENDS",480,900)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
+CAGRI=[(34.9,3.9,'MORE TRUE STORIES LIKE THIS',480,900),(503.45,6.4,"FIND OUT HOW THIS WINTER ENDS",480,900)]   # abone cagrisi: basla, sure, yazi, merkez x (sagdan), ust y
 def abone(kare,t):
     for s,n,u,x,y in CAGRI:
         if TEMIZ or not s<=t<s+n: continue
@@ -166,7 +166,7 @@ def aralik(k0,k1):
     for c in C:
         a,b=round(c['a']*F),round(c['b']*F); u,v=max(a,k0),min(b,k1)
         if u<v:
-            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(pervane(alev(kiyafet(f,c),c,u+j-a),c,u+j-a),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
+            for j,f in enumerate(oku(c,u-a,v-u)): yield u+j,isle(u+j,isik(kar(toz(gok(pencere(pervane(alev(kiyafet(f,c),c,u+j-a+round(c['of']*F)),c,u+j-a+round(c['of']*F)),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']),c,(u+j)/F-c['a']))
 if __name__=='__main__':
     m=sys.argv[1]; O='/dev/shm/taiga/'+('ft' if TEMIZ else 'f'); os.makedirs(O,exist_ok=True); N=round(SON*F)
     if m=='kare':
