@@ -125,6 +125,37 @@ def corap_ayakkabi(tohum=0):
     X,Y=s.outputs[0],s.outputs[1]; fx,fy=f('FRACT',X),f('FRACT',Y); par=f('MODULO',f('ADD',f('FLOOR',X),f('FLOOR',Y)),2.); pa=f('ABSOLUTE',par); ex=f('SUBTRACT',1.,f('POWER',f('ABSOLUTE',f('SUBTRACT',f('MULTIPLY',fx,2.),1.)),4.)); ey=f('SUBTRACT',1.,f('POWER',f('ABSOLUTE',f('SUBTRACT',f('MULTIPLY',fy,2.),1.)),4.)); hx=f('MULTIPLY',ex,f('ADD',.6,f('MULTIPLY',.4,f('SINE',f('MULTIPLY',fy,3.1416))))); hy=f('MULTIPLY',ey,f('ADD',.6,f('MULTIPLY',.4,f('SINE',f('MULTIPLY',fx,3.1416)))))
     h=f('ADD',f('MULTIPLY',hx,pa),f('MULTIPLY',hy,f('SUBTRACT',1.,pa))); bu=N('ShaderNodeBump'); bu.inputs['Distance'].default_value=.006; bu.inputs['Strength'].default_value=1.; L(h,bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal']); w=N('ShaderNodeTexWhiteNoise'); w.noise_dimensions='3D'; cb=N('ShaderNodeCombineXYZ'); L(f('FLOOR',X),cb.inputs[0]); L(f('FLOOR',Y),cb.inputs[1]); L(cb.outputs[0],w.inputs[0]); r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].color=(.24,.13,.06,1); e[1].color=(.62,.42,.24,1); L(w.outputs[0],r.inputs[0]); dk=N('ShaderNodeMix'); dk.data_type='RGBA'; dk.blend_type='MULTIPLY'; dk.inputs[0].default_value=.85; L(r.outputs[0],dk.inputs[6]); L(h,dk.inputs[7]); L(dk.outputs[2],b.inputs['Base Color'])
     o=mesh('lapti',vs,fs,[m],uv); q=o.modifiers.new('k','SOLIDIFY'); q.thickness=.007; q.offset=1; return o
+def kurum():
+    m=duz('is',(.0006,.0005,.0004),1.); b=bs(m); b.inputs['Specular IOR Level'].default_value=0.; return m
+def alevperde(x,y,z,w,h,T,tohum=0,rot=0.):
+    """gercek gorunuslu alev: dik levha, yukari akan gurultu, saydam uclar (golge atmaz)"""
+    m=bpy.data.materials.new(f'alevp{tohum}'); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); N=nt.nodes.new; L=nt.links.new
+    def mt(op,a,b=None,kis=False):
+        q=N('ShaderNodeMath'); q.operation=op; q.use_clamp=kis
+        for k,v in enumerate((a,b)):
+            if v is None: continue
+            if isinstance(v,(int,float)): q.inputs[k].default_value=v
+            else: L(v,q.inputs[k])
+        return q.outputs[0]
+    tc=N('ShaderNodeTexCoord'); sx=N('ShaderNodeSeparateXYZ'); L(tc.outputs['UV'],sx.inputs[0]); u=mt('SUBTRACT',mt('MULTIPLY',sx.outputs[0],2.),1.); v=sx.outputs[1]
+    def gur(sc,hiz,k):
+        mp=N('ShaderNodeMapping'); L(tc.outputs['UV'],mp.inputs[0]); mp.inputs['Scale'].default_value=sc; lo=mp.inputs['Location']
+        for fr,t in ((0,0.),(int(T*RF)+4,(int(T*RF)+4)/RF)): lo.default_value=(tohum*3.7+k,tohum*1.9-hiz*t,k*2.+.7*t); lo.keyframe_insert('default_value',frame=fr)
+        n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.; n.inputs['Detail'].default_value=2.2; L(mp.outputs[0],n.inputs['Vector']); return mt('SUBTRACT',n.outputs[0],.5)
+    a=gur((1.5,1.7,1),1.9,0.); b=gur((4.2,2.6,1),3.1,5.); uu=mt('ADD',u,mt('MULTIPLY',a,mt('MULTIPLY',v,2.6))); en=mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1.,v,True),.62),mt('ADD',.42,mt('MULTIPLY',mt('POWER',mt('ADD',v,.02),.35),.62)))
+    I=mt('SUBTRACT',1.,mt('DIVIDE',mt('ABSOLUTE',uu),mt('ADD',en,.02))); I=mt('ADD',I,mt('MULTIPLY',b,mt('ADD',.35,mt('MULTIPLY',v,1.5)))); I=mt('MULTIPLY',I,mt('MULTIPLY',mt('SUBTRACT',1.,v,True),mt('MULTIPLY',v,9.,True),True)); I=mt('MULTIPLY',I,1.9,True)
+    r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=0.; e[0].color=(.55,.05,.004,1); e[1].position=.95; e[1].color=(1.,.72,.30,1); q=e.new(.35); q.color=(1.,.20,.022,1); q=e.new(.65); q.color=(1.,.42,.075,1); L(I,r.inputs[0])
+    em=N('ShaderNodeEmission'); L(r.outputs[0],em.inputs[0]); L(mt('MULTIPLY',mt('POWER',I,1.3),4.2),em.inputs[1]); tr=N('ShaderNodeBsdfTransparent'); mx=N('ShaderNodeMixShader'); L(mt('POWER',I,.8),mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(em.outputs[0],mx.inputs[2]); o=N('ShaderNodeOutputMaterial'); L(mx.outputs[0],o.inputs[0])
+    act=nt.animation_data.action if nt.animation_data else None
+    if act:
+        for la in act.layers:
+            for st in la.strips:
+                for cb in st.channelbags:
+                    for fc in cb.fcurves:
+                        for kp in fc.keyframe_points: kp.interpolation='LINEAR'
+    me=bpy.data.meshes.new('alevp'); me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2,0,h),(-w/2,0,h)],[],[(0,1,2,3)]); uv=me.uv_layers.new(name='UVMap')
+    for k,c in enumerate(((0,0),(1,0),(1,1),(0,1))): uv.data[k].uv=c
+    me.materials.append(m); g=bpy.data.objects.new('alevp',me); bpy.context.scene.collection.objects.link(g); g.location=(x,y,z); g.rotation_euler=(0,0,math.radians(rot)); g.visible_shadow=False; return g
 def soba(x,y,z,guc=70.,T=6,w=1.15,d=1.0,h=.95,tohum=4,kapali=False):
     """tas soba: agzi -Y'ye bakar; ates isigi + kor"""
     R=R_(tohum); t=TAS()
@@ -136,13 +167,10 @@ def soba(x,y,z,guc=70.,T=6,w=1.15,d=1.0,h=.95,tohum=4,kapali=False):
         v,f=kure(1,12,9); g=R.uniform(0,90); s=R.uniform(.09,.16); q=mesh('st',[(a*s*(1+.25*NZ.noise(V((a+g,b,c)))),b*s*.8*(1+.25*NZ.noise(V((a,b+g,c)))),c*s*.72) for a,b,c in v],f,[t]); q.location=(x+px,y+py,z+zz)
     kutu(x,y+.1,z+h/2,w*.96,d*.74,h,mm('kil',lambda:pbr('kil','brown_mud_leaves_01',.7,(.34,.28,.24),uv='obj')),'sg'); kutu(x,y,z+h+.03,w*1.08,d*1.06,.09,t,'ut',pah=.03)
     if kapali: return None
-    kutu(x,y-d/2+.06,z+.32,.52,.06,.46,mm('is',lambda:duz('is',(.008,.007,.006),1.)),'agz')
+    kutu(x,y-d/2+.06,z+.32,.52,.06,.46,mm('is',lambda:kurum()),'agz')
     km=duz('kor',(.02,.01,.008),.9); b=bs(km); N,L=nodlar(km); n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9; n.inputs['Detail'].default_value=4; tc=N('ShaderNodeTexCoord'); L(tc.outputs['Object'],n.inputs['Vector']); r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.42; e[0].color=(0,0,0,1); e[1].position=.66; e[1].color=(1,.20,.025,1); L(n.outputs[0],r.inputs[0]); L(r.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=16.
     for i in range(4): kutuk((x-.20+.04*i,y-d/2-.06+.03*i,z+.12+.045*i),(x+.19-.05*i,y-d/2+.0+.02*(i%2),z+.13+.05*i),.036,km,None,60+i,10)
-    fm=duz('alv',(0,0,0),1.); b=bs(fm); b.inputs['Emission Color'].default_value=(1,.36,.07,1); b.inputs['Emission Strength'].default_value=9.; b.inputs['Alpha'].default_value=.55
-    for i in range(7):
-        v,f=kure(1,12,12); fx=-.17+.055*i; q=mesh('al',[(a*.030*(1-max(0,c)*.8),b*.018,c*.085+.05) for a,b,c in v],f,[fm]); q.location=(x+fx,y-d/2-.03,z+.17+.03*(i%3)); q.visible_shadow=False
-        for fr in range(int(T*RF)+3): t_=fr/RF; q.scale=(1+.2*_S(7*t_+i),1,1.05+.45*_S(5.3*t_+i*1.7)+.2*_S(11*t_+i)); q.keyframe_insert('scale',frame=fr)
+    for i,(fx,fy,gw,gh) in enumerate(((-.11,-.005,.21,.25),(.02,-.035,.25,.33),(.13,-.01,.19,.23),(-.03,-.06,.16,.18))): alevperde(x+fx,y-d/2-.02+fy,z+.13,gw,gh,T,tohum+i,12*(-1)**i)
     l=nokta2(x,y-d/2-.24,z+.36,guc,(1,.42,.13),.12); titre(l,T,guc,.25,tohum); return l
 def kisa_kumas(x,y,z,w,d,mat,tohum=0,sark=.0,kir=.012,rot=0.,bol=60):
     """serilmis bez/battaniye: gurultulu kirisik"""
