@@ -26,7 +26,7 @@ def c3(T):
     kamera([(0,(.01,.125,.0)),(T,(.0,.06,.01))],[(0,(.02,-1,.05)),(T,(.03,-1,.06))],mm=20,f=9.,odak=[(0,.50)],T=T); return .5
 def c4(T):
     """kampta ranza + lamba: hasta adam"""
-    oda(T,'yeni',pen=((-.45,.35,1.0,1.55),),dis=(.06,.10,.22),disg=.8,yag=14.,dolgu=9.); kutu(-1.35,1.25,.45,1.95,.85,.08,TAHTA(),'y'); kisa_kumas(-1.35,1.22,.50,1.9,.80,BEZ(),3,kir=.02); g=adam('yatan',-.62,1.24,90,.62,1.,-90); oynat(g,T,[('spine03','X',lambda t:-2.2*_S(3.1*t)),('head','Z',lambda t:3*_S(1.1*t))]); bt=battaniye(-1.05,1.24,.56,1.25,.90,T); bt.rotation_euler=(0,0,math.pi); v,f=kure(1,28,18); q=mesh('yst',[(a*.17,b*.28,c*.07) for a,b,c in v],f,[BEZ()]); q.location=(-2.17,1.24,.55); alan((-1.2,-.6,1.85),(-1.4,1.2,.6),16,.8,(1,.72,.45)); masa(.55,1.35,.6,.5); model('vintage_oil_lamp',(.45,1.35,.765),.42); l=nokta2(.45,1.33,1.02,34,(1,.52,.20),.05); titre(l,T,34,.10,2); g=adam('ag_otur',-.35,.42,128,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(-.35,.42,0),1.)
+    oda(T,'yeni',pen=((-.45,.35,1.0,1.55),),dis=(.06,.10,.22),disg=.8,yag=14.,dolgu=9.); kutu(-1.35,1.25,.45,1.95,.85,.08,TAHTA(),'y'); kisa_kumas(-1.35,1.22,.50,1.9,.80,BEZ(),3,kir=.02); g=adam('yatan',-.62,1.24,90,.62,1.,-90); oynat(g,T,[('spine03','X',lambda t:-2.2*_S(3.1*t)),('head','Z',lambda t:3*_S(1.1*t))]); [g.pose.bones[b].__setattr__('scale',(.01,.01,.01)) for b in ('lowerarm01.L','lowerarm01.R')]; bt=battaniye(-1.12,1.24,.56,1.42,.90,T); bt.rotation_euler=(0,0,math.pi); v,f=kure(1,28,18); q=mesh('yst',[(a*.17,b*.28,c*.07) for a,b,c in v],f,[BEZ()]); q.location=(-2.17,1.24,.55); alan((-1.2,-.6,1.85),(-1.4,1.2,.6),16,.8,(1,.72,.45)); masa(.55,1.35,.6,.5); model('vintage_oil_lamp',(.45,1.35,.765),.42); l=nokta2(.45,1.33,1.02,34,(1,.52,.20),.05); titre(l,T,34,.10,2); g=adam('ag_otur',-.35,.42,128,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(-.35,.42,0),1.)
     kamera([(0,(1.35,-1.15,1.52)),(T,(1.0,-.95,1.42))],[(0,(-.75,1.05,.76)),(T,(-.80,1.05,.76))],mm=30,f=2.6,T=T); return .8
 def battaniye(x,y,z,L,w,T,mat=None,dolu=True,nef=1.):
     """altinda biri yatan battaniye (nefesle kalkar)"""
@@ -96,7 +96,7 @@ def c12(T):
 def yeniic(T,**k):
     a=dict(pen=((.25,1.15,.98,1.62),),dis=(.035,.065,.16),disg=.8,yag=9.,dolgu=9.,ort=(.012,.011,.012)); a.update(k); oda(T,'yeni',**a)
 def n4(T):
-    yeniic(T); agac_dis(); masa(.70,1.45,1.05,.75,mat=TAHTA()); model('vintage_oil_lamp',(.98,1.55,.765),.42); l=nokta2(.98,1.52,1.02,30,(1,.52,.20),.05); titre(l,T,30,.10,2); g=adam('ag_otur',.10,1.05,140,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(1.42,1.12,0),1.,(0,0,20)); kase(.55,1.35,.765); mum(-1.9,1.75,1.3,.08,g=.8,T=T); ikona(-1.7,1.90,1.55)
+    yeniic(T,dolgu=20.); agac_dis(); masa(.70,1.45,1.05,.75,mat=TAHTA()); model('vintage_oil_lamp',(.98,1.55,.765),.42); l=nokta2(.98,1.52,1.02,30,(1,.52,.20),.05); titre(l,T,30,.10,2); g=adam('ag_otur',.10,1.05,140,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(1.42,1.12,0),1.,(0,0,20)); kase(.55,1.35,.765); mum(-1.9,1.75,1.3,.08,g=.8,T=T); ikona(-1.7,1.90,1.55)
     kamera([(0,(-.95,-1.55,1.48)),(T,(-.75,-1.25,1.45))],[(0,(.55,1.4,1.0)),(T,(.62,1.4,1.0))],mm=32,f=2.8,T=T); return .8
 def agac_dis(n=26):
     agaclar(.55); R=R_(5); yer(lambda x,y:-.8 if y>2.6 else -3,kar_mal(),kutu=(-16,16,2.4,30)); [dik((R.uniform(-10,11),R.uniform(8,20),-.8),R.uniform(8,15),i) for i in range(n)]; gunes(.8,(.5,-.5,-.62),(.45,.62,1.),1.5)
@@ -105,13 +105,13 @@ def w12(T):
     yeniic(T,disg=0,dis=None,dolgu=5.); bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.020,.031,.062,1); agac_dis(34); masa(.70,1.50,1.05,.6,mat=TAHTA()); l=nokta2(-1.0,.6,1.5,18,(1,.52,.20),.08); titre(l,T,18,.10,2); g=adam('ag_ayak',.42,.95,176,0); oynat(g,T,nefes(1)); kutu(.70,2.05,1.30,.9,.003,.64,mm('camm',camm),'cam')
     kamera([(0,(-.10,-.05,1.52)),(T,(.10,.25,1.48))],[(0,(.70,2.1,1.34)),(T,(.72,2.1,1.36))],mm=38,f=3.2,odak=[(0,1.4),(2.2,2.2),(3.4,9.),(T,9.)],T=T); return 1.35
 def e4(T):
-    yeniic(T); agac_dis(12); soba(-.80,1.45,0,170.,T,1.05,.9,.90); g=adam('ag_uyan',-.05,.42,150,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(-.05,.42,0),1.); odunyigini(-1.95,1.5,0,4,3,.40); battaniye_(.0,.60)
+    yeniic(T,dolgu=26.); agac_dis(12); soba(-.80,1.45,0,75.,T,1.05,.9,.90); g=adam('ag_uyan',-.05,.42,150,0); oynat(g,T,nefes(1)); model('wooden_stool_01',(-.05,.42,0),1.); odunyigini(-1.95,1.5,0,4,3,.40); battaniye_(.0,.60)
     kamera([(0,(1.10,-1.15,1.32)),(T,(.92,-.98,1.26))],[(0,(-.35,.95,.74)),(T,(-.38,.95,.74))],mm=34,f=2.6,T=T); return .8
 def battaniye_(x,y): pass
 def w5(T):
     """mum isiginda mektup"""
     oda(T,'eski',pen=(),ort=(.006,.005,.005),dolgu=9.); masa(.30,.78,1.25,.80); mum(.68,.98,.765,.13,g=5.5,T=T,tohum=2); m=mm('mektup',lambda:yazim('mektup')); vs=[(x*.105,y*.148,.0035+.004*math.sin(x*2+y)) for y in (-1,-.5,0,.5,1) for x in (-1,-.5,0,.5,1)]; f=[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(4) for i in range(4)]; o=mesh('mk',vs,f,[m],[((i%5)/4,(i//5)/4) for i in range(25)]); o.location=(.28,.68,.768); o.rotation_euler=(0,0,.16)
-    kutuk((.36,.60,.773),(.45,.735,.776),.0042,duz('klm',(.45,.12,.05),.4),duz('uc',(.03,.03,.03),.5),2,10); g=adam('ag_otur',.10,1.52,8,0); oynat(g,T,nefes(1)+[('spine03','X',lambda t:7),('head','X',lambda t:8)]); kitap(-.02,.92,.768,-20,False)
+    kutuk((.36,.60,.773),(.45,.735,.776),.0042,duz('klm',(.45,.12,.05),.4),duz('uc',(.03,.03,.03),.5),2,10); g=adam('ag_otur',.10,1.52,8,0); oynat(g,T,nefes(1)+[('spine03','X',lambda t:13),('head','X',lambda t:16)]); kitap(-.02,.92,.768,-20,False)
     kamera([(0,(.86,.02,1.26)),(T,(.62,.14,1.14))],[(0,(.27,.74,.83)),(T,(.28,.74,.82))],mm=38,f=2.2,T=T); return .8
 def w8(T):
     oda(T,'eski',yag=420.,disg=8.,dolgu=34.); dekor(4); sedir(1.05,1.62,1.35,.48,.44); P=[(0,0,0),(.01,0,.45),(-.01,.0,.9),(.012,0,1.18),(.05,0,1.30),(.11,0,1.335),(.16,0,1.30)]; p,f=boru(egri(P,6),.0135,12); o=mesh('bst',p,f,[mm('bast',lambda:pbr('bast','bark_willow',2.,(1.,.78,.55),uv='obj',puruz=.6))]); o.location=(.62,1.42,0); o.rotation_euler=(math.radians(-14),math.radians(5),0); kisa_kumas(1.30,1.60,.468,.42,.36,BEZ(),6,kir=.02,rot=12); huzme((1.12,2.0,1.22),(.45,-.6,.1),.17,.46,.24); alan((-.6,.2,1.7),(1.,1.6,.5),16,.4,(1,.84,.64))
