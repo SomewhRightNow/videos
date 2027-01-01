@@ -458,3 +458,6 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 15.01'e kadar SADECE SHORTS, günde 1 (CLAUDE.md). gun01 ikizler YAYINDA J97_4RiPi08 (kanal4/gun01: metin.py, sahne.py, kurgu.py, meta.py; şablon olarak kullan).
 - Yayında: Sibirya filmi 1DusRPi_iBw, korkuluk Short MQ3ZCRM6ytU (48 saat ölçümü 3 Ocak). Sıradaki konu adayı: iki kez doğan bebek.
 - 01.01: 30 günlük takvim TAKVIM.md; KULLANICI ONAYLADI; göl filmi sırada, önce salıncak tarzı Short denemesi.
+
+- 01.01 22:30 TR swing1 (Eyfel salıncağı Short, The World Amazes): sahne+ses+kurgu kilitli, SON ÇİZİM sürüyor (bash kanal4/swing1/ciz.sh son 1440; kareler kanal4/swing1/son, yedek kanal4/swing1/yedek). Bitince: EN=2160 kurgu.py yap, IG=1, kapak, denetim, künye. YÜKLEME YOK (kullanıcı 'yükle' demeden). Kullanıcı: 'görüntü kalitesi en iyisi ve hatasız', 'insanların içi gitmeli'.
+- SİSTEM (salıncak serisi yeniden kullanılır): sehir.py (IGN bina/yol/su), orto.py (gerçek hava fotoğrafı), kur.py (sahne), cek.py (kameralar), plan.py, fizik.py, kurgu.py. DERS: pus Emission'ı lamba sayılıyor -> materyal emission_sampling='NONE' (kare 36->20 sn).
