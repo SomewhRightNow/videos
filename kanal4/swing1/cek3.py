@@ -38,7 +38,7 @@ def _kom(Q,n=48,s=.028):   # yumuşak ağırlıklı komşular: etek bandı pür�
 BI_,BW=_kom(BP); AL=np.where((UP[:,2]<BP[:,2].max()+.06)&(np.abs(UP[:,0])<.28))[0]; AI,AW=_kom(UP[AL]); AG_=RZ.S((BP[:,2].max()+.06-UP[AL,2])/.04)[:,None]
 FL=BD['fl']; TJ=RZ.S((.24-FL)/.10); ICI=FL>FL.min()+.02
 def bac(t):   # kumaş: diz döngüsünde doğru ana git
-    tt=t+HR.BAS; TB=[x-.30 for x in HR.T0]; k=max([i for i in range(len(TB)) if TB[i]<=tt],default=0); r=min((tt-TB[k])/1.15*KL,PR-1e-3); uz=k%2==0; x=_dn(1+(PR if uz else 0)+r)
+    tt=t+HR.BAS; TB=[x-.30 for x in HR.T0]; k=max([i for i in range(len(TB)) if TB[i]<=tt],default=0); r=min((tt-TB[k])/1.15*KL,PR-1e-3); uz=k%2==0; r=PR-1e-3 if k==0 else r; x=_dn(1+(PR if uz else 0)+r)
     if r<7: e=_dn(1+(PR-1 if uz else 2*PR-1)); u=r/7; u=u*u*(3-2*u); x=e*(1-u)+_dn(1+(PR if uz else 0)+r)*u   # döngü eki
     v=HR.aci(t)[1]*HR.L; x=np.asarray(x,'f4'); KT.data.vertices.foreach_set('co',x.ravel()); KT.data.update(); N_=np.empty(len(x)*3,'f4'); KT.data.vertex_normals.foreach_get('vector',N_); x=x+RZ.dalga(x,N_.reshape(-1,3),t,v,WK,.0155*RG,TJ); XJ,NJ=x,N_.reshape(-1,3)
     KT.data.vertices.foreach_set('co',x.astype('f4').ravel()); KT.data.update(); d_=RZ.dalga(UP,UN,t+.37,v,WU,.0125*RG,TU); b_=(d_[BI_]*BW).sum(1); d_[AL]=d_[AL]*(1-AG_)+(d_[AI]*AW).sum(1)*AG_; UST.data.vertices.foreach_set('co',(UP+d_).astype('f4').ravel()); UST.data.update(); BNT.data.vertices.foreach_set('co',(BP+b_).astype('f4').ravel()); BNT.data.update()
