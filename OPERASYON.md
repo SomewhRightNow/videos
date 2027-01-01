@@ -1156,3 +1156,7 @@ The World Amazes, -LB1eZGYa0s (Short, 27 sn, 1440x2560), 'This Lighthouse Keeper
 ## 01.01 Sibirya kisa surum (taiga5) kullanilan malzeme
 - Mixkit: 14774, 43171, 48789, 48790, 23817, 34631, 27715, 3453, 3298, 5289, 31733, 38827, 10086, 45669, 16129 (+ taiga1'dekiler; tam liste kanal4/taiga5/film.py MK). Bir daha kullanma.
 - Muzik (Kevin MacLeod, 15 parca): liste kanal4/taiga5/meta.py.
+
+- 01.01 SİBİRYA FİLMİ YAYINDA: https://youtu.be/1DusRPi_iBw (The World Amazes, 9 dil başlık + altyazı). Kullanıcı 'başlık merak uyandırıcı olmalı, içeriğe dokunma' -> yeni başlık: 'She's 81 and Alone in Siberia. She Saw Our World. Why Did She Go Back?' (eski: 'A Family Vanished Into Siberia. Why Is One of Them Still Out There?'). 48 saat ölçümü 3 Ocak.
+- 01.01 SİBİRYA SHORT (korkuluk, 24,3 sn) YAYINDA: https://youtube.com/shorts/MQ3ZCRM6ytU, 'Alone in Siberia, She Dressed a Scarecrow in Winter. Who Is It Meant to Fool? 👀', 9 dil başlık + altyazı, dal up-korkuluk. Müzik Gathering Darkness. 48 saat ölçümü 3 Ocak.
+- Kullanıcı 'bir tane özel shorts yeter' -> çavdar kısası (kanal4/taiga1/sahne11.py, metin/ses/çeviri hazır, çizim yapılmadı) BIRAKILDI, istenmeden sürdürme. torba kısası iptal. Mixkit 17522 kullanılmadı.
