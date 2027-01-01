@@ -1048,6 +1048,15 @@ Müzik: Impact Prelude + Echoes of Time v2 (Kevin MacLeod CC BY 4.0). Ses: Qwen3
 - KOPYA RİSKİ: Kanté Portekizce 317B, Fransızca 275B; İngilizce düz kopyalar 153-1.046. Mané kopyaları 39-2.714. 'Refuses To Spend His Salary' kalıbını AYNEN kullanma.
 - ÖNERİ (onay bekliyor): futbol kanalına uzun film, Kanté'nin treni kaçırdığı gece (15.09.2018, Chelsea-Cardiff 4-1 sonrası Eurostar'ı kaçırdı, King's Cross'ta camide tanıştığı taraftarın evinde körili tavuk yedi, FIFA oynadı, maç özetlerini izledi; Chelsea sözcüsü BBC'ye doğruladı; Sky, SI, Goal, the42). Bu soruyla yapılmış film bu ay bulunamadı. Senaryoda taraftarın takımı: çoğu kaynak Arsenal, Dhaka Tribune Liverpool -> söyleme ya da belirt. Yayın görüntüsü ve sahte yüz YOK. Bu ay hiç yapılmayan sıradaki isimler: Modrić, Kroos, Baggio, Zidane, Batistuta, Rooney, Vardy.
 
+## GECE TARAMASI 2027-01-01 (2.623 video; YouTube yavaştı, aramaların büyük bir kısmı boş döndü, yt-dlp 429 -> zorlanmadı)
+- ÖNERİ = ELİMİZDEKİ SİBİRYA FİLMİ (Lykov ailesi). Aralık 2026 yüklemeleri: kUDw-xcWhBE 723B (İngilizce, Worth Knowing Files, 18.12) · LMU12cybo8Y 222B (Arapça, 26.12, son 6 gün) · aKdWj7uYs5M 116B (Türkçe, 11.12) · izOBWNDmjig 36B · B9_nWrrUka0 21B (2 günde). Ölen kopyalar da var: 366-3.607 (kAok9QttA_g, xhvb5nsAa08, bmB2c0CEM4U). Başlık: 'A Family Vanished Into Siberia. Why Is One of Them Still Out There?' (baslik_denet GEÇTİ).
+- DALGA SÜRÜYOR 'tek başına hayatta kalan insan': ZjXR9M7NgLI kayıkla 63 gün 400B/2,5 gün (3 günlük kanal, 302 abone) · xvYfXKv_rO8 4 yıl ıssız ada 1,01M (1.840 abone).
+- UÇAK 2027->2026 KONUSU UZUN VİDEODA ÖLÜ: bu ayki 10 kopya 29-193 izl. (BomzSWnrjR4 45, aynı başlık kalıbı). Bizim kısa dzOZazXN-w0 8,5 saatte 1.049 (8 beğeni).
+- DÜNKÜ ÖNERİ Rémy Bricka: E_ihgoDzvUM 9.076, FWJEkqRhQfU 206 -> zayıf, geri çekildi.
+- DERİN DENİZ ROBOTU: Under the Water (57 günlük, 13,5B abone) BiVy7p8u9ug 789B/1,2 gün, wJK3ypC7aUU 823B -> yarık filmimizle akraba.
+- FUTBOL: VnwT2BfhyYc 'hiç var olmamış rekabet' (Meksika-Arjantin) 231B/1,5 gün, 1.320 abone; İngilizcede bu ay yapan yok. Elenen: Quiñones/Diógenes aile ölümleri (hassas).
+- KENDİ KANAL: fener filmi 4, fener kısası 15, top filmi 169, top kısası 1.262.
+
 ## GECE TARAMASI 2026-12-31 (2.592 video, 681 küçük kanal; 332 aramanın 40'ı boş; artışlar tam 1,0 günlük)
 - EN GÜÇLÜ DALGA = 'tuhaf bir teknede okyanusta X gün: nasıl uyudu, ne yedi?': Pulse of Science KeLvOg5UcBU 159 gün sandal 21,1M/18 gün (son 24 saatte +1M) · Zevo Lab PJ_UK7jhKrA 4,7M · TecnoAtlas TaGWK1f_l-4 fıçı 2,77M (8,9B abone) · Dustology TbLVfr4lslE 438 gün 2,68M ve xvYfXKv_rO8 ıssız ada 589B/1,2 gün (1.840 abone) · Ingenio Colosal OPS1czcfavc cip 531B · Under The Steel tiamwA8FRYg fıçı 249B (579 abone).
 - KOPYA DAĞILIMI (bu ay): fıçı 28 video, ortanca 2.720, 6'sı 100B+; 159 gün 28 video, ortanca 4.444; Hugo Vihlen 105 gün 4 İngilizce kopya 42-739 = ÖLÜ; buz kütlesi, batık gemi hava cebi 100-2.100 = ÖLÜ; 'gemide delik' JLqYQrJyqvw 773B (6 günlük kanal) ama 4 kopyası 34-698.

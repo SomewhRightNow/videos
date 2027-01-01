@@ -1,4 +1,4 @@
-## 31.12 21:08 UTC nhfilm (uçak filmi, The World Amazes, 3:35) TESLİM EDİLDİ, 'yükle' BEKLİYOR (dal up-nhfilm; denetim 0 hata, whisper 0.993)
+## 31.12 21:08 UTC nhfilm (uçak filmi, The World Amazes, 3:35) YÜKLENMEDİ: kullanıcı 01.01 'uçak görüntüsü normal mi' -> yakın planlar plastik (ücretsiz model). Kullanıcıya gerçek uçak görüntüsüyle değiştirme önerildi, cevap bekleniyor. dal up-nhfilm = eski hâl
 - kanal4/nhfilm: cek.py/ek3d.py (Blender), kure.js/tablo.js/defter.js (three.js), birles.py, film.py, kodla.py (çekim çekim kodlar), meta.py (9 dil), ceviri.py (9 altyazı, srt/), kapak.py. YÜKLEME YOK, kullanıcı 'yükle' deyince: gizli yükle -> snippet+9 dil -> kapak -> 9 altyazı -> public.
 - SİBİRYA KENARDA (kullanıcı 31.12 'kenarda bir kalsın'): gpu-in-taiga3 hazır, kullanıcı dönmedikçe dokunma.
 
