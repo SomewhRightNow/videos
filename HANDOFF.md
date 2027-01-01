@@ -461,3 +461,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 - 01.01 22:30 TR swing1 (Eyfel salıncağı Short, The World Amazes): sahne+ses+kurgu kilitli, SON ÇİZİM sürüyor (bash kanal4/swing1/ciz.sh son 1440; kareler kanal4/swing1/son, yedek kanal4/swing1/yedek). Bitince: EN=2160 kurgu.py yap, IG=1, kapak, denetim, künye. YÜKLEME YOK (kullanıcı 'yükle' demeden). Kullanıcı: 'görüntü kalitesi en iyisi ve hatasız', 'insanların içi gitmeli'.
 - SİSTEM (salıncak serisi yeniden kullanılır): sehir.py (IGN bina/yol/su), orto.py (gerçek hava fotoğrafı), kur.py (sahne), cek.py (kameralar), plan.py, fizik.py, kurgu.py. DERS: pus Emission'ı lamba sayılıyor -> materyal emission_sampling='NONE' (kare 36->20 sn).
+
+- 01.01 (gece) swing1 YENİ BİÇİM, kullanıcı: 'bir şey anlatmamalısın, direkt sallanmaya başlamalı, git gel yaparak; sadece yükseldiğinde metre yazabilir' + 'geri gelirken ayaklarını toplamalı, ileri giderken açmalı'. Anlatım/altyazı/bölüm kesmeleri KALDIRILDI. Yeni dosyalar: hareket.py (git gel + bakış + diz), cek2.py, bacak.py, ciz2.sh, kurgu2.py (metre + ses). Eski metin/plan/kurgu kullanılmıyor.
