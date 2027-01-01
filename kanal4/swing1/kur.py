@@ -198,11 +198,16 @@ def bacak(s):
     q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.004; bagla(o)
 n=kot.node_tree; a_=n.nodes.new('ShaderNodeAttribute'); a_.attribute_name='din'; n.links.new(a_.outputs['Vector'],n.nodes['Mapping'].inputs[0])   # doku kumaşla birlikte bükülür
 bacak(-1); bacak(1)
-# gövde: kırmızı mont
-mn=mal('mont',(.055,.06,.07),.62,pus=False); n=mn.node_tree; bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.3; bu.inputs['Distance'].default_value=.002; n.links.new(gurultu(n,420,3),bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
-bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=40,radius=1,location=(0,-.31,.17)); o=bpy.context.object; o.scale=(.205,.13,.125); bpy.ops.object.transform_apply(location=False); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
-for ol,g_ in((.11,.022),(.035,.007)): tx=bpy.data.textures.new('k2','CLOUDS'); tx.noise_scale=ol; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=g_; q.texture_coords='LOCAL'
-o.data.materials.append(mn); bagla(o)
+# kazak: örgü dokulu gövde (bakış aşağı inince görünür)
+mn=doku('mont','knitted_fleece',3.2,(1.0,.16,.10),1.6)
+HK=[(-.02,.170,.120,-.33),(.0,.205,.150,-.315),(.045,.222,.172,-.300),(.09,.222,.172,-.302),(.14,.212,.160,-.310),(.24,.198,.146,-.325),(.36,.198,.140,-.335),(.48,.205,.140,-.345),(.60,.210,.138,-.355),(.70,.19,.12,-.37),(.76,.11,.08,-.38)]
+NV=96; vs=[]; zz=np.linspace(0,len(HK)-1,70)
+for q in zz:
+    a_=[np.interp(q,range(len(HK)),[h[m_] for h in HK]) for m_ in range(4)]
+    for u in range(NV):
+        t=6.2832*u/NV; kiv=1+.018*math.sin(t*9+a_[0]*14)+.014*math.sin(t*5-a_[0]*31)+.02*math.sin(a_[0]*46+2*math.sin(t*2))*(a_[0]<.3); vs.append((a_[1]*math.cos(t)*kiv,a_[3]+a_[2]*math.sin(t)*kiv,a_[0]))
+fs=[((r_)*NV+u,(r_)*NV+(u+1)%NV,(r_+1)*NV+(u+1)%NV,(r_+1)*NV+u) for r_ in range(69) for u in range(NV)]
+o=orgu('kazak',np.array(vs),np.array(fs),mn); o.data.polygons.foreach_set('use_smooth',[True]*len(fs)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=1; tx=bpy.data.textures.new('k2','CLOUDS'); tx.noise_scale=.07; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=.018; q.texture_coords='LOCAL'; bagla(o)
 def elip(y_,z_,a,b,c,mt,x=0,rx=0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(x,y_,z_),rotation=(rx,0,0)); o=bpy.context.object; o.scale=(a,b,c); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); o.data.materials.append(mt); o.name='dis'; bagla(o)
 trn=mal('mont2',(.80,.16,.02),.7,pus=False); ten=mal('ten',(.55,.33,.22),.5,pus=False); sac=mal('sac',(.05,.03,.02),.6,pus=False)
