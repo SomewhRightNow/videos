@@ -96,3 +96,24 @@ for co,w in seg:
         p=l.interpolate(s); q=l.interpolate(min(s+1,l.length)); a=math.atan2(q.y-p.y,q.x-p.x); k=rng.choice([-1,1]); o=w*.27
         A.append((p.x-math.sin(a)*o*k,p.y+math.cos(a)*o*k,a+(0 if k<0 else math.pi)))
 np.save(V+'araba.npy',np.array(A,'f4')); print('araba',len(A))
+# ZEMİN: nehir yatağı oyuk; rıhtım duvarı; köprüler
+if True:
+    from shapely.geometry import box
+    N_=[q for q in polys(W) if q.area>20000]; NE=unary_union(N_); kare=box(-15000,-15000,15000,15000); duz('zemin',polys(kare.difference(NE.simplify(.4))),0.)
+    duz('nehir',polys(NE.buffer(1)),-6.2); duz('golet',[q for q in polys(W) if q.area<=20000],.06)
+    def kalin(ad,G,z0,z1):
+        vs=[];fs=[];n=0
+        for p in G:
+            for ring in [p.exterior]+list(p.interiors):
+                r=np.array(ring.coords)[:,:2]; m=len(r); vs.append(np.vstack([np.c_[r,np.full(m,z0)],np.c_[r,np.full(m,z1)]])); i=np.arange(m-1); fs.append(np.vstack([np.c_[i,i+1,i+1+m],np.c_[i,i+1+m,i+m]])+n); n+=2*m
+            v,t=ucgen(p)
+            for z in(z0,z1): vs.append(np.c_[v,np.full(len(v),z)]); fs.append(t+n); n+=len(v)
+        np.savez(V+ad+'.npz',v=np.vstack(vs).astype('f4'),f=np.vstack(fs).astype('i4')); print(ad,n)
+    kalin('rihtim',[q for q in polys(NE.simplify(.4)) if 1],-9,0.02)
+    kop=[q for q in polys(unary_union(K).buffer(2).intersection(NE.buffer(4))) if q.area>150]; kalin('kopru',kop,-1.6,.25)
+    b=[]   # köprü ayakları
+    for q in kop:
+        mr=q.minimum_rotated_rectangle; c=list(mr.exterior.coords); a_,b_=LineString(c[:2]),LineString(c[1:3]); uzun=a_ if a_.length>b_.length else b_; kisa=b_ if uzun is a_ else a_; L=uzun.length
+        dx,dy=(uzun.coords[1][0]-uzun.coords[0][0])/L,(uzun.coords[1][1]-uzun.coords[0][1])/L; cc=mr.centroid; kn=int(L//34)
+        for i in range(1,kn): s=(i/kn-.5)*L; b.append(LineString([(cc.x+dx*s-dy*kisa.length*.46,cc.y+dy*s+dx*kisa.length*.46),(cc.x+dx*s+dy*kisa.length*.46,cc.y+dy*s-dx*kisa.length*.46)]).buffer(2.0,cap_style=3))
+    kalin('ayak',b,-9,-1.5)
