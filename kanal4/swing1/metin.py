@@ -1,6 +1,6 @@
 K={'sal':dict(bas=('NO BRAKES',),soru='How fast would you hit the bottom?',s=[
  "This swing hangs from the Eiffel Tower. And it has no brakes.",
- "You're sitting two hundred and seventy meters above Paris.",
+ "You start two hundred and seventy meters above Paris.",
  "So how fast will you be at the bottom?",
  "With no air in the way, two hundred and sixty kilometers an hour.",
  "Down there, you feel almost three times heavier.",

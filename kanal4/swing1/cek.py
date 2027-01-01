@@ -15,8 +15,8 @@ def ip(T,x):
 CEK=E('CEK','pov'); EK=json.loads(E('EK','{}'))
 def dis(t,m):   # dış kameralar ; u = çekim içi saniye
     k=m@V((0,0,.5)); u=t-float(E('T0','0'))
-    if CEK=='dis1': yer=-Y*(330-8*u)-D*(150-6*u)+Z*(215+2*u); hed=Y*40-D*108+Z*165; fov=78      # geniş: kule + kol + salıncak
-    elif CEK=='dis6': yer=-Y*(330-8*u)+D*(150-6*u)+Z*(215+2*u); hed=Y*40+D*108+Z*165; fov=78    # genişin öbür yanı
+    if CEK=='dis1': yer=-Y*(350-8*u)-D*(160-5*u)+Z*(215+2*u); hed=Y*40-D*136+Z*165; fov=82      # geniş: kule + kol + salıncak
+    elif CEK=='dis6': yer=-Y*(350-8*u)+D*(160-5*u)+Z*(215+2*u); hed=Y*40+D*136+Z*165; fov=82    # genişin öbür yanı
     elif CEK=='dis2': yer=k+D*(17-u)+Y*(13-1.5*u)+Z*3; hed=k-D*3+Z*2; fov=56                     # öbür yandan, arkada kule
     elif CEK=='dis4': yer=Y*84.5+D*7+Z*1.8; hed=k.lerp(Y*82+Z*30,.12); fov=84                    # yerden: üstünden geçiş
     elif CEK=='dis5': yer=m@V((.0,-.35,1.25)); hed=Z*190; fov=80                                 # öbür tepede zincir boyunca kuleye bakış
