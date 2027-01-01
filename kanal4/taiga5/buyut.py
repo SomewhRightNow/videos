@@ -19,7 +19,7 @@ for ad in sys.argv[1:]:
         r,f=cap.read()
         if not r: break
         H,W=f.shape[:2]; cw=min(W,H*16/9)*w; ch=cw*9/16; x=int(min(max(0,cx*W-cw/2),W-cw)); y=int(min(max(0,cy*H-ch/2),H-ch)); q=f[y:y+int(ch),x:x+int(cw)]
-        if q.shape[1]>960: q=cv2.resize(q,(960,540),interpolation=cv2.INTER_AREA)
+        q=cv2.resize(q,(768,432) if w>.9 else (640,360),interpolation=cv2.INTER_AREA)
         t=torch.from_numpy(q[...,::-1].copy()).permute(2,0,1).float()[None]/255
         with torch.inference_mode(): o=net(t)[0].clamp(0,1).permute(1,2,0).numpy()[...,::-1]
         o=cv2.resize((o*255).round().astype(np.uint8),(2560,1440),interpolation=cv2.INTER_LANCZOS4); b=cv2.resize(q,(2560,1440),interpolation=cv2.INTER_CUBIC); o=cv2.addWeighted(o,.75,b,.25,0); p.stdin.write(o.tobytes()); k+=1
