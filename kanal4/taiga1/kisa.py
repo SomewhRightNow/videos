@@ -7,7 +7,7 @@ km=yukle_('kisa_metin'); kp=yukle_('kisa_plan'); cv2.setNumThreads(2); W,H,F=144
 AD=sys.argv[1]; m=sys.argv[2]; K=km.K[AD]; IG=os.environ.get('IG')=='1'; CZ=kp.cizelge(AD); tot=kp.KP[AD]['tot']; N=round(tot*F); Z=json.load(open(f'/dev/shm/taiga/kv/{AD}_z.json'))['sat']; KV=f'/dev/shm/taiga/ks_{AD}'
 UST='FULL FILM ON YOUTUBE' if IG else 'FULL FILM ON THE CHANNEL'; DUG=dict(dug=('FOLLOW','FOLLOWING'),renk=(0,120,230,255)) if IG else {}
 CAG=(tot-3.0,9.)                                                # abone dugmesi son cumlenin ustunde, sona kadar
-MUZ=dict(kurt=('Gathering_Darkness',10.),torba=('Relent',8.))
+MUZ=dict(kurt=('Gathering_Darkness',10.),torba=('Relent',8.),cavdar=('Relent',8.))
 nr=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
 def kelime():
     o=[]
@@ -47,7 +47,7 @@ def koy(k,o,y,al=1.,dy=0): y=int(y+dy); q=k[y:y+o.shape[0]]; o=o[:q.shape[0]]; a
 ez=lambda x:1-(1-min(1,max(0,x)))**3
 T0={}                                                          # soz icindeki buyuk rakam/etiket: (bas,bit,satirlar)
 wz=lambda i,k,n=0:[a for q,a,b in Z[i]['w'] if q.lower().startswith(k)][n]
-ETI=dict(kurt=lambda:[(wz(2,'hundred'),wz(2,'away')+.35,('150 MILES','TO ANYONE'))],torba=lambda:[(wz(0,'forty'),wz(0,'guess')-.05,('40 YEARS',))])[AD]()
+ETI=dict(kurt=lambda:[(wz(2,'hundred'),wz(2,'away')+.35,('150 MILES','TO ANYONE'))],torba=lambda:[(wz(0,'forty'),wz(0,'guess')-.05,('40 YEARS',))],cavdar=lambda:[(wz(6,'eighteen'),wz(6,'and')-.05,('18','GRAINS')),(wz(7,'four'),wz(7,'before')+.25,('4 YEARS',))])[AD]()
 def kare(k,f):
     t=k/F; f=f.copy()
     if t<2.1: koy(f,baslik(K['bas']),235,1. if t<1.85 else max(0,1-(t-1.85)/.25))
@@ -59,7 +59,13 @@ def kare(k,f):
     s,n=CAG
     if t>=s: g=cagri.gir(t-s,n); koy(f,np.asarray(cagri.ciz(W,UST,t-s,**DUG)),300,g,(1-g)*-70)
     return f
+FK=dict(xpen=(362.15,.50),xorm=(177.0,.46))                   # insansiz/temiz film ani (taiga5 ana kopya /dev/shm/ks/film.mp4): (film sn, yatay merkez 0..1) -> dikey kirpma
 def oku(ad,ss,n):
+    if ad in FK:
+        t0,cx=FK[ad]; p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{t0+ss:.3f}','-i','/dev/shm/ks/film.mp4','-an','-vf',f'crop=810:1440:{int(cx*2560-405)}:0,scale={W}:{H}:flags=lanczos,unsharp=5:5:.7,format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=W*H*3)
+        for i in range(n):
+            b=p.stdout.read(W*H*3); assert len(b)==W*H*3,(ad,i,n); yield np.frombuffer(b,np.uint8).reshape(H,W,3)
+        p.stdout.close(); p.wait(); return
     if ad.isdigit():
         p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{ss:.3f}','-i',f'/dev/shm/taiga/mk/v/{ad}.mp4','-an','-vf',f'fps={F},scale=-2:{H}:flags=lanczos,crop={W}:{H},unsharp=5:5:.7,eq=contrast=1.05:saturation=.8,format=bgr24','-frames:v',str(n),'-f','rawvideo','-'],stdout=subprocess.PIPE,bufsize=W*H*3); s=None
         for i in range(n):
@@ -89,6 +95,6 @@ if m=='yap':
     v=f'{O}/kisa_{AD}{"_ig" if IG else ""}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(F),'-i','-','-i',KV+'.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.8)),'-map','[v]','-map','1:a','-c:v','libx264','-preset','medium','-crf','16','-maxrate','45M','-bufsize','90M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k,f in kareler(): p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait(); os.replace(v+'.t.mp4',v); print('KISA',AD,N)
-KAP=dict(kurt=('kk1',1.4,('WHO IS','IT FOR?'),1690),torba=('kt1',1.3,('WHAT IS','THIS?'),1690))
+KAP=dict(kurt=('kk1',1.4,('WHO IS','IT FOR?'),1690),torba=('kt1',1.3,('WHAT IS','THIS?'),1690),cavdar=('v0',3.2,('WHY GUARD','ONE PLANT?'),1690))
 if m=='kapak':
     ad,t,S,y=KAP[AD]; f=next(oku(ad,t,1)); f=cv2.convertScaleAbs(f,alpha=1.22,beta=10); koy(f,baslik(S,350),y); cv2.imwrite(f'{O}/kapak_kisa_{AD}.jpg',cv2.resize(f,(1080,1920),interpolation=cv2.INTER_AREA),[1,93]); print('KAPAK',AD)

@@ -1,7 +1,9 @@
 # dik.py <no> [ad..] : kisalarin dikey (720x1280 -> su varsa 1440x2560) sahneleri -> /dev/shm/taiga/sd/<ad>.mp4 ; yedek /home/user/taiga_tmp/sd
 import subprocess,os,sys,glob,time,shutil
-sys.path.insert(0,'/home/user/Filmler/kanal4/taiga1'); import kisa_plan as kp; from plan import cekim,DIS
-P='/home/user/Filmler/kanal4/taiga1'; S='/dev/shm/taiga/sd'; Y='/home/user/taiga_tmp/sd'; os.makedirs(S,exist_ok=True); os.makedirs(Y,exist_ok=True); no=sys.argv[1]; TH=os.environ.get('TH','2'); atla=set(); RF={c['ad']:c.get('rf') for c in cekim()}
+sys.path.insert(0,'/home/user/Filmler/kanal4/taiga1'); import kisa_plan as kp
+try: from plan import cekim,DIS; RF={c['ad']:c.get('rf') for c in cekim()}
+except Exception: RF,DIS={},('v0','v1','v5','v6','v9')          # taiga1/plan.py zaman dosyasi yoksa
+P='/home/user/Filmler/kanal4/taiga1'; S='/dev/shm/taiga/sd'; Y='/home/user/taiga_tmp/sd'; os.makedirs(S,exist_ok=True); os.makedirs(Y,exist_ok=True); no=sys.argv[1]; TH=os.environ.get('TH','2'); atla=set()
 for f in glob.glob(Y+'/*.mp4'):
     if not os.path.exists(f"{S}/{os.path.basename(f)}"): shutil.copy(f,S)
 while 1:
