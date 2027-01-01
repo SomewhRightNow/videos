@@ -1,4 +1,4 @@
-# THE WORLD AMAZES 30 GÜN TAKVİMİ (01.01.2027, 'How is this possible?'; kullanıcı onayı bekliyor)
+# THE WORLD AMAZES 30 GÜN TAKVİMİ (01.01.2027, 'How is this possible?'; KULLANICI ONAYLADI 01.01 "Tamamdır, hafızanda tut")
 Düzen: her 4 günde 1 uzun film (8-10 dk). Filmden 1 gün önce merak Short'u, 1 gün sonra ikinci Short; ikisi de filme bağlanır.
 Kalıp (kanıtlı): 'X olamaz. Peki nasıl yaptılar?' açık zemin, tek dev nesne, basit 3B kesit, 3-4 kelimelik kapak.
 v2 (kanal incelemesinden sonra): 4 günde 1 film, tek aile. Sistem: _skills/PATLAYAN_SISTEM.md
@@ -21,3 +21,9 @@ Rakip sayısı az = boşluk, ama talep kanıtı DEĞİL.
 - Facebook içerik geliri davetle (creators.facebook.com), TikTok Creator Rewards'ta Türkiye kaynaklarda net değil: gelir planına SAYILMAZ. Canlı yayın saatleri yalnız herkese açık VOD kalırsa sayılır.
 
 - 01.01: kullanıcı 'iç içe top'u beğenmedi -> ELENDİ. İlk film önerisi Peigneur gölü, onay bekliyor. Short'lar sürüyor: film başına 2.
+
+## İŞLEYİŞ (kullanıcı onayladı 01.01) - 4 günlük döngü
+1. gün: merak Short'u (soruyu sorar, cevabı vermez) | 2. gün: uzun film 8-10 dk | 3. gün: filmin en şaşırtıcı sahnesinden 2. Short | 4. gün: paylaşım yok; filmin 48 saat ölçümü + sıradaki filmin hazırlığı.
+Ocak (Short / FİLM / Short / ölçüm): 3/4/5/6 göl | 7/8/9/10 beton | 11/12/13/14 Chicago | 15/16/17/18 tünel | 19/20/21/22 kablo | 23/24/25/26 ve 27/28/29/30 kazanan kalıp | 31 karar günü.
+Saat önerisi 19:00 TR (New York 11:00, Londra 16:00); bizim veride kanıtlanmadı, sabit tutulur. Yalnız kullanıcı 'yükle' deyince yüklenir; her 'yükle' tek videoyu kapsar.
+Kararlar: film 48 saatte öneriden izleniyorsa kalıp kalır; gösterim var tıklama yoksa yalnız kapak/başlık değişir; gösterim de yoksa konu dalı değişir. Aynı anda tek şey değişir.
