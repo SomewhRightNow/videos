@@ -82,8 +82,8 @@ def oku(ad,ss,n,cx):
         a=klip('14470',1.+ss,n,W,H//2,.40); b=klip('14269',9.+ss,n,W,H//2,.25)
         for x,y in zip(a,b): yield np.vstack([x,y])
     elif ad=='38815':                                            # yatay saat: tam en, siyah zemin
-        for x in akis(f'{G}/v/{ad}.mp4',ss,f'fps={F},scale=1440:810:flags=lanczos,unsharp=5:5:.6',W,810,n):
-            y=np.zeros((H,W,3),np.uint8)+np.uint8([12,14,18]); q=x.astype(np.float32); g=np.ones((810,1,1),np.float32); g[:140,0,0]=np.linspace(0,1,140); g[655:695,0,0]=np.linspace(1,0,40); g[695:]=0; y[790:1600]=(q*g+y[790:1600]*(1-g)).astype(np.uint8); yield y
+        for no,x in enumerate(akis(f'{G}/v/{ad}.mp4',ss,f'fps={F},scale=1440:810:flags=lanczos,unsharp=5:5:.6',W,810,n)):
+            y=np.zeros((H,W,3),np.uint8)+np.uint8([12,14,18]); q=x.astype(np.float32); q[597:700,:125]=q[597:700,420:545]; q[618:700,1215:]=q[618:700,985:1210] if ss+no/F>10.72 else q[618:700,1215:]; g=np.ones((810,1,1),np.float32); g[:140,0,0]=np.linspace(0,1,140); g[655:695,0,0]=np.linspace(1,0,40); g[695:]=0; y[790:1600]=(q*g+y[790:1600]*(1-g)).astype(np.uint8); yield y
     elif ad=='27345':                                            # pembe bileklik -> mavi (videoda iki erkek kardes)
         for x in klip(ad,ss,n,W,H,cx):
             h=cv2.cvtColor(x,cv2.COLOR_BGR2HSV); a=((h[...,0]>152)&(h[...,1]>48)).astype(np.float32); a=cv2.GaussianBlur(a,(0,0),3)[...,None]; z=h.copy(); z[...,0]=104; z=cv2.cvtColor(z,cv2.COLOR_HSV2BGR); yield (x*(1-a)+z*a).astype(np.uint8)
