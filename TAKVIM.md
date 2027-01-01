@@ -16,3 +16,8 @@ Kalıp (kanıtlı): 'X olamaz. Peki nasıl yaptılar?' açık zemin, tek dev nes
 Ölçüm: 12 Ocak ilk 3 film, 21 Ocak ikinci 3 film. Kazanan dal kalan tarihleri alır; kimse izlemeyen dal çıkar. Gece taramasında yeni patlayan SORU KALIBI çıkarsa sıradaki film değişir. Her filmden önce 2 kaynak + gece.py bosluk yeniden.
 Yedek: dikişli uzay elbisesi, Falkirk tekne asansörü, gemi taşıyan gemi, dağın ortasında buluşan tüneller.
 Rakip sayısı az = boşluk, ama talep kanıtı DEĞİL.
+
+## PARA YOLU (01.01, öneri; kullanıcı onayı bekliyor)
+- Hedef birim = izlenme SAATİ. 3.000 saat (küçük kapı, reklam yok): 8 dk film/ort. 4 dk ile ~45 bin izl.; 35 dk uzun derleme/ort. 12 dk ile ~15 bin izl. (12 dk varsayım, ölçülmedi). 8.000 saat: ~120 bin / ~40 bin.
+- Öneri: filmler tek seri; 16 Ocak'ta ilk 5 film, 31 Ocak'ta 10 film tek uzun bölüm (yeni giriş + bağlayıcı anlatım). KENDİ filmlerimizden derleme 'görüntü bir kez kullanılır' kuralına aykırı -> kullanıcı izni şart.
+- Facebook içerik geliri davetle (creators.facebook.com), TikTok Creator Rewards'ta Türkiye kaynaklarda net değil: gelir planına SAYILMAZ. Canlı yayın saatleri yalnız herkese açık VOD kalırsa sayılır.
