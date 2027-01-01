@@ -195,10 +195,15 @@ def bacak(s):
     q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.004; bagla(o)
 bacak(-1); bacak(1)
 # gövde: kırmızı mont
-mn=mal('mont',(.34,.016,.012),.62,pus=False); n=mn.node_tree; bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.3; bu.inputs['Distance'].default_value=.002; n.links.new(gurultu(n,420,3),bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
-bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=40,radius=1,location=(0,-.36,.22)); o=bpy.context.object; o.scale=(.20,.165,.20); bpy.ops.object.transform_apply(location=False); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
-for ol,g_ in((.13,.05),(.045,.014)): tx=bpy.data.textures.new('k2','CLOUDS'); tx.noise_scale=ol; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=g_; q.texture_coords='LOCAL'
+mn=mal('mont',(.055,.06,.07),.62,pus=False); n=mn.node_tree; bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.3; bu.inputs['Distance'].default_value=.002; n.links.new(gurultu(n,420,3),bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
+bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=40,radius=1,location=(0,-.31,.17)); o=bpy.context.object; o.scale=(.205,.13,.125); bpy.ops.object.transform_apply(location=False); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
+for ol,g_ in((.11,.022),(.035,.007)): tx=bpy.data.textures.new('k2','CLOUDS'); tx.noise_scale=ol; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=g_; q.texture_coords='LOCAL'
 o.data.materials.append(mn); bagla(o)
+def elip(y_,z_,a,b,c,mt,x=0,rx=0):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(x,y_,z_),rotation=(rx,0,0)); o=bpy.context.object; o.scale=(a,b,c); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); o.data.materials.append(mt); o.name='dis'; bagla(o)
+trn=mal('mont2',(.80,.16,.02),.7,pus=False); ten=mal('ten',(.55,.33,.22),.5,pus=False); sac=mal('sac',(.05,.03,.02),.6,pus=False)
+elip(-.33,.36,.185,.13,.30,trn); elip(-.34,.56,.21,.11,.12,trn); elip(-.33,.80,.078,.095,.115,ten); elip(-.36,.83,.088,.10,.11,sac)
+for s in(-1,1): elip(-.20,.55,.05,.19,.055,trn,s*.25,.25); elip(.00,.60,.042,.05,.05,ten,s*.33)
 # ayakkabı (Shopify, CC BY 4.0)
 once=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=R+'repo/ayakkabi.glb'); yn=[o for o in bpy.data.objects if o not in once]; me=[o for o in yn if o.type=='MESH']; print('ayakkabı',[(o.name,[round(x,3) for x in o.dimensions],[round(x,2) for x in (o.matrix_world@V(o.bound_box[0]))]) for o in me])
 for o in me: o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix()

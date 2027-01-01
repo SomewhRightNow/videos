@@ -115,5 +115,5 @@ if True:
     for q in kop:
         mr=q.minimum_rotated_rectangle; c=list(mr.exterior.coords); a_,b_=LineString(c[:2]),LineString(c[1:3]); uzun=a_ if a_.length>b_.length else b_; kisa=b_ if uzun is a_ else a_; L=uzun.length
         dx,dy=(uzun.coords[1][0]-uzun.coords[0][0])/L,(uzun.coords[1][1]-uzun.coords[0][1])/L; cc=mr.centroid; kn=int(L//34)
-        for i in range(1,kn): s=(i/kn-.5)*L; b.append(LineString([(cc.x+dx*s-dy*kisa.length*.46,cc.y+dy*s+dx*kisa.length*.46),(cc.x+dx*s+dy*kisa.length*.46,cc.y+dy*s-dx*kisa.length*.46)]).buffer(2.0,cap_style=3))
-    kalin('ayak',b,-9,-1.5)
+        for i in range(1,kn): s=(i/kn-.5)*L; b.append(LineString([(cc.x+dx*s-dy*kisa.length*.46,cc.y+dy*s+dx*kisa.length*.46),(cc.x+dx*s+dy*kisa.length*.46,cc.y+dy*s-dx*kisa.length*.46)]).buffer(2.0,cap_style=3).intersection(q.buffer(.8)))
+    kalin('ayak',[w_ for z_ in b for w_ in polys(z_) if 12<w_.area<260],-9,-1.5)
