@@ -27,7 +27,7 @@ Q={
 'ucak-tren':'why do airplanes|what happens if plane|pilot explained emergency landing|how trains|why ships|what happens when airplane engine'}
 def ara():
     done={(r['c'],r['q']) for r in map(json.loads,open(RAW))} if os.path.exists(RAW) else set()
-    J=[(c,q) for i in range(6) for c,s in Q.items() for q in [s.split('|')[i]] if (c,q) not in done]; t=time.time(); bad=seri=n=0
+    J=[(c,q) for i in range(max(s.count('|')+1 for s in Q.values())) for c,s in Q.items() for q in s.split('|')[i:i+1] if (c,q) not in done]; t=time.time(); bad=seri=n=0
     with cf.ThreadPoolExecutor(7) as ex,open(RAW,'a') as f:
         fu={ex.submit(P.search,q,SP,40):(c,q) for c,q in J}
         for x in cf.as_completed(fu):
