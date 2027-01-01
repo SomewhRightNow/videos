@@ -1,0 +1,1 @@
+cd /home/user/Filmler/kanal4/swing1; EL=1 SADE=1 BLENDER_USER_RESOURCES=/dev/shm/film12/bl blender -b --addons bl_ext.user_default.mpfb --python binici.py 2>&1 | grep -a "rror:\|line [0-9]"; blender -b --python kur.py 2>&1 | grep -i "rror:"; bash bak2.sh el 400 "el1:3.95 el2:3.95 el3:3.95"

@@ -1,6 +1,6 @@
 """Binici: MPFB2 insan (CC0) + kumaş simülasyonlu kot + örgü kazak + zinciri tutan eller. Çıktı: binici.npz (diz döngüsü, her karede kumaş) ve binici.blend (sabit parçalar).
 BLENDER_USER_RESOURCES=/dev/shm/film12/bl blender -b --addons bl_ext.user_default.mpfb --python binici.py"""
-import sys,bpy,math,numpy as np,bmesh,time,re; sys.path[:0]=['/home/user/Filmler/_engine/tools','/home/user/Filmler/kanal4/swing1']; from insan import insan; from mathutils import Matrix as M,Vector as V
+import os,sys,bpy,math,numpy as np,bmesh,time,re; sys.path[:0]=['/home/user/Filmler/_engine/tools','/home/user/Filmler/kanal4/swing1']; from insan import insan; from mathutils import Matrix as M,Vector as V
 T0=time.time(); say=lambda *a:print('BIN',*a,round(time.time()-T0,1),flush=True); f32=np.float32; R_='/dev/shm/sal/'; ZX=.33
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb'); SC=bpy.context.scene; vl=bpy.context.view_layer
 h,ar=insan(1.,.52,.55,.45); vl.update(); next(m for m in h.modifiers if m.type=='MASK').show_viewport=False; B=ar.pose.bones
@@ -11,7 +11,7 @@ gi={g.index:g.name for g in h.vertex_groups}; G=[{gi[g.group]:g.weight for g in 
 def don(b,Rt): pb=B[b]; q=pb.head.copy(); pb.matrix=M.Translation(q)@Rt.to_4x4()@M.Translation(-q)@pb.matrix; vl.update()
 def d(b,a,e): don(b,M.Rotation(math.radians(a),3,e))
 def nisan(b,uc,hed): v0=(uc()-B[b].head).normalized(); don(b,v0.rotation_difference((hed-B[b].head).normalized()).to_matrix())
-LEAN=-13.
+PARM=eval(os.environ.get('PARM','(48,62,42)')); LEAN=-13.
 def govde():
     d('root',LEAN,'X')                                                # hafif geriye yaslan (MPFB -Y'ye bakar)
     d('spine02',-6,'X'); d('neck01',-8,'X')
@@ -24,14 +24,14 @@ def diz(b):
             B[n].matrix_basis=SON[n].copy()
         vl.update(); d('lowerleg01.'+s,3+96*b,'X'); d('foot.'+s,22-14*b,'X')
 def kol(s,g):
-    hy=B['upperleg01.L'].head.y; W=V((g*(ZX+.022),hy-.19+.075,B['upperleg01.L'].head.z+.44)); u='upperarm01.'+s; l='lowerarm01.'+s; w='wrist.'+s; S=B[u].head.copy(); a=(B[l].head-S).length; c=(B[w].head-B[l].head).length; D=W-S; dd=min(D.length,a+c-.01); D.normalize(); x=(a*a-c*c+dd*dd)/2/dd; y=math.sqrt(max(0,a*a-x*x)); yon=V((g*.55,.35,-1)); yon=(yon-D*yon.dot(D)).normalized(); dir=S+D*x+yon*y
+    hy=B['upperleg01.L'].head.y; W=V((g*(ZX+float(os.environ.get('EX','.046'))),hy-.19+float(os.environ.get('EY','.088')),B['upperleg01.L'].head.z+.44)); u='upperarm01.'+s; l='lowerarm01.'+s; w='wrist.'+s; S=B[u].head.copy(); a=(B[l].head-S).length; c=(B[w].head-B[l].head).length; D=W-S; dd=min(D.length,a+c-.01); D.normalize(); x=(a*a-c*c+dd*dd)/2/dd; y=math.sqrt(max(0,a*a-x*x)); yon=V((g*.55,.35,-1)); yon=(yon-D*yon.dot(D)).normalized(); dir=S+D*x+yon*y
     nisan(u,lambda:B[l].head.copy(),dir); nisan(l,lambda:B[w].head.copy(),W)
     FF=(B['finger3-1.'+s].head-B[w].head).normalized(); KK=(B['finger2-1.'+s].head-B['finger5-1.'+s].head); KK=(KK-FF*KK.dot(FF)).normalized(); hF=V((g*.10,-.96,.18)).normalized(); hK=V((0,.18,1)); hK=(hK-hF*hK.dot(hF)).normalized()
     A=M((FF,KK,FF.cross(KK))).transposed(); Z=M((hF,hK,hF.cross(hK))).transposed(); Rt=Z@A.transposed()
     q=Rt.to_quaternion(); ek=(B[w].head-B[l].head).normalized(); bur=2*math.atan2(V((q.x,q.y,q.z)).dot(ek),q.w); bur=(bur+math.pi)%(2*math.pi)-math.pi; don('lowerarm02.'+s,M.Rotation(bur*.6,3,ek)); FF=(B['finger3-1.'+s].head-B[w].head).normalized(); KK=(B['finger2-1.'+s].head-B['finger5-1.'+s].head); KK=(KK-FF*KK.dot(FF)).normalized(); A=M((FF,KK,FF.cross(KK))).transposed(); don(w,Z@A.transposed())
     for p in '2345':                                                  # parmaklar zinciri kavrar (düşey eksen etrafında içe)
-        for j,an in zip('123',(52,72,48)): don(f'finger{p}-{j}.{s}',M.Rotation(math.radians(an*g),3,hK))
-    for j,an in zip('123',(8,26,30)): don(f'finger1-{j}.{s}',M.Rotation(math.radians(an*g),3,(hK*.75+hF*.5).normalized()))
+        for j,an in zip('123',PARM): don(f'finger{p}-{j}.{s}',M.Rotation(math.radians(-an*g),3,hK))
+    for j,an in zip('123',(8,26,30)): don(f'finger1-{j}.{s}',M.Rotation(math.radians(-an*g),3,(hK*.75+hF*.5).normalized()))
     SON['el'+s]=(W[:],)
 govde(); [kol(s,g) for s,g in(('L',1),('R',-1))]; diz(0.); P0=al(h); hip=B['upperleg01.L'].head.copy(); zt=P0[[i for i in range(len(N)) if 'body' in G[i] and N[i].startswith('upperleg')]]; zt=zt[np.abs(zt[:,1]-(hip.y-.17))<.05][:,2].min(); O=np.array([0,hip.y-.19,zt-.006-(-.0075)])   # koltuk ortası K: (0,.05,-.0075)
 def K_(X): X=(np.asarray(X,np.float64)-O); return np.stack([-X[...,0],-X[...,1]+.05,X[...,2]],-1).astype(f32)
@@ -87,10 +87,16 @@ cl=jn.modifiers.new('k','CLOTH'); q=cl.settings; q.quality=6; q.mass=.45; q.tens
 def pk(i): return 1. if kolm[i] and N[i].startswith(('wrist','lowerarm02')) and np.linalg.norm(R[i]-np.array(Bn['wrist.'+N[i][-1]].head_local[:]))<.06 else (1. if f[i]>.84 and not kolm[i] else 0.)
 kz,k2=parca('kazak',tay&((f>.515)|kolm)); bm=bmesh.new(); bm.from_mesh(kz.data); pin=bm.verts.layers.float.new('pin'); ly=bm.verts.layers.float.new('f')
 for v,i in zip(bm.verts,k2): v[pin]=pk(i); v[ly]=float(f[i])
-[bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if v[pin]<.5],factor=.6,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(5)]; bmesh.ops.subdivide_edges(bm,edges=bm.edges,cuts=1,use_grid_fill=True,smooth=.6); bm.normal_update()
-for v in bm.verts: v.co+=v.normal*(.024 if v[pin]<.5 else .010)
+gv=[v for v,i in zip(bm.verts,k2) if v[pin]<.5 and not kolm[i] and abs(R[i][0])<.13]; hv=[v for v in bm.verts if v[pin]<.5]
+[bmesh.ops.smooth_vert(bm,verts=gv if _>4 else hv,factor=.6,use_axis_x=True,use_axis_y=True,use_axis_z=True) for _ in range(30)]; bmesh.ops.subdivide_edges(bm,edges=bm.edges,cuts=1,use_grid_fill=True,smooth=.6); bm.normal_update()
+f_=lambda v: abs(v.co.x)<.16
+for v in bm.verts: v.co+=v.normal*((.024 if f_(v) else .030) if v[pin]<.5 else .010)
 bm.to_mesh(kz.data); vg=kz.vertex_groups.new(name='pin'); [vg.add([v.index],float(v[pin]),'REPLACE') for v in bm.verts if v[pin]>0]; fk=np.array([v[ly] for v in bm.verts]); bm.free()
 cl=kz.modifiers.new('k','CLOTH'); q=cl.settings; q.quality=6; q.mass=.4; q.tension_stiffness=12; q.compression_stiffness=12; q.shear_stiffness=4; q.bending_stiffness=.6; q.vertex_group_mass='pin'; q.shrink_min=-.07; q.air_damping=1.5; c=cl.collision_settings; c.distance_min=.006; c.collision_quality=3; cl.point_cache.frame_start=1; cl.point_cache.frame_end=90
+import os; SADE=os.environ.get('SADE')=='1'   # yalnız kazak
+if SADE: jn.modifiers['k'].show_viewport=False; SONF=82
+EL=os.environ.get('EL')=='1'
+if EL: kz.modifiers['k'].show_viewport=False; SONF=1; anahtar(1); SC.frame_end=1; KZ0=al(kz)
 KARE=[]; KZ=None; W0=C0+2*PER-1
 for fr in range(1,SONF+1):
     SC.frame_set(fr)
@@ -101,10 +107,12 @@ for fr in range(1,SONF+1):
 ay=[]; bil=[]; so,ks=parca('bilek',body&(f<.17)&(f>.036),False); 
 for b in np.linspace(0,1,29):
     diz(b); ay.append([[*(M.Translation(V((0,0,0)))@B['foot.'+s].matrix).to_3x3().col[i][:],] for s in 'LR' for i in range(3)]+[B['foot.'+s].head[:] for s in 'LR']); bil.append(al(h)[ks])
+if EL: KZ=KZ0
 diz(0); PE=al(h); mt={n:bpy.data.materials.new(n) for n in('ten2','kazak2','corap2')}
 def yaz(ad,X,ff,m,ince=0): me=bpy.data.meshes.new(ad); me.from_pydata([tuple(map(float,x)) for x in K_(X)],[],ff); o=bpy.data.objects.new(ad,me); SC.collection.objects.link(o); me.materials.append(mt[m]); me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=ince; return o
 el=body&has('wrist','finger','metacarpal','lowerarm02'); ff=[t for t in F if all(el[i] for i in t)]; k=np.unique(np.concatenate([np.array(t) for t in ff])); y={int(a):i for i,a in enumerate(k)}; E1=yaz('bn_el',PE[k],[tuple(y[i] for i in t) for t in ff],'ten2',2); keep=[E1]
 fz=[tuple(p.vertices) for p in kz.data.polygons]; E2=yaz('bn_kazak',KZ,fz,'kazak2',1); q=E2.modifiers.new('ka','SOLIDIFY'); q.thickness=.006; keep.append(E2); E3=yaz('bn_bilek',bil[0],[tuple(p.vertices) for p in so.data.polygons],'corap2',1); keep.append(E3)
+if SADE: bpy.data.libraries.write(R_+'binici.blend',set(keep),fake_user=True); say('BITTI kazak'); sys.exit()
 dr=np.array([K_(x) for x in KARE]); ay=np.array(ay,np.float64); Fy=np.array([(-1,-1,1)]); A_=ay.copy(); A_[:,:6]=ay[:,:6]*Fy; A_[:,6:]=K_(ay[:,6:])
 np.savez(R_+'binici.npz',kare=dr,f=np.array([(*p,-1) if len(p)==3 else p for p in fa]),uv=np.array(lo,f32),ayak=A_,bilek=np.array([K_(x) for x in bil]),KL=KL,DUR=DUR,fl=fl)
 bpy.data.libraries.write(R_+'binici.blend',set(keep),fake_user=True); say('BITTI',dr.shape,dr.min((0,1)),dr.max((0,1)),'döngü farkı cm',round(float(np.abs(dr[0]-dr[-1]).max()*100),2))

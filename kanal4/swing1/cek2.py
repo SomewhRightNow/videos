@@ -21,11 +21,12 @@ def dis(t,m):   # dış kameralar ; u = çekim içi saniye
     elif CEK=='dis4': yer=Y*84.5+D*7+Z*1.8; hed=k.lerp(Y*82+Z*30,.12); fov=84                    # yerden: üstünden geçiş
     elif CEK=='dis5': yer=m@V((.0,-.35,1.25)); hed=Z*190; fov=80                                 # öbür tepede zincir boyunca kuleye bakış
     elif CEK=='ayk2': yer=m@V((.95-.05*u,.62,.42)); hed=m@V((0,.50,.0)); fov=74                         # yandan: dizler toplanıyor
+    elif CEK in('el1','el2','el3'): hed=m@V((-.34,.05,.52)); yer=m@V({'el1':(-.05,-.12,.72),'el2':(-.75,.15,.6),'el3':(-.30,.50,.62)}[CEK]); fov=52
     elif CEK=='ayk': yer=m@V((.30-.05*u,.30+.05*u,.34)); hed=m@V((.02,1.02,-.06)); fov=70               # spor ayakkabı yakın, altında şehir
     else: yer=P0+Y*5-D*10+Z*7; hed=k.lerp(P0,.10); fov=72                                        # kolun ucundan aşağı
     f=(hed-yer).normalized(); sg=f.cross(Z).normalized(); q=Matrix((sg,sg.cross(f),-f)).transposed().to_4x4(); q.translation=yer; return q,fov
 for o in bpy.data.objects:
-    if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk','ayk2')
+    if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk','ayk2','el1','el2','el3')
     if o.name.startswith('uzk'): o.hide_render=CEK not in('dis1','dis3','dis4','dis6'); q_=1 if CEK in('dis1','dis6') else .3; o.scale=(q_,q_,1)
 AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]; BD=np.load('/dev/shm/sal/binici.npz'); BK=BD['kare']; KL=int(BD['KL']); PR=KL+int(BD['DUR']); KT=bpy.data.objects['kotpan']; BL=bpy.data.objects['bn_bilek']; AY=BD['ayak']; BI=BD['bilek']; AR={}
 _dn=lambda q:BK[int(q)]*(1-q%1)+BK[min(int(q)+1,len(BK)-1)]*(q%1)
@@ -36,7 +37,7 @@ def bac(t):   # kumaş: diz döngüsünde doğru ana git
     for o in AYK:
         s=0 if o['yan']<0 else 1; ex,ey,ez=[a[s*3+j] for j in range(3)]; bas=a[6+s]; M0=Matrix(AR0[s]); M1=Matrix([ex,ey,ez]).transposed(); R_=(M1@M0.inverted()).to_quaternion().to_matrix()
         tb=Matrix.Rotation(math.radians(AYE),3,'X')@Matrix.Rotation(math.radians(90-4*o['yan']),3,'Z'); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(R_@tb).to_quaternion(); o.location=V(bas)+R_@V(AYO)
-GY,GZ_=[float(x) for x in E('GOZ','-.12,.78').split(',')]; AR0=[np.array(AY[0][s*3:s*3+3]).T.tolist() for s in(0,1)]; AYE=float(E('AYE','70')); AYO=json.loads(E('AYO','[0,0.015,0.045]'))
+GY,GZ_=[float(x) for x in E('GOZ','-.09,.79').split(',')]; AR0=[np.array(AY[0][s*3:s*3+3]).T.tolist() for s in(0,1)]; AYE=float(E('AYE','70')); AYO=json.loads(E('AYO','[0,0.015,0.045]'))
 def poz(t):
     a,w=FZ.aci(t); g=math.degrees(a); up=(-D*math.sin(a)+Z*math.cos(a)); il=D*math.cos(a)+Z*math.sin(a); sg=il.cross(up); M=Matrix((sg,il,up)).transposed().to_4x4(); M.translation=P0-up*FZ.L; K.matrix_world=M
     hiz=abs(w)*FZ.L; e,y=HR.bakis(t); sar=min(1,hiz/260)**2; s=math.sin

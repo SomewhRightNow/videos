@@ -182,10 +182,10 @@ def doku(ad,klas,ol,ton=(1,1,1),nor=1.):
     x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(im('renk',0),x.inputs[6]); x.inputs[7].default_value=(*ton,1); n.links.new(x.outputs[2],b.inputs['Base Color']); n.links.new(im('puruz',1),b.inputs['Roughness']); q=n.nodes.new('ShaderNodeNormalMap'); q.inputs[0].default_value=nor; n.links.new(im('normal',1),q.inputs[1]); n.links.new(q.outputs[0],b.inputs['Normal']); return m
 ah=doku('ahsap','wood_planks',2.2,(.9,.6,.4)); pas=doku('pas','rusty_metal_02',6,(.9,.75,.65)); pas.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.6; kot=doku('kot','denim_fabric',1,(.43,.51,.66),1.3)
 bpy.ops.mesh.primitive_cube_add(size=1,location=(0,.05,-.03)); o=bpy.context.object; o.scale=(.74,.30,.045); bpy.ops.object.transform_apply(location=False); q=o.modifiers.new('b','BEVEL'); q.width=.012; q.segments=3; o.data.materials.append(ah); bagla(o)
-bpy.ops.mesh.primitive_torus_add(major_radius=.034,minor_radius=.0095,major_segments=20,minor_segments=8); hal=bpy.context.object; hal.scale=(1,1.75,1); bpy.ops.object.transform_apply(); hal.rotation_euler=(math.pi/2,0,0); bpy.ops.object.transform_apply(); hal.data.materials.append(pas); hal.data.polygons.foreach_set('use_smooth',[True]*len(hal.data.polygons)); ZX=.33
+bpy.ops.mesh.primitive_torus_add(major_radius=.0225,minor_radius=.0066,major_segments=36,minor_segments=12); hal=bpy.context.object; hal.scale=(1,1.75,1); bpy.ops.object.transform_apply(); hal.rotation_euler=(math.pi/2,0,0); bpy.ops.object.transform_apply(); hal.data.materials.append(pas); hal.data.polygons.foreach_set('use_smooth',[True]*len(hal.data.polygons)); ZX=.33
 hv=np.array([q.co for q in hal.data.vertices]); hf=np.array([q.vertices[:] for q in hal.data.polygons]); VV=[];FF=[]
 for s in(-1,1):
-    for i in range(300): VV.append(np.array((hv@np.array(Matrix.Rotation(-(i%2)*math.pi/2-.2*s,3,'Z'))))+(s*ZX,.05,.03+i*.098)); FF.append(hf+len(hv)*len(FF))
+    for i in range(450): VV.append(np.array((hv@np.array(Matrix.Rotation(-(i%2)*math.pi/2-.2*s,3,'Z'))))+(s*ZX,.05,.03+i*.0654)); FF.append(hf+len(hv)*len(FF))
     bpy.ops.mesh.primitive_cylinder_add(radius=.03,depth=FZ.L-29.3,location=(s*ZX,.05,29.3+(FZ.L-29.3)/2)); o=bpy.context.object; o.data.materials.append(pas); bagla(o)
 for s in(-1,1): bpy.ops.mesh.primitive_cylinder_add(radius=.16,depth=FZ.L,location=(s*.33,.05,FZ.L/2)); o=bpy.context.object; o.data.materials.append(pas); o.name='uzk'; bagla(o)
 zo=orgu('zincir',np.vstack(VV),np.vstack(FF),pas); zo.data.polygons.foreach_set('use_smooth',[True]*len(zo.data.polygons)); bagla(zo)
@@ -196,14 +196,48 @@ q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2; q=o.modifiers.new(
 n=kot.node_tree; uvn=n.nodes.new('ShaderNodeUVMap'); uvn.uv_map='uv'; n.links.new(uvn.outputs[0],n.nodes['Mapping'].inputs[0]); n.nodes['Mapping'].inputs['Scale'].default_value=(1,1,1)
 for q in n.nodes:
     if q.type=='TEX_IMAGE': q.projection='FLAT'
-kz2=doku('kazak2','knitted_fleece',3.2,(1.0,.16,.10),1.6); cr=mal('corap2',(.035,.037,.045),.9,pus=False)
+kz2=doku('kazak2','knitted_fleece',3.2,(1.0,.16,.10),1.6); cr=doku('corap2','knitted_fleece',9,(1,1,1),1.); cr.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links and cr.node_tree.links.remove(cr.node_tree.nodes['Principled BSDF'].inputs['Base Color'].links[0]); cr.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.62,.62,.60,1)
 t2=bpy.data.materials.new('ten2'); t2.use_nodes=True; n=t2.node_tree; b_=n.nodes['Principled BSDF']; tc=n.nodes.new('ShaderNodeTexCoord'); L_=n.links.new
 def gur(sc,det=3,dis=0.): x=n.nodes.new('ShaderNodeTexNoise'); x.inputs['Scale'].default_value=sc; x.inputs['Detail'].default_value=det; x.inputs['Distortion'].default_value=dis; L_(tc.outputs['Object'],x.inputs['Vector']); return x
-rr=n.nodes.new('ShaderNodeValToRGB'); e_=rr.color_ramp.elements; e_[0].position=.33; e_[1].position=.68; e_[0].color=(.47,.235,.155,1); e_[1].color=(.62,.37,.265,1); L_(gur(22,6).outputs[0],rr.inputs[0]); L_(rr.outputs[0],b_.inputs['Base Color']); b_.inputs['Roughness'].default_value=.45; b_.inputs['Subsurface Weight'].default_value=.12; b_.inputs['Subsurface Scale'].default_value=.008
-d1=n.nodes.new('ShaderNodeBump'); d1.inputs['Distance'].default_value=.0008; d1.inputs['Strength'].default_value=.5; L_(gur(130,4,1.4).outputs[0],d1.inputs['Height']); d2=n.nodes.new('ShaderNodeBump'); d2.inputs['Distance'].default_value=.0003; d2.inputs['Strength'].default_value=.5; L_(gur(700,2).outputs[0],d2.inputs['Height']); L_(d1.outputs[0],d2.inputs['Normal']); L_(d2.outputs[0],b_.inputs['Normal'])
+rr=n.nodes.new('ShaderNodeValToRGB'); e_=rr.color_ramp.elements; e_[0].position=.33; e_[1].position=.68; e_[0].color=(.40,.19,.125,1); e_[1].color=(.54,.30,.21,1); L_(gur(22,6).outputs[0],rr.inputs[0]); L_(rr.outputs[0],b_.inputs['Base Color']); b_.inputs['Roughness'].default_value=.45; b_.inputs['Subsurface Weight'].default_value=.12; b_.inputs['Subsurface Scale'].default_value=.008
+d1=n.nodes.new('ShaderNodeBump'); d1.inputs['Distance'].default_value=.0022; d1.inputs['Strength'].default_value=.7; L_(gur(130,4,1.4).outputs[0],d1.inputs['Height']); d2=n.nodes.new('ShaderNodeBump'); d2.inputs['Distance'].default_value=.0003; d2.inputs['Strength'].default_value=.5; L_(gur(700,2).outputs[0],d2.inputs['Height']); L_(d1.outputs[0],d2.inputs['Normal']); L_(d2.outputs[0],b_.inputs['Normal'])
 with bpy.data.libraries.load(R+'binici.blend') as (a_,b2): b2.objects=[x for x in a_.objects if x.startswith('bn_')]
 for o in b2.objects:
     C.link(o); o.data.materials.clear(); o.data.materials.append({'bn_el':t2,'bn_kazak':kz2,'bn_bilek':cr}[o.name]); bagla(o)
+    if o.name=='bn_kazak':   # etek: kotun içinde/altında kalan kumaşı kes, belde kotun üstüne otursun
+        import bmesh; from mathutils.bvhtree import BVHTree; X0=[V(p) for p in BD['kare'].mean(0)]; bv=BVHTree.FromPolygons(X0,fs); bm=bmesh.new(); bm.from_mesh(o.data); nk=V((0,1,-1)).normalized(); dz=V((0,-.075,.165))
+        g_=[q for q in list(bm.verts)+list(bm.edges)+list(bm.faces) if all(abs(v.co.x)<.30 and v.co.z<.34 for v in ([q] if isinstance(q,bmesh.types.BMVert) else q.verts))]; bmesh.ops.bisect_plane(bm,geom=g_,plane_co=dz,plane_no=nk,clear_outer=True); bmesh.ops.remove_doubles(bm,verts=[v for v in bm.verts if v.is_boundary and abs((v.co-dz).dot(nk))<.004],dist=.006); bm.verts.ensure_lookup_table()
+        sil=[v for v in bm.verts if v.is_boundary and abs((v.co-dz).dot(nk))<.004]
+        for _ in range(3):
+            for v in bm.verts:
+                if v.co.z<.34:
+                    p,nr,_d,ds=bv.find_nearest(v.co); ic=(v.co-p).dot(nr)
+                    if ic<.016: v.co=p+nr*.016
+            kom={v:[e.other_vert(v) for e in v.link_edges if e.is_boundary] for v in sil}
+            for _s in range(14):
+                yn={v:v.co*.4+(a[0].co+a[1].co)*.3 for v,a in kom.items() if len(a)==2}
+                for v,c_ in yn.items(): v.co=c_
+            bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary and v.co.z<.30],factor=.4,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+        # lastik bant: kenar boyunca düzgün örgü fitil
+        sil=[v for v in sil if v.is_valid]; mk=sum((v.co for v in sil),V())/len(sil); e2=nk.cross(V((1,0,0))); ac=lambda v:math.atan2((v.co-mk).dot(e2),(v.co-mk).x); KV={}
+        for v in sil: KV.setdefault(int((ac(v)+math.pi)/6.2832*36),[]).append(v)
+        yol=[max(KV[q],key=lambda v:(v.co-mk).length) for q in sorted(KV)]
+        Q=np.array([v.co[:] for v in yol]); n_=160; u=np.linspace(0,len(Q),n_,endpoint=False); Q=np.stack([np.interp(u,np.arange(len(Q)+1),np.r_[Q[:,i],Q[:1,i]]) for i in range(3)],1)
+        for _ in range(25): Q=.5*Q+.25*(np.roll(Q,1,0)+np.roll(Q,-1,0))
+        for i in range(n_):
+            p,nr,_d,ds=bv.find_nearest(V(Q[i])); ic=(V(Q[i])-p).dot(nr); Q[i]+=np.array(nr)*max(0,.014-ic)
+        for _ in range(8): Q=.5*Q+.25*(np.roll(Q,1,0)+np.roll(Q,-1,0))
+        VT=[];FT=[]; mer=Q.mean(0)
+        for i in range(n_):
+            t_=Q[(i+1)%n_]-Q[i-1]; t_/=np.linalg.norm(t_); a_=Q[i]-mer; a_-=t_*a_.dot(t_); a_/=np.linalg.norm(a_); b__=np.cross(t_,a_)
+            for j in range(10): w_=6.2832*j/10; VT.append((Q[i]+a_*math.cos(w_)*.016+b__*math.sin(w_)*.019).tolist()); FT.append((i*10+j,i*10+(j+1)%10,((i+1)%n_)*10+(j+1)%10,((i+1)%n_)*10+j))
+        o2=bpy.data.meshes.new('bant'); o2.from_pydata(VT,[],FT); o2.polygons.foreach_set('use_smooth',[True]*len(FT)); o2.materials.append(kz2); o2=bpy.data.objects.new('bn_bant',o2); C.link(o2); bagla(o2)
+        bm.to_mesh(o.data); bm.free(); print('etek',len(sil),len(yol),[round(x,3) for x in mk])
+    if o.name=='bn_kazak':   # yaka içi: boyun/göğüs teni (siyah delik görünmesin)
+        import bmesh; o.data.materials.append(t2); bm=bmesh.new(); bm.from_mesh(o.data); kn=[e for e in bm.edges if e.is_boundary and abs(e.verts[0].co.x)<.16 and e.verts[0].co.z>.45]; r_=bmesh.ops.holes_fill(bm,edges=kn,sides=0); print('yaka',len(kn),len(r_['faces']))
+        q=bmesh.ops.inset_region(bm,faces=r_['faces'],thickness=.012,depth=-.012); p_=bmesh.ops.poke(bm,faces=r_['faces'],offset=.03)
+        for f_ in p_['faces']+q['faces']: f_.material_index=1; f_.smooth=True
+        bm.to_mesh(o.data); bm.free()
 def elip(y_,z_,a,b,c,mt,x=0,rx=0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(x,y_,z_),rotation=(rx,0,0)); o=bpy.context.object; o.scale=(a,b,c); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); o.data.materials.append(mt); o.name='dis'; bagla(o)
 trn=mal('mont2',(.80,.16,.02),.7,pus=False); ten=mal('ten',(.55,.33,.22),.5,pus=False); sac=mal('sac',(.05,.03,.02),.6,pus=False)

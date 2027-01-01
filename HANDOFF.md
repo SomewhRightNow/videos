@@ -463,3 +463,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - SİSTEM (salıncak serisi yeniden kullanılır): sehir.py (IGN bina/yol/su), orto.py (gerçek hava fotoğrafı), kur.py (sahne), cek.py (kameralar), plan.py, fizik.py, kurgu.py. DERS: pus Emission'ı lamba sayılıyor -> materyal emission_sampling='NONE' (kare 36->20 sn).
 
 - 01.01 (gece) swing1 YENİ BİÇİM, kullanıcı: 'bir şey anlatmamalısın, direkt sallanmaya başlamalı, git gel yaparak; sadece yükseldiğinde metre yazabilir' + 'geri gelirken ayaklarını toplamalı, ileri giderken açmalı'. Anlatım/altyazı/bölüm kesmeleri KALDIRILDI. Yeni dosyalar: hareket.py (git gel + bakış + diz), cek2.py, bacak.py, ciz2.sh, kurgu2.py (metre + ses). Eski metin/plan/kurgu kullanılmıyor.
+
+- 01.01 swing1 kullanıcı 'bacaklar vs gerçekçi olmalı' -> binici.py: MPFB2 insan + kumaş simülasyonlu kot (diz döngüsü binici.npz), örgü kazak, zinciri kavrayan eller; kur.py birleştirir, cek2.py oynatır. Simülasyon ~5 dk, yalnız kazak SADE=1, yalnız el denemesi eld.sh. Yedek: kanal4/swing1/yedek (diskte). Sıradaki: on3 önizleme kontrol -> kullanıcıya -> son çizim ciz2.sh son2 1440.
