@@ -80,6 +80,11 @@ if m=='ses':
     # zincir gıcırtısı: yavaş anlarda
     def gic(t,g,f0): s=np.arange(int(.5*SR))/SR; fr=f0*(1+.25*np.sin(2*np.pi*1.6*s)); x=np.sign(np.sin(2*np.pi*np.cumsum(fr*.11)/SR))*.5+.5; y=sum(np.sin(2*np.pi*np.cumsum(fr*h)/SR)/h for h in(1,2.76,5.4))*(.6+.4*x)*np.hanning(len(s)); k=int(t*SR); out[k:k+len(y)]+=(y*g).astype(np.float32)[:max(0,len(out)-k)]
     for t,g,f0 in((.15,.030,620),(1.1,.022,540),(16.2,.03,600),(17.4,.025,690),(18.6,.03,560),(24.6,.02,600)): gic(t,g,f0)
+    def kalp(t,g=.5):                                            # kalp atışı: lup-dup
+        for dt,ff,gg in((0,58,1.),(.19,48,.7)): s=np.arange(int(.22*SR))/SR; x=np.sin(2*np.pi*(ff*s+14*(1-np.exp(-s*26))/26))*np.exp(-s*17)*np.minimum(1,s/.004); x=x+.35*np.sin(4*np.pi*ff*s)*np.exp(-s*24); q0=int((t+dt)*SR); out[q0:q0+len(x)]+=(x*g*gg).astype(np.float32)[:max(0,len(out)-q0)]
+    for t in(.05,.78,1.48,2.14,2.76): kalp(t,.62)
+    for t in(16.25,17.05,17.85,18.65,19.4): kalp(t,.72)
+    for t in(24.3,24.95,25.6): kalp(t,.5)
     for a,c,vv,f,s in plan.P[1:]: ek('whooshes/whoosh-fast-soft',vv-.1,.16)
     ek('booms-and-bass/boom-drop-strong',.0,.42); ek('risers-and-fallers/riser-2s-soft',7.5,.34); ek('whooshes/whoosh-slow-hard',9.35,.75); ek('whooshes/whoosh-fast-hard',9.85,.9); ek('booms-and-bass/boom-drop-strong',9.95,.62); ek('booms-and-bass/bass-rumble-medium',10.,.45); ek('reverse-whooshes/reverse-whoosh-medium-strong',15.4,.35); ek('booms-and-bass/boom-hit-soft',16.,.4); ek('whooshes/whoosh-slow-medium',21.8,.5); ek('reverse-whooshes/reverse-whoosh-medium-strong',tot-1.,.4); ek('mechanical/mechanical-switch-light',CAG+cagri.BAS,.45,1.2)
     fx=out[:n]/max(1,np.abs(out[:n]).max()/.95); a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',E('MSS','0'),'-t',str(tot),'-i',f'{G}/muz.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).copy(); a/=np.sqrt((a**2).mean())+1e-9; mus=np.zeros(n,np.float32); mus[:min(n,len(a))]=a[:n]*.06; e=int(.25*SR); mus[:e]*=np.linspace(0,1,e); mus[-e:]*=np.linspace(1,.1,e)

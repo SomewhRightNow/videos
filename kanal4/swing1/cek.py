@@ -29,9 +29,9 @@ for o in bpy.data.objects:
 def poz(t):
     a,w=FZ.aci(t); g=math.degrees(a); up=(-D*math.sin(a)+Z*math.cos(a)); il=D*math.cos(a)+Z*math.sin(a); sg=il.cross(up); M=Matrix((sg,il,up)).transposed().to_4x4(); M.translation=P0-up*FZ.L; K.matrix_world=M
     hiz=abs(w)*FZ.L; e,y=ip(BAK if w>=0 else GERI,g); sar=(hiz/72)**2; s=math.sin
-    e-=EK.get('egim',0)*(1-min(1,max(0,(t-EK['t'])/.95)))**2 if t<20 and EK else (EK.get('egim',0)*max(0,(t-EK['son'])/.95)**2 if EK and t>EK['son'] else 0); e+=sar*.35*(s(t*31)+s(t*47.3))+.5*s(t*1.1); y+=sar*.3*(s(t*37.7)+s(t*53.1))+.6*s(t*.8); ro=1.1*s(t*.9)+sar*.4*s(t*41)
+    e-=EK.get('egim',0)*(1-min(1,max(0,(t-EK['t']-.25)/1.25)))**2 if t<20 and EK else (EK.get('egim',0)*max(0,(t-EK['son'])/1.1)**2 if EK and t>EK['son'] else 0); e+=sar*.35*(s(t*31)+s(t*47.3))+.5*s(t*1.1); y+=sar*.3*(s(t*37.7)+s(t*53.1))+.6*s(t*.8); ro=1.1*s(t*.9)+sar*.4*s(t*41)
     e,y=math.radians(e),math.radians(-y); ile=(D*math.cos(y)+Y*math.sin(y))*math.cos(e)+Z*math.sin(e); sag=ile.cross(Z).normalized(); ust=sag.cross(ile); R=Matrix((sag,ust,-ile)).transposed()@Matrix.Rotation(math.radians(ro),3,'Z')
-    m=R.to_4x4(); m.translation=M@V((0,-.17,.79)); kam.matrix_world=m; kam.data.angle=math.radians(88+10*sar)
+    m=R.to_4x4(); m.translation=M@V((0,-.17,.79)); kam.matrix_world=m; kam.data.angle=math.radians(86+22*sar)
     if CEK!='pov': kam.matrix_world,fv=dis(t,M); kam.data.angle=math.radians(fv)
     return g,hiz
 if E('IKIZ','1')=='1':   # her ağa ikinci kullanıcı: Cycles şehri her karede yeniden kurmaz (örnek sayar, hızlandırma ağacı saklanır)
