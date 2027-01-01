@@ -5,3 +5,4 @@ w1_14b25 49 kare 8.2 dk
 g3_14b35 49 kare 8.7 dk
 r4_14b35 49 kare 17.5 dk
 d8_14b35 49 kare 17.4 dk
+w1_14b35 49 kare 15.3 dk
