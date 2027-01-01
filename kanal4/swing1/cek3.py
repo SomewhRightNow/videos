@@ -83,6 +83,7 @@ for j,k in enumerate(kare):
     if j%n!=i: continue
     p=f'{out}/{k:05d}.jpg'
     if hepsi and os.path.exists(p): continue
+    if E('UYAR')=='1': import boy; w_,o_=boy.en(k); S.render.resolution_x=w_; S.render.resolution_y=w_*16//9; c.samples=o_   # hareketli karede küçük boy
     t0=time.time(); S.frame_set(k)
     bac(k/FPS)
     if not bul: poz(k/FPS)
