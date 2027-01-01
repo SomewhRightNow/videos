@@ -457,3 +457,4 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 ## 01.01.2027 DURUM (The World Amazes)
 - 15.01'e kadar SADECE SHORTS, günde 1 (CLAUDE.md). gun01 ikizler YAYINDA J97_4RiPi08 (kanal4/gun01: metin.py, sahne.py, kurgu.py, meta.py; şablon olarak kullan).
 - Yayında: Sibirya filmi 1DusRPi_iBw, korkuluk Short MQ3ZCRM6ytU (48 saat ölçümü 3 Ocak). Sıradaki konu adayı: iki kez doğan bebek.
+- 01.01: 30 günlük takvim TAKVIM.md; kullanıcı onayı bekliyor; ilk iş 2 Ocak iç içe top Short'u + 3 Ocak filmi.
