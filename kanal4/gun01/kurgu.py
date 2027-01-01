@@ -35,7 +35,7 @@ def boy(t,f,g,z):
     return z
 @lru_cache(6)
 def altyazi(i,v):
-    c=KP[i][0]; tx=[re.sub(r'[.,:]+$','',x[0]).upper() for x in c]; f=lambda z:fn('Outfit-Bold.ttf',z); z=boy(' '.join(tx),f,1180,132); im=Image.new('RGBA',(W,z+110),(0,0,0,0)); d=ImageDraw.Draw(im); g=f(z).getlength(' '); x=(W-sum(f(z).getlength(q) for q in tx)-g*(len(tx)-1))/2
+    c=KP[i][0]; tx=[re.sub(r'[.,:]+$','',x[0]).upper().replace('A.M','AM') for x in c]; f=lambda z:fn('Outfit-Bold.ttf',z); z=boy(' '.join(tx),f,1180,132); im=Image.new('RGBA',(W,z+110),(0,0,0,0)); d=ImageDraw.Draw(im); g=f(z).getlength(' '); x=(W-sum(f(z).getlength(q) for q in tx)-g*(len(tx)-1))/2
     for k,q in enumerate(tx): d.text((x,40),q,font=f(z),fill=(255,196,40,255) if k==v else (255,255,255,255),stroke_width=10,stroke_fill=(8,8,10,255)); x+=f(z).getlength(q)+g
     return np.asarray(goz(im))
 @lru_cache(8)
@@ -54,7 +54,7 @@ ez=lambda x:1-(1-min(1,max(0,x)))**3; yum=lambda x:(lambda u:u*u*(3-2*u))(min(1,
 def konum(t):                                                    # rozet 0=ust 1=alt ; basta ustten alta, sonda alttan uste (dongu)
     return yum((t-.22)/.45) if t<10 else 1-yum((t-(tot-.62))/.42)
 wz=lambda i,k,n=0:[a for q,a,b in Z[i]['w'] if q.startswith(k)][n]
-ETI=[(wz(2,'one'),wz(2,'one')+1.5,('1:39 AM',)),(wz(3,'ten'),14.15,('2:10 AM?',)),(wz(5,'twenty'),wz(5,'before')+.2,('29 MINUTES','EARLIER')),(wz(7,'november'),23.55,('NOVEMBER',)),(wz(8,'one')-.05,28.0,('1:00 AM','AGAIN'))]
+ETI=[(wz(2,'one'),wz(2,'one')+1.5,('1:39 AM',)),(wz(3,'ten'),14.15,('2:10 AM?',)),(wz(5,'twenty'),wz(5,'before')+.2,('29 MIN EARLIER',)),(wz(7,'november'),23.55,('NOVEMBER',)),(wz(8,'one')-.05,28.0,('1:00 AM AGAIN',))]
 def bol(f,t):
     f[H//2-7:H//2+7]=(30,190,255); koy(f,dev(('BORN 1ST',),230),150); koy(f,dev(('BORN 2ND',),230),1300)
     u=konum(t); sk=1+.10*np.sin(np.pi*u); r=rozet().resize((int(840*sk),int(390*sk)),Image.BICUBIC).rotate(16*np.sin(np.pi*u)*(1 if t<10 else -1),resample=Image.BICUBIC,expand=True); c=580+1160*u; koy(f,np.asarray(r),c-r.size[1]/2,1.,(W-r.size[0])/2+220*np.sin(np.pi*u))
@@ -65,7 +65,7 @@ def kare(k,f,ad):
         if a-.05<=t<b: u=min(ez((t-a+.05)/.18),ez((b-t)/.15)); koy(f,dev(S,300 if len(S)==1 else 250),300+(1-u)*30,u)
     if t>=2.45:
         for i,(c,e) in enumerate(KP):
-            if c[0][1]-.03<=t<e: v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),(1690 if ad not in ('bol','c1','c2','c3') else 1960)+(1-u)*26,min(1,.4+u)); break
+            if c[0][1]-.03<=t<e: v=max(q for q in range(len(c)) if c[q][1]-.03<=t or q==0); u=ez((t-c[0][1]+.03)/.12); koy(f,altyazi(i,v),(1690 if ad not in ('bol','c1','c2','c3','p2') else 1960)+(1-u)*26,min(1,.4+u)); break
     if 2.6<=t<4.4: koy(f,etiket('TRUE STORY · 3D RECREATION'),330,.9*min(1,(t-2.6)/.3,(4.4-t)/.3))
     if 4.55<=t<7.5: koy(f,etiket('TRUE STORY · ILLUSTRATIVE FOOTAGE'),330,.9*min(1,(t-4.55)/.3,(7.5-t)/.3))
     s,n=CAG

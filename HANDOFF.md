@@ -453,3 +453,7 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 ## 31.12 nh106 Shorts YAYINDA https://www.youtube.com/shorts/dzOZazXN-w0 (dal up-nh106; IG kopyası + künye kullanıcıya verildi). 48 saat sonra (2 Ocak akşamı) ölç.
 - Kod+künye kanal4/nh106. Sonra Sibirya filmi kalite turuna dön (gpu-taiga2 sonuçları).
+
+## 01.01.2027 DURUM (The World Amazes)
+- 15.01'e kadar SADECE SHORTS, günde 1 (CLAUDE.md). gun01 ikizler teslim, 'yükle' bekliyor (kanal4/gun01: metin.py, sahne.py, kurgu.py, meta.py; şablon olarak kullan).
+- Yayında: Sibirya filmi 1DusRPi_iBw, korkuluk Short MQ3ZCRM6ytU (48 saat ölçümü 3 Ocak). Sıradaki konu adayı: iki kez doğan bebek.
