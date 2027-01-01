@@ -22,6 +22,6 @@ _w=[w for _,w in FZ.TB]; _tep=[FZ.BEK+i/1000 for i in range(1,len(_w)) if (_w[i-
 def bukum(t):    # tepeden hemen sonra 1,5 sn'de değişir
     b=1.
     for tt,h in TEP:
-        u=max(0,min(1,(t-tt+.25)/1.55)); u=u*u*(3-2*u); b=b+(h-b)*u
+        u=max(0,min(1,(t-tt+.45)/1.15)); u=u*u*(3-2*u); b=b+(h-b)*u
     return b
 if __name__=='__main__': print(TEP,[(t,round(bukum(t),2)) for t in(0,1.2,1.6,2,2.5,3,15,20.9,21.5,22.5,31,40.5,41.23)])

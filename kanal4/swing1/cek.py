@@ -20,11 +20,12 @@ def dis(t,m):   # dış kameralar ; u = çekim içi saniye
     elif CEK=='dis2': yer=k+D*(17-u)+Y*(13-1.5*u)+Z*3; hed=k-D*3+Z*2; fov=56                     # öbür yandan, arkada kule
     elif CEK=='dis4': yer=Y*84.5+D*7+Z*1.8; hed=k.lerp(Y*82+Z*30,.12); fov=84                    # yerden: üstünden geçiş
     elif CEK=='dis5': yer=m@V((.0,-.35,1.25)); hed=Z*190; fov=80                                 # öbür tepede zincir boyunca kuleye bakış
+    elif CEK=='ayk2': yer=m@V((.95-.05*u,.62,.42)); hed=m@V((0,.50,.0)); fov=74                         # yandan: dizler toplanıyor
     elif CEK=='ayk': yer=m@V((.30-.05*u,.30+.05*u,.34)); hed=m@V((.02,1.02,-.06)); fov=70               # spor ayakkabı yakın, altında şehir
     else: yer=P0+Y*5-D*10+Z*7; hed=k.lerp(P0,.10); fov=72                                        # kolun ucundan aşağı
     f=(hed-yer).normalized(); sg=f.cross(Z).normalized(); q=Matrix((sg,sg.cross(f),-f)).transposed().to_4x4(); q.translation=yer; return q,fov
 for o in bpy.data.objects:
-    if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk')
+    if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk','ayk2')
     if o.name.startswith('uzk'): o.hide_render=CEK not in('dis1','dis3','dis4','dis6'); q_=1 if CEK in('dis1','dis6') else .3; o.scale=(q_,q_,1)
 BCK=[o for o in bpy.data.objects if o.name.startswith('bacak')]; AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]
 def bac(t):
