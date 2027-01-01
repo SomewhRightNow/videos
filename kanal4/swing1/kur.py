@@ -139,7 +139,7 @@ gov=mal('govde',(.09,.06,.04),.9); AG=[]
 for k in range(3):
     bl=[(rng.normal(0,.19,3)*(1,1,.9)+(0,0,.66),rng.uniform(.13,.24)) for _ in range(11)]; vs=[];rs=[]
     for c,ra in bl:
-        N=420; p=rng.normal(size=(N,3)); p/=np.linalg.norm(p,axis=1)[:,None]; p=c+p*ra*rng.uniform(.82,1.08,(N,1)); a=rng.normal(size=(N,3)); a/=np.linalg.norm(a,axis=1)[:,None]; b=np.cross(a,rng.normal(size=(N,3))); b/=np.linalg.norm(b,axis=1)[:,None]; s_=.030
+        N=1500; p=rng.normal(size=(N,3)); p/=np.linalg.norm(p,axis=1)[:,None]; p=c+p*ra*rng.uniform(.82,1.08,(N,1)); a=rng.normal(size=(N,3)); a/=np.linalg.norm(a,axis=1)[:,None]; b=np.cross(a,rng.normal(size=(N,3))); b/=np.linalg.norm(b,axis=1)[:,None]; s_=.0165
         vs.append(np.stack([p-a*s_,p+b*s_,p+a*s_,p-b*s_],1).reshape(-1,3)); rs.append(np.repeat(np.clip((p[:,2]-.45)*1.3+rng.uniform(-.2,.2,N),0,1),4))
     v=np.vstack(vs); o=orgu(f'agac{k}',v,np.arange(len(v)).reshape(-1,4),yap,np.concatenate(rs)); me=o.data; me.materials.append(gov)
     bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=.028,radius2=.012,depth=.62,location=(0,0,.31)); t=bpy.context.object; t.data.materials.append(gov); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); t.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.join(); AG.append(o)

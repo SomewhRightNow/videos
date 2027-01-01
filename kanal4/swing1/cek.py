@@ -15,8 +15,8 @@ def ip(T,x):
 CEK=E('CEK','pov'); EK=json.loads(E('EK','{}'))
 def dis(t,m):   # dış kameralar ; u = çekim içi saniye
     k=m@V((0,0,.5)); u=t-float(E('T0','0'))
-    if CEK=='dis1': yer=-Y*(350-8*u)-D*(160-5*u)+Z*(215+2*u); hed=Y*40-D*136+Z*165; fov=82      # geniş: kule + kol + salıncak
-    elif CEK=='dis6': yer=-Y*(350-8*u)+D*(160-5*u)+Z*(215+2*u); hed=Y*40+D*136+Z*165; fov=82    # genişin öbür yanı
+    if CEK=='dis1': yer=-Y*(350-8*u)-D*(160-5*u)+Z*(215+2*u); hed=Y*40-D*136+Z*165; fov=88      # geniş: kule + kol + salıncak
+    elif CEK=='dis6': yer=-Y*(350-8*u)+D*(160-5*u)+Z*(215+2*u); hed=Y*40+D*136+Z*165; fov=88    # genişin öbür yanı
     elif CEK=='dis2': yer=k+D*(17-u)+Y*(13-1.5*u)+Z*3; hed=k-D*3+Z*2; fov=56                     # öbür yandan, arkada kule
     elif CEK=='dis4': yer=Y*84.5+D*7+Z*1.8; hed=k.lerp(Y*82+Z*30,.12); fov=84                    # yerden: üstünden geçiş
     elif CEK=='dis5': yer=m@V((.0,-.35,1.25)); hed=Z*190; fov=80                                 # öbür tepede zincir boyunca kuleye bakış
@@ -39,7 +39,7 @@ if E('IKIZ','1')=='1':   # her ağa ikinci kullanıcı: Cycles şehri her karede
         k_=o.copy(); S.collection.objects.link(k_); k_.parent=None; k_.matrix_world=Matrix.Translation((0,0,-400))@Matrix.Scale(.001,4); k_.name='ikiz'
 for q in bpy.data.materials: q.cycles.emission_sampling='NONE'   # pus lamba sayılmasın (ışık ağacı 2,4 milyon -> 0)
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=int(E('ORN','8')); c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=False; c.max_bounces=3; c.diffuse_bounces=1; c.glossy_bounces=2; c.transmission_bounces=1; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4
-S.render.use_persistent_data=True; S.render.resolution_x=EN; S.render.resolution_y=EN*16//9; S.render.fps=FPS; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=float(E('POZ','0.0')); S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=97
+S.render.use_persistent_data=True; S.render.resolution_x=EN; S.render.resolution_y=EN*16//9; S.render.fps=FPS; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=float(E('POZ','0.0')); S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
 hepsi='-' in A[1]; kare=range(round(float(A[1].split('-')[0])*FPS),round(float(A[1].split('-')[1])*FPS)) if hepsi else [round(float(x)*FPS) for x in A[1].split(',')]; i,n=map(int,E('ISCI','0/1').split('/'))
 bul=E('BUL','1')=='1'; S.render.use_motion_blur=bul; S.render.motion_blur_shutter=.45
 def fh(sc,dg=None): poz(sc.frame_current/FPS+sc.frame_subframe/FPS)
