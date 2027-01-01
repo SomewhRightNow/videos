@@ -39,11 +39,13 @@ def orgu(ad,v,f,m,r=None,uv=None):
     me.materials.append(m); o=bpy.data.objects.new(ad,me); C.link(o); return o
 ORT={}
 def orto(n):
-    g=n.nodes.new('ShaderNodeNewGeometry'); s_=n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(g.outputs['Position'],s_.inputs[0]); x,y_=s_.outputs[0],s_.outputs[1]; en=M(n,'MAXIMUM',M(n,'ABSOLUTE',x),M(n,'ABSOLUTE',y_)); son=None
+    g=n.nodes.new('ShaderNodeNewGeometry'); s_=n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(g.outputs['Position'],s_.inputs[0]); x,y_=s_.outputs[0],s_.outputs[1]; x0_=x; en=M(n,'MAXIMUM',M(n,'ABSOLUTE',x),M(n,'ABSOLUTE',y_)); son=None
     for ad,R_ in (('cevre',12000),('sehir',3000),('merkez',600)):
         cb=n.nodes.new('ShaderNodeCombineXYZ'); n.links.new(M(n,'MULTIPLY_ADD',x,.5/R_,.5),cb.inputs[0]); n.links.new(M(n,'MULTIPLY_ADD',y_,.5/R_,.5),cb.inputs[1]); i=n.nodes.new('ShaderNodeTexImage'); ORT.setdefault(ad,bpy.data.images.load(R+'orto/'+ad+'.jpg',check_existing=True)); i.image=ORT[ad]; i.extension='EXTEND' if ad!='cevre' else 'MIRROR'; n.links.new(cb.outputs[0],i.inputs[0])
         son=i.outputs[0] if son is None else karis(n,M(n,'LESS_THAN',en,R_-1),son,i.outputs[0])
-    h=n.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=1.6; h.inputs['Value'].default_value=.68; n.links.new(son,h.inputs['Color']); x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(h.outputs[0],x.inputs[6]); x.inputs[7].default_value=(1.08,1.0,.88,1); return karis(n,M(n,'MULTIPLY',gurultu(n,1.7,8),.55),x.outputs[2],(.16,.14,.11))
+    h=n.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=1.6; h.inputs['Value'].default_value=.68; n.links.new(son,h.inputs['Color']); x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(h.outputs[0],x.inputs[6]); x.inputs[7].default_value=(1.08,1.0,.88,1); bw=n.nodes.new('ShaderNodeRGBToBW'); n.links.new(x.outputs[2],bw.inputs[0]); uzk=M(n,'SQRT',M(n,'ADD',M(n,'POWER',M(n,'SUBTRACT',x0_,62),2),M(n,'POWER',M(n,'SUBTRACT',y_,52),2)))
+    cim=M(n,'MULTIPLY',M(n,'LESS_THAN',bw.outputs[0],.075),M(n,'LESS_THAN',uzk,66)); ot=karis(n,gurultu(n,2.6,10),(.022,.055,.010),(.075,.12,.025)); ot=karis(n,M(n,'MULTIPLY',gurultu(n,.12,3),.5),ot,(.05,.10,.02))
+    return karis(n,cim,karis(n,M(n,'MULTIPLY',gurultu(n,1.7,8),.55),x.outputs[2],(.16,.14,.11)),ot)
 def npz(a): return np.load(VR+a+'.npz')
 # duvar: Haussmann cephesi
 m=mal('duvar'); n=m.node_tree; u=n.nodes.new('ShaderNodeUVMap'); s=n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(u.outputs[0],s.inputs[0]); ux,uz=s.outputs[0],s.outputs[1]; r=nit(n,'ren')
@@ -153,7 +155,14 @@ A=np.load(VR+'agac.npy'); pd_=(A[:,0]-A[:,1])*.70711; py_=(A[:,0]+A[:,1])*.70711
 for j in range(3): a=A[k==j]; ornek(f'ag{j}',np.c_[a[:,:2],np.zeros(len(a))],a[:,2]*1.12,rng.uniform(0,6.28,len(a)),AG[j])
 A=np.load(VR+'araba.npy'); A=A[np.hypot(A[:,0],A[:,1])<1100]; ornek('ar',np.c_[A[:,:2],np.full(len(A),.14)],np.ones(len(A)),A[:,2],ARB)
 v,r=cati; t=v[(r>2)&(r<3)]; t=t[np.hypot(t[:,0]-150,t[:,1]+150)<1300]; t=t[rng.random(len(t))<.2]; print('baca',len(t)); ornek('bc',t-np.array([0,0,.2]),rng.uniform(.8,1.2,len(t)),rng.integers(0,4,len(t))*.785+.1,BAC)
-for o in AG+[ARB,BAC]: gizle(o)
+cv=[];cr=[]
+for _ in range(120):   # çim öbeği: kıvrık yapraklar (1 m boya ölçekli)
+    an=rng.uniform(0,6.28); r0=rng.uniform(0,1.9); bx,by=r0*math.cos(an*1.7),r0*math.sin(an*1.7); eg=rng.uniform(.15,.6); hh=rng.uniform(.6,1.1); dx,dy=math.cos(an),math.sin(an); wx,wy=-dy*.035,dx*.035; rr=rng.uniform(0,1)
+    for s0,s1 in((0,.5),(.5,1)):
+        P0_=[bx+dx*eg*s0*s0,by+dy*eg*s0*s0,hh*s0]; P1_=[bx+dx*eg*s1*s1,by+dy*eg*s1*s1,hh*s1]; w0,w1=1-s0*.3,(1-s1*.95)
+        cv+=[(P0_[0]-wx*w0,P0_[1]-wy*w0,P0_[2]),(P0_[0]+wx*w0,P0_[1]+wy*w0,P0_[2]),(P1_[0]+wx*w1,P1_[1]+wy*w1,P1_[2]),(P1_[0]-wx*w1,P1_[1]-wy*w1,P1_[2])]; cr+=[rr]*4
+cmm=mal('cimen',pur=.7); n=cmm.node_tree; oi=n.nodes.new('ShaderNodeObjectInfo'); bag(n,karis(n,nit(n,'ren'),karis(n,oi.outputs['Random'],(.030,.085,.012),(.075,.13,.02)),(.15,.19,.045)),'Base Color'); CMN=orgu('cimobek',np.array(cv),np.arange(len(cv)).reshape(-1,4),cmm,np.array(cr)); A=np.load(VR+'cimen.npy'); ornek('cimler',np.c_[A[:,:2],np.zeros(len(A))],A[:,2],rng.uniform(0,6.28,len(A)),CMN)
+for o in AG+[ARB,BAC,CMN]: gizle(o)
 # uzak şehir (3-11 km): gerçek veri dışı dolgu, pusun içinde
 N=52000; ra=np.sqrt(rng.uniform(2900**2,11000**2,N)); th=rng.uniform(0,6.2832,N); bo=rng.uniform(8,26,(N,2)); yk=rng.uniform(9,26,N); uz=rng.random(N)<.004; yk[uz]=rng.uniform(40,110,uz.sum()); f=rng.choice([0,.4,.8,1.2],N)+th*.5; cx,cy=np.cos(f),np.sin(f); kx=np.array([-1,1,1,-1]);ky=np.array([-1,-1,1,1]); v=[]
 for z in(0,1): v.append(np.stack([ (ra*np.cos(th))[:,None]+kx*bo[:,:1]*cx[:,None]-ky*bo[:,1:]*cy[:,None],(ra*np.sin(th))[:,None]+kx*bo[:,:1]*cy[:,None]+ky*bo[:,1:]*cx[:,None],np.repeat((yk*z)[:,None],4,1)],2))

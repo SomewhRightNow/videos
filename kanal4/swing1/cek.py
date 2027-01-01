@@ -5,7 +5,7 @@ sys.path.insert(0,'/home/user/Filmler/kanal4/swing1'); import fizik as FZ
 A=sys.argv[sys.argv.index('--')+1:]; out=A[0]; os.makedirs(out,exist_ok=True); E=os.environ.get; FPS=int(E('FPS','30')); SURE=float(E('SURE','24')); EN=int(E('EN','720'))
 S=bpy.context.scene; K=bpy.data.objects['koltuk']; kam=bpy.data.objects['kam']; D=V((.70711,-.70711,0)); Y=V((.70711,.70711,0)); Z=V((0,0,1)); P0=Y*82+Z*FZ.PIV
 # bakış: (salıncak açısı, dünya eğimi, sağa dönüş) ; gidiş
-BAK=[(-85,-40,9),(-70,-38,9),(-50,-31,12),(-30,-20,22),(-12,-8,33),(3,2,26),(16,-2,6),(35,-8,6),(60,-14,24),(85,-16,40)]
+BAK=[(-85,-40,9),(-70,-38,9),(-50,-31,12),(-30,-20,22),(-12,-8,33),(3,2,26),(16,1,6),(35,9,4),(60,-14,24),(85,-16,40)]
 GERI=[(85,-16,40),(60,-20,30),(30,-14,20),(0,-10,20),(-40,-26,12),(-85,-40,9)]
 def ip(T,x):
     T=sorted(T)
