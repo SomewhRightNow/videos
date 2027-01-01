@@ -1152,3 +1152,7 @@ The World Amazes, -LB1eZGYa0s (Short, 27 sn, 1440x2560), 'This Lighthouse Keeper
 - Model: FlightGear 787-8 (GPLv2, boyası kendi yaptığımız markasız), Poly Haven dutch_ship_medium + cardboard_box_01 + dark_wood (CC0). Yazı tipi Tangerine (OFL).
 - Yöntem: uçak Blender'da saydam + SEYREK KARE (6-8 karede bir) + Vector pass; birles.py ivmeli ara kareyle 24 fps'ye tamamlar, gerçek bulut klibinin üstüne bindirir. DERS: Blender Vector pass'te sonraki kareye görüntü hareketi = (-Z, +W); ters işaret kanatta hayalet yapar (optik akışla ölçerek bulundu).
 - Olgular: 37 uçuş (18 yolcu + 19 kargo), OL218 Apia-Pago Pago 35 dk, Samoa 30.12.2011'i atladı, Magellan mürettebatı 9.7.1522 Yeşil Burun.
+
+## 01.01 Sibirya kisa surum (taiga5) kullanilan malzeme
+- Mixkit: 14774, 43171, 48789, 48790, 23817, 34631, 27715, 3453, 3298, 5289, 31733, 38827, 10086, 45669, 16129 (+ taiga1'dekiler; tam liste kanal4/taiga5/film.py MK). Bir daha kullanma.
+- Muzik (Kevin MacLeod, 15 parca): liste kanal4/taiga5/meta.py.

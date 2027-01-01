@@ -1,5 +1,12 @@
 ## 31.12 21:08 UTC nhfilm (uçak filmi, The World Amazes, 3:35) YÜKLENMEDİ: kullanıcı 01.01 'uçak görüntüsü normal mi' -> yakın planlar plastik (ücretsiz model). Kullanıcıya gerçek uçak görüntüsüyle değiştirme önerildi, cevap bekleniyor. dal up-nhfilm = eski hâl
-## 01.01 SIBIRYA FILMI YENIDEN ACIK (kullanici: 'gpu-taiga3 sonuclarini incele, helikopteri duzelt, uzun klip denemesi hazirla'; asagidaki 'kenarda' notu gecersiz)
+## 01.01 SIBIRYA KISA SURUM (taiga5, 6:55) — GPU ISI BITTI
+- Kullanici: 'daha ekran kartiyla ugrastirma beni; duzeltemiyorsan kisalt, daha oz sun'. Bu film icin bir daha GPU isteme. gpu-in-taiga4 paketi IPTAL (kullaniciya sorma).
+- Kod: kanal4/taiga5 (kes5 ses kesimi, plan, film, buyut = kirpma + Real-ESRGAN CPU, uret, kuyruk, meta). 8:39 -> 6:55; manken yakin planlari atildi ya da gercek goruntuyle degisti, helikopter gercek goruntu.
+- Dal: up-taiga5 (taiga5_1440p.mp4 LFS). Kapak: scratchpad taiga1_kapak_A/B. Kunye: meta.py.
+- YUKLEME YOK; 'yukle' denince once altyazilar (taiga1/alt.py + tr1-3.py ESKI 49 satirlik metne gore) yeni metne kirpilacak. Eski Shorts kisa_kurt/kisa_torba manken + poset iceriyor: yeniden yapilmadan atma.
+- DERS: arka plan bekleyicisinde 'pgrep -f "x.py"' kendi komut satirini da bulur ve sonsuz bekler -> PID ile ya da 'wait' ile bekle.
+
+## 01.01 SIBIRYA FILMI YENIDEN ACIK [GECERSIZ, ustteki kayit gecerli] (kullanici: 'gpu-taiga3 sonuclarini incele, helikopteri duzelt, uzun klip denemesi hazirla'; asagidaki 'kenarda' notu gecersiz)
 - gpu-taiga3 sonucu: insan sahneleri 14b35 cok iyi (r4, d8), kucuk/ust uste kisiler 14b25 (g3). w1 helikopter bozuktu: uydurma pervane, yazi, gunesli gok, bere.
 - Helikopter: kanal4/taiga1/katman.py pervane() inceltildi + saydam disk (kat parametresi); GPU klibine dogru yerde oturuyor (kanal4/taiga1/heli_temiz.py deneme: uydurma pervaneyi sil + bizimkini koy). GPU'ya iki yol gitti: w1 (pervane kaynakta) ve w1m (gok maskeli, pervane SONRA katman.pervane ile; kaynak kare = klip karesi + 36, kirpma 960x540 -> y 6:534).
 - Uzun klip: _engine/tools/gercekci_gpu.py artik parcali (son 9 kare maskeyle sabit, parcalar arasi /free, kaldigi yerden surer, istege bagli maske + buyutme). Sahte sunucuyla denendi; GERCEK GPU'da denenmedi.
