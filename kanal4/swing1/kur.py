@@ -180,7 +180,7 @@ def doku(ad,klas,ol,ton=(1,1,1),nor=1.):
     def im(f,veri):
         i=n.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(f'{R}ph/{klas}/{f}.jpg'); i.projection='BOX'; i.projection_blend=.3; i.image.colorspace_settings.name='Non-Color' if veri else 'sRGB'; n.links.new(p.outputs[0],i.inputs[0]); return i.outputs[0]
     x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(im('renk',0),x.inputs[6]); x.inputs[7].default_value=(*ton,1); n.links.new(x.outputs[2],b.inputs['Base Color']); n.links.new(im('puruz',1),b.inputs['Roughness']); q=n.nodes.new('ShaderNodeNormalMap'); q.inputs[0].default_value=nor; n.links.new(im('normal',1),q.inputs[1]); n.links.new(q.outputs[0],b.inputs['Normal']); return m
-ah=doku('ahsap','wood_planks',2.2,(.9,.6,.4)); pas=doku('pas','rusty_metal_02',6,(.9,.75,.65)); pas.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.6; kot=doku('kot','denim_fabric',2.6,(.55,.72,1.15),1.3)
+ah=doku('ahsap','wood_planks',2.2,(.9,.6,.4)); pas=doku('pas','rusty_metal_02',6,(.9,.75,.65)); pas.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.6; kot=doku('kot','denim_fabric',1,(.43,.51,.66),1.3)
 bpy.ops.mesh.primitive_cube_add(size=1,location=(0,.05,-.03)); o=bpy.context.object; o.scale=(.74,.30,.045); bpy.ops.object.transform_apply(location=False); q=o.modifiers.new('b','BEVEL'); q.width=.012; q.segments=3; o.data.materials.append(ah); bagla(o)
 bpy.ops.mesh.primitive_torus_add(major_radius=.034,minor_radius=.0095,major_segments=20,minor_segments=8); hal=bpy.context.object; hal.scale=(1,1.75,1); bpy.ops.object.transform_apply(); hal.rotation_euler=(math.pi/2,0,0); bpy.ops.object.transform_apply(); hal.data.materials.append(pas); hal.data.polygons.foreach_set('use_smooth',[True]*len(hal.data.polygons)); ZX=.33
 hv=np.array([q.co for q in hal.data.vertices]); hf=np.array([q.vertices[:] for q in hal.data.polygons]); VV=[];FF=[]
@@ -190,24 +190,20 @@ for s in(-1,1):
 for s in(-1,1): bpy.ops.mesh.primitive_cylinder_add(radius=.16,depth=FZ.L,location=(s*.33,.05,FZ.L/2)); o=bpy.context.object; o.data.materials.append(pas); o.name='uzk'; bagla(o)
 zo=orgu('zincir',np.vstack(VV),np.vstack(FF),pas); zo.data.polygons.foreach_set('use_smooth',[True]*len(zo.data.polygons)); bagla(zo)
 hal.hide_render=True
-# bacak: halkalarla örülmüş kot paça
-import bacak as BC
-def bacak(s):
-    v,f=BC.orgu(s,0); o=orgu('bacak',v,f,kot); o['yan']=s; o.data.attributes.new('din','FLOAT_VECTOR','POINT').data.foreach_set('vector',v.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',[True]*len(f)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
-    for ol,g_ in((.085,.016),(.03,.005)): tx=bpy.data.textures.new('k','CLOUDS'); tx.noise_scale=ol; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=g_; q.texture_coords='LOCAL'
-    q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.004; bagla(o)
-n=kot.node_tree; a_=n.nodes.new('ShaderNodeAttribute'); a_.attribute_name='din'; n.links.new(a_.outputs['Vector'],n.nodes['Mapping'].inputs[0])   # doku kumaşla birlikte bükülür
-bacak(-1); bacak(1)
-# kazak: örgü dokulu gövde (bakış aşağı inince görünür)
-mn=doku('mont','knitted_fleece',3.2,(1.0,.16,.10),1.6)
-HK=[(-.02,.170,.120,-.33),(.0,.205,.150,-.315),(.045,.222,.172,-.300),(.09,.222,.172,-.302),(.14,.212,.160,-.310),(.24,.198,.146,-.325),(.36,.198,.140,-.335),(.48,.205,.140,-.345),(.60,.210,.138,-.355),(.70,.19,.12,-.37),(.76,.11,.08,-.38)]
-NV=96; vs=[]; zz=np.linspace(0,len(HK)-1,70)
-for q in zz:
-    a_=[np.interp(q,range(len(HK)),[h[m_] for h in HK]) for m_ in range(4)]
-    for u in range(NV):
-        t=6.2832*u/NV; kiv=1+.018*math.sin(t*9+a_[0]*14)+.014*math.sin(t*5-a_[0]*31)+.02*math.sin(a_[0]*46+2*math.sin(t*2))*(a_[0]<.3); vs.append((a_[1]*math.cos(t)*kiv,a_[3]+a_[2]*math.sin(t)*kiv,a_[0]))
-fs=[((r_)*NV+u,(r_)*NV+(u+1)%NV,(r_+1)*NV+(u+1)%NV,(r_+1)*NV+u) for r_ in range(69) for u in range(NV)]
-o=orgu('kazak',np.array(vs),np.array(fs),mn); o.data.polygons.foreach_set('use_smooth',[True]*len(fs)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=1; tx=bpy.data.textures.new('k2','CLOUDS'); tx.noise_scale=.07; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=.018; q.texture_coords='LOCAL'; bagla(o)
+# binici: binici.py çıktısı (simülasyonlu kot, örgü kazak, eller)
+BD=np.load(R+'binici.npz'); fs=[[int(q) for q in p if q>=0] for p in BD['f']]; me=bpy.data.meshes.new('kotpan'); me.from_pydata(BD['kare'][0].tolist(),[],fs); o=bpy.data.objects.new('kotpan',me); C.link(o); u_=me.uv_layers.new(name='uv'); u_.data.foreach_set('uv',BD['uv'].astype('f4').ravel()); me.polygons.foreach_set('use_smooth',[True]*len(fs)); me.materials.append(kot); bagla(o)
+q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2; q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.0035; q.offset=1
+n=kot.node_tree; uvn=n.nodes.new('ShaderNodeUVMap'); uvn.uv_map='uv'; n.links.new(uvn.outputs[0],n.nodes['Mapping'].inputs[0]); n.nodes['Mapping'].inputs['Scale'].default_value=(1,1,1)
+for q in n.nodes:
+    if q.type=='TEX_IMAGE': q.projection='FLAT'
+kz2=doku('kazak2','knitted_fleece',3.2,(1.0,.16,.10),1.6); cr=mal('corap2',(.035,.037,.045),.9,pus=False)
+t2=bpy.data.materials.new('ten2'); t2.use_nodes=True; n=t2.node_tree; b_=n.nodes['Principled BSDF']; tc=n.nodes.new('ShaderNodeTexCoord'); L_=n.links.new
+def gur(sc,det=3,dis=0.): x=n.nodes.new('ShaderNodeTexNoise'); x.inputs['Scale'].default_value=sc; x.inputs['Detail'].default_value=det; x.inputs['Distortion'].default_value=dis; L_(tc.outputs['Object'],x.inputs['Vector']); return x
+rr=n.nodes.new('ShaderNodeValToRGB'); e_=rr.color_ramp.elements; e_[0].position=.33; e_[1].position=.68; e_[0].color=(.47,.235,.155,1); e_[1].color=(.62,.37,.265,1); L_(gur(22,6).outputs[0],rr.inputs[0]); L_(rr.outputs[0],b_.inputs['Base Color']); b_.inputs['Roughness'].default_value=.45; b_.inputs['Subsurface Weight'].default_value=.12; b_.inputs['Subsurface Scale'].default_value=.008
+d1=n.nodes.new('ShaderNodeBump'); d1.inputs['Distance'].default_value=.0008; d1.inputs['Strength'].default_value=.5; L_(gur(130,4,1.4).outputs[0],d1.inputs['Height']); d2=n.nodes.new('ShaderNodeBump'); d2.inputs['Distance'].default_value=.0003; d2.inputs['Strength'].default_value=.5; L_(gur(700,2).outputs[0],d2.inputs['Height']); L_(d1.outputs[0],d2.inputs['Normal']); L_(d2.outputs[0],b_.inputs['Normal'])
+with bpy.data.libraries.load(R+'binici.blend') as (a_,b2): b2.objects=[x for x in a_.objects if x.startswith('bn_')]
+for o in b2.objects:
+    C.link(o); o.data.materials.clear(); o.data.materials.append({'bn_el':t2,'bn_kazak':kz2,'bn_bilek':cr}[o.name]); bagla(o)
 def elip(y_,z_,a,b,c,mt,x=0,rx=0):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1,location=(x,y_,z_),rotation=(rx,0,0)); o=bpy.context.object; o.scale=(a,b,c); o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); o.data.materials.append(mt); o.name='dis'; bagla(o)
 trn=mal('mont2',(.80,.16,.02),.7,pus=False); ten=mal('ten',(.55,.33,.22),.5,pus=False); sac=mal('sac',(.05,.03,.02),.6,pus=False)

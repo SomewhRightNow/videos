@@ -1,5 +1,5 @@
 # blender -b sahne.blend --python cek.py -- <klasör> <saniyeler ya da 'hepsi'>   ; EN=720 ORN=8 ISCI=i/n SURE=24 FPS=30
-import bpy,sys,os,math,time,json
+import bpy,sys,os,math,time,json,numpy as np
 from mathutils import Vector as V,Matrix
 sys.path.insert(0,'/home/user/Filmler/kanal4/swing1'); import hareket as HR, bacak as BC; FZ=HR
 A=sys.argv[sys.argv.index('--')+1:]; out=A[0]; os.makedirs(out,exist_ok=True); E=os.environ.get; FPS=int(E('FPS','30')); SURE=float(E('SURE','24')); EN=int(E('EN','720'))
@@ -27,17 +27,22 @@ def dis(t,m):   # dış kameralar ; u = çekim içi saniye
 for o in bpy.data.objects:
     if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk','ayk2')
     if o.name.startswith('uzk'): o.hide_render=CEK not in('dis1','dis3','dis4','dis6'); q_=1 if CEK in('dis1','dis6') else .3; o.scale=(q_,q_,1)
-BCK=[o for o in bpy.data.objects if o.name.startswith('bacak')]; AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]
-def bac(t):
-    b=HR.bukum(t)
-    for o in BCK: v,_=BC.orgu(o['yan'],b); o.data.vertices.foreach_set('co',v.astype('f4').ravel()); o.data.update()
-    for o in AYK: p_,e_=BC.ayak(o['yan'],b); o.location=p_; o.rotation_euler=(Matrix.Rotation(math.radians(e_),3,'X')@Matrix.Rotation(math.radians(90-4*o['yan']),3,'Z')).to_euler()
+AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]; BD=np.load('/dev/shm/sal/binici.npz'); BK=BD['kare']; KL=int(BD['KL']); PR=KL+int(BD['DUR']); KT=bpy.data.objects['kotpan']; BL=bpy.data.objects['bn_bilek']; AY=BD['ayak']; BI=BD['bilek']; AR={}
+_dn=lambda q:BK[int(q)]*(1-q%1)+BK[min(int(q)+1,len(BK)-1)]*(q%1)
+def bac(t):   # kumaş: diz döngüsünde doğru ana git
+    tt=t+HR.BAS; TB=[x-.30 for x in HR.T0]; k=max([i for i in range(7) if TB[i]<=tt],default=0); r=min((tt-TB[k])/1.15*KL,PR-1e-3); uz=k%2==0; x=_dn(1+(PR if uz else 0)+r)
+    if r<7: e=_dn(1+(PR-1 if uz else 2*PR-1)); u=r/7; u=u*u*(3-2*u); x=e*(1-u)+_dn(1+(PR if uz else 0)+r)*u   # döngü eki
+    KT.data.vertices.foreach_set('co',x.astype('f4').ravel()); KT.data.update(); b=HR.bukum(t)*(len(AY)-1); i=min(int(b),len(AY)-2); w=b-i; a=AY[i]*(1-w)+AY[i+1]*w; BL.data.vertices.foreach_set('co',(BI[i]*(1-w)+BI[i+1]*w).astype('f4').ravel()); BL.data.update()
+    for o in AYK:
+        s=0 if o['yan']<0 else 1; ex,ey,ez=[a[s*3+j] for j in range(3)]; bas=a[6+s]; M0=Matrix(AR0[s]); M1=Matrix([ex,ey,ez]).transposed(); R_=(M1@M0.inverted()).to_quaternion().to_matrix()
+        tb=Matrix.Rotation(math.radians(AYE),3,'X')@Matrix.Rotation(math.radians(90-4*o['yan']),3,'Z'); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(R_@tb).to_quaternion(); o.location=V(bas)+R_@V(AYO)
+GY,GZ_=[float(x) for x in E('GOZ','-.12,.78').split(',')]; AR0=[np.array(AY[0][s*3:s*3+3]).T.tolist() for s in(0,1)]; AYE=float(E('AYE','70')); AYO=json.loads(E('AYO','[0,0.015,0.045]'))
 def poz(t):
     a,w=FZ.aci(t); g=math.degrees(a); up=(-D*math.sin(a)+Z*math.cos(a)); il=D*math.cos(a)+Z*math.sin(a); sg=il.cross(up); M=Matrix((sg,il,up)).transposed().to_4x4(); M.translation=P0-up*FZ.L; K.matrix_world=M
     hiz=abs(w)*FZ.L; e,y=HR.bakis(t); sar=min(1,hiz/260)**2; s=math.sin
     e+=sar*.35*(s(t*31)+s(t*47.3))+.5*s(t*1.1); y+=sar*.3*(s(t*37.7)+s(t*53.1))+.6*s(t*.8); ro=1.1*s(t*.9)+sar*.4*s(t*41)
     e,y=math.radians(e),math.radians(-y); ile=(D*math.cos(y)+Y*math.sin(y))*math.cos(e)+Z*math.sin(e); sag=ile.cross(Z).normalized(); ust=sag.cross(ile); R=Matrix((sag,ust,-ile)).transposed()@Matrix.Rotation(math.radians(ro),3,'Z')
-    m=R.to_4x4(); m.translation=M@V((0,-.17,.79)); kam.matrix_world=m; kam.data.angle=math.radians(88+20*sar)
+    m=R.to_4x4(); m.translation=M@V((0,GY,GZ_)); kam.matrix_world=m; kam.data.angle=math.radians(88+20*sar)
     if CEK!='pov': kam.matrix_world,fv=dis(t,M); kam.data.angle=math.radians(fv)
     return g,hiz
 if E('IKIZ','1')=='1':   # her ağa ikinci kullanıcı: Cycles şehri her karede yeniden kurmaz (örnek sayar, hızlandırma ağacı saklanır)
