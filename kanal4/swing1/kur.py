@@ -136,24 +136,49 @@ GZ=bpy.data.collections.new('gizli'); S.collection.children.link(GZ); GZ.hide_re
 def gizle(o): C.unlink(o) if o.name in C else None; GZ.objects.link(o) if o.name not in GZ.objects else None
 yap=mal('yaprak',pur=.75); n=yap.node_tree; oi=n.nodes.new('ShaderNodeObjectInfo'); g1=karis(n,oi.outputs['Random'],(.030,.085,.012),(.085,.135,.022)); bag(n,karis(n,nit(n,'ren'),g1,(.13,.18,.03)),'Base Color'); n.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=0
 gov=mal('govde',(.09,.06,.04),.9); AG=[]
-for k in range(3):
-    bl=[(rng.normal(0,.19,3)*(1,1,.9)+(0,0,.66),rng.uniform(.13,.24)) for _ in range(11)]; vs=[];rs=[]
-    for c,ra in bl:
-        N=1500; p=rng.normal(size=(N,3)); p/=np.linalg.norm(p,axis=1)[:,None]; p=c+p*ra*rng.uniform(.82,1.08,(N,1)); a=rng.normal(size=(N,3)); a/=np.linalg.norm(a,axis=1)[:,None]; b=np.cross(a,rng.normal(size=(N,3))); b/=np.linalg.norm(b,axis=1)[:,None]; s_=.0165
-        vs.append(np.stack([p-a*s_,p+b*s_,p+a*s_,p-b*s_],1).reshape(-1,3)); rs.append(np.repeat(np.clip((p[:,2]-.45)*1.3+rng.uniform(-.2,.2,N),0,1),4))
-    v=np.vstack(vs); o=orgu(f'agac{k}',v,np.arange(len(v)).reshape(-1,4),yap,np.concatenate(rs)); me=o.data; me.materials.append(gov)
-    bpy.ops.mesh.primitive_cone_add(vertices=7,radius1=.028,radius2=.012,depth=.62,location=(0,0,.31)); t=bpy.context.object; t.data.materials.append(gov); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); t.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.join(); AG.append(o)
-ar=Yig(); CM=mal('boya',pur=.25); n=CM.node_tree; oi=n.nodes.new('ShaderNodeObjectInfo'); rp=n.nodes.new('ShaderNodeValToRGB'); E=rp.color_ramp; E.interpolation='CONSTANT'; E.elements[0].color=(.75,.75,.75,1); E.elements[1].position=.3; E.elements[1].color=(.03,.03,.035,1)
-for p_,c_ in((.55,(.25,.26,.28,1)),(.72,(.05,.10,.28,1)),(.82,(.42,.03,.02,1)),(.9,(.85,.82,.72,1))): e=E.elements.new(p_); e.color=c_
-n.links.new(oi.outputs['Random'],rp.inputs[0]); bag(n,rp.outputs[0],'Base Color'); ar.kir((-2.2,0,.62),(2.2,0,.62),1.8,.75); ar.kir((-1.3,0,1.2),(1.0,0,1.2),1.55,.55); ARB=ar.yap('araba',CM)
+import agac as AGC   # yakın: 4 ayrıntılı ağaç, uzak: 3 hafif
+b_=n.nodes['Principled BSDF']; b_.inputs['Roughness'].default_value=.5; b_.inputs['Specular IOR Level'].default_value=.35; ts=n.nodes.new('ShaderNodeBsdfTranslucent'); ms=n.nodes.new('ShaderNodeMixShader'); ms.inputs[0].default_value=.38; gc=n.nodes.new('ShaderNodeMix'); gc.data_type='RGBA'; gc.blend_type='MULTIPLY'; gc.inputs[0].default_value=1; gc.inputs[7].default_value=(1.7,1.9,.7,1)
+n.links.new(b_.inputs['Base Color'].links[0].from_socket,gc.inputs[6]); n.links.new(gc.outputs[2],ts.inputs[0]); hed=[q.to_socket for q in b_.outputs[0].links]; n.links.new(b_.outputs[0],ms.inputs[1]); n.links.new(ts.outputs[0],ms.inputs[2]); [n.links.new(ms.outputs[0],h_) for h_ in hed]
+n=gov.node_tree; bag(n,karis(n,gurultu(n,9),(.085,.065,.045),(.20,.17,.125)),'Base Color')
+for k,(ty,bo) in enumerate([(34000,.0125)]*4+[(7000,.026)]*3):
+    dv,df,yv,yf,tn=AGC.uret(k+1,ty,bo); v=np.vstack([yv,dv]); me=bpy.data.meshes.new(f'agac{k}'); me.from_pydata(v.tolist(),[],[tuple(q) for q in yf]+[tuple(a+len(yv) for a in q) for q in df]); me.materials.append(yap); me.materials.append(gov); me.polygons.foreach_set('material_index',[0]*len(yf)+[1]*len(df)); at=me.attributes.new('ren','FLOAT','POINT'); at.data.foreach_set('value',np.r_[tn,np.zeros(len(dv))].astype('f4')); me.polygons.foreach_set('use_smooth',[False]*len(yf)+[True]*len(df)); o=bpy.data.objects.new(f'agac{k}',me); C.link(o); AG.append(o)
 BM=mal('baca',(.45,.22,.12),.9); by=Yig(); by.kir((-1.4,0,.9),(1.4,0,.9),.55,2.0); [by.kir((i*.5,0,1.8),(i*.5,0,2.5),.26) for i in(-2,-1,0,1,2)]; BAC=by.yap('bacalar',BM)
 def ornek(ad,pts,olc,don,nesne):
     me=bpy.data.meshes.new(ad); me.vertices.add(len(pts)); me.vertices.foreach_set('co',np.asarray(pts,'f4').ravel()); me.attributes.new('olc','FLOAT','POINT').data.foreach_set('value',np.asarray(olc,'f4')); me.attributes.new('don','FLOAT','POINT').data.foreach_set('value',np.asarray(don,'f4')); o=bpy.data.objects.new(ad,me); C.link(o)
     g=bpy.data.node_groups.new(ad,'GeometryNodeTree'); g.interface.new_socket('G',in_out='INPUT',socket_type='NodeSocketGeometry'); g.interface.new_socket('G',in_out='OUTPUT',socket_type='NodeSocketGeometry'); nn=g.nodes; i=nn.new('NodeGroupInput'); q=nn.new('NodeGroupOutput'); p=nn.new('GeometryNodeInstanceOnPoints'); ob=nn.new('GeometryNodeObjectInfo'); ob.inputs[0].default_value=nesne; ob.inputs['As Instance'].default_value=True
     a=nn.new('GeometryNodeInputNamedAttribute'); a.data_type='FLOAT'; a.inputs[0].default_value='olc'; b=nn.new('GeometryNodeInputNamedAttribute'); b.data_type='FLOAT'; b.inputs[0].default_value='don'; cx=nn.new('ShaderNodeCombineXYZ'); L_=g.links.new; L_(b.outputs[0],cx.inputs[2]); L_(i.outputs[0],p.inputs['Points']); L_(ob.outputs['Geometry'],p.inputs['Instance']); L_(cx.outputs[0],p.inputs['Rotation']); L_(a.outputs[0],p.inputs['Scale']); L_(p.outputs[0],q.inputs[0]); o.modifiers.new('g','NODES').node_group=g
-A=np.load(VR+'agac.npy'); pd_=(A[:,0]-A[:,1])*.70711; py_=(A[:,0]+A[:,1])*.70711; A=A[~((abs(pd_)<95)&(abs(py_-82)<9))]; h_=np.hypot(A[:,0]-180,A[:,1]+180); A=A[(h_<1300)|((h_<2400)&(rng.random(len(A))<.35))]; print('ağaç',len(A)); k=rng.integers(0,3,len(A))
-for j in range(3): a=A[k==j]; ornek(f'ag{j}',np.c_[a[:,:2],np.zeros(len(a))],a[:,2]*1.12,rng.uniform(0,6.28,len(a)),AG[j])
-A=np.load(VR+'araba.npy'); A=A[np.hypot(A[:,0],A[:,1])<1100]; ornek('ar',np.c_[A[:,:2],np.full(len(A),.14)],np.ones(len(A)),A[:,2],ARB)
+A=np.load(VR+'agac.npy'); pd_=(A[:,0]-A[:,1])*.70711; py_=(A[:,0]+A[:,1])*.70711; A=A[~((abs(pd_)<95)&(abs(py_-82)<9))]; h_=np.hypot(A[:,0]-180,A[:,1]+180); A=A[(h_<1300)|((h_<2400)&(rng.random(len(A))<.35))]; print('ağaç',len(A)); yk=np.hypot(A[:,0]-60,A[:,1]+60)<420; k=np.where(yk,rng.integers(0,4,len(A)),rng.integers(4,7,len(A))); print('yakın ağaç',int(yk.sum()))
+for j in range(7): a=A[k==j]; ornek(f'ag{j}',np.c_[a[:,:2],np.zeros(len(a))],a[:,2]*1.1*rng.uniform(.9,1.12,len(a)),rng.uniform(0,6.28,len(a)),AG[j])
+A=np.load(VR+'araba.npy'); A=A[np.hypot(A[:,0],A[:,1])<1100]
+with bpy.data.libraries.load(R+'arac.blend') as (a_,b2): b2.objects=['m186','m67','m190','m1','m133']
+ARC=list(b2.objects); [C.link(o) for o in ARC]
+def pusla(m,renk=None,car=None):   # dış modele aynı hava pusu + isteğe bağlı boya rengi
+    n=m.node_tree; b=next(q for q in n.nodes if q.type=='BSDF_PRINCIPLED'); ou=next(q for q in n.nodes if q.type=='OUTPUT_MATERIAL')
+    if renk:
+        oi=n.nodes.new('ShaderNodeObjectInfo'); rp=n.nodes.new('ShaderNodeValToRGB'); E=rp.color_ramp; E.interpolation='CONSTANT'; E.elements[0].color=(.72,.72,.70,1); E.elements[1].position=.24; E.elements[1].color=(.022,.022,.025,1)
+        for p_,c_ in((.44,(.20,.21,.225,1)),(.62,(.42,.43,.44,1)),(.76,(.025,.055,.16,1)),(.85,(.30,.018,.015,1)),(.92,(.12,.13,.10,1))): e=E.elements.new(p_); e.color=c_
+        n.links.new(oi.outputs['Random'],rp.inputs[0]); s_=rp.outputs[0]
+        if car and b.inputs['Base Color'].links:
+            x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]); g_=n.nodes.new('ShaderNodeVectorMath'); g_.operation='SCALE'; g_.inputs[3].default_value=1.7; n.links.new(s_,g_.inputs[0]); n.links.new(g_.outputs[0],x.inputs[7]); s_=x.outputs[2]
+        n.links.new(s_,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.28; b.inputs['Metallic'].default_value=.15; b.inputs['Coat Weight'].default_value=.6
+    x=n.nodes.new('ShaderNodeMixShader'); e=n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(1.0,.58,.34,1); e.inputs[1].default_value=.55; c=n.nodes.new('ShaderNodeCameraData'); q=n.nodes.new('ShaderNodeMath'); q.operation='DIVIDE'; q.inputs[1].default_value=-8500; p=n.nodes.new('ShaderNodeMath'); p.operation='EXPONENT'; s=n.nodes.new('ShaderNodeMath'); s.operation='SUBTRACT'; s.inputs[0].default_value=1
+    gel=ou.inputs['Surface'].links[0].from_socket; n.links.new(c.outputs['View Distance'],q.inputs[0]); n.links.new(q.outputs[0],p.inputs[0]); n.links.new(p.outputs[0],s.inputs[1]); n.links.new(s.outputs[0],x.inputs[0]); n.links.new(gel,x.inputs[1]); n.links.new(e.outputs[0],x.inputs[2]); n.links.new(x.outputs[0],ou.inputs['Surface'])
+for o in ARC:
+    for m in o.data.materials: pusla(m,o.name=='m186' or m.name.startswith('body-color'),o.name=='m186')
+ARC[2].data.transform(Matrix.Rotation(math.pi,4,'Z'))
+tp=rng.choice([0,1,2],len(A),p=[.52,.30,.18]); ob_=[]
+for q in rng.permutation(len(A)):
+    if len(ob_)>=22: break
+    if np.hypot(*(A[q,:2]-(60,-60)))<750 and all(np.hypot(*(A[q,:2]-A[w,:2]))>60 for w in ob_): ob_.append(q)
+kal=np.ones(len(A),bool)
+for q in ob_: kal&=(np.hypot(A[:,0]-A[q,0],A[:,1]-A[q,1])>9.5)
+for j in range(3): a=A[kal&(tp==j)]; ornek(f'ar{j}',np.c_[a[:,:2],np.full(len(a),.03)],np.ones(len(a)),a[:,2],ARC[j])
+a=A[ob_]; ornek('otobus',np.c_[a[:,:2],np.full(len(a),.03)],np.ones(len(a)),a[:,2],ARC[3])
+se=[]
+for q in rng.permutation(len(A)):   # sokak lambaları: yol kenarı, 26 m aralık
+    p=A[q,:2]+5.2*np.array([math.sin(A[q,2]),-math.cos(A[q,2])])
+    if np.hypot(*(p-(60,-60)))<650 and all(np.hypot(*(p-w))>26 for w in se): se.append(p)
+se=np.array(se); ornek('lamba',np.c_[se,np.zeros(len(se))],np.full(len(se),1.35),rng.uniform(0,6,len(se)),ARC[4]); print('araç',len(A),'otobüs',len(ob_),'lamba',len(se))
 v,r=cati; t=v[(r>2)&(r<3)]; t=t[np.hypot(t[:,0]-150,t[:,1]+150)<1300]; t=t[rng.random(len(t))<.2]; print('baca',len(t)); ornek('bc',t-np.array([0,0,.2]),rng.uniform(.8,1.2,len(t)),rng.integers(0,4,len(t))*.785+.1,BAC)
 cv=[];cr=[]
 for _ in range(120):   # çim öbeği: kıvrık yapraklar (1 m boya ölçekli)
@@ -162,7 +187,7 @@ for _ in range(120):   # çim öbeği: kıvrık yapraklar (1 m boya ölçekli)
         P0_=[bx+dx*eg*s0*s0,by+dy*eg*s0*s0,hh*s0]; P1_=[bx+dx*eg*s1*s1,by+dy*eg*s1*s1,hh*s1]; w0,w1=1-s0*.3,(1-s1*.95)
         cv+=[(P0_[0]-wx*w0,P0_[1]-wy*w0,P0_[2]),(P0_[0]+wx*w0,P0_[1]+wy*w0,P0_[2]),(P1_[0]+wx*w1,P1_[1]+wy*w1,P1_[2]),(P1_[0]-wx*w1,P1_[1]-wy*w1,P1_[2])]; cr+=[rr]*4
 cmm=mal('cimen',pur=.7); n=cmm.node_tree; oi=n.nodes.new('ShaderNodeObjectInfo'); bag(n,karis(n,nit(n,'ren'),karis(n,oi.outputs['Random'],(.030,.085,.012),(.075,.13,.02)),(.15,.19,.045)),'Base Color'); CMN=orgu('cimobek',np.array(cv),np.arange(len(cv)).reshape(-1,4),cmm,np.array(cr)); A=np.load(VR+'cimen.npy'); ornek('cimler',np.c_[A[:,:2],np.zeros(len(A))],A[:,2],rng.uniform(0,6.28,len(A)),CMN)
-for o in AG+[ARB,BAC,CMN]: gizle(o)
+for o in AG+ARC+[BAC,CMN]: gizle(o)
 # uzak şehir (3-11 km): gerçek veri dışı dolgu, pusun içinde
 N=52000; ra=np.sqrt(rng.uniform(2900**2,11000**2,N)); th=rng.uniform(0,6.2832,N); bo=rng.uniform(8,26,(N,2)); yk=rng.uniform(9,26,N); uz=rng.random(N)<.004; yk[uz]=rng.uniform(40,110,uz.sum()); f=rng.choice([0,.4,.8,1.2],N)+th*.5; cx,cy=np.cos(f),np.sin(f); kx=np.array([-1,1,1,-1]);ky=np.array([-1,-1,1,1]); v=[]
 for z in(0,1): v.append(np.stack([ (ra*np.cos(th))[:,None]+kx*bo[:,:1]*cx[:,None]-ky*bo[:,1:]*cy[:,None],(ra*np.sin(th))[:,None]+kx*bo[:,:1]*cy[:,None]+ky*bo[:,1:]*cx[:,None],np.repeat((yk*z)[:,None],4,1)],2))
