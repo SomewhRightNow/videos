@@ -18,7 +18,7 @@ def poz(t):
     e+=sar*.35*(s(t*31)+s(t*47.3))+.5*s(t*1.1); y+=sar*.3*(s(t*37.7)+s(t*53.1))+.6*s(t*.8); ro=1.1*s(t*.9)+sar*.4*s(t*41)
     e,y=math.radians(e),math.radians(-y); ile=(D*math.cos(y)+Y*math.sin(y))*math.cos(e)+Z*math.sin(e); sag=ile.cross(Z).normalized(); ust=sag.cross(ile); R=Matrix((sag,ust,-ile)).transposed()@Matrix.Rotation(math.radians(ro),3,'Z')
     m=R.to_4x4(); m.translation=M@V((0,-.33,.74)); kam.matrix_world=m; kam.data.angle=math.radians(88+10*sar); return g,hiz
-S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=int(E('ORN','8')); c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=False; c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=1; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4
+S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=int(E('ORN','8')); c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.use_adaptive_sampling=False; c.max_bounces=3; c.diffuse_bounces=1; c.glossy_bounces=2; c.transmission_bounces=1; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4
 S.render.use_persistent_data=True; S.render.resolution_x=EN; S.render.resolution_y=EN*16//9; S.render.fps=FPS; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=float(E('POZ','0.0')); S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=97
 hepsi=A[1]=='hepsi'; kare=range(int(SURE*FPS)) if hepsi else [round(float(x)*FPS) for x in A[1].split(',')]; i,n=map(int,E('ISCI','0/1').split('/'))
 bul=E('BUL','1')=='1'; S.render.use_motion_blur=bul; S.render.motion_blur_shutter=.45

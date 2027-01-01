@@ -149,10 +149,10 @@ def ornek(ad,pts,olc,don,nesne):
     me=bpy.data.meshes.new(ad); me.vertices.add(len(pts)); me.vertices.foreach_set('co',np.asarray(pts,'f4').ravel()); me.attributes.new('olc','FLOAT','POINT').data.foreach_set('value',np.asarray(olc,'f4')); me.attributes.new('don','FLOAT','POINT').data.foreach_set('value',np.asarray(don,'f4')); o=bpy.data.objects.new(ad,me); C.link(o)
     g=bpy.data.node_groups.new(ad,'GeometryNodeTree'); g.interface.new_socket('G',in_out='INPUT',socket_type='NodeSocketGeometry'); g.interface.new_socket('G',in_out='OUTPUT',socket_type='NodeSocketGeometry'); nn=g.nodes; i=nn.new('NodeGroupInput'); q=nn.new('NodeGroupOutput'); p=nn.new('GeometryNodeInstanceOnPoints'); ob=nn.new('GeometryNodeObjectInfo'); ob.inputs[0].default_value=nesne; ob.inputs['As Instance'].default_value=True
     a=nn.new('GeometryNodeInputNamedAttribute'); a.data_type='FLOAT'; a.inputs[0].default_value='olc'; b=nn.new('GeometryNodeInputNamedAttribute'); b.data_type='FLOAT'; b.inputs[0].default_value='don'; cx=nn.new('ShaderNodeCombineXYZ'); L_=g.links.new; L_(b.outputs[0],cx.inputs[2]); L_(i.outputs[0],p.inputs['Points']); L_(ob.outputs['Geometry'],p.inputs['Instance']); L_(cx.outputs[0],p.inputs['Rotation']); L_(a.outputs[0],p.inputs['Scale']); L_(p.outputs[0],q.inputs[0]); o.modifiers.new('g','NODES').node_group=g
-A=np.load(VR+'agac.npy'); k=rng.integers(0,3,len(A))
+A=np.load(VR+'agac.npy'); h_=np.hypot(A[:,0]-180,A[:,1]+180); A=A[(h_<1300)|((h_<2400)&(rng.random(len(A))<.35))]; print('ağaç',len(A)); k=rng.integers(0,3,len(A))
 for j in range(3): a=A[k==j]; ornek(f'ag{j}',np.c_[a[:,:2],np.zeros(len(a))],a[:,2]*1.12,rng.uniform(0,6.28,len(a)),AG[j])
-A=np.load(VR+'araba.npy'); ornek('ar',np.c_[A[:,:2],np.full(len(A),.14)],np.ones(len(A)),A[:,2],ARB)
-v,r=cati; t=v[(r>2)&(r<3)]; t=t[rng.random(len(t))<.22]; ornek('bc',t-np.array([0,0,.2]),rng.uniform(.8,1.2,len(t)),rng.integers(0,4,len(t))*.785+.1,BAC)
+A=np.load(VR+'araba.npy'); A=A[np.hypot(A[:,0],A[:,1])<1100]; ornek('ar',np.c_[A[:,:2],np.full(len(A),.14)],np.ones(len(A)),A[:,2],ARB)
+v,r=cati; t=v[(r>2)&(r<3)]; t=t[np.hypot(t[:,0]-150,t[:,1]+150)<1300]; t=t[rng.random(len(t))<.2]; print('baca',len(t)); ornek('bc',t-np.array([0,0,.2]),rng.uniform(.8,1.2,len(t)),rng.integers(0,4,len(t))*.785+.1,BAC)
 for o in AG+[ARB,BAC]: gizle(o)
 # uzak şehir (3-11 km): gerçek veri dışı dolgu, pusun içinde
 N=52000; ra=np.sqrt(rng.uniform(2900**2,11000**2,N)); th=rng.uniform(0,6.2832,N); bo=rng.uniform(8,26,(N,2)); yk=rng.uniform(9,26,N); uz=rng.random(N)<.004; yk[uz]=rng.uniform(40,110,uz.sum()); f=rng.choice([0,.4,.8,1.2],N)+th*.5; cx,cy=np.cos(f),np.sin(f); kx=np.array([-1,1,1,-1]);ky=np.array([-1,-1,1,1]); v=[]
@@ -174,9 +174,11 @@ def doku(ad,klas,ol,ton=(1,1,1),nor=1.):
 ah=doku('ahsap','wood_planks',2.2,(.9,.6,.4)); pas=doku('pas','rusty_metal_02',6,(.9,.75,.65)); pas.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.6; kot=doku('kot','denim_fabric',2.6,(.55,.72,1.15),1.3)
 bpy.ops.mesh.primitive_cube_add(size=1,location=(0,.05,-.03)); o=bpy.context.object; o.scale=(.74,.30,.045); bpy.ops.object.transform_apply(location=False); q=o.modifiers.new('b','BEVEL'); q.width=.012; q.segments=3; o.data.materials.append(ah); bagla(o)
 bpy.ops.mesh.primitive_torus_add(major_radius=.034,minor_radius=.0095,major_segments=20,minor_segments=8); hal=bpy.context.object; hal.scale=(1,1.75,1); bpy.ops.object.transform_apply(); hal.rotation_euler=(math.pi/2,0,0); bpy.ops.object.transform_apply(); hal.data.materials.append(pas); hal.data.polygons.foreach_set('use_smooth',[True]*len(hal.data.polygons)); ZX=.33
+hv=np.array([q.co for q in hal.data.vertices]); hf=np.array([q.vertices[:] for q in hal.data.polygons]); VV=[];FF=[]
 for s in(-1,1):
-    for i in range(150): o=bpy.data.objects.new('h',hal.data); C.link(o); o.location=(s*ZX,.05,.03+i*.098); o.rotation_euler[2]=(i%2)*math.pi/2+.2*s; bagla(o)
-    bpy.ops.mesh.primitive_cylinder_add(radius=.03,depth=FZ.L-14.6,location=(s*ZX,.05,14.6+(FZ.L-14.6)/2)); o=bpy.context.object; o.data.materials.append(pas); bagla(o)
+    for i in range(300): VV.append(np.array((hv@np.array(Matrix.Rotation(-(i%2)*math.pi/2-.2*s,3,'Z'))))+(s*ZX,.05,.03+i*.098)); FF.append(hf+len(hv)*len(FF))
+    bpy.ops.mesh.primitive_cylinder_add(radius=.03,depth=FZ.L-29.3,location=(s*ZX,.05,29.3+(FZ.L-29.3)/2)); o=bpy.context.object; o.data.materials.append(pas); bagla(o)
+zo=orgu('zincir',np.vstack(VV),np.vstack(FF),pas); zo.data.polygons.foreach_set('use_smooth',[True]*len(zo.data.polygons)); bagla(zo)
 hal.hide_render=True
 # bacak: halkalarla örülmüş kot paça
 def bacak(s):
