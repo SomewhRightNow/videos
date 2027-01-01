@@ -1,4 +1,4 @@
-"""Eyfel salıncak künyesi -> /home/user/videos/KUNYE_eyfel.txt ; python3 meta.py"""
+"""Eyfel salıncak künyesi -> /home/user/Filmler/kanal4/swing1/KUNYE_eyfel.txt ; python3 meta.py"""
 T="A Giant Swing on the Eiffel Tower, Higher Every Time. Would You Let Go at the Top?"
 ALT=["The Eiffel Tower Swing That Keeps Going Higher. Where Does It Stop?","Eiffel Tower Swing, First Person. How High Before You Close Your Eyes?"]
 D="""You're sitting on a wooden plank, holding two rusty chains, and your shoes are hanging over Paris. The first swing is gentle. The second one isn't. Every time you come back, the Eiffel Tower looks a little smaller, and the number on the screen gets a little bigger. 😳
@@ -24,4 +24,4 @@ L={
 IG="POV: the Eiffel Tower has a swing, and it goes higher every time 😳\n\nAt how many metres would you close your eyes?\n\n(3D animation, real Paris map) 🎵 Five Armies, Kevin MacLeod, CC BY 4.0\n\n#eiffeltower #paris #pov #swing #fearofheights"
 if __name__=='__main__':
     for d,(t,a) in {'en':(T,D),**L}.items(): assert len(t)<=100 and len(a.encode())<5000,(d,len(t)); print(d,len(t))
-    assert len(TAGS)<=450,len(TAGS); open('/home/user/videos/KUNYE_eyfel.txt','w').write('BAŞLIK\n'+T+'\n\nALTERNATİF\n'+'\n'.join(ALT)+'\n\nAÇIKLAMA\n'+D+'\n\nEtiketler: '+TAGS+'\n\nINSTAGRAM\n'+IG+''.join(f'\n\n[{d}]\n{t}\n{a}' for d,(t,a) in L.items()))
+    assert len(TAGS)<=450,len(TAGS); open('/home/user/Filmler/kanal4/swing1/KUNYE_eyfel.txt','w').write('BAŞLIK\n'+T+'\n\nALTERNATİF\n'+'\n'.join(ALT)+'\n\nAÇIKLAMA\n'+D+'\n\nEtiketler: '+TAGS+'\n\nINSTAGRAM\n'+IG+''.join(f'\n\n[{d}]\n{t}\n{a}' for d,(t,a) in L.items()))
