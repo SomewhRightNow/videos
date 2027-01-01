@@ -32,13 +32,21 @@ AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]; BD=np.load('/dev/
 _dn=lambda q:BK[int(q)]*(1-q%1)+BK[min(int(q)+1,len(BK)-1)]*(q%1)
 import ruzgar as RZ; RG=float(E('RUZ','1')); UST=bpy.data.objects['bn_kazak']; BNT=bpy.data.objects['bn_bant']
 def _al(o,ne='co'): a=np.empty(len(o.data.vertices)*3,'f4'); (o.data.vertices.foreach_get('co',a) if ne=='co' else o.data.vertex_normals.foreach_get('vector',a)); return a.reshape(-1,3)
-UP,UN,BP=_al(UST),_al(UST,'n'),_al(BNT); WK=RZ.agir_kot(BD['fl']); WU=RZ.agir_ust(UP); TU=RZ.S((.26-UP[:,2])/.06)*(np.abs(UP[:,0])<.26); from mathutils.kdtree import KDTree; kd=KDTree(len(UP)); [kd.insert(p,i) for i,p in enumerate(UP)]; kd.balance(); BI_=np.array([kd.find(p)[1] for p in BP])
+UP,UN,BP=_al(UST),_al(UST,'n'),_al(BNT); WK=RZ.agir_kot(BD['fl']); WU=RZ.agir_ust(UP); TU=RZ.S((.26-UP[:,2])/.06)*(np.abs(UP[:,0])<.26); from mathutils.kdtree import KDTree; kd=KDTree(len(UP)); [kd.insert(p,i) for i,p in enumerate(UP)]; kd.balance(); 
+def _kom(Q,n=48,s=.028):   # yumuşak ağırlıklı komşular: etek bandı pürüzsüz dalgalanır
+    r=[kd.find_n(q,n) for q in Q]; i=np.array([[a[1] for a in q] for q in r]); d=np.array([[a[2] for a in q] for q in r]); w=np.exp(-(d/s)**2/2); return i,(w/w.sum(1)[:,None])[:,:,None]
+BI_,BW=_kom(BP); AL=np.where((UP[:,2]<BP[:,2].max()+.06)&(np.abs(UP[:,0])<.28))[0]; AI,AW=_kom(UP[AL]); AG_=RZ.S((BP[:,2].max()+.06-UP[AL,2])/.04)[:,None]
+FL=BD['fl']; TJ=RZ.S((.24-FL)/.10); ICI=FL>FL.min()+.02
 def bac(t):   # kumaş: diz döngüsünde doğru ana git
     tt=t+HR.BAS; TB=[x-.30 for x in HR.T0]; k=max([i for i in range(7) if TB[i]<=tt],default=0); r=min((tt-TB[k])/1.15*KL,PR-1e-3); uz=k%2==0; x=_dn(1+(PR if uz else 0)+r)
     if r<7: e=_dn(1+(PR-1 if uz else 2*PR-1)); u=r/7; u=u*u*(3-2*u); x=e*(1-u)+_dn(1+(PR if uz else 0)+r)*u   # döngü eki
-    v=HR.aci(t)[1]*HR.L; x=np.asarray(x,'f4'); KT.data.vertices.foreach_set('co',x.ravel()); KT.data.update(); N_=np.empty(len(x)*3,'f4'); KT.data.vertex_normals.foreach_get('vector',N_); x=x+RZ.dalga(x,N_.reshape(-1,3),t,v,WK,.0155*RG)
-    KT.data.vertices.foreach_set('co',x.astype('f4').ravel()); KT.data.update(); d_=RZ.dalga(UP,UN,t+.37,v,WU,.0125*RG,TU); UST.data.vertices.foreach_set('co',(UP+d_).astype('f4').ravel()); UST.data.update(); BNT.data.vertices.foreach_set('co',(BP+d_[BI_]).astype('f4').ravel()); BNT.data.update()
-    b=HR.bukum(t)*(len(AY)-1); i=min(int(b),len(AY)-2); w=b-i; a=AY[i]*(1-w)+AY[i+1]*w; BL.data.vertices.foreach_set('co',(BI[i]*(1-w)+BI[i+1]*w).astype('f4').ravel()); BL.data.update()
+    v=HR.aci(t)[1]*HR.L; x=np.asarray(x,'f4'); KT.data.vertices.foreach_set('co',x.ravel()); KT.data.update(); N_=np.empty(len(x)*3,'f4'); KT.data.vertex_normals.foreach_get('vector',N_); x=x+RZ.dalga(x,N_.reshape(-1,3),t,v,WK,.0155*RG,TJ); XJ,NJ=x,N_.reshape(-1,3)
+    KT.data.vertices.foreach_set('co',x.astype('f4').ravel()); KT.data.update(); d_=RZ.dalga(UP,UN,t+.37,v,WU,.0125*RG,TU); b_=(d_[BI_]*BW).sum(1); d_[AL]=d_[AL]*(1-AG_)+(d_[AI]*AW).sum(1)*AG_; UST.data.vertices.foreach_set('co',(UP+d_).astype('f4').ravel()); UST.data.update(); BNT.data.vertices.foreach_set('co',(BP+b_).astype('f4').ravel()); BNT.data.update()
+    b=HR.bukum(t)*(len(AY)-1); i=min(int(b),len(AY)-2); w=b-i; a=AY[i]*(1-w)+AY[i+1]*w; C_=(BI[i]*(1-w)+BI[i+1]*w).astype('f4'); alt=np.where(FL<.34)[0]; kj=KDTree(len(alt)); [kj.insert(XJ[q],int(q)) for q in alt]; kj.balance()
+    for n_,p_ in enumerate(C_):   # çorap kumaşı delmesin: paçanın içindeki kısmı kumaşın 7 mm altında tut
+        q=kj.find(p_)[1]; h=float((p_-XJ[q])@NJ[q])
+        if ICI[q] and h>-.007: C_[n_]=p_-NJ[q]*(h+.007)
+    BL.data.vertices.foreach_set('co',C_.ravel()); BL.data.update()
     for o in AYK:
         s=0 if o['yan']<0 else 1; ex,ey,ez=[a[s*3+j] for j in range(3)]; bas=a[6+s]; M0=Matrix(AR0[s]); M1=Matrix([ex,ey,ez]).transposed(); R_=(M1@M0.inverted()).to_quaternion().to_matrix()
         tb=Matrix.Rotation(math.radians(AYE),3,'X')@Matrix.Rotation(math.radians(90-4*o['yan']),3,'Z'); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(R_@tb).to_quaternion(); o.location=V(bas)+R_@V(AYO)

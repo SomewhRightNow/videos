@@ -56,7 +56,14 @@ w=n.nodes.new('ShaderNodeTexWhiteNoise'); w.noise_dimensions='3D'; cb=n.nodes.ne
 bag(n,karis(n,pen,tas,(.05,.06,.08)),'Base Color'); bag(n,M(n,'SUBTRACT',.85,M(n,'MULTIPLY',pen,.72)),'Roughness'); yan=M(n,'MULTIPLY',pen,M(n,'GREATER_THAN',w.outputs[0],.86)); bag(n,yan,'Emission Strength'); n.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.62,.25,1)
 d=npz('duvar'); orgu('duvar',d['v'],d['f'],m,d['r'],d['uv'])
 m=mal('cati',pur=.5); n=m.node_tree; r=nit(n,'ren'); fr=M(n,'FRACT',r); man=karis(n,fr,(.075,.09,.12),(.14,.155,.185)); bag(n,karis(n,M(n,'GREATER_THAN',r,3.5),orto(n),man),'Base Color'); d=npz('cati'); cati=d['v'],d['r']; orgu('cati',d['v'],d['f'],m,d['r'])
-m=mal('zemin',pur=.9); n=m.node_tree; bag(n,orto(n),'Base Color'); d=npz('zemin'); orgu('zemin',d['v'],d['f'],m); d=npz('kopru'); orgu('kopru',d['v'],d['f'],m)
+m=mal('zemin',pur=.9); n=m.node_tree
+def doku(n,ad,olc,ort):   # gerçek zemin dokusu, ortalaması 1 olacak biçimde (hava fotoğrafının rengini bozmaz)
+    c=n.nodes.new('ShaderNodeTexCoord'); p=n.nodes.new('ShaderNodeMapping'); p.inputs['Scale'].default_value=(1/olc,)*3; i=n.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(R+'ph/'+ad+'.jpg',check_existing=True); n.links.new(c.outputs['Object'],p.inputs[0]); n.links.new(p.outputs[0],i.inputs[0]); g=n.nodes.new('ShaderNodeVectorMath'); g.operation='MULTIPLY'; g.inputs[1].default_value=tuple(1/x for x in ort); bw=n.nodes.new('ShaderNodeRGBToBW'); n.links.new(i.outputs[0],bw.inputs[0]); n.links.new(bw.outputs[0],g.inputs[0]); return g.outputs[0]
+def vk(n,op,a,b):
+    g=n.nodes.new('ShaderNodeVectorMath'); g.operation=op; n.links.new(a,g.inputs[0]); n.links.new(b,g.inputs[1]); return g.outputs[0]
+def _ort(ad): im=bpy.data.images.load(R+'ph/'+ad+'.jpg',check_existing=True); a=np.empty(len(im.pixels),'f4'); im.pixels.foreach_get(a); a=a.reshape(-1,4)[::7,:3]; a=np.where(a<.04045,a/12.92,((a+.055)/1.055)**2.4); return [float((a@np.array([.2126,.7152,.0722])).mean())]*3
+o_=orto(n); oa,oc=_ort('asphalt_04'),_ort('cim'); g_=n.nodes.new('ShaderNodeNewGeometry'); s_=n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(g_.outputs['Position'],s_.inputs[0]); cb=n.nodes.new('ShaderNodeCombineXYZ'); n.links.new(M(n,'MULTIPLY_ADD',s_.outputs[0],.5/600,.5),cb.inputs[0]); n.links.new(M(n,'MULTIPLY_ADD',s_.outputs[1],.5/600,.5),cb.inputs[1]); ci=n.nodes.new('ShaderNodeTexImage'); ci.image=bpy.data.images.load(R+'orto/cim_merkez.png'); ci.image.colorspace_settings.name='Non-Color'; ci.extension='CLIP'; n.links.new(cb.outputs[0],ci.inputs[0]); ys=M(n,'MULTIPLY',ci.outputs[0],1.0)
+yer=karis(n,ys,vk(n,'MULTIPLY',doku(n,'asphalt_04',3.6,oa),doku(n,'asphalt_04',17.0,oa)),vk(n,'MULTIPLY',doku(n,'cim',2.6,oc),doku(n,'cim',9.3,oc))); yt=karis(n,ys,(1,1,1),(.86,1.16,.72)); bag(n,vk(n,'MULTIPLY',vk(n,'MULTIPLY',o_,yer),yt),'Base Color'); d=npz('zemin'); orgu('zemin',d['v'],d['f'],m); d=npz('kopru'); orgu('kopru',d['v'],d['f'],m)
 m=mal('rihtim',(.40,.33,.25),.9); n=m.node_tree; bag(n,karis(n,gurultu(n,.5),(.42,.35,.26),(.24,.20,.16)),'Base Color')
 for a in('rihtim','ayak'):
     d=npz(a); f=d['f']
@@ -252,10 +259,18 @@ for o in b2.objects:
         for i in range(n_):
             p,nr,_d,ds=bv.find_nearest(V(Q[i])); ic=(V(Q[i])-p).dot(nr); Q[i]+=np.array(nr)*max(0,.014-ic)
         for _ in range(8): Q=.5*Q+.25*(np.roll(Q,1,0)+np.roll(Q,-1,0))
+        from mathutils.kdtree import KDTree as KD_   # kazağın kenarını bandın ortasına dik: arada boşluk kalmaz
+        kq=KD_(n_); [kq.insert(q,i) for i,q in enumerate(Q)]; kq.balance(); dl=[kq.find(v.co)[0]-v.co for v in sil]; ks=KD_(len(sil)); [ks.insert(v.co,i) for i,v in enumerate(sil)]; ks.balance(); yeni={}
+        for v in bm.verts:
+            if v.co.z<.36 and abs(v.co.x)<.30:
+                rr=ks.find_n(v.co,6); dm=rr[0][2]
+                if dm<.09: ww=[1/(r_[2]+.002)**2 for r_ in rr]; u_=1-dm/.09; yeni[v]=v.co+sum((dl[r_[1]]*w_ for r_,w_ in zip(rr,ww)),V())/sum(ww)*(u_*u_*(3-2*u_))
+        for v,c_ in yeni.items(): v.co=c_
+        print('dikiş en çok',round(max(d.length for d in dl)*1000,1),'mm')
         VT=[];FT=[]; mer=Q.mean(0)
         for i in range(n_):
             t_=Q[(i+1)%n_]-Q[i-1]; t_/=np.linalg.norm(t_); a_=Q[i]-mer; a_-=t_*a_.dot(t_); a_/=np.linalg.norm(a_); b__=np.cross(t_,a_)
-            for j in range(10): w_=6.2832*j/10; VT.append((Q[i]+a_*math.cos(w_)*.016+b__*math.sin(w_)*.019).tolist()); FT.append((i*10+j,i*10+(j+1)%10,((i+1)%n_)*10+(j+1)%10,((i+1)%n_)*10+j))
+            for j in range(10): w_=6.2832*j/10; VT.append((Q[i]+a_*math.cos(w_)*.018+b__*math.sin(w_)*.033).tolist()); FT.append((i*10+j,i*10+(j+1)%10,((i+1)%n_)*10+(j+1)%10,((i+1)%n_)*10+j))
         o2=bpy.data.meshes.new('bant'); o2.from_pydata(VT,[],FT); o2.polygons.foreach_set('use_smooth',[True]*len(FT)); o2.materials.append(kz2); o2=bpy.data.objects.new('bn_bant',o2); C.link(o2); bagla(o2)
         bm.to_mesh(o.data); bm.free(); print('etek',len(sil),len(yol),[round(x,3) for x in mk])
     if o.name=='bn_kazak':   # yaka içi: boyun/göğüs teni (siyah delik görünmesin)
