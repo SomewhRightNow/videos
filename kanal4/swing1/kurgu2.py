@@ -5,11 +5,10 @@ from functools import lru_cache; from PIL import Image,ImageDraw,ImageFont,Image
 G='/dev/shm/swing1'; E=os.environ.get; W=int(E('EN','1440')); HH=W*16//9; q_=W/1440; px=lambda v:int(round(v*q_)); F=H.FPS; N=int(H.SON*F); tot=N/F; KAY='/dev/shm/sal/'+E('KAY','son2'); SR=48000; O=G+'/cikti'; os.makedirs(O,exist_ok=True); cv2.setNumThreads(3)
 FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,max(8,px(z)))); TP=[t-H.BAS for t in H.T0]
 def metre(t):    # (değer, görünürlük, tepe vurgusu): dipten sonra belirir, tepede altın olur, inişte söner
-    t2=min(t+H.BAS,H.T0[6]); i,u=H._yer(t)
-    if t+H.BAS>=H.T0[6]: return round(H.yuk(t)),1.,min(1,(t+H.BAS-H.T0[6]+.25)/.25)
+    i,u=H._yer(t)
     c=t-TP[i]
     if i and c<.75: return round(H.yuk(TP[i])),min(1,(.75-c)/.25),1.
-    if not i and c<.75: return round(H.yuk(t)),min(1,(.75-c)/.25),0.
+    if not i and c<1.1: return round(H.yuk(TP[0])),min(1,(1.1-c)/.25),0.
     if math.degrees(H.aci(t)[0])*(1 if i%2==0 else -1)>6: d=H.T0[i+1]-H.BAS-t; return round(H.yuk(t)),min(1,(math.degrees(H.aci(t)[0])*(1 if i%2==0 else -1)-6)/10),max(0,min(1,(.25-d)/.25))
     return 0,0.,0.
 @lru_cache(400)
@@ -33,7 +32,7 @@ if m=='yap':
     p.stdin.close(); assert p.wait()==0; os.replace(v+'.t.mp4',v); print('KISA',v,N)
 if m=='ses':       # anlatım yok: rüzgâr + zincir + kalp + geçiş gümlemesi + hafif yükselen müzik (stereo)
     from scipy.signal import butter,sosfilt
-    n=int(tot*SR); T=np.arange(n)/SR; rng=np.random.default_rng(3); gr=np.arange(0,tot+.02,.02); V=np.array([abs(H.aci(t)[1])*H.L for t in gr]); V/=V.max(); v=np.interp(T,gr,V); hh=np.interp(T,gr,np.array([H.yuk(t) for t in gr])/390); out=np.zeros((n+8*SR,2),np.float32); SX='/home/user/Filmler/_sfx/sfx-kit/sounds'
+    n=int(tot*SR); T=np.arange(n)/SR; rng=np.random.default_rng(3); gr=np.arange(0,tot+.02,.02); V=np.array([abs(H.aci(t)[1])*H.L for t in gr]); V/=V.max(); v=np.interp(T,gr,V); hh=np.interp(T,gr,np.array([H.yuk(t) for t in gr])/H.ENUST); out=np.zeros((n+8*SR,2),np.float32); SX='/home/user/Filmler/_sfx/sfx-kit/sounds'
     def ek(ad,t,g=.4,hiz=1.,pan=0.):
         a,r=sf.read(f'{SX}/{ad}.wav',dtype='float32',always_2d=True); a=a.mean(1); a=np.interp(np.arange(0,len(a),r/SR*hiz),np.arange(len(a)),a).astype(np.float32); k=int(max(0,t)*SR); j=min(len(a),len(out)-k); out[k:k+j,0]+=a[:j]*g*(1-max(0,pan)); out[k:k+j,1]+=a[:j]*g*(1+min(0,pan))
     bp=lambda x,a,b:(lambda y:y/y.std())(sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x))
@@ -45,12 +44,12 @@ if m=='ses':       # anlatım yok: rüzgâr + zincir + kalp + geçiş gümlemesi
         for d in(0,.07,.16): s=np.arange(int(.12*SR))/SR; y=sum(np.sin(2*np.pi*f*s)*np.exp(-s*q) for f,q in((1830,60),(2740,75),(4120,95),(640,45))); k=int((t+d)*SR); out[k:k+len(s),0]+=(y*g*(1-max(0,pan))).astype(np.float32)[:max(0,len(out)-k)]; out[k:k+len(s),1]+=(y*g*(1+min(0,pan))).astype(np.float32)[:max(0,len(out)-k)]
     def kalp(t,g):
         for d,ff,gg in((0,58,1.),(.19,48,.7)): s=np.arange(int(.22*SR))/SR; x=(np.sin(2*np.pi*(ff*s+14*(1-np.exp(-s*26))/26))*np.exp(-s*17)*np.minimum(1,s/.004)+.35*np.sin(4*np.pi*ff*s)*np.exp(-s*24))*g*gg; k=int((t+d)*SR); x=x[:max(0,len(out)-k)]; out[k:k+len(x)]+=x[:,None].astype(np.float32)
-    for i in range(6):
-        g=.5+.5*i/5; dip=next(t for t in np.arange(TP[i]+.5,TP[i+1],.005) if H._a(t)*(1 if i%2==0 else -1)>0)
+    for i in range(H.NS):
+        g=.5+.5*i/(H.NS-1); dip=next(t for t in np.arange(TP[i]+.5,min(TP[i+1],tot),.005) if H._a(t)*(1 if i%2==0 else -1)>0)
         ek('whooshes/whoosh-slow-hard',dip-.75,.5*g,1.); ek('whooshes/whoosh-fast-hard',dip-.22,.8*g,1.-.04*i,.35 if i%2==0 else -.35); ek('booms-and-bass/boom-drop-soft',dip-.03,.45*g,1.); gic(TP[i+1]-.55,.030,520+30*i,-.4); gic(TP[i+1]+.1,.026,610-15*i,.4); tak(TP[i+1]+.02,.035,.5); tak(TP[i+1]+.28,.022,-.5)
         if i>=1:
             for j in range(3+(i>3)): kalp(TP[i+1]-.9+.62*j,.38+.07*i)
-    gic(.05,.03,560,-.3); ek('booms-and-bass/boom-drop-soft',0,.3); ek('risers-and-fallers/riser-2s-soft',TP[6]-1.9,.4); ek('booms-and-bass/boom-drop-strong',TP[6]+.02,.5)
+    gic(.05,.03,560,-.3); ek('booms-and-bass/boom-drop-soft',0,.3); ek('risers-and-fallers/riser-2s-soft',TP[H.NS-1]-1.9,.45); ek('booms-and-bass/boom-drop-strong',TP[H.NS-1]+.3,.5)
     fx=out[:n]/max(1,np.abs(out[:n]).max()/.95); a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',E('MSS','0'),'-t',str(tot),'-i',G+'/muz2.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2).copy(); a/=np.sqrt((a**2).mean())+1e-9; mus=np.zeros((n,2),np.float32); mus[:min(n,len(a))]=a[:n]*.055; mus*=(.55+.45*T/tot)[:,None]; e=int(.3*SR); mus[:e]*=np.linspace(0,1,e)[:,None]; y=fx+mus; y[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR))[:,None]; sf.write(G+'/e_ham.wav',y/max(1,np.abs(y).max()/.95),SR)
     def olc(f): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
     k=-14-olc(G+'/e_ham.wav')

@@ -260,12 +260,13 @@ for o in b2.objects:
             p,nr,_d,ds=bv.find_nearest(V(Q[i])); ic=(V(Q[i])-p).dot(nr); Q[i]+=np.array(nr)*max(0,.014-ic)
         for _ in range(8): Q=.5*Q+.25*(np.roll(Q,1,0)+np.roll(Q,-1,0))
         from mathutils.kdtree import KDTree as KD_   # kazağın kenarını bandın ortasına dik: arada boşluk kalmaz
-        kq=KD_(n_); [kq.insert(q,i) for i,q in enumerate(Q)]; kq.balance(); dl=[kq.find(v.co)[0]-v.co for v in sil]; ks=KD_(len(sil)); [ks.insert(v.co,i) for i,v in enumerate(sil)]; ks.balance(); yeni={}
+        kq=KD_(n_); [kq.insert(q,i) for i,q in enumerate(Q)]; kq.balance(); sl=[v for v in bm.verts if v.is_boundary and v.co.z<.34 and abs(v.co.x)<.30]; dl=[kq.find(v.co)[0]-v.co for v in sl]; ks=KD_(len(sl)); [ks.insert(v.co,i) for i,v in enumerate(sl)]; ks.balance(); yeni={}
         for v in bm.verts:
             if v.co.z<.36 and abs(v.co.x)<.30:
                 rr=ks.find_n(v.co,6); dm=rr[0][2]
                 if dm<.09: ww=[1/(r_[2]+.002)**2 for r_ in rr]; u_=1-dm/.09; yeni[v]=v.co+sum((dl[r_[1]]*w_ for r_,w_ in zip(rr,ww)),V())/sum(ww)*(u_*u_*(3-2*u_))
         for v,c_ in yeni.items(): v.co=c_
+        for v,d in zip(sl,[kq.find(v.co)[0] for v in sl]): v.co=d
         print('dikiş en çok',round(max(d.length for d in dl)*1000,1),'mm')
         VT=[];FT=[]; mer=Q.mean(0)
         for i in range(n_):
