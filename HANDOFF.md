@@ -1,4 +1,10 @@
 ## 31.12 21:08 UTC nhfilm (uçak filmi, The World Amazes, 3:35) YÜKLENMEDİ: kullanıcı 01.01 'uçak görüntüsü normal mi' -> yakın planlar plastik (ücretsiz model). Kullanıcıya gerçek uçak görüntüsüyle değiştirme önerildi, cevap bekleniyor. dal up-nhfilm = eski hâl
+## 01.01 SIBIRYA FILMI YENIDEN ACIK (kullanici: 'gpu-taiga3 sonuclarini incele, helikopteri duzelt, uzun klip denemesi hazirla'; asagidaki 'kenarda' notu gecersiz)
+- gpu-taiga3 sonucu: insan sahneleri 14b35 cok iyi (r4, d8), kucuk/ust uste kisiler 14b25 (g3). w1 helikopter bozuktu: uydurma pervane, yazi, gunesli gok, bere.
+- Helikopter: kanal4/taiga1/katman.py pervane() inceltildi + saydam disk (kat parametresi); GPU klibine dogru yerde oturuyor (kanal4/taiga1/heli_temiz.py deneme: uydurma pervaneyi sil + bizimkini koy). GPU'ya iki yol gitti: w1 (pervane kaynakta) ve w1m (gok maskeli, pervane SONRA katman.pervane ile; kaynak kare = klip karesi + 36, kirpma 960x540 -> y 6:534).
+- Uzun klip: _engine/tools/gercekci_gpu.py artik parcali (son 9 kare maskeyle sabit, parcalar arasi /free, kaldigi yerden surer, istege bagli maske + buyutme). Sahte sunucuyla denendi; GERCEK GPU'da denenmedi.
+- Paket: dal gpu-in-taiga4 -> sonuc dali gpu-taiga4 (kullanici PC'de baslatacak). Sonuc gelince: ek yerleri (r4 49/89, d8 81), w1 mi w1m mi, sonra tum insanli sahneler icin tam paket.
+
 - kanal4/nhfilm: cek.py/ek3d.py (Blender), kure.js/tablo.js/defter.js (three.js), birles.py, film.py, kodla.py (çekim çekim kodlar), meta.py (9 dil), ceviri.py (9 altyazı, srt/), kapak.py. YÜKLEME YOK, kullanıcı 'yükle' deyince: gizli yükle -> snippet+9 dil -> kapak -> 9 altyazı -> public.
 - SİBİRYA KENARDA (kullanıcı 31.12 'kenarda bir kalsın'): gpu-in-taiga3 hazır, kullanıcı dönmedikçe dokunma.
 
