@@ -29,7 +29,7 @@ def _alev(kare,k,q_):
 alev_dik=lambda f,k:_alev(f,k,'dik')
 alev_yat=lambda f,k:_alev(f,k,'yat')
 # kisa.py: sahne aydinlatma (gama), telefonda karanlik kalmasin
-AY=dict(n4=1.22,n5=1.3,n6=1.2,n3=1.2,n7=1.12,n8=1.2,w13=1.15,g11=1.3,kt2=1.35,kt3=1.25,i2=1.2,i4=1.1,c2=1.2,c3=1.15); _L={}
+AY=dict(v1=1.3,v10=1.25,v8=1.6,v2=1.1,kk1=1.14,n4=1.22,n5=1.3,n6=1.2,n3=1.2,n7=1.12,n8=1.2,w13=1.15,g11=1.3,kt2=1.35,kt3=1.25,i2=1.2,i4=1.1,c2=1.2,c3=1.15); _L={}
 def aydin(f,ad):
     if ad not in AY: return f
     if ad not in _L: _L[ad]=np.clip(255*(np.arange(256)/255)**(1/AY[ad]),0,255).astype(np.uint8)
