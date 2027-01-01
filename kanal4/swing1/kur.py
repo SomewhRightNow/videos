@@ -191,18 +191,12 @@ for s in(-1,1): bpy.ops.mesh.primitive_cylinder_add(radius=.16,depth=FZ.L,locati
 zo=orgu('zincir',np.vstack(VV),np.vstack(FF),pas); zo.data.polygons.foreach_set('use_smooth',[True]*len(zo.data.polygons)); bagla(zo)
 hal.hide_render=True
 # bacak: halkalarla örülmüş kot paça
+import bacak as BC
 def bacak(s):
-    yol=[((s*.105,-.30,.13),.105,.10),((s*.11,-.14,.10),.100,.096),((s*.115,.03,.095),.095,.090),((s*.122,.18,.10),.086,.082),((s*.128,.32,.108),.077,.076),((s*.131,.43,.105),.072,.075),((s*.133,.52,.075),.069,.072),((s*.136,.62,.025),.066,.068),((s*.139,.72,-.03),.062,.065),((s*.142,.81,-.08),.060,.063),((s*.143,.85,-.102),.064,.067)]
-    vs=[];fs=[];N=28; pp=[V(a) for a,_,_ in yol]; from mathutils.geometry import interpolate_bezier; ince=[]
-    for i in range(len(yol)-1):
-        for t in np.linspace(0,1,7,endpoint=i==len(yol)-2): p0,p1,p2,p3=pp[max(i-1,0)],pp[i],pp[i+1],pp[min(i+2,len(pp)-1)]; q=.5*((2*p1)+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3); ince.append((q,yol[i][1]*(1-t)+yol[i+1][1]*t,yol[i][2]*(1-t)+yol[i+1][2]*t))
-    for i,(q,a,b) in enumerate(ince):
-        t=(ince[min(i+1,len(ince)-1)][0]-ince[max(i-1,0)][0]).normalized(); x=V((1,0,0)); x=(x-t*x.dot(t)).normalized(); w_=t.cross(x)
-        for k in range(N): u=6.2832*k/N; vs.append(tuple(q+x*a*math.cos(u)+w_*b*math.sin(u)))
-        if i: fs+=[((i-1)*N+k,(i-1)*N+(k+1)%N,i*N+(k+1)%N,i*N+k) for k in range(N)]
-    o=orgu('bacak',np.array(vs),np.array(fs),kot); o.data.polygons.foreach_set('use_smooth',[True]*len(fs)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
+    v,f=BC.orgu(s,0); o=orgu('bacak',v,f,kot); o['yan']=s; o.data.attributes.new('din','FLOAT_VECTOR','POINT').data.foreach_set('vector',v.astype('f4').ravel()); o.data.polygons.foreach_set('use_smooth',[True]*len(f)); q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=2
     for ol,g_ in((.085,.016),(.03,.005)): tx=bpy.data.textures.new('k','CLOUDS'); tx.noise_scale=ol; q=o.modifiers.new('d','DISPLACE'); q.texture=tx; q.strength=g_; q.texture_coords='LOCAL'
     q=o.modifiers.new('so','SOLIDIFY'); q.thickness=.004; bagla(o)
+n=kot.node_tree; a_=n.nodes.new('ShaderNodeAttribute'); a_.attribute_name='din'; n.links.new(a_.outputs['Vector'],n.nodes['Mapping'].inputs[0])   # doku kumaşla birlikte bükülür
 bacak(-1); bacak(1)
 # gövde: kırmızı mont
 mn=mal('mont',(.055,.06,.07),.62,pus=False); n=mn.node_tree; bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.3; bu.inputs['Distance'].default_value=.002; n.links.new(gurultu(n,420,3),bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
@@ -222,7 +216,7 @@ for o in me: o.data.transform(Matrix.Translation(-V((lo+hi)/2))); o.data.transfo
 for o in [q for q in yn if q.type!='MESH']: bpy.data.objects.remove(o)
 for s in(-1,1):
     for o in me:
-        k=o.copy(); C.link(k) if k.name not in C else None; k.scale=(1,1 if s>0 else -1,1); k.name='ayk'; k.rotation_mode='XYZ'; k.location=(s*.146,.945,-.10); k.rotation_euler=(Matrix.Rotation(math.radians(38),3,'X')@Matrix.Rotation(math.radians(90-4*s),3,'Z')).to_euler(); k['yon']=uz_; bagla(k)
+        k=o.copy(); C.link(k) if k.name not in C else None; k.scale=(1,1 if s>0 else -1,1); k.name='ayk'; k.rotation_mode='XYZ'; k.location=(s*.146,.945,-.10); k.rotation_euler=(Matrix.Rotation(math.radians(38),3,'X')@Matrix.Rotation(math.radians(90-4*s),3,'Z')).to_euler(); k['yan']=s; bagla(k)
 for o in me: bpy.data.objects.remove(o)
 cam=bpy.data.cameras.new('c'); kam=bpy.data.objects.new('kam',cam); C.link(kam); S.camera=kam; cam.sensor_fit='VERTICAL'; cam.clip_start=.02; cam.clip_end=40000
 bpy.ops.wm.save_as_mainfile(filepath=R+'sahne.blend'); print('KURULDU',len(bpy.data.objects))

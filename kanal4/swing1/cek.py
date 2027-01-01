@@ -1,7 +1,7 @@
 # blender -b sahne.blend --python cek.py -- <klasör> <saniyeler ya da 'hepsi'>   ; EN=720 ORN=8 ISCI=i/n SURE=24 FPS=30
 import bpy,sys,os,math,time,json
 from mathutils import Vector as V,Matrix
-sys.path.insert(0,'/home/user/Filmler/kanal4/swing1'); import fizik as FZ
+sys.path.insert(0,'/home/user/Filmler/kanal4/swing1'); import fizik as FZ, bacak as BC
 A=sys.argv[sys.argv.index('--')+1:]; out=A[0]; os.makedirs(out,exist_ok=True); E=os.environ.get; FPS=int(E('FPS','30')); SURE=float(E('SURE','24')); EN=int(E('EN','720'))
 S=bpy.context.scene; K=bpy.data.objects['koltuk']; kam=bpy.data.objects['kam']; D=V((.70711,-.70711,0)); Y=V((.70711,.70711,0)); Z=V((0,0,1)); P0=Y*82+Z*FZ.PIV
 # bakış: (salıncak açısı, dünya eğimi, sağa dönüş) ; gidiş
@@ -26,6 +26,11 @@ def dis(t,m):   # dış kameralar ; u = çekim içi saniye
 for o in bpy.data.objects:
     if o.name.startswith('dis'): o.hide_render=CEK in('pov','dis5','ayk')
     if o.name.startswith('uzk'): o.hide_render=CEK not in('dis1','dis3','dis4','dis6'); q_=1 if CEK in('dis1','dis6') else .3; o.scale=(q_,q_,1)
+BCK=[o for o in bpy.data.objects if o.name.startswith('bacak')]; AYK=[o for o in bpy.data.objects if o.name.startswith('ayk')]
+def bac(t):
+    b=BC.bukum(t)
+    for o in BCK: v,_=BC.orgu(o['yan'],b); o.data.vertices.foreach_set('co',v.astype('f4').ravel()); o.data.update()
+    for o in AYK: p_,e_=BC.ayak(o['yan'],b); o.location=p_; o.rotation_euler=(Matrix.Rotation(math.radians(e_),3,'X')@Matrix.Rotation(math.radians(90-4*o['yan']),3,'Z')).to_euler()
 def poz(t):
     a,w=FZ.aci(t); g=math.degrees(a); up=(-D*math.sin(a)+Z*math.cos(a)); il=D*math.cos(a)+Z*math.sin(a); sg=il.cross(up); M=Matrix((sg,il,up)).transposed().to_4x4(); M.translation=P0-up*FZ.L; K.matrix_world=M
     hiz=abs(w)*FZ.L; e,y=ip(BAK if w>=0 else GERI,g); sar=(hiz/72)**2; s=math.sin
@@ -59,5 +64,6 @@ for j,k in enumerate(kare):
     p=f'{out}/{k:05d}.jpg'
     if hepsi and os.path.exists(p): continue
     t0=time.time(); S.frame_set(k)
+    bac(k/FPS)
     if not bul: poz(k/FPS)
     S.render.filepath=p; bpy.ops.render.render(write_still=True); print('KARE',k,round(k/FPS,2),'sn; süre',round(time.time()-t0,1),flush=True)
