@@ -1,1 +1,34 @@
-TAIGA3 notlari buraya
+TAIGA3 - PC NOTLARI (01.01.2027)
+8/8 klip uretildi, hepsi 49 kare. Hata yok, 25 dk siniri asilmadi. Yeni model indirilmedi, filmin tamami BASLATILMADI.
+Kontrol: her klipte 4 kare tam boy (0,16,32,48); g3 ve d8'de kisiler yakindan; 14b35'in g3/r4/d8 ve 14b25'in w1 klibinde ayrica her 3. kare kucuk boy.
+Her kare tek tek izlenmedi.
+
+SURE: g3_14b25 3.9 dk; r4, d8, w1 14b25 ~8.1 dk; g3_14b35 8.7 dk; son uc klip 15-17.5 dk.
+  ComfyUI bu sefer 'Normal' oncelikteydi, yavaslama yine oldu: neden 'Idle' degil. Iki denemede de gec kliplerde basladi; asil neden bilinmiyor.
+
+KISA SONUC: iki ayar da ilk denemeden cok daha sadik. r4 ve d8 icin 14b35, g3 icin 14b25 (kisi sayisi). w1 ikisinde de kullanilmaz.
+
+g3 (4 kisi)
+  14b25: 4 kisi DOGRU (4. adam arkada, kaynakta da zor goruluyor). Mavi bere ve cantalar duruyor. Kapuson YOK (acik sac). Pantolon fazla parlak mavi, tayt gibi.
+         Canta hala sert plastik. 3. adamin basligi/cantasi klip icinde koyudan aciga donuyor. Yuruyus duzgun. Orta derecede 3D havasi.
+  14b35: 4. adam KAYIP, 3 kisi. Canta ve ceket daha gercek. Kapuson yok, pantolon parlak mavi. 2. adamin ceketi klip sonuna dogru koyulasiyor, 3. adamin beresi aciliyor.
+         Sol alta kaynakta olmayan buyuk dal yigini ve beyaz kaya eklenmis.
+r4 (5 kisi)
+  14b25: 5 kisi, kep, tufek dogru; migfer yok. Ceket alti etek gibi (kaynaktan geliyor), yakindaki adamin kemeri yok, obur dordunde var. Sis azalmis, hafif 3D havasi.
+  14b35: 5 kisi, kep, tufek dogru, hepsinde kemer var; kumas ve orman daha gercek. Etek gorunumu suruyor, sis daha az. Renk kaymasi/sicrama gorulmedi. EN IYI KLIP.
+d8 (3 kisi)
+  14b25: 3 kisi, cinsiyet ve basortuler dogru, eller bos ve duzgun, adam yalinayak. Yuzler yumusak/3D. Toprakta islak gibi parlak lekeler, tarla kenari hala kirik cizgili.
+  14b35: 3 kisi ve basortuler dogru, eller duzgun, yuzler ve toprak belirgin daha gercek, parlak leke yok. Adamin ayagi bazi karelerde ayakkabi gibi.
+         Arkada kulube/tezgah benzeri kucuk nesneler ve ince direkler. Kadinin eteginde mavi serit.
+  Ikisinde de 'yasli' kadin genc gorunuyor ve gulumsuyor.
+w1 (1 kisi)
+  Ikisinde de UYDURULMUS PERVANE: ilk karede net, sonra soluyor ve havada kopuk leke kaliyor; 2D pervane katmaniyla cakisir.
+  Ikisinde de kuyrukta uydurma YAZI, helikopter parlak ve modern, basortu yerine bere, kiyafette kurk kenar, gokyuzu kapali yerine mavi/gunesli. Comlek duruyor.
+  14b35'te nehirde ek olarak eriyen su/yansima fazla.
+
+ONERI (denenmedi)
+  - r4 ve d8 turu sahneler: 14b35. Kucuk/ust uste binen kisi olan sahneler: 14b25.
+  - w1: isteme rotor sozcugunu hic yazmayin ('Its rotor spins...' cumlesi pervane cizdiriyor olabilir). Ya da helikopteri maskeleyip kaynaktan geri koyun.
+  - g3: 'blue trousers' yerine 'faded dark grey-blue work trousers'; kapuson kaynakta da belirginlestirilsin.
+  - r4: etek gorunumu kaynak 3D modelden geliyor; once orada duzeltilmeli.
+  - Tam filmden once: uzun kliplerde parca birlesimi ve sahneler arasi ayni kisi tutarliligi denenmedi.
