@@ -27,7 +27,7 @@ if m=='kare':
     for t in map(float,sys.argv[2].split(',')): cv2.imwrite(f'{G}/t/m_{t:05.2f}.jpg',kare(round(t*F),ham(round(t*F))))
 if m=='yap':
     from film_finish import chain
-    v=f'{O}/burj_{W}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{HH}','-r',str(F),'-i','-','-i',G+'/burj.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.5)),'-map','[v]','-map','1:a','-c:v','libx264','-preset',E('PRE','medium'),'-crf','16','-maxrate','60M' if W>1440 else '45M','-bufsize','120M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
+    v=f'{O}/burj_{W}.mp4'; p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{HH}','-r',str(F),'-i','-','-i',G+'/burj_sesli.wav','-filter_complex',re.sub(r'vignette=[^\[]*','null',chain(.5)),'-map','[v]','-map','1:a','-c:v','libx264','-preset',E('PRE','medium'),'-crf','16','-maxrate','60M' if W>1440 else '45M','-bufsize','120M','-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',v+'.t.mp4'],stdin=subprocess.PIPE)
     for k in range(N): p.stdin.write(kare(k,ham(k)).tobytes())
     p.stdin.close(); assert p.wait()==0; os.replace(v+'.t.mp4',v); print('KISA',v,N)
 if m=='ses':       # anlatım yok: rüzgâr + zincir + kalp + geçiş gümlemesi + hafif yükselen müzik (stereo)
