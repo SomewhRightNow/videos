@@ -2,7 +2,7 @@
 import sys,os,re,math,subprocess,numpy as np,soundfile as sf,cv2
 sys.path[:0]=['/home/user/Filmler/kanal4/swing2','/home/user/Filmler/_engine/tools']; import hareket as H
 from functools import lru_cache; from PIL import Image,ImageDraw,ImageFont,ImageFilter
-G='/dev/shm/swing2'; E=os.environ.get; W=int(E('EN','1440')); HH=W*16//9; q_=W/1440; px=lambda v:int(round(v*q_)); F=H.FPS; N=int(H.SON*F); tot=N/F; KAY=G+'/'+E('KAY','son'); SR=48000; O=G+'/cikti'; os.makedirs(O,exist_ok=True); cv2.setNumThreads(3)
+G='/dev/shm/swing2'; E=os.environ.get; W=int(E('EN','1440')); HH=W*16//9; q_=W/1440; px=lambda v:int(round(v*q_)); F=H.FPS; N=963; tot=N/F; KAY=G+'/'+E('KAY','son'); SR=48000; O=G+'/cikti'; os.makedirs(O,exist_ok=True); cv2.setNumThreads(3)
 FD='/home/user/Filmler/fonts/'; fn=lru_cache(None)(lambda n,z:ImageFont.truetype(FD+n,max(8,px(z)))); TP=[t-H.BAS for t in H.T0]
 def metre(t):    # (değer, görünürlük, tepe vurgusu): dipten sonra belirir, tepede altın olur, inişte söner
     i,u=H._yer(t)
@@ -16,12 +16,24 @@ def yazi(h,v):
     im=Image.new('RGBA',(W,px(430)),(0,0,0,0)); d=ImageDraw.Draw(im); c=(255,int(255-58*v),int(255-215*v),255); f=fn('BigShoulders-Bold.ttf',300+36*v); g=fn('BigShoulders-Bold.ttf',130+14*v); s=str(h); w=f.getlength(s)+px(20)+g.getlength('m'); x=(W-w)/2; b=px(350)
     d.text((x,b),s,font=f,fill=c,anchor='ls',stroke_width=px(10),stroke_fill=(8,8,10,240)); d.text((x+f.getlength(s)+px(24),b),'m',font=g,fill=c,anchor='ls',stroke_width=px(9),stroke_fill=(8,8,10,240))
     g_=Image.new('RGBA',im.size,(0,0,0,0)); g_.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(px(24))).point(lambda q:int(q*.7))); g_.alpha_composite(im); return np.asarray(g_)
+@lru_cache(2)
+def sonraki(_):
+    im=Image.new('RGBA',(W,px(330)),(0,0,0,0)); d=ImageDraw.Draw(im); a=fn('BigShoulders-Bold.ttf',92); b=fn('BigShoulders-Bold.ttf',190); d.text((W/2,px(95)),'NEXT STOP',font=a,fill=(255,255,255,255),anchor='ms',stroke_width=px(7),stroke_fill=(8,8,10,240)); d.text((W/2,px(275)),'ISTANBUL',font=b,fill=(255,197,40,255),anchor='ms',stroke_width=px(10),stroke_fill=(8,8,10,240))
+    g=Image.new('RGBA',im.size,(0,0,0,0)); g.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(px(22))).point(lambda q:int(q*.7))); g.alpha_composite(im); return np.asarray(g)
 def kare(k,f):
+    if k>=930: o=sonraki(0); a=min(1,(k-929)/6); y=px(190); f=f.copy(); q=f[y:y+o.shape[0]]; m=o[...,3:].astype(np.float32)/255*a; q[:]=(q*(1-m)+o[...,2::-1]*m+.5).astype(np.uint8); return f
     h,a,v=metre(k/F)
     if a>0: o=yazi(h,round(v,1)); y=px(190); f=f.copy(); q=f[y:y+o.shape[0]]; m=o[...,3:].astype(np.float32)/255*a; q[:]=(q*(1-m)+o[...,2::-1]*m+.5).astype(np.uint8)
     return f
+EKL=[(187,241),(442,502),(882,962)]   # Yufflo'nun göründüğü bölümler: ek/b_, başın içindeyken ek/p_, d=5'te karışım
+def oku(k):
+    for i,(a,b) in enumerate(EKL):
+        if a<=k<=b:
+            d=k-a if i==2 else min(k-a,b-k); o=lambda ad: cv2.imread(f'{G}/ek/{ad}_{k:05d}.jpg')
+            return o('p') if d<5 else o('b') if d>5 else cv2.addWeighted(o('p'),.45,o('b'),.55,0)
+    return cv2.imread(f'{KAY}/{k:05d}.jpg')
 def ham(k):
-    x=cv2.imread(f'{KAY}/{k:05d}.jpg'); x=cv2.resize(x,(W,HH),interpolation=cv2.INTER_LANCZOS4) if x.shape[1]!=W else x; b=cv2.GaussianBlur(x,(0,0),1.3*W/1440); return cv2.addWeighted(x,1.5,b,-.5,0)
+    x=oku(k); x=cv2.resize(x,(W,HH),interpolation=cv2.INTER_LANCZOS4) if x.shape[1]!=W else x; b=cv2.GaussianBlur(x,(0,0),1.3*W/1440); return cv2.addWeighted(x,1.5,b,-.5,0)
 m=sys.argv[1]
 if m=='kare':
     for t in map(float,sys.argv[2].split(',')): cv2.imwrite(f'{G}/t/m_{t:05.2f}.jpg',kare(round(t*F),ham(round(t*F))))
