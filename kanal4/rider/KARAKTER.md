@@ -12,3 +12,5 @@ Kanal adı: YUFFLO, adres @yufflo. Açıklama metni: kanal_aciklama.txt
 ## KONSEPT GENİŞLEDİ (kullanıcı 02.01: 'sadece yükseğe çıkma vs olmayacak ki, gezeceğiz, macera vs')
 Yufflo = dünyayı gezen maceracı. Yükseklik/salıncak yalnız BİR tür; okyanus, çöl, mağara, buz, şehir, tarihî yer de olur. Açıklama, başlık ve kapaklar kanalı 'yükseklik' diye daraltmaz. Logo: logo.py (Titan One 'Yufflo', krem + kırmızı); eski düz YUFFLO yazısı beğenilmedi ('garip, çok basic').
 - BANNER'DA YAZI YOK (kullanıcı 02.01 'yufflo yazmasın'): ne ad ne slogan; Yufflo ortada, iki yanında gezilen yerler (banner3.py).
+## KANAL CANLI (02.01): ad Yufflo, @yufflo, yazısız banner, açıklama + 9 çeviri eklendi
+Ana dil en; tr, es, pt, de, fr, hi, id, ja, ar (kanal_dil.py / .json). API: önce part=brandingSettings (title, description, country, defaultLanguage, image.bannerExternalUrl HEPSİ birlikte), sonra ayrı çağrı part=localizations. VİDEO ÇEVİRİ DİLLERİ de bu 9 dil (kullanıcı 02.01; Japonca yeni).
