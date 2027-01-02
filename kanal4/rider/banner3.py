@@ -21,9 +21,9 @@ def koy(a,x,y,ton=(1,1,1),sis=0.,sar=0.,maske=None):   # a RGBA float; sis = uza
     B[ya:yb,xa:xb]=B[ya:yb,xa:xb]*(1-al)+c*al
 def oku(p,boy=None,en=None,kirp=True):
     a=Image.open(p).convert('RGBA'); a=a.crop(a.getchannel('A').point(lambda v:255*(v>12)).getbbox()) if kirp else a; k=boy/a.height if boy else en/a.width; a=a.resize((round(a.width*k),round(a.height*k)),Image.LANCZOS); return np.asarray(a).astype('f4')/255
-for ad,cx,tb,boy,ss in(('burj',1300,UF+58,300,.26),('eyfel',1440,UF+72,262,.18),('gg',170,UF+48,300,.42),('piramit',2330,UF+44,165,.44)): a=oku(f'{G}sm/{ad}.png',boy); koy(a,int(cx-a.shape[1]/2),tb-boy,(.60,.44,.46),ss,0,kes(tb-16,60,14,26))
+for ad,cx,tb,boy,ss in(('burj',2300,UF+56,330,.34),('piramit',1545,UF+50,112,.26),('eyfel',1385,UF+72,275,.16),('gg',170,UF+48,300,.42),): a=oku(f'{G}sm/{ad}.png',boy); koy(a,int(cx-a.shape[1]/2),tb-boy,(.60,.44,.46),ss,0,kes(tb-16,60,14,26))
 # logo (logo.py): gökte asılı film başlığı, yumuşak gölge
-a=oku(G+'logo.png',en=745); hx,hy=SX+22,SY+int((SH-a.shape[0])*.40); print('logo',a.shape[:2],hx+a.shape[1]); gl=np.zeros((H,W),'f4'); gl[hy:hy+a.shape[0],hx:hx+a.shape[1]]=a[...,3]; B*=(1-.45*bl(np.roll(gl,(12,-4),(0,1)),16)-.25*bl(gl,50))[...,None]; koy(a,hx,hy,(1.06,1.04,1.02),0,.05)
+a=oku(G+'logo.png',en=745); hx,hy=SX+22,SY+int((SH-a.shape[0])*.40); print('logo',a.shape[:2],hx+a.shape[1]); gl=np.zeros((H,W),'f4'); gl[hy:hy+a.shape[0],hx:hx+a.shape[1]]=a[...,3]; B*=(1-.45*bl(np.roll(gl,(12,-4),(0,1)),16)-.25*bl(gl,50))[...,None]; koy(a,hx,hy,(1.15,1.11,1.07),0,.05); glL=gl
 # güneş ışınları
 pr=np.clip(B.mean(2)-.70,0,1)*(yy<UF+10)*np.exp(-(d[...,0]/700)**2); q=cv2.resize(pr,(W//4,H//4)); top=q.copy(); n=1
 for i in range(1,40): M=cv2.getRotationMatrix2D((GX/4,GY/4),0,1+i*.045); top+=cv2.warpAffine(q,M,(W//4,H//4))*(1-i/40); n+=1-i/40
@@ -33,7 +33,7 @@ o=oku(G+'s4.png',H-(SY+24)); X=1792-o.shape[1]//2; gl=np.zeros((H,W),'f4'); gl[S
 # havada ışık tozu + bitiş
 for i in range(70):
     x,y=rg.uniform(0,W),rg.uniform(250,1250); r=rg.uniform(.8,2.6); v=rg.uniform(.10,.42)*np.exp(-np.hypot(x-GX,y-GY)/900); x1,y1=int(x),int(y)
-    if gl[max(0,y1-15):y1+15,max(0,x1-15):x1+15].max()>0: continue
+    if (gl+glL)[max(0,y1-15):y1+15,max(0,x1-15):x1+15].max()>0: continue
     q=slice(max(0,y1-12),y1+13),slice(max(0,x1-12),x1+13); B[q]+=(np.exp(-((xx[q]-x)**2+(yy[q]-y)**2)/(2*r*r))*v)[...,None]*np.array([1,.78,.50])
 B=np.clip(B,0,1.3); B=1-(1-np.clip(B,0,1))*(1-np.clip(bl(np.clip(B-.74,0,1),46)*np.array([1,.70,.42])*.38,0,1)); v=np.clip((np.hypot((xx-W/2)/W,(yy-H/2)/H)-.42)/.35,0,1)[...,None]; B*=1-.32*v; B+=rg.normal(0,.007,(H,W,1)); B=Image.fromarray((np.clip(B,0,1)*255).astype('u1')); B.save(C+'banner_2560x1440.jpg',quality=95,subsampling=0); t=B.crop((SX,SY,SX+SW,SY+SH)); t.save(C+'telefon.jpg',quality=94)
 o=Image.new('RGB',(1600,1350),(15,15,15)); o.paste(t.resize((1600,438),Image.LANCZOS),(0,0)); o.paste(B.resize((1600,900),Image.LANCZOS),(0,450)); o.save(G+'k.jpg',quality=92)
