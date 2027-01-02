@@ -19,7 +19,10 @@ def giysi():
     def dn(ad,renk,r,**k):
         m=bpy.data.materials.new(ad); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*renk,1); b.inputs['Roughness'].default_value=r; [b.inputs[a.replace('_',' ')].__setattr__('default_value',q) for a,q in k.items()]; return m
 giysi()
-bl=np.exp(-((UP[:,2]-.27)/.16)**2)*np.exp(-(UP[:,0]/.20)**4)*(np.abs(UP[:,0])<.27); UP+=(UN*(bl*float(E('GOBEK','.050')))[:,None]).astype('f4')   # tombul gövde
+def sisir(Q):   # tombul gövde: eksenden dışa pürüzsüz genişleme (kollar hariç)
+    w=np.exp(-((Q[:,2]-.24)/.19)**2)*np.clip((.27-np.abs(Q[:,0]))/.09,0,1); w=w*w*(3-2*w); k=float(E('GOBEK','.40')); Q[:,0]*=1+k*.75*w; Q[:,1]=-.16+(Q[:,1]+.16)*(1+k*w)+.02*w
+sisir(UP); sisir(BP)
+for o_,g_ in((UST,.012),(KT,.020)): q_=o_.modifiers.new('tombul','DISPLACE'); q_.strength=g_; q_.mid_level=0
 def canta():   # kırmızı sırt çantası: gövde + ön cep + kapak + fermuar + askılar (kazağa ışınla oturur)
     import bmesh; from mathutils.bvhtree import BVHTree
     KU=dn('rd_canta',(.50,.006,.005),.6); KO=dn('rd_canta2',(.28,.004,.004),.66); DR=dn('rd_deri',(.30,.13,.045),.5); MT=dn('rd_metal',(.80,.62,.30),.25,Metallic=1.)

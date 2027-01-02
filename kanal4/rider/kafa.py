@@ -30,20 +30,29 @@ SA,nt,b=mal('rd_sac',(.2,.08,.03),.30,Specular_IOR_Level=.55,Coat_Weight=.25,Coa
 C=V((0,-.014,.040)); R=(.1035,.1085,.0985)
 def yz(az,po,h):                                                       # az: 0=ön, +=karakterin +x yanı ; po: tepeden açı ; h: kafa üstü yükseklik
     d=V((math.sin(po)*math.sin(az),math.sin(po)*math.cos(az),math.cos(po))); return C+V((d.x*(R[0]+h),d.y*(R[1]+h),d.z*(R[2]+h)))
-vS=[];fS=[];uS=[]
+vS=[];fS=[];uS=[];TEL=[];TR=[]
 def tutam(az0,po0,az1,po1,gen,kal,lift=.018,uc=.020,kiv=.0,tab=.006,nk=34,ns=20,ek=(0,0,0)):
     """kökten uca tek yontma tutam; lift: gövde kabarıklığı, uc: uçta dışa kalkma, kiv: uçta yana kıvrılma"""
     az0,po0,az1,po1=[math.radians(q) for q in(az0,po0,az1,po1)]; yol=[]
     for q in range(nk):
         t=q/(nk-1); h=tab+lift*math.sin(math.pi*min(1,t*1.02)**.75)+uc*max(0,(t-.62)/.38)**1.9; p=yz(az0+(az1-az0)*t**1.15+math.radians(kiv)*max(0,(t-.55)/.45)**2,po0+(po1-po0)*t,h); yol.append(p+V(ek)*t*t)
-    b0=len(vS); a0=float(rng.uniform(0,50))
+    b0=len(vS); a0=float(rng.uniform(0,50)); EK=[]
     for q,p in enumerate(yol):
         t=q/(nk-1); tg=(yol[min(q+1,nk-1)]-yol[max(q-1,0)]).normalized(); no=(p-C); no=(no-tg*no.dot(tg)).normalized(); yn=tg.cross(no); g_=gen*(.50+.50*math.sin(math.pi*.5*min(1,t/.38)))*max(0,1-max(0,(t-.50)/.50)**1.9)**.9+.0003; k_=kal*(g_/gen)**.75
+        EK.append((p,yn,no,g_,k_)); g_*=.74; k_*=.55
         for s in range(ns):
             a=2*math.pi*s/ns; c_,s_=math.cos(a),math.sin(a); oy=1+.10*math.cos(5*math.asin(max(-1,min(1,c_)))*1.9)*(s_>0)*(1-t*.5); vS.append(p+yn*c_*g_+no*(s_*(k_ if s_>0 else k_*.45)*oy-(abs(c_)**2.2)*g_*.26)); uS.append((a0+(.5+.5*c_)*gen/.022,a0+t))
+    M=int(1500*gen/.028); Pq=np.array([[*e[0]] for e in EK]); Yq=np.array([[*e[1]] for e in EK]); Nq=np.array([[*e[2]] for e in EK]); Gq=np.array([e[3] for e in EK]); Kq=np.array([e[4] for e in EK]); np_=18; tt=np.linspace(0,1,np_)
+    aa=rng.uniform(0,2*math.pi,M); rr=np.sqrt(rng.uniform(.25,1,M)); u0=np.cos(aa)*rr; w0=np.sin(aa)*rr; boy_=np.where(rng.random(M)<.22,rng.uniform(.55,.9,M),rng.uniform(.90,1.,M)); f1,f2=rng.uniform(0,6.28,(2,M)); ge=rng.uniform(.2,1,M)**2; kac=np.where(rng.random(M)<.035,rng.uniform(.5,1.6,M),0)
+    for q_ in range(M):
+        T_=tt*boy_[q_]*(nk-1); ip=lambda A_: np.stack([np.interp(T_,np.arange(nk),A_[:,z_]) for z_ in range(3)],1); g1=np.interp(T_,np.arange(nk),Gq); k1=np.interp(T_,np.arange(nk),Kq); t_=tt*boy_[q_]
+        uu=u0[q_]+.10*np.sin(f1[q_]+t_*9)*ge[q_]; ww=w0[q_]*np.where(w0[q_]>0,1,.45); ek_=.0012*np.sin(f2[q_]+t_*7)*ge[q_]+kac[q_]*.006*t_**2
+        TEL.append(ip(Pq)+ip(Yq)*(uu*(g1+.0006)+kac[q_]*.004*t_**2*np.sign(u0[q_]))[:,None]+ip(Nq)*(ww*(k1+.0005)-np.abs(uu)**2.2*g1*.26+ek_)[:,None]); TR.append(.00016*(1-.80*tt**3))
     for q in range(nk-1):
         for s in range(ns): s2=(s+1)%ns; fS.append((b0+q*ns+s,b0+q*ns+s2,b0+(q+1)*ns+s2,b0+(q+1)*ns+s))
 r_=lambda a:float(rng.uniform(-a,a))
+def teller():
+    pass
 # çocuksu kabarık kesim: önden hafif yana kaçık ayrım; iki yana dökülen iri tutamlar, uçlar dışa kıvrık; üç kat
 for s in(1,-1):
     for kat,(po0,gen,tab,li,uc,L_) in enumerate(((34,.027,.002,.008,.026,((40,80),(62,90),(84,97),(106,104),(128,112),(150,118),(172,120))),(22,.029,.009,.014,.036,((36,68),(54,80),(77,89),(100,95),(124,101),(150,106),(174,108))),(12,.030,.017,.020,.042,((50,58),(78,70),(110,78),(142,84),(170,86))))):
@@ -51,15 +60,11 @@ for s in(1,-1):
             a1=a1+r_(4)+(3 if s>0 else -2); p1=p1+r_(4); tutam(s*max(10,min(165,.62*a1))-3,po0,s*a1,p1,gen*(1+r_(.10)),.0125,lift=li,uc=uc*rng.uniform(.85,1.2),kiv=s*rng.uniform(8,18)*(1 if a1<120 else -.4),tab=tab)
     tutam(s*6-3,26,s*30-2,63,.022,.011,lift=.016,uc=.022,kiv=s*20,tab=.012)
 tutam(-20,14,14,50,.021,.011,lift=.020,uc=.016,kiv=16,tab=.019)
-# tepede asi tutam: kalkıp öne kıvrılır
-n0=len(vS); kv=[V((-.004,-.030,.138)),V((-.010,-.036,.158)),V((-.020,-.034,.176)),V((-.036,-.024,.187)),V((-.053,-.012,.186)),V((-.064,-.003,.176))]; nk,ns=30,20
-def bz(P_,t): P_=list(P_); [P_.__setitem__(slice(None),[a.lerp(b,t) for a,b in zip(P_,P_[1:])]) for _ in range(len(P_)-1)]; return P_[0]
-kv=[p+V((0,0,(.030+.001*i))) for i,p in enumerate(kv)]; yl=[bz(kv,q/(nk-1)) for q in range(nk)]
-for q,p in enumerate(yl):
-    t=q/(nk-1); tg=(yl[min(q+1,nk-1)]-yl[max(q-1,0)]).normalized(); yn=tg.cross(V((0,1,0))).normalized(); no=yn.cross(tg); g_=.0200*(.7+.3*math.sin(math.pi*min(1,t*1.6)))*max(0,1-max(0,(t-.45)/.55)**1.8)+.0003
-    for s in range(ns): a=2*math.pi*s/ns; vS.append(p+no*math.cos(a)*g_+yn*math.sin(a)*g_*.55); uS.append((7+.5*math.cos(a),t))
-fS+=[(n0+q*ns+s,n0+q*ns+(s+1)%ns,n0+(q+1)*ns+(s+1)%ns,n0+(q+1)*ns+s) for q in range(nk-1) for s in range(ns)]
 S_=nes('rd_sac',vS,fS,SA); ul=S_.data.uv_layers.new(name='uv'); li=np.empty(len(S_.data.loops),int); S_.data.loops.foreach_get('vertex_index',li); ul.data.foreach_set('uv',np.array(uS,f32)[li].ravel())
+# tel tel saç (Cycles saç eğrisi)
+hm=bpy.data.materials.new('rd_tel'); hm.use_nodes=True; nt=hm.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF']); hb=nt.nodes.new('ShaderNodeBsdfDiffuse'); hr=nt.nodes.new('ShaderNodeBsdfHair'); hr.component='Reflection'; hr.inputs['Color'].default_value=(1,.86,.56,1); hr.inputs['RoughnessU'].default_value=.28; hr.inputs['RoughnessV'].default_value=.9; mx=nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.30; nt.links.new(hb.outputs[0],mx.inputs[1]); nt.links.new(hr.outputs[0],mx.inputs[2])
+hi=nt.nodes.new('ShaderNodeHairInfo'); ra=nt.nodes.new('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].color=(.50,.235,.030,1); e[1].color=(.95,.66,.20,1); e_=e.new(.45); e_.color=(.84,.49,.085,1); nt.links.new(hi.outputs['Random'],ra.inputs[0]); kr=nt.nodes.new('ShaderNodeMapRange'); kr.inputs[1].default_value=0; kr.inputs[2].default_value=.35; kr.inputs[3].default_value=.62; kr.inputs[4].default_value=1; nt.links.new(hi.outputs['Intercept'],kr.inputs[0]); vm=nt.nodes.new('ShaderNodeVectorMath'); vm.operation='SCALE'; nt.links.new(ra.outputs[0],vm.inputs[0]); nt.links.new(kr.outputs[0],vm.inputs['Scale']); nt.links.new(vm.outputs[0],hb.inputs['Color']); nt.links.new(mx.outputs[0],nt.nodes['Material Output'].inputs[0])
+hc=bpy.data.hair_curves.new('rd_teller'); hc.add_curves([18]*len(TEL)); hc.position_data.foreach_set('vector',np.concatenate(TEL).astype(f32).ravel()); ra_=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); ra_.data.foreach_set('value',np.concatenate(TR).astype(f32)); hc.materials.append(hm); ho=bpy.data.objects.new('rd_teller',hc); SC.collection.objects.link(ho); print('tel',len(TEL))
 # saç altı kabuk
 v=[];f=[];na,np_=72,30
 for i in range(np_+1):
