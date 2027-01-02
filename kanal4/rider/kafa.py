@@ -60,6 +60,11 @@ for s in(1,-1):
             a1=a1+r_(4)+(3 if s>0 else -2); p1=p1+r_(4); tutam(s*max(10,min(165,.62*a1))-3,po0,s*a1,p1,gen*(1+r_(.10)),.0125,lift=li,uc=uc*rng.uniform(.85,1.2),kiv=s*rng.uniform(8,18)*(1 if a1<120 else -.4),tab=tab)
     tutam(s*6-3,26,s*30-2,63,.022,.011,lift=.016,uc=.022,kiv=s*20,tab=.012)
 tutam(-20,14,14,50,.021,.011,lift=.020,uc=.016,kiv=16,tab=.019)
+# ense: tepeden enseye düşen kat kat gür tutamlar (arkadan görünüş; önceki sürümde arka keldi). Rastgelelik ayrı: ön taraf değişmez
+_r=rng; rng=np.random.default_rng(5)
+for po0,gen,tab,li,uc,L_ in((62,.026,.001,.008,.012,[(a,136) for a in range(118,246,13)]),(40,.029,.006,.012,.016,[(a,124) for a in range(112,252,15)]),(18,.031,.012,.017,.022,[(a,108) for a in range(104,262,17)]),(4,.032,.020,.019,.026,[(a,86) for a in range(112,262,21)])):
+    for a1,p1 in L_: a1+=r_(4); tutam(a1+r_(5),po0,a1,p1+r_(5),gen*(1+r_(.10)),.0125,lift=li,uc=uc*rng.uniform(.8,1.2),kiv=(1 if a1<180 else -1)*rng.uniform(-10,8),tab=tab)
+rng=_r
 S_=nes('rd_sac',vS,fS,SA); ul=S_.data.uv_layers.new(name='uv'); li=np.empty(len(S_.data.loops),int); S_.data.loops.foreach_get('vertex_index',li); ul.data.foreach_set('uv',np.array(uS,f32)[li].ravel())
 # tel tel saç (Cycles saç eğrisi)
 hm=bpy.data.materials.new('rd_tel'); hm.use_nodes=True; nt=hm.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF']); hb=nt.nodes.new('ShaderNodeBsdfDiffuse'); hr=nt.nodes.new('ShaderNodeBsdfHair'); hr.component='Reflection'; hr.inputs['Color'].default_value=(1,.80,.32,1); hr.inputs['RoughnessU'].default_value=.28; hr.inputs['RoughnessV'].default_value=.9; mx=nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.36; nt.links.new(hb.outputs[0],mx.inputs[1]); nt.links.new(hr.outputs[0],mx.inputs[2])
@@ -93,4 +98,4 @@ if len(A)>2:
     def isik(yer,g,b,r): l=bpy.data.lights.new('l','AREA'); l.energy=g; l.size=b; l.color=r; o=bpy.data.objects.new('l',l); o.location=yer; o.rotation_euler=(V((0,0,.02))-V(yer)).to_track_quat('-Z','Y').to_euler(); SC.collection.objects.link(o)
     isik((.8,1.1,.8),20,.7,(1,.90,.78)); isik((-1.2,.9,.2),9,1.2,(.75,.87,1)); isik((-.7,-1.1,.8),26,.5,(1,.85,.7)); w=bpy.data.worlds.new('w'); SC.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.45,.55,.68,1)
     kam=bpy.data.objects.new('k',bpy.data.cameras.new('k')); SC.collection.objects.link(kam); SC.camera=kam; kam.data.lens=85; SC.render.engine='CYCLES'; SC.cycles.samples=20; SC.cycles.use_denoising=True; SC.render.resolution_x=SC.render.resolution_y=540; SC.view_settings.view_transform='AgX'; SC.view_settings.look='AgX - Medium High Contrast'; SC.render.image_settings.file_format='JPEG'; SC.render.threads_mode='FIXED'; SC.render.threads=2
-    for i,y in enumerate([(.0,1.05,.04),(.72,.78,.06),(1.05,-.15,.06)]): kam.location=y; kam.rotation_euler=(V((0,0,.018))-V(y)).to_track_quat('-Z','Y').to_euler(); SC.render.filepath=f'{A[2]}{i}.jpg'; bpy.ops.render.render(write_still=True)
+    for i,y in enumerate(eval(__import__('os').environ.get('BKAM','[(.0,1.05,.04),(.72,.78,.06),(1.05,-.15,.06)]'))): kam.location=y; kam.rotation_euler=(V((0,0,.018))-V(y)).to_track_quat('-Z','Y').to_euler(); SC.render.filepath=f'{A[2]}{i}.jpg'; bpy.ops.render.render(write_still=True)
