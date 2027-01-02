@@ -22,3 +22,4 @@ Ana dil en; tr, es, pt, de, fr, hi, id, ja, ar (kanal_dil.py / .json). API: önc
 
 ## Ses (kullanıcı 02.01.2027: 'ses 1')
 Yufflo = Zonos3 'Jett', tohum 7, +3 yarım ton (`ses_dene.py Jett:7:3`, örnek out/v3/ses_1.wav, ~295 Hz). Her videonun açılış sorusunu kendi ağzından bu sesle sorar. Başka ses kullanılmaz.
+AÇILIŞ KALIBI (kullanıcı 02.01.2027 'selam ben Yufflo, bugün şuradayız, sallanmaya başlayalım'): her video "Hey, I'm Yufflo! Today, we're at <yer>. Let's <eylem>! <tek soru>?" ile açılır, toplam en çok ~6 sn, ilk karede hareket başlamış olur. `HIZ=17 EK=s ses_dene.py Jett:33:3`, METIN=...
