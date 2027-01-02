@@ -12,6 +12,9 @@ def kapak(kare,yer,soru,yuf,duz='A',yan='sag'):
     K.aralik(d,bx,ys-180,yer,K.fn('Outfit-Bold.ttf',40),(255,255,255),9)
     if duz=='B' or E('CIZGI'): d.rectangle((bx-50,ys+165,bx+50,ys+171),fill=S)
     o=Image.open(yuf).convert('RGBA'); o=o.crop(o.getchannel('A').point(lambda v:255*(v>20)).getbbox()); bo=int(E('BOY',{'A':'640','B':'980'}[duz])); k=float(E('KES','.62')); o=o.crop((0,0,o.width,int(o.height*k))); q=bo/o.height; o=o.resize((round(o.width*q),bo),Image.LANCZOS); o=o.transpose(0) if yan=='sol' else o
+    # kazak dikiş yerindeki küçük koyu delikleri kapat
+    R=np.asarray(o).copy(); l=R[...,:3].mean(2).astype('f4'); b_=cv2.medianBlur(l.astype('u1'),41).astype('f4'); m_=((b_-l>26)&(b_>105)&(R[...,3]>250)&(np.abs(R[...,0].astype(int)-R[...,2])<110)); m_[:int(R.shape[0]*.80)]=0; m_=cv2.dilate(m_.astype('u1'),np.ones((5,5))); R[...,:3]=cv2.inpaint(R[...,:3].copy(),m_,5,cv2.INPAINT_TELEA); o=Image.fromarray(R)
+    if E('EGIM'): o=o.rotate(float(E('EGIM')),Image.BICUBIC,expand=False,center=(o.width/2,o.height))
     a=np.asarray(o).astype('f4')/255; c=a[...,:3]; c=c+(c*c*(3-2*c)-c)*.45; c=np.clip(c*float(E('ISIK','1.08')),0,1); a=np.dstack([c,a[...,3]]); o=Image.fromarray((a*255).astype('u1'),'RGBA'); ta=int(E('TAS','60')); x=W-o.width+ta if yan=='sag' else -ta; y=H-bo
     M=Image.new('L',(W,H),0); M.paste(o.getchannel('A'),(x,y)); im.paste((5,12,16),(0,0),M.filter(ImageFilter.GaussianBlur(42)).point(lambda v:int(v*.75))); im.paste(o,(x,y),o); return im
 if __name__=='__main__': kapak(E('KARE'),E('YER'),E('SORU'),E('YUF'),E('DUZ','A'),E('YAN','sag')).save(E('CIK'),quality=95,subsampling=0)
