@@ -35,6 +35,21 @@ KZM=MT['kazak2']
 src=open('/home/user/Filmler/kanal4/rider/poz.py').read(); i=src.index("with bpy.data.libraries.load"); j=src.index("bl=" if "\nbl=" in src else "def sisir"); k=src.index("def canta"); l=src.index("canta()\n",k+20)+8
 kare=[0]; FPS=24; bac=lambda t:None
 exec(src[i:j].replace("KZ=next((m for m in bpy.data.materials if any(q in m.name.lower() for q in ('kazak','tisort','gomlek','ust'))),None)","KZ=KZM")); exec(src[k:l])
+def ifade(ad):   # yüz ifadesi: 'saskin' (ağız açık, kaş kalkık), 'korku' (küçük o ağız), 'sevinc' (geniş açık gülüş)
+    P=dict(saskin=(.0205,.0250,-.0690,.015),korku=(.0150,.0160,-.0650,.012),sevinc=(.0300,.0215,-.0630,.009))[ad]; a,b,zc,kas=P
+    o=next(o for o in bpy.data.objects if o.name.startswith('rd_ten')); Q=co(o); C=np.empty(len(Q)*4,'f4'); ca=o.data.color_attributes['yz']; ca.data.foreach_get('color',C); C=C.reshape(-1,4)
+    on=Q[:,1]>.055; x,z=Q[:,0].copy(),Q[:,2].copy()
+    ust=np.clip(-(z-zc)/b,-1,1)*(ad=='sevinc')   # gülüşte üst kenar düz
+    d=np.sqrt((x/(a*(1-.25*np.clip(ust,0,1))))**2+((z-zc)/(b*np.where((z>zc)&(ad=='sevinc'),.55,1)))**2); d[~on]=9
+    sil=on&(np.abs(x)<.046)&(z<-.040)&(z>-.095); ten=np.array([.76,.365,.20]); k=np.clip((.046-np.abs(x))/.012,0,1)*np.clip((-.040-z)/.006,0,1); C[sil,:3]=C[sil,:3]*(1-k[sil,None])+ten*k[sil,None]
+    ic=d<1; Q[:,1]-=np.where(ic,.034*(1-d**5),0); Q[:,1]+=.0030*np.exp(-((d-1.10)/.13)**2)*on; alt=on&(z<zc)&(d>=1); Q[alt,2]-=.004*np.exp(-((d[alt]-1)/.6)**2)
+    du=np.clip(1-np.abs(d-1.06)/.16,0,1)[:,None]; C[:,:3]=C[:,:3]*(1-du*.75)+np.array([.60,.17,.12])*du*.75
+    g=np.clip((1.0-d)/.07,0,1)[:,None]; r=np.tile(np.array([.055,.006,.006]),(len(Q),1)); zt=(z-zc)/b; dil=np.clip((-.25-zt-.35*(x/a)**2)/.12,0,1)[:,None]; r=r*(1-dil)+np.array([.68,.14,.12])*dil; us=.55 if ad=='sevinc' else 1.; dis=(np.clip((zt-(.50*us))/.05,0,1)*(np.abs(x)<a*.80))[:,None]; r=r*(1-dis)+np.array([.92,.89,.82])*dis; Q[:,1]+=np.where(ic,(.022*dis[:,0]+.012*dil[:,0])*(1-d**4),0); C[:,:3]=C[:,:3]*(1-g)+r*g
+    ca.data.foreach_set('color',C.astype('f4').ravel()); co(o,Q)
+    for o in bpy.data.objects:
+        if o.name.startswith('rd_kas'): q=co(o); q[:,2]+=kas-.004*(np.abs(q[:,0])/.07)*(1 if ad!='korku' else 2.2); q[:,1]-=.0035; co(o,q)
+    print('IFADE',ad,[o.name for o in bpy.data.objects if o.name.startswith('rd_')])
+if E('IFADE'): ifade(E('IFADE'))
 b_=next(n for n in KZM.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); i_=b_.inputs['Base Color']
 if i_.links: f0=i_.links[0].from_socket; mu=KZM.node_tree.nodes.new('ShaderNodeVectorMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=(1.45,1.22,.88); KZM.node_tree.links.new(f0,mu.inputs[0]); KZM.node_tree.links.new(mu.outputs[0],i_)
 if E('DUNYA'):   # küçük dünya + gideceği yerler
