@@ -22,8 +22,8 @@ def koy(a,x,y,ton=(1,1,1),sis=0.,sar=0.,maske=None):   # a RGBA float; sis = uza
 def oku(p,boy=None,en=None,kirp=True):
     a=Image.open(p).convert('RGBA'); a=a.crop(a.getchannel('A').point(lambda v:255*(v>12)).getbbox()) if kirp else a; k=boy/a.height if boy else en/a.width; a=a.resize((round(a.width*k),round(a.height*k)),Image.LANCZOS); return np.asarray(a).astype('f4')/255
 for ad,cx,tb,boy,ss in(('burj',1300,UF+58,300,.26),('eyfel',1440,UF+72,262,.18),('gg',170,UF+48,300,.42),('piramit',2330,UF+44,165,.44)): a=oku(f'{G}sm/{ad}.png',boy); koy(a,int(cx-a.shape[1]/2),tb-boy,(.60,.44,.46),ss,0,kes(tb-16,60,14,26))
-# harfler: bulutun içinden yükselir
-a=oku(G+'harf.png',en=715); hy=SY+78; print('harf',a.shape[:2],hy+a.shape[0]); al=a[...,3]; gl=np.zeros((H,W),'f4'); gl[hy:hy+a.shape[0],SX+34:SX+34+a.shape[1]]=al; B*=(1-.38*bl(np.roll(gl,(10,-10),(0,1)),26))[...,None]; mh=kes(hy+a.shape[0]-15,75,26,11); koy(a,SX+34,hy,(1.17,1.11,1.03),0,.12,mh); alt=np.exp(-((yy-(hy+a.shape[0]-22))/26)**2)[...,None]*bl(gl,18)[...,None]; B=B*(1-alt*.22)+pus*alt*.20
+# logo (logo.py): gökte asılı film başlığı, yumuşak gölge
+a=oku(G+'logo.png',en=745); hx,hy=SX+22,SY+int((SH-a.shape[0])*.40); print('logo',a.shape[:2],hx+a.shape[1]); gl=np.zeros((H,W),'f4'); gl[hy:hy+a.shape[0],hx:hx+a.shape[1]]=a[...,3]; B*=(1-.45*bl(np.roll(gl,(12,-4),(0,1)),16)-.25*bl(gl,50))[...,None]; koy(a,hx,hy,(1.06,1.04,1.02),0,.05)
 # güneş ışınları
 pr=np.clip(B.mean(2)-.70,0,1)*(yy<UF+10)*np.exp(-(d[...,0]/700)**2); q=cv2.resize(pr,(W//4,H//4)); top=q.copy(); n=1
 for i in range(1,40): M=cv2.getRotationMatrix2D((GX/4,GY/4),0,1+i*.045); top+=cv2.warpAffine(q,M,(W//4,H//4))*(1-i/40); n+=1-i/40

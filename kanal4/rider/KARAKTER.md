@@ -9,3 +9,5 @@ REDDEDİLEN ADLAR: Otto (tek ya da soyadlı), Yonderino, Jolliko, Bepotto, Toby 
 ## BANNER v3 (02.01, kullanıcı 'daha kaliteli olabilir') = GÜNCEL
 harf.py (3B harfler) + sr (Mixkit 10150 karesi x4, realesr-general-x4v3) + Poly Haven kloppenheim_06_puresky (CC0) -> banner3.py -> out/banner_2560x1440.jpg. Girdiler out/v3/. kimlik.py artık sadece profil için.
 Kanal adı: YUFFLO, adres @yufflo. Açıklama metni: kanal_aciklama.txt
+## KONSEPT GENİŞLEDİ (kullanıcı 02.01: 'sadece yükseğe çıkma vs olmayacak ki, gezeceğiz, macera vs')
+Yufflo = dünyayı gezen maceracı. Yükseklik/salıncak yalnız BİR tür; okyanus, çöl, mağara, buz, şehir, tarihî yer de olur. Açıklama, başlık ve kapaklar kanalı 'yükseklik' diye daraltmaz. Logo: logo.py (Titan One 'Yufflo', krem + kırmızı); eski düz YUFFLO yazısı beğenilmedi ('garip, çok basic').
