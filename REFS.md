@@ -155,3 +155,4 @@ Video dersi (15 kare): dev ölçek + insan boyu referans, hız hissi (alçak tak
 
 ## 31.12 UÇAK / KÜRE / TABLO / DEFTER KİTİ (kanal4/nhfilm)
 - ac3d.py + ucak.py: FlightGear .ac modelini Blender'a alır, markasız 8K boya. birles.py: seyrek çizim + hareket vektörü -> 24 fps, gerçek zemin üstüne. kure.js: dünya, rota, tarih çizgisi. tablo.js: yapraklı tablo. defter.js: el yazılı defter. ek3d.py: yelkenli + kargo ambarı.
+- SALINCAK SİSTEMİ (kanal4/swing1, yeniden kullanılır): hareket.py (salınım yükseklikleri) -> kur.py (gerçek şehir verisi) -> onizle.sh (270p, ~25 dk) -> ciz2.sh <klasör> 1440 (kaldığı yerden devam eder, ~25 sn/kare) -> kurgu2.py (metre sayacı + ses) -> kapak2.py. Başka yapı/şehir için konum ve veri değişir.
