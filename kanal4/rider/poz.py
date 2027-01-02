@@ -3,12 +3,13 @@ import sys,os; s=open('/home/user/Filmler/kanal4/swing2/cek.py').read(); E0=os.e
 s=s.replace("else: yer=P0+Y*5","elif CEK=='ozel': a_,b_,c_=E('KAM').split(';'); yer=m@V(eval('('+a_+')')); hed=m@V(eval('('+b_+')')); fov=float(c_)\n    else: yer=P0+Y*5"); bas,son=s.split("for j,k in enumerate(kare):"); exec(bas)
 with bpy.data.libraries.load('/dev/shm/swing2/bas.blend') as (a,b): b.objects=[o for o in a.objects if o.startswith('rd_')]   # yüz: yuz.py
 for o in b.objects: S.collection.objects.link(o)
-BS=next(o for o in b.objects if o.name.startswith('rd_bas')); BS.parent=K; BS.scale=(1.06,)*3; BS.location=eval(E('BASYER','(0,-.118,.822)')); BS.rotation_euler=tuple(math.radians(float(q)) for q in E('BAK','0,0,0').split(','))   # öne/yana/dönüş
+BS=next(o for o in b.objects if o.name.startswith('rd_bas')); BS.parent=K; BS.scale=(1.17,)*3; BS.location=eval(E('BASYER','(0,-.118,.820)')); BS.rotation_euler=tuple(math.radians(float(q)) for q in E('BAK','0,0,0').split(','))   # öne/yana/dönüş
 def giysi():
+    global dn
     # balıkçı yaka: kazağın kumaşıyla, katlanmış ve fitilli
     import numpy as np
     KZ=next((m for m in bpy.data.materials if any(q in m.name.lower() for q in ('kazak','tisort','gomlek','ust'))),None); print('YAKA',KZ and KZ.name)
-    pr=[(-.112,.112),(-.095,.090),(-.078,.070),(-.060,.060),(-.042,.056),(-.030,.056),(-.023,.059),(-.020,.063),(-.024,.067),(-.040,.070),(-.056,.072),(-.066,.071),(-.068,.066)]; n_=240; v=[]; f=[]
+    pr=[(-.112,.104),(-.095,.086),(-.078,.070),(-.060,.060),(-.042,.056),(-.030,.056),(-.023,.059),(-.020,.063),(-.024,.067),(-.040,.070),(-.056,.072),(-.066,.071),(-.068,.066)]; n_=240; v=[]; f=[]
     for z,r in pr:
         for q in range(n_): a=2*math.pi*q/n_; rr=r*(1+.016*math.cos(a*60)); v.append((rr*.97*math.cos(a),-.012+rr*1.02*math.sin(a)+.10*max(0,z+.10)*.5,z-.010*math.sin(a)))
     for i_ in range(len(pr)-1):
@@ -16,22 +17,33 @@ def giysi():
     me=bpy.data.meshes.new('yaka'); me.from_pydata(v,[],f); me.materials.append(KZ); me.polygons.foreach_set('use_smooth',[True]*len(f)); o=bpy.data.objects.new('rd_yaka',me); S.collection.objects.link(o); o.parent=K; o.location=(0,-.135,.715)
     def dn(ad,renk,r,**k):
         m=bpy.data.materials.new(ad); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*renk,1); b.inputs['Roughness'].default_value=r; [b.inputs[a.replace('_',' ')].__setattr__('default_value',q) for a,q in k.items()]; return m
-    # boyunda kırmızı kulaklık
-    KM=dn('rd_kirmizi',(.62,.018,.014),.28,Coat_Weight=.6); SY=dn('rd_siyah',(.018,.018,.020),.55); GM=dn('rd_metal',(.75,.74,.72),.25,Metallic=1.); KL=bpy.data.objects.new('rd_kulaklik',None); S.collection.objects.link(KL); KL.parent=K; KL.location=eval(E('KUL','(0,-.135,.655)'))
-    def halka(ad,yol,gen,kal,m,ns=20):
-        v=[];f=[];n=len(yol)
-        for i,p in enumerate(yol):
-            tg=(yol[min(i+1,n-1)]-yol[max(0,i-1)]).normalized(); up=V((0,0,1)); up=(up-tg*up.dot(tg)).normalized(); d=tg.cross(up)
-            for q in range(ns): a=2*math.pi*q/ns; c_,s_=math.cos(a),math.sin(a); v.append(p+up*math.copysign(abs(c_)**.6,c_)*gen+d*math.copysign(abs(s_)**.6,s_)*kal)
-        for i in range(n-1):
-            for q in range(ns): f.append((i*ns+q,i*ns+(q+1)%ns,(i+1)*ns+(q+1)%ns,(i+1)*ns+q))
-        f+=[tuple(range(ns)),tuple(range((n-1)*ns,n*ns))[::-1]]; me=bpy.data.meshes.new(ad); me.from_pydata(v,[],f); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*len(f)); o=bpy.data.objects.new(ad,me); S.collection.objects.link(o); o.parent=KL
-    halka('rd_bant',[V((.102*math.cos(a),-.004+.098*math.sin(a),.012+.020*max(0,-math.sin(a)))) for a in np.linspace(math.radians(-188),math.radians(8),60)],.011,.0045,KM)
-    for s_ in(1,-1):
-        for r,h,x0,m in((.034,.016,.000,KM),(.0355,.012,-.014,SY),(.020,.003,.0095,GM)):
-            me=bpy.data.meshes.new('kup'); import bmesh; bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=64,radius1=r,radius2=r,depth=h); bm.to_mesh(me); bm.free(); me.materials.append(m); o=bpy.data.objects.new('rd_kup',me); S.collection.objects.link(o); o.parent=KL; q=o.modifiers.new('b','BEVEL'); q.width=min(.0045,h*.45); q.segments=4; me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
-            yn=V((s_*.80,.60,.10)).normalized(); o.location=V((s_*.088,.046,-.006))+yn*x0; o.rotation_euler=yn.to_track_quat('Z','Y').to_euler()
 giysi()
+def canta():   # kırmızı sırt çantası: gövde + ön cep + kapak + fermuar + askılar (kazağa ışınla oturur)
+    import bmesh; from mathutils.bvhtree import BVHTree
+    KU=dn('rd_canta',(.50,.006,.005),.6); KO=dn('rd_canta2',(.28,.004,.004),.66); DR=dn('rd_deri',(.30,.13,.045),.5); MT=dn('rd_metal',(.80,.62,.30),.25,Metallic=1.)
+    nt=KU.node_tree; n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=900; d=nt.nodes.new('ShaderNodeBump'); d.inputs['Distance'].default_value=.0006; d.inputs['Strength'].default_value=.5; nt.links.new(n.outputs[0],d.inputs['Height']); nt.links.new(d.outputs[0],nt.nodes['Principled BSDF'].inputs['Normal'])
+    def kutu(yer,b,r,m,us=.0):
+        me=bpy.data.meshes.new('cn'); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1)
+        for v in bm.verts: k=1-us*(v.co.z>0); v.co=V((v.co.x*b[0]*k,v.co.y*b[1]*k,v.co.z*b[2]))
+        bm.to_mesh(me); bm.free(); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*6); o=bpy.data.objects.new('rd_canta',me); S.collection.objects.link(o); o.parent=K; o.location=yer; q=o.modifiers.new('b','BEVEL'); q.width=r; q.segments=8; q=o.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=1; return o
+    S.frame_set(int(kare[0])); bac(kare[0]/FPS); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); e=UST.evaluated_get(dg); me=e.to_mesh(); M_=K.matrix_world.inverted()@UST.matrix_world; vv=[M_@v.co for v in me.vertices]; bv=BVHTree.FromPolygons(vv,[tuple(p.vertices) for p in me.polygons]); ya=[v.y for v in vv if abs(v.x)<.10 and .30<v.z<.50]; arka=min(ya); print('CANTA arka',round(arka,3),'on',round(max(ya),3))
+    Yc=arka-.075; kutu((0,Yc,.43),(.31,.17,.42),.055,KU,.12); kutu((0,Yc-.09,.345),(.23,.08,.20),.032,KU); kutu((0,Yc-.045,.60),(.27,.14,.10),.040,KO,.10); kutu((0,Yc-.118,.57),(.035,.012,.13),.005,DR); kutu((0,Yc-.126,.525),(.028,.008,.022),.003,MT)
+    for s_ in(1,-1):
+        yol=[]; no=[]
+        for a in np.linspace(math.radians(205),math.radians(-28),60):   # arkadan omuz üstünden göğse, yan alta
+            w=max(0,math.radians(40)-a)/math.radians(68); x=s_*(.088+.045*w**1.5); mer=V((x,-.13,.40)); d=V((0,math.cos(a),math.sin(a))); h=bv.ray_cast(mer+d*.7,-d)
+            if h[0] is None: continue
+            yol.append(h[0]+d*.0075); no.append(d)
+        for _ in range(4): yol=[yol[0]]+[(yol[i-1]+yol[i]*2+yol[i+1])/4 for i in range(1,len(yol)-1)]+[yol[-1]]
+        v=[];f=[];ns=12
+        for i,pp in enumerate(yol):
+            tg=(yol[min(i+1,len(yol)-1)]-yol[max(0,i-1)]).normalized(); y_=tg.cross(no[i]).normalized(); d=y_.cross(tg)
+            for q in range(ns): a=2*math.pi*q/ns; c_,s2=math.cos(a),math.sin(a); v.append(pp+y_*math.copysign(abs(c_)**.5,c_)*.024+d*math.copysign(abs(s2)**.7,s2)*.0075)
+        for i in range(len(yol)-1):
+            for q in range(ns): f.append((i*ns+q,i*ns+(q+1)%ns,(i+1)*ns+(q+1)%ns,(i+1)*ns+q))
+        me=bpy.data.meshes.new('aski'); me.from_pydata(v,[],f); me.materials.append(KU); me.polygons.foreach_set('use_smooth',[True]*len(f)); o=bpy.data.objects.new('rd_aski',me); S.collection.objects.link(o); o.parent=K
+        i=int(len(yol)*.86); o=kutu(yol[i]+no[i]*.007,(.056,.010,.026),.004,MT); o.rotation_euler=(-.1,0,0)
+canta()
 if E('DOL'):   # dolgu ışığı: kamera yanında yumuşak pano (gözde parıltı)
     y_,g_=E('DOL').split(';'); l=bpy.data.lights.new('dolgu','AREA'); l.energy=float(g_); l.size=.55; l.color=(1,.95,.88); o=bpy.data.objects.new('dolgu',l); S.collection.objects.link(o); o.parent=K; o.location=V(eval(y_)); o.rotation_euler=(V((0,-.1,.75))-o.location).to_track_quat('-Z','Y').to_euler()
 for o in bpy.data.objects:
