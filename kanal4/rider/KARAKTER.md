@@ -14,3 +14,8 @@ Yufflo = dünyayı gezen maceracı. Yükseklik/salıncak yalnız BİR tür; okya
 - BANNER'DA YAZI YOK (kullanıcı 02.01 'yufflo yazmasın'): ne ad ne slogan; Yufflo ortada, iki yanında gezilen yerler (banner3.py).
 ## KANAL CANLI (02.01): ad Yufflo, @yufflo, yazısız banner, açıklama + 9 çeviri eklendi
 Ana dil en; tr, es, pt, de, fr, hi, id, ja, ar (kanal_dil.py / .json). API: önce part=brandingSettings (title, description, country, defaultLanguage, image.bannerExternalUrl HEPSİ birlikte), sonra ayrı çağrı part=localizations. VİDEO ÇEVİRİ DİLLERİ de bu 9 dil (kullanıcı 02.01; Japonca yeni).
+
+## Kapak yüz/duruş kaydı (02.01.2027)
+- Eyfel (a5PaKsEBSDk): IFADE=saskin, ağzı açık kameraya bakış, gövde düz -> out/v3/kapak_yuf.png
+- Burj Khalifa: IFADE=sevinc, sağ el işaret parmağı yukarı, yukarı bakış -> out/v3/kapak_yuf_isaret.png
+- Sırada hazır: IFADE=korku + iki el yanakta (ayakta.py KOL 'w':(.165,.16,+.04)). Sonrakiler: el sallama, gözünü kapatma, aşağı bakma, kameraya avuç açma.
