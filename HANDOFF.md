@@ -472,3 +472,4 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 02.01 EYFEL SALINCAK HAZIR, 'yükle' BEKLİYOR (The World Amazes): up-eyfel dalı; künye kanal4/swing1/meta.py (9 dil). 825 kare, 1440p, 3 örnek, bulanıklık kapalı, ~5,7 saat çizim. check.py 0 hata, -13,5 LUFS. SIRADAKİ: göl filmi (4 Ocak).
 - 02.01 EYFEL: kullanıcı başa tek cümle ses istedi; 4 örnek gönderildi (Rupert/Wyatt/Jett a + Rupert b), seçim bekliyor. Kod+ses kanal4/swing1/ses. Yükleme saati önerisi 19:00 TR; 'yükle' bekliyor. Sesli dosya seçilince up-eyfel'e konacak.
 - 02.01 EYFEL SES SEÇİLDİ: Ses 2 (Wyatt), cümle 'You're on a swing on the Eiffel Tower. At what height do you close your eyes?' -> up-eyfel/eyfel_2K.mp4 SON HAL. 'yükle' bekliyor.
+- 02.01 EYFEL CÜMLE DEĞİŞTİ (kullanıcı): 'If you were on a swing on the Eiffel Tower, at what height would you close your eyes?' (Ses 2) -> up-eyfel SON HAL; başlık da aynı soru (meta.py).
