@@ -25,22 +25,27 @@ def rast(n,*k):
     for i,v in enumerate(k): n.links.new(v,cb.inputs[i])
     n.links.new(cb.outputs[0],w.inputs[0]); return w.outputs[0]
 def yakin(n,d0): c=n.nodes.new('ShaderNodeCameraData'); return M(n,'MINIMUM',M(n,'DIVIDE',d0,M(n,'ADD',c.outputs['View Distance'],1.)),1.)
+def sil(n,a,b,en=0.):   # a metreye kadar tam ayrıntı, b metrede en: piksele sığmayan desen titremesin
+    c=n.nodes.new('ShaderNodeCameraData'); t=n.nodes.new('ShaderNodeMapRange'); t.interpolation_type='SMOOTHSTEP'
+    for i,q in enumerate((a,b,1.,en)): t.inputs[i+1].default_value=q
+    n.links.new(c.outputs['View Distance'],t.inputs[0]); return t.outputs[0]
+def orta(n,x,o,y): return M(n,'ADD',M(n,'MULTIPLY',x,y),M(n,'MULTIPLY',M(n,'SUBTRACT',1.,y),o))
 # ---------- Burj Khalifa: paslanmaz dikey kanat + yansıtan cam ----------
-m=mal('burj'); n=m.node_tree; ux,uz=uvxy(n); f=M(n,'FRACT',M(n,'DIVIDE',ux,1.35)); k=M(n,'FRACT',M(n,'DIVIDE',uz,3.7)); ya=yakin(n,900.)
-kanat=M(n,'ADD',M(n,'LESS_THAN',f,.14),M(n,'GREATER_THAN',f,.90)); alin=M(n,'LESS_THAN',k,.30); metal=M(n,'MAXIMUM',kanat,alin); ren=rast(n,M(n,'FLOOR',M(n,'DIVIDE',ux,1.35)),M(n,'FLOOR',M(n,'DIVIDE',uz,3.7)))
+m=mal('burj'); n=m.node_tree; ux,uz=uvxy(n); f=M(n,'FRACT',M(n,'DIVIDE',ux,1.35)); k=M(n,'FRACT',M(n,'DIVIDE',uz,3.7)); ya=sil(n,500.,1500.,.25); yk=sil(n,260.,650.)
+kanat=M(n,'ADD',M(n,'LESS_THAN',f,.14),M(n,'GREATER_THAN',f,.90)); alin=M(n,'LESS_THAN',k,.30); metal=orta(n,M(n,'MAXIMUM',orta(n,kanat,.24,yk),alin),.47,ya); ren=rast(n,M(n,'FLOOR',M(n,'DIVIDE',ux,1.35)),M(n,'FLOOR',M(n,'DIVIDE',uz,3.7)))
 cam=karis(n,ren,(.055,.085,.115),(.13,.17,.20)); ce=karis(n,alin,(.62,.64,.66),(.40,.43,.46)); tek=None
 for z0,z1 in((69,77),(158,167),(276,285),(408,417),(516,524),(578,585)): q=ic(n,uz,z0,z1); tek=q if tek is None else M(n,'MAXIMUM',tek,q)
-ren_=karis(n,metal,cam,ce); ren_=karis(n,ya,(.27,.30,.33),ren_); ren_=karis(n,M(n,'MULTIPLY',tek,.75),ren_,(.05,.055,.06)); bag(n,ren_,'Base Color'); bag(n,M(n,'MULTIPLY_ADD',metal,.20,.10),'Roughness'); bag(n,M(n,'MULTIPLY_ADD',metal,.35,.45),'Metallic')
-bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.25; n.links.new(M(n,'MULTIPLY',ya,.8),bu.inputs['Strength']); n.links.new(kanat,bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
+ren_=karis(n,metal,cam,ce); ren_=karis(n,M(n,'MULTIPLY',tek,.75),ren_,(.05,.055,.06)); bag(n,ren_,'Base Color'); bag(n,M(n,'MULTIPLY_ADD',metal,.20,.10),'Roughness'); bag(n,M(n,'MULTIPLY_ADD',metal,.35,.45),'Metallic')
+bu=n.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.25; n.links.new(M(n,'MULTIPLY',yk,.8),bu.inputs['Strength']); n.links.new(kanat,bu.inputs['Height']); n.links.new(bu.outputs[0],n.nodes['Principled BSDF'].inputs['Normal'])
 yan=M(n,'MULTIPLY',M(n,'SUBTRACT',1.,metal),M(n,'GREATER_THAN',ren,.985)); bag(n,M(n,'MULTIPLY',yan,.55),'Emission Strength'); n.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.66,.32,1)
 d=npz('burj_duvar'); orgu('burj',d['v'],d['f'],m,d['r'],d['uv'])
 m=mal('burjcati',(.50,.49,.47),.6); d=npz('burj_cati'); orgu('burjcati',d['v'],d['f'],m)
 # ---------- şehir cephesi: villa / orta / cam kule ----------
-m=mal('duvar'); n=m.node_tree; ux,uz=uvxy(n); r=nit(n,'ren'); tur=M(n,'FLOOR',r); rr=M(n,'FRACT',r); kule=M(n,'GREATER_THAN',r,2.); ya=yakin(n,1100.)
+m=mal('duvar'); n=m.node_tree; ux,uz=uvxy(n); r=nit(n,'ren'); tur=M(n,'FLOOR',r); rr=M(n,'FRACT',r); kule=M(n,'GREATER_THAN',r,2.); ya=sil(n,420.,1300.,.22)
 gn=M(n,'MULTIPLY_ADD',rast(n,rr),1.6,2.2); fx=M(n,'FRACT',M(n,'DIVIDE',ux,gn)); fz=M(n,'FRACT',M(n,'DIVIDE',uz,3.5)); w=rast(n,M(n,'FLOOR',M(n,'DIVIDE',ux,gn)),M(n,'FLOOR',M(n,'DIVIDE',uz,3.5)),rr)
 tas=karis(n,rr,(.46,.36,.25),(.64,.55,.43)); tas=karis(n,M(n,'MULTIPLY',gurultu(n,.06),.5),tas,(.52,.43,.33)); pen=M(n,'MULTIPLY',ic(n,fx,.24,.76),ic(n,fz,.26,.84)); bal=M(n,'LESS_THAN',fz,.10); tas=karis(n,bal,tas,(.42,.36,.29))
 A_=karis(n,pen,tas,karis(n,w,(.035,.05,.065),(.11,.14,.16))); cer=M(n,'MAXIMUM',M(n,'LESS_THAN',fx,.07),M(n,'LESS_THAN',fz,.24)); cr=karis(n,rast(n,rr,rr),(.05,.11,.16),(.12,.17,.19)); B_=karis(n,cer,karis(n,M(n,'MULTIPLY',w,.5),cr,(.20,.25,.27)),karis(n,rr,(.30,.33,.36),(.62,.58,.52)))
-cam_=M(n,'MULTIPLY',kule,M(n,'MAXIMUM',M(n,'GREATER_THAN',rast(n,rr,tur),.22),M(n,'GREATER_THAN',r,3.))); son=karis(n,cam_,A_,B_); ort=karis(n,cam_,(.44,.38,.31),(.20,.24,.27)); bag(n,karis(n,M(n,'POWER',ya,.6),ort,son),'Base Color'); cc=karis(n,cam_,pen,M(n,'SUBTRACT',1.,cer)); bag(n,M(n,'SUBTRACT',.82,M(n,'MULTIPLY',cc,.70)),'Roughness'); bag(n,M(n,'MULTIPLY',cam_,.35),'Metallic')
+cam_=M(n,'MULTIPLY',kule,M(n,'MAXIMUM',M(n,'GREATER_THAN',rast(n,rr,tur),.22),M(n,'GREATER_THAN',r,3.))); son=karis(n,cam_,A_,B_); ort=karis(n,cam_,(.44,.38,.31),(.20,.24,.27)); bag(n,karis(n,ya,ort,son),'Base Color'); cc=orta(n,karis(n,cam_,pen,M(n,'SUBTRACT',1.,cer)),M(n,'MULTIPLY_ADD',cam_,.4,.3),ya); bag(n,M(n,'SUBTRACT',.82,M(n,'MULTIPLY',cc,.70)),'Roughness'); bag(n,M(n,'MULTIPLY',cam_,.35),'Metallic')
 bag(n,M(n,'MULTIPLY',M(n,'MULTIPLY',cc,M(n,'GREATER_THAN',w,.972)),.6),'Emission Strength'); n.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1,.64,.30,1); d=npz('bina_duvar'); orgu('duvar',d['v'],d['f'],m,d['r'],d['uv'])
 m=mal('cati',pur=.9); n=m.node_tree; r=nit(n,'ren'); c_=karis(n,M(n,'FRACT',r),(.36,.30,.235),(.55,.50,.43)); c_=karis(n,M(n,'MULTIPLY',gurultu(n,.35,8),.6),c_,(.30,.26,.21)); c_=karis(n,M(n,'MULTIPLY',gurultu(n,.018,3),.55),c_,(.27,.245,.22)); g_=n.nodes.new('ShaderNodeNewGeometry'); s_=n.nodes.new('ShaderNodeSeparateXYZ'); n.links.new(g_.outputs['Position'],s_.inputs[0])
 ca,sa=math.cos(.42),math.sin(.42); X1=M(n,'ADD',M(n,'MULTIPLY',s_.outputs[0],ca),M(n,'MULTIPLY',s_.outputs[1],sa)); Y1=M(n,'SUBTRACT',M(n,'MULTIPLY',s_.outputs[1],ca),M(n,'MULTIPLY',s_.outputs[0],sa)); lx,ly=M(n,'FRACT',M(n,'DIVIDE',X1,12.)),M(n,'FRACT',M(n,'DIVIDE',Y1,12.)); der=M(n,'MAXIMUM',M(n,'LESS_THAN',lx,.045),M(n,'LESS_THAN',ly,.045)); c_=karis(n,M(n,'MULTIPLY',der,.55),c_,(.13,.12,.11))
