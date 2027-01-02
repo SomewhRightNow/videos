@@ -118,5 +118,10 @@ for m in bpy.data.materials:
 K=bpy.data.objects['koltuk']; pas=bpy.data.materials['pas']
 for s in(-1,1): bpy.ops.mesh.primitive_cylinder_add(radius=.03,depth=FZ.L-29.3,location=(s*.33,.05,29.3+(FZ.L-29.3)/2)); o=bpy.context.object; o.data.materials.append(pas); o.parent=K
 w=S.world.node_tree.nodes; p=w['gok']; AZ0,AZ=218,248; p.inputs['Rotation'].default_value[2]+=math.radians(AZ-AZ0); g=bpy.data.objects['gunes']; az,el=math.radians(AZ),math.radians(25); g.rotation_euler=V((math.sin(az)*math.cos(el),math.cos(az)*math.cos(el),math.sin(el))).to_track_quat('Z','Y').to_euler(); g.data.energy=6.6; g.data.color=(1,.66,.38); w['Background'].inputs[1].default_value=1.0
+# ---------- kıyafet rengi (kullanıcı 02.01: Eyfel'dekinden farklı) ----------
+def boya(ad,hue=.5,sat=1.,val=1.,ton=(1,1,1)):
+    m=bpy.data.materials[ad]; n=m.node_tree; b=next(q for q in n.nodes if q.type=='BSDF_PRINCIPLED'); g=b.inputs['Base Color']; l=g.links[0].from_socket; h=n.nodes.new('ShaderNodeHueSaturation'); h.inputs['Hue'].default_value=hue; h.inputs['Saturation'].default_value=sat; h.inputs['Value'].default_value=val; n.links.new(l,h.inputs['Color']); x=n.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.blend_type='MULTIPLY'; x.inputs[0].default_value=1; n.links.new(h.outputs[0],x.inputs[6]); x.inputs[7].default_value=(*ton,1); n.links.new(x.outputs[2],g)
+def tonu(ad,ton): next(q for q in bpy.data.materials[ad].node_tree.nodes if q.type=='MIX' and q.blend_type=='MULTIPLY').inputs[7].default_value=(*ton,1)
+tonu('kazak2',(1.,1.,1.)); boya('kazak2',.5,.22,3.6,(1.,.95,.86)); boya('kot',.5,.10,.13); boya('phong1SG',.912,1.5,.85)
 print('EKSİK RESİM',[i.filepath for i in bpy.data.images if i.source=='FILE' and not i.packed_file and not __import__('os').path.exists(bpy.path.abspath(i.filepath))])
 bpy.ops.wm.save_as_mainfile(filepath=R+'sahne.blend'); print('KURULDU',len(bpy.data.objects))
