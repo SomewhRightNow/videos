@@ -481,3 +481,8 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 02.01 swing2: künye (meta.py, 9 dil), ses (Wyatt v7), müzik Black Vortex (Kevin MacLeod, KULLANILDI), karışım mix.py hazır; son çizim bitince: kurgu.py yap -> check.py -> kapak -> teslim.
 - 02.01 YÖN KARARI (kullanıcı 'beni yönlendirecek kişi sensin' dedi, karar bende): The World Amazes KAPANMAZ, adı değişmez; içerik tek kalıba iner: 'ünlü yer + imkânsız şey + izleyicinin gözünden (POV) + her seferinde daha yükseğe'. İsimli karakter (Jake) ana öğe DEĞİL: ölçülen başarılı kanallar 'sen' diyor. Test: 8 Ocak'a kadar 5 Short; ölçü: 48 saatte ortanca 5.000 izlenme + %70 izlenme yüzdesi. 4 Ocak göl filmi ve yeni uzun filmler teste kadar BEKLER (uzun filmler %8-13 izlendi); uzun video sonra yerlerin birleştiği tek yolculuk olur.
 - Ölçüm 02.01 08:00 UTC (YouTube API): dev salıncak dalgası 28-31 Aralık'ta başladı. Krish The Films Hindi okE6haLtN80 1,69M/2 gün (kanal 13 Aralık); cole (29 Kasım'da açıldı, 89 video, 12,96M izlenme, 7.830 abone) hep 'What if ... higher every time' + POV; Maybe Tuesday Stories 62,1K abone ama 'Pause challenge' ile; Nope Rides Burj Khalifa salıncağı 4K. Rakiplerde kırmızı ayakkabı yaygın -> ayırt edici değil. Eyfel a5PaKsEBSDk herkese açık, ilk ~70 dk 813 izlenme.
+
+
+## 02.01.2027 THE RIDER (kanal4 karakteri)
+- Onaylandı ve tasarlandı: kanal4/rider/KARAKTER.md (sarı saç, kırmızı çanta, tombul; kask/ördek red). Profil + banner: kanal4/rider/out/. Kanal adı kalıyor; kullanıcı profil/banner/açıklamayı elle koyuyor. Uzun filmler 5 Short denemesi bitene kadar (8 Ocak) bekliyor.
+- Burj Short son çizimi sürüyor: /dev/shm/swing2/son (900 kare), tamamla.sh eksikleri bitirir -> /dev/shm/swing2/tamam.txt.

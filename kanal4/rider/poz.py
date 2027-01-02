@@ -10,7 +10,7 @@ def giysi():
     # balıkçı yaka: kazağın kumaşıyla, katlanmış ve fitilli
     import numpy as np
     KZ=next((m for m in bpy.data.materials if any(q in m.name.lower() for q in ('kazak','tisort','gomlek','ust'))),None); print('YAKA',KZ and KZ.name)
-    pr=[(-.106,.092),(-.095,.086),(-.078,.070),(-.060,.060),(-.042,.056),(-.030,.056),(-.023,.059),(-.020,.063),(-.024,.067),(-.040,.070),(-.056,.072),(-.066,.071),(-.068,.066)]; n_=240; v=[]; f=[]
+    pr=[(-.125,.100),(-.095,.086),(-.078,.070),(-.060,.060),(-.042,.056),(-.030,.056),(-.023,.059),(-.020,.063),(-.024,.067),(-.040,.070),(-.056,.072),(-.066,.071),(-.068,.066)]; n_=240; v=[]; f=[]
     for z,r in pr:
         for q in range(n_): a=2*math.pi*q/n_; rr=r*(1+.016*math.cos(a*60)); v.append((rr*.97*math.cos(a),-.012+rr*1.02*math.sin(a)+.10*max(0,z+.10)*.5,z-.010*math.sin(a)))
     for i_ in range(len(pr)-1):
@@ -40,7 +40,11 @@ def canta():   # kırmızı sırt çantası: gövde + ön cep + kapak + fermuar 
             if h[0] is not None: yol.append(h[0]+d*.0085); no.append(d)
         zb=yol[-1].z; toka=len(yol)-1
         for q in range(1,41):                                             # göğüsten yana, koltuk altından çantanın altına
-            t=q/40; fi=math.radians(34+128*t**.9); z=zb-(zb-.245)*(1-(1-t)**1.7); mer=V((0,-.17,z)); d=V((s_*math.sin(fi),math.cos(fi),0)); h=bv.ray_cast(mer,d)
+            t=q/40; fi=math.radians(34+128*t**.9); z=zb-(zb-.245)*(1-(1-t)**1.7); mer=V((0,-.17,z)); d=V((s_*math.sin(fi),math.cos(fi),0)); h=bv.ray_cast(mer,d); R_=h[3] or 9
+            while h[0] is not None:                                        # kumaşın dış katı (iç kat + kalınlık)
+                h2=bv.ray_cast(h[0]+d*.0008,d)
+                if h2[0] is None or h2[3]>.045: break
+                R_+=h2[3]; h=(h2[0],h2[1],h2[2],R_)
             if h[0] is not None and h[3]<.34: yol.append(h[0]+d*.0125); no.append(d)
         son_=V((s_*.11,Yc+.05,.255)); yol.append(son_); no.append(no[-1])
         for _ in range(7): yol=[yol[0]]+[(yol[i-1]+yol[i]*2+yol[i+1])/4 for i in range(1,len(yol)-1)]+[yol[-1]]
