@@ -31,7 +31,8 @@ top=cv2.resize(top/n,(W,H)); B+=bl(top,3)[...,None]*np.array([1,.62,.30])*.85
 # Yufflo
 o=oku(G+'s4.png',H-(SY+24)); X=1792-o.shape[1]//2; gl=np.zeros((H,W),'f4'); gl[SY+24:SY+24+o.shape[0],X:X+o.shape[1]]=o[...,3]; B*=(1-.30*bl(gl,40))[...,None]; c=o[...,:3]; l=c.mean(2,keepdims=True); c=c+(c*c*(3-2*c)-c)*.35; o[...,:3]=np.clip(l+(c-l)*1.06,0,1); koy(o,X,SY+24,(1.05,1.0,.95),0,.34)
 # havada ışık tozu + bitiş
-for i in range(70): x,y=rg.uniform(0,W),rg.uniform(250,1250); r=rg.uniform(.8,2.6); v=rg.uniform(.10,.42)*np.exp(-np.hypot(x-GX,y-GY)/900); x1,y1=int(x),int(y)
+for i in range(70):
+    x,y=rg.uniform(0,W),rg.uniform(250,1250); r=rg.uniform(.8,2.6); v=rg.uniform(.10,.42)*np.exp(-np.hypot(x-GX,y-GY)/900); x1,y1=int(x),int(y)
     if gl[max(0,y1-15):y1+15,max(0,x1-15):x1+15].max()>0: continue
     q=slice(max(0,y1-12),y1+13),slice(max(0,x1-12),x1+13); B[q]+=(np.exp(-((xx[q]-x)**2+(yy[q]-y)**2)/(2*r*r))*v)[...,None]*np.array([1,.78,.50])
 B=np.clip(B,0,1.3); B=1-(1-np.clip(B,0,1))*(1-np.clip(bl(np.clip(B-.74,0,1),46)*np.array([1,.70,.42])*.38,0,1)); v=np.clip((np.hypot((xx-W/2)/W,(yy-H/2)/H)-.42)/.35,0,1)[...,None]; B*=1-.32*v; B+=rg.normal(0,.007,(H,W,1)); B=Image.fromarray((np.clip(B,0,1)*255).astype('u1')); B.save(C+'banner_2560x1440.jpg',quality=95,subsampling=0); t=B.crop((SX,SY,SX+SW,SY+SH)); t.save(C+'telefon.jpg',quality=94)
