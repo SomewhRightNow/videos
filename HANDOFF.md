@@ -484,5 +484,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 
 
 ## 02.01.2027 THE RIDER (kanal4 karakteri)
-- Onaylandı ve tasarlandı: kanal4/rider/KARAKTER.md (sarı saç, kırmızı çanta, tombul; kask/ördek red). Profil + banner: kanal4/rider/out/. Kanal adı DEĞİŞİYOR: öneri 'Yonderino' (@yonderino; Farlo reddedildi), onay bekleniyor; Otto reddedildi; profil/bannerda salıncak yok. Kullanıcı ad/profil/banner/açıklamayı elle koyuyor. Uzun filmler 5 Short denemesi bitene kadar (8 Ocak) bekliyor.
+- Onaylandı ve tasarlandı: kanal4/rider/KARAKTER.md (sarı saç, kırmızı çanta, tombul; kask/ördek red). Profil + banner: kanal4/rider/out/. Kanal adı DEĞİŞİYOR: öneri 'Otto Yonder' (@ottoyonder), onay bekleniyor; Farlo ve Yonderino reddedildi; profil/bannerda salıncak yok. Kullanıcı ad/profil/banner/açıklamayı elle koyuyor. Uzun filmler 5 Short denemesi bitene kadar (8 Ocak) bekliyor.
 - Burj Short son çizimi sürüyor: /dev/shm/swing2/son (900 kare), tamamla.sh eksikleri bitirir -> /dev/shm/swing2/tamam.txt.
