@@ -486,3 +486,5 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 ## 02.01.2027 THE RIDER (kanal4 karakteri)
 - Onaylandı ve tasarlandı: kanal4/rider/KARAKTER.md (sarı saç, kırmızı çanta, tombul; kask/ördek red). Profil + banner: kanal4/rider/out/. Kanal adı = YUFFLO (kullanıcı 02.01 onayladı; adı/banner'ı kanala kendisi elle koyacak); Otto, Farlo ve Yonderino reddedildi; profil/bannerda salıncak yok. Kullanıcı ad/profil/banner/açıklamayı elle koyuyor. Uzun filmler 5 Short denemesi bitene kadar (8 Ocak) bekliyor.
 - Burj Short son çizimi sürüyor: /dev/shm/swing2/son (900 kare), tamamla.sh eksikleri bitirir -> /dev/shm/swing2/tamam.txt.
+
+- 02.01 15:00 TR BURJ SHORT: kapak (b2, parmak yukarı), Yufflo sesi (Jett:33:3, 'Hey, I'm Yufflo! Today, we're at...') burj_sesli.wav'e bağlı. Çizim sürüyor (ek.sh + tamamla.sh); bitince eksik kareleri say, kurgu.py yap, check.py, künye (10 dil), teslim. Çizim sürerken Zonos/stud.py ÇALIŞTIRMA (bellek dolup Blender ölüyor). Yükleme 'yükle' deyince; öneri 3 Ocak 19:00 TR. Eyfel kapağını kullanıcı kendisi ekliyor.
