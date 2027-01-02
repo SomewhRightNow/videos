@@ -5,3 +5,7 @@ REDDEDİLEN ADLAR: Otto (tek ya da soyadlı), Yonderino, Jolliko, Bepotto, Toby 
 - Kademe: Burj = yalnız el/ayak; 3. video (İstanbul) = yüzü ilk kez; 5. = tek cümle; ilk uzun film = neden tırmanıyor.
 - Dosyalar: yont.py (yüz yontma -> kafa.npz; PYTHONPATH=/dev/shm/py: scikit-image lazy_loader scipy), kafa.py (saç/göz -> bas.blend), poz.py + r.sh (salıncak sahnesinde dış kare; KAM/GUN/DOL/BAK), t.sh (2 deneme), kimlik.py (profil + banner -> out/). karakter.py/yuz*.py eski denemeler.
 - Kimlik görselleri (güncel): ayakta.py (ayakta beden+kumaş -> /dev/shm/swing2/ayakta), stud.py (SINEMA=1 akşam ışığı, saydam zemin), arka.py (Paris gün batımı; /dev/shm/sal/sahne.blend), kimlik.py (AD=/ALT= ile isim değişir -> out/). Komutlar: POZ=-1.0 GUN=7,-38,4.5 KAM='330,330,90;0,0,120;62' ORN=6 EN=2560 BOY=1440 blender -b /dev/shm/sal/sahne.blend --python arka.py -- a_banner.png ; SINEMA=1 GOK=.28 ORN=16 EN=1400 BOY=1250 KAM='-.55,3.6,1.62;0,.03,1.35;97' blender -b --python stud.py -- s3.png
+
+## BANNER v3 (02.01, kullanıcı 'daha kaliteli olabilir') = GÜNCEL
+harf.py (3B harfler) + sr (Mixkit 10150 karesi x4, realesr-general-x4v3) + Poly Haven kloppenheim_06_puresky (CC0) -> banner3.py -> out/banner_2560x1440.jpg. Girdiler out/v3/. kimlik.py artık sadece profil için.
+Kanal adı: YUFFLO, adres @yufflo. Açıklama metni: kanal_aciklama.txt
