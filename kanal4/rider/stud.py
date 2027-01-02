@@ -73,10 +73,10 @@ if E('DUNYA'):   # küçük dünya + gideceği yerler
         for a_ in range(N_):
             x0=-2.1+4.2*a_/N_; x1=x0+4.2/N_; zf=lambda x: .55+1.22*(abs(x)/.95)**2 if abs(x)<.95 else max(.5,1.77-1.15*(abs(x)-.95)); z0,z1=zf(x0),zf(x1); dx,dz=x1-x0,z1-z0; bmesh.ops.create_cube(bm,size=1,matrix=Matrix.Translation(((x0+x1)/2,q,(z0+z1)/2))@Matrix.Rotation(-math.atan2(dz,dx),4,'Y')@Matrix.Diagonal((math.hypot(dx,dz)*1.1,.026,.026,1)))
             if a_%3==0: bmesh.ops.create_cube(bm,size=1,matrix=Matrix.Translation((x0,q,(z0+.48)/2))@Matrix.Diagonal((.009,.009,max(.01,z0-.48),1)))
-    o=ekle('gg',bm,mlz('ggk',(.62,.085,.035),.5)); gx_,gy_=eval(E('P5','(3.25,-2.6)')); o.location=(gx_,gy_,ZY-.72); o.rotation_euler=(0,0,math.radians(-10))
+    o=ekle('gg',bm,mlz('ggk',(.62,.085,.035),.5)); gx_,gy_=eval(E('P5','(3.25,-2.6)')); o.location=(gx_,gy_,ZY-1.04); o.rotation_euler=(0,0,math.radians(-10))
     # bulutlar
     rb=np.random.default_rng(3); BU=mlz('bulut',(.93,.95,.98),.9); BU.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=.3
-    for cx,cy,cz,b in eval(E('BUL_','((-4.3,-5.5,3.5,.9),(4.6,-6,3.7,1.0),(.6,-7,4.6,.8),(-5.6,-6,1.9,.7),(6.0,-6,1.7,.7))')):
+    for cx,cy,cz,b in eval(E('BUL_','((-4.3,-5.5,3.5,.9),(4.6,-6,3.7,1.0),(.6,-7,4.6,.8),(-5.6,-6,1.9,.7),(7.1,-6,2.0,.7))')):
         bm=bmesh.new()
         for q in range(15): u_=rb.uniform(-1,1); r=b*(.42*(1-.55*abs(u_))+.10*rb.random()); bmesh.ops.create_icosphere(bm,subdivisions=4,radius=r,matrix=Matrix.Translation((cx+u_*b*1.25,cy+rb.uniform(-.25,.25)*b,cz+r*.55+rb.uniform(0,.12)*b)))
         o=ekle('bulut',bm,BU,False); q=o.modifiers.new('r','REMESH'); q.mode='VOXEL'; q.voxel_size=.05*b; q.use_smooth_shade=True; q=o.modifiers.new('y','SMOOTH'); q.iterations=8
