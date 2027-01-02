@@ -35,19 +35,23 @@ def canta():   # kırmızı sırt çantası: gövde + ön cep + kapak + fermuar 
     Yc=arka-.075; kutu((0,Yc,.43),(.31,.17,.42),.055,KU,.12); kutu((0,Yc-.09,.345),(.23,.08,.20),.032,KU); kutu((0,Yc-.045,.60),(.27,.14,.10),.040,KO,.10); kutu((0,Yc-.118,.57),(.035,.012,.13),.005,DR); kutu((0,Yc-.126,.525),(.028,.008,.022),.003,MT)
     for s_ in(1,-1):
         yol=[]; no=[]
-        for a in np.linspace(math.radians(205),math.radians(-28),60):   # arkadan omuz üstünden göğse, yan alta
-            w=max(0,math.radians(40)-a)/math.radians(68); x=s_*(.088+.045*w**1.5); mer=V((x,-.13,.40)); d=V((0,math.cos(a),math.sin(a))); h=bv.ray_cast(mer+d*.7,-d)
-            if h[0] is None: continue
-            yol.append(h[0]+d*.0075); no.append(d)
-        for _ in range(4): yol=[yol[0]]+[(yol[i-1]+yol[i]*2+yol[i+1])/4 for i in range(1,len(yol)-1)]+[yol[-1]]
+        for a in np.linspace(math.radians(205),math.radians(8),46):   # arkadan omuz üstünden göğse
+            w=max(0,math.radians(45)-a)/math.radians(60); x=s_*(.090+.020*w); mer=V((x,-.13,.42)); d=V((0,math.cos(a),math.sin(a))); h=bv.ray_cast(mer+d*.7,-d)
+            if h[0] is not None: yol.append(h[0]+d*.0085); no.append(d)
+        zb=yol[-1].z; toka=len(yol)-1
+        for q in range(1,41):                                             # göğüsten yana, koltuk altından çantanın altına
+            t=q/40; fi=math.radians(34+128*t**.9); z=zb-(zb-.245)*(1-(1-t)**1.7); mer=V((0,-.17,z)); d=V((s_*math.sin(fi),math.cos(fi),0)); h=bv.ray_cast(mer,d)
+            if h[0] is not None and h[3]<.34: yol.append(h[0]+d*.0125); no.append(d)
+        son_=V((s_*.11,Yc+.05,.255)); yol.append(son_); no.append(no[-1])
+        for _ in range(7): yol=[yol[0]]+[(yol[i-1]+yol[i]*2+yol[i+1])/4 for i in range(1,len(yol)-1)]+[yol[-1]]
         v=[];f=[];ns=12
         for i,pp in enumerate(yol):
             tg=(yol[min(i+1,len(yol)-1)]-yol[max(0,i-1)]).normalized(); y_=tg.cross(no[i]).normalized(); d=y_.cross(tg)
-            for q in range(ns): a=2*math.pi*q/ns; c_,s2=math.cos(a),math.sin(a); v.append(pp+y_*math.copysign(abs(c_)**.5,c_)*.024+d*math.copysign(abs(s2)**.7,s2)*.0075)
+            for q in range(ns): a=2*math.pi*q/ns; c_,s2=math.cos(a),math.sin(a); v.append(pp+y_*math.copysign(abs(c_)**.5,c_)*(.024-.008*min(1,max(0,i-toka)/6))+d*math.copysign(abs(s2)**.7,s2)*.0075)
         for i in range(len(yol)-1):
             for q in range(ns): f.append((i*ns+q,i*ns+(q+1)%ns,(i+1)*ns+(q+1)%ns,(i+1)*ns+q))
         me=bpy.data.meshes.new('aski'); me.from_pydata(v,[],f); me.materials.append(KU); me.polygons.foreach_set('use_smooth',[True]*len(f)); o=bpy.data.objects.new('rd_aski',me); S.collection.objects.link(o); o.parent=K
-        i=int(len(yol)*.86); o=kutu(yol[i]+no[i]*.007,(.056,.010,.026),.004,MT); o.rotation_euler=(-.1,0,0)
+        i=toka; o=kutu(yol[i]+no[i]*.007,(.056,.010,.026),.004,MT); o.rotation_euler=(-.1,0,0)
 canta()
 if E('DOL'):   # dolgu ışığı: kamera yanında yumuşak pano (gözde parıltı)
     y_,g_=E('DOL').split(';'); l=bpy.data.lights.new('dolgu','AREA'); l.energy=float(g_); l.size=.55; l.color=(1,.95,.88); o=bpy.data.objects.new('dolgu',l); S.collection.objects.link(o); o.parent=K; o.location=V(eval(y_)); o.rotation_euler=(V((0,-.1,.75))-o.location).to_track_quat('-Z','Y').to_euler()
