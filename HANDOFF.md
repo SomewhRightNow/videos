@@ -473,3 +473,4 @@ Ne: genel (sadece futbol değil) YouTube niş araştırma paneli; 9 dil, 506 ni�
 - 02.01 EYFEL: kullanıcı başa tek cümle ses istedi; 4 örnek gönderildi (Rupert/Wyatt/Jett a + Rupert b), seçim bekliyor. Kod+ses kanal4/swing1/ses. Yükleme saati önerisi 19:00 TR; 'yükle' bekliyor. Sesli dosya seçilince up-eyfel'e konacak.
 - 02.01 EYFEL SES SEÇİLDİ: Ses 2 (Wyatt), cümle 'You're on a swing on the Eiffel Tower. At what height do you close your eyes?' -> up-eyfel/eyfel_2K.mp4 SON HAL. 'yükle' bekliyor.
 - 02.01 EYFEL CÜMLE DEĞİŞTİ (kullanıcı): 'If you were on a swing on the Eiffel Tower, at what height would you close your eyes?' (Ses 2) -> up-eyfel SON HAL; başlık da aynı soru (meta.py).
+- 02.01 EYFEL IG KAPAĞI: kullanıcı 'daha prof' dedi -> kanal4/swing1/kapak3.py (yazı öznenin arkasında, Anton font, kontursuz, sinema renkleri). Sonraki kapaklarda bu stil örnek alınabilir.
