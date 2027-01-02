@@ -19,3 +19,6 @@ Ana dil en; tr, es, pt, de, fr, hi, id, ja, ar (kanal_dil.py / .json). API: önc
 - Eyfel (a5PaKsEBSDk): IFADE=saskin, ağzı açık kameraya bakış, gövde düz -> out/v3/kapak_yuf.png
 - Burj Khalifa: IFADE=sevinc, sağ el işaret parmağı yukarı, yukarı bakış -> out/v3/kapak_yuf_isaret.png
 - Sırada hazır: IFADE=korku + iki el yanakta (ayakta.py KOL 'w':(.165,.16,+.04)). Sonrakiler: el sallama, gözünü kapatma, aşağı bakma, kameraya avuç açma.
+
+## Ses (kullanıcı 02.01.2027: 'ses 1')
+Yufflo = Zonos3 'Jett', tohum 7, +3 yarım ton (`ses_dene.py Jett:7:3`, örnek out/v3/ses_1.wav, ~295 Hz). Her videonun açılış sorusunu kendi ağzından bu sesle sorar. Başka ses kullanılmaz.
