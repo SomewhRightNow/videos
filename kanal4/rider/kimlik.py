@@ -7,14 +7,14 @@ def isima(a,e=.72,s=60,g=.35): b=cv2.GaussianBlur(np.clip(a-e,0,1)/(1-e),(0,0),s
 bg=np.asarray(Image.open(G+'a_banner.png').convert('RGB').resize((W,H),Image.LANCZOS)); yy,xx=np.mgrid[0:H,0:W].astype('f4'); ot=Image.open(G+'s3.png').convert('RGBA')
 def yerlestir(zem,o,x,y,oran):
     o=o.resize((round(o.width*oran),round(o.height*oran)),Image.LANCZOS); t=np.zeros((*zem.shape[:2],4),'f4'); oa=np.asarray(o).astype('f4')/255; oa[...,:3]=renk(oa[...,:3]*255,.55); h,w=zem.shape[:2]; x0,y0=max(0,x),max(0,y); x1,y1=min(w,x+o.width),min(h,y+o.height); t[y0:y1,x0:x1]=oa[y0-y:y1-y,x0-x:x1-x]; return zem*(1-t[...,3:])+t[...,:3]*t[...,3:]
-B=cv2.GaussianBlur(renk(bg),(0,0),1.6); sol=np.clip(1-(xx-420)/900,0,1); B*=(1-.50*sol*sol*(3-2*sol))[...,None]*np.array([.92,.97,1.05],'f4')**sol[...,None]; B*=(1-.35*np.clip((yy-980)/460,0,1))[...,None]; B=isima(B)
+B=cv2.GaussianBlur(renk(bg),(0,0),1.6); sol=np.clip(1-(xx-100)/1500,0,1); B*=(1-.42*sol*sol*(3-2*sol))[...,None]*np.array([.92,.97,1.05],'f4')**sol[...,None]; B*=(1-.35*np.clip((yy-980)/460,0,1))[...,None]; B=isima(B)
 ok=1040/ot.height*1.0; B=yerlestir(B,ot,round(1735-ot.width*ok/2),H-round(ot.height*ok)+30,ok); B=np.clip(B,0,1)
 rg=np.random.default_rng(1); B+=(rg.normal(0,1,(H,W,1))*.010).astype('f4'); B=Image.fromarray((np.clip(B,0,1)*255).astype('u1'))
 sx,sy=(W-1546)//2,(H-423)//2; f1=ImageFont.truetype(F+'Anton-Regular.ttf',236); f2=ImageFont.truetype(F+'Outfit-Bold.ttf',50)
 AD,ALT=os.environ.get('AD','OTTO'),os.environ.get('ALT','WENT THERE'); M=Image.new('L',(W,H),0); d=ImageDraw.Draw(M); x0=sx+40; b=f1.getbbox(AD); bw=b[2]-b[0]; bh=b[3]-b[1]; y1=sy+62; d.text((x0-b[0],y1-b[1]),AD,font=f1,fill=255); cw=[d.textlength(c,font=f2) for c in ALT]; ar=(bw-sum(cw))/(len(ALT)-1); x=x0; y2=y1+bh+46
 for c,w in zip(ALT,cw): d.text((x,y2),c,font=f2,fill=255); x+=w+ar
 B.paste((4,10,24),(0,5),M.filter(ImageFilter.GaussianBlur(16)).point(lambda v:int(v*.55))); B.paste((255,252,246),(0,0),M); print('harf aralığı',round(ar,1)); B.save(C+'banner_2560x1440.png'); t=B.crop((sx,sy,sx+1546,sy+423)); t.save(C+'telefon.jpg',quality=92)
-n=800; P=cv2.resize(renk(bg)[40:900,830:1690],(n,n)); P=cv2.GaussianBlur(P,(0,0),14); P=isima(P,.7,50,.3)*np.array([.90,.93,1.],'f4'); o2=ot; k=n/(o2.height*.60); P=yerlestir(P,o2,round(n/2-o2.width*k/2),round(-o2.height*k*.005),k); d2=np.hypot(*(np.mgrid[0:n,0:n]/n-.5)); P*=(1-.35*np.clip((d2-.33)/.25,0,1))[...,None]; P=Image.fromarray((np.clip(P,0,1)*255).astype('u1')); P.save(C+'profil_800.png')
+n=800; P=cv2.resize(renk(bg)[40:900,830:1690],(n,n)); P=cv2.GaussianBlur(P,(0,0),14); v=np.clip((np.mgrid[0:n,0:n][0]/n),0,1)[...,None]; P=P*.25+.75*(np.array([.07,.17,.31])*(1-v)+np.array([.93,.47,.17])*v); P=P.astype('f4'); o2=ot; k=n/(o2.height*.52); P=yerlestir(P,o2,round(n/2-o2.width*k/2),round(o2.height*k*.012),k); d2=np.hypot(*(np.mgrid[0:n,0:n]/n-.5)); P*=(1-.35*np.clip((d2-.33)/.25,0,1))[...,None]; P=Image.fromarray((np.clip(P,0,1)*255).astype('u1')); P.save(C+'profil_800.png')
 m=Image.new('L',(n,n),0); ImageDraw.Draw(m).ellipse((0,0,n-1,n-1),fill=255); o=Image.new('RGB',(1600,900),(15,15,15)); o.paste(t.resize((1600,438)),(0,0)); pr=Image.new('RGB',(n,n),(15,15,15)); pr.paste(P,(0,0),m); xx=40
 for k in(400,160,88,48): o.paste(pr.resize((k,k),Image.LANCZOS),(xx,470)); xx+=k+40
 o.paste(B.resize((680,382)),(900,480)); o.save(G+'k.jpg',quality=92)
