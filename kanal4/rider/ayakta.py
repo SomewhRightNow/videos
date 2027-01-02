@@ -1,7 +1,7 @@
 """Binici: MPFB2 insan (CC0) + kumaş simülasyonlu kot + örgü kazak + zinciri tutan eller. Çıktı: binici.npz (diz döngüsü, her karede kumaş) ve binici.blend (sabit parçalar).
 BLENDER_USER_RESOURCES=/dev/shm/film12/bl blender -b --addons bl_ext.user_default.mpfb --python binici.py"""
 import os,sys,bpy,math,numpy as np,bmesh,time,re; sys.path[:0]=['/home/user/Filmler/_engine/tools','/home/user/Filmler/kanal4/swing1']; from insan import insan; from mathutils import Matrix as M,Vector as V
-T0=time.time(); say=lambda *a:print('BIN',*a,round(time.time()-T0,1),flush=True); f32=np.float32; R_='/dev/shm/swing2/ayakta/'; ZX=.33
+T0=time.time(); say=lambda *a:print('BIN',*a,round(time.time()-T0,1),flush=True); f32=np.float32; R_=os.environ.get('CIKK','/dev/shm/swing2/ayakta/'); ZX=.33
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb'); SC=bpy.context.scene; vl=bpy.context.view_layer
 h,ar=insan(1.,.52,.55,.45); vl.update(); next(m for m in h.modifiers if m.type=='MASK').show_viewport=False; B=ar.pose.bones
 def al(o,fl=f32): dg=bpy.context.evaluated_depsgraph_get(); dg.update(); e=o.evaluated_get(dg); me=e.to_mesh(); a=np.empty(len(me.vertices)*3,f32); me.vertices.foreach_get('co',a); e.to_mesh_clear(); return a.reshape(-1,3)
@@ -12,6 +12,8 @@ def don(b,Rt): pb=B[b]; q=pb.head.copy(); pb.matrix=M.Translation(q)@Rt.to_4x4()
 def d(b,a,e): don(b,M.Rotation(math.radians(a),3,e))
 def nisan(b,uc,hed): v0=(uc()-B[b].head).normalized(); don(b,v0.rotation_difference((hed-B[b].head).normalized()).to_matrix())
 PARM=eval(os.environ.get('PARM','(48,62,42)')); LEAN=0.
+# KOL='{"L":{"w":(x,ileri,yukari),"F":parmak yönü,"K":işaret parmağı yanı,"p":{"2":(..)}}}' ; x: +dışa, y: -öne ; vermezsen eski duruş (el askıda)
+KOLP=eval(os.environ.get('KOL','{}'))
 def govde():
     d('neck01',0,'X')
     for s,g in (('L',1),('R',-1)): d('upperleg01.'+s,g*-3,'Y')
@@ -23,14 +25,14 @@ def diz(b):
             B[n].matrix_basis=SON[n].copy()
         vl.update(); d('lowerleg01.'+s,2,'X')
 def kol(s,g):
-    hy=B['upperleg01.L'].head.y; Sh=B['upperarm01.'+s].head; W=V((g*float(os.environ.get('WX','.165')),Sh.y-float(os.environ.get('WY','.27')),Sh.z-float(os.environ.get('WZ','.17')))); u='upperarm01.'+s; l='lowerarm01.'+s; w='wrist.'+s; S=B[u].head.copy(); a=(B[l].head-S).length; c=(B[w].head-B[l].head).length; D=W-S; dd=min(D.length,a+c-.01); D.normalize(); x=(a*a-c*c+dd*dd)/2/dd; y=math.sqrt(max(0,a*a-x*x)); yon=V((g*.75,.15,-1)); yon=(yon-D*yon.dot(D)).normalized(); dir=S+D*x+yon*y
+    hy=B['upperleg01.L'].head.y; Sh=B['upperarm01.'+s].head; W=V((g*float(os.environ.get('WX','.165')),Sh.y-float(os.environ.get('WY','.27')),Sh.z-float(os.environ.get('WZ','.17')))); P_=KOLP.get(s); W=V((g*P_['w'][0],Sh.y-P_['w'][1],Sh.z+P_['w'][2])) if P_ else W; u='upperarm01.'+s; l='lowerarm01.'+s; w='wrist.'+s; S=B[u].head.copy(); a=(B[l].head-S).length; c=(B[w].head-B[l].head).length; D=W-S; dd=min(D.length,a+c-.01); D.normalize(); x=(a*a-c*c+dd*dd)/2/dd; y=math.sqrt(max(0,a*a-x*x)); yon=V((g*.75,.15,-1)); yon=(yon-D*yon.dot(D)).normalized(); dir=S+D*x+yon*y
     nisan(u,lambda:B[l].head.copy(),dir); nisan(l,lambda:B[w].head.copy(),W)
-    FF=(B['finger3-1.'+s].head-B[w].head).normalized(); KK=(B['finger2-1.'+s].head-B['finger5-1.'+s].head); KK=(KK-FF*KK.dot(FF)).normalized(); hF=V((-g*.80,-.50,.30)).normalized(); hK=V((-g*.25,.10,1)); hK=(hK-hF*hK.dot(hF)).normalized()
+    FF=(B['finger3-1.'+s].head-B[w].head).normalized(); KK=(B['finger2-1.'+s].head-B['finger5-1.'+s].head); KK=(KK-FF*KK.dot(FF)).normalized(); hF=V((-g*.80,-.50,.30)).normalized(); hK=V((-g*.25,.10,1)); hF,hK=(V((g*P_['F'][0],*P_['F'][1:])).normalized(),V((g*P_['K'][0],*P_['K'][1:]))) if P_ else (hF,hK); hK=(hK-hF*hK.dot(hF)).normalized()
     A=M((FF,KK,FF.cross(KK))).transposed(); Z=M((hF,hK,hF.cross(hK))).transposed(); Rt=Z@A.transposed()
     q=Rt.to_quaternion(); ek=(B[w].head-B[l].head).normalized(); bur=2*math.atan2(V((q.x,q.y,q.z)).dot(ek),q.w); bur=(bur+math.pi)%(2*math.pi)-math.pi; don('lowerarm02.'+s,M.Rotation(bur*.6,3,ek)); FF=(B['finger3-1.'+s].head-B[w].head).normalized(); KK=(B['finger2-1.'+s].head-B['finger5-1.'+s].head); KK=(KK-FF*KK.dot(FF)).normalized(); A=M((FF,KK,FF.cross(KK))).transposed(); don(w,Z@A.transposed())
     for p in '2345':                                                  # parmaklar zinciri kavrar (düşey eksen etrafında içe)
-        for j,an in zip('123',PARM): don(f'finger{p}-{j}.{s}',M.Rotation(math.radians(-an*g),3,hK))
-    for j,an in zip('123',(8,26,30)): don(f'finger1-{j}.{s}',M.Rotation(math.radians(-an*g),3,(hK*.75+hF*.5).normalized()))
+        for j,an in zip('123',(P_['p'].get(p,PARM) if P_ else PARM)): don(f'finger{p}-{j}.{s}',M.Rotation(math.radians(-an*g),3,hK))
+    for j,an in zip('123',(P_['p'].get('1',(8,26,30)) if P_ else (8,26,30))): don(f'finger1-{j}.{s}',M.Rotation(math.radians(-an*g),3,(hK*.75+hF*.5).normalized()))
     SON['el'+s]=(W[:],)
 govde(); [kol(s,g) for s,g in(('L',1),('R',-1))]; diz(0.); P0=al(h); hip=B['upperleg01.L'].head.copy(); O=np.array([0,hip.y-.05,0.])   # koltuk ortası K: (0,.05,-.0075)
 def K_(X): X=(np.asarray(X,np.float64)-O); return np.stack([-X[...,0],-X[...,1]+.05,X[...,2]],-1).astype(f32)

@@ -6,7 +6,7 @@ def al(p,ad):
     with bpy.data.libraries.load(p) as (a,b): b.objects=[o for o in a.objects if o in ad]; b.materials=[m for m in a.materials if m in('kazak2','kot','ten2','corap2','phong1SG')]
     for o in b.objects: S.collection.objects.link(o); o.parent=K; o.matrix_parent_inverse=Matrix()
     return {o.name.split('.')[0] if o.name!='ayk.001' else o.name:o for o in b.objects},{m.name.split('.')[0]:m for m in b.materials}
-OB,MT=al('/dev/shm/swing2/sahne.blend',('ayk','ayk.001')); AYK=list(OB.values()); OB,_=al(AY_+'binici.blend',('bn_el','bn_kazak','bn_bilek')); UST=OB['bn_kazak']
+OB,MT=al('/dev/shm/swing2/sahne.blend',('ayk','ayk.001')); AYK=list(OB.values()); OB,_=al(E('GOVDE',AY_+'binici.blend'),('bn_el','bn_kazak','bn_bilek')); UST=OB['bn_kazak']
 for n,m in(('bn_el','ten2'),('bn_kazak','kazak2'),('bn_bilek','corap2')): OB[n].data.materials.clear(); OB[n].data.materials.append(MT[m])
 def co(o,x=None):
     if x is None: a=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',a); return a.reshape(-1,3)
@@ -50,6 +50,10 @@ def ifade(ad):   # yüz ifadesi: 'saskin' (ağız açık, kaş kalkık), 'korku'
         if o.name.startswith('rd_kas'): q=co(o); q[:,2]+=kas-.004*(np.abs(q[:,0])/.07)*(1 if ad!='korku' else 2.2); q[:,1]-=.0035; co(o,q)
     print('IFADE',ad,[o.name for o in bpy.data.objects if o.name.startswith('rd_')])
 if E('IFADE'): ifade(E('IFADE'))
+if E('GOZ'):   # bakış: 'sağa,yukarı' derece
+    gx,gy=[math.radians(float(q)) for q in E('GOZ').split(',')]
+    for o in bpy.data.objects:
+        if o.name.startswith('rd_goz'): o.rotation_euler=(o.rotation_euler[0]+gy,0,o.rotation_euler[2]+gx)
 b_=next(n for n in KZM.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); i_=b_.inputs['Base Color']
 if i_.links: f0=i_.links[0].from_socket; mu=KZM.node_tree.nodes.new('ShaderNodeVectorMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=(1.45,1.22,.88); KZM.node_tree.links.new(f0,mu.inputs[0]); KZM.node_tree.links.new(mu.outputs[0],i_)
 if E('DUNYA'):   # küçük dünya + gideceği yerler
