@@ -10,7 +10,7 @@ T=nes('rd_ten',D['v'],D['f'],TN); col=T.data.color_attributes.new('yz','FLOAT_CO
 m=T.modifiers.new('y','SMOOTH'); m.factor=.5; m.iterations=3
 # göz: iris çukuru + parlak kornea
 AK,nt,b=mal('rd_gozak',(.9,.9,.88),.10,Coat_Weight=1.,Coat_Roughness=.01); N=nt.nodes.new; L=nt.links.new; tc=N('ShaderNodeTexCoord'); se=N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'],se.inputs[0]); mr=N('ShaderNodeMath'); mr.operation='ARCCOSINE'; L(se.outputs[1],mr.inputs[0]); ra=N('ShaderNodeValToRGB'); L(mr.outputs[0],ra.inputs[0]); E_=ra.color_ramp.elements; E_[0].position=0; E_[0].color=(.002,.002,.003,1); E_[1].position=1; E_[1].color=(.86,.83,.80,1)
-for p_,q in((.235,(.002,.002,.003)),(.255,(.42,.40,.10)),(.37,(.16,.62,.44)),(.47,(.05,.38,.34)),(.535,(.008,.05,.06)),(.565,(.70,.68,.66)),(.605,(.90,.88,.85))): e_=E_.new(p_); e_.color=(*q,1)
+for p_,q in((.235,(.002,.002,.003)),(.255,(.30,.50,.42)),(.37,(.16,.52,.66)),(.48,(.05,.28,.46)),(.555,(.008,.035,.08)),(.585,(.70,.68,.66)),(.625,(.90,.88,.85))): e_=E_.new(p_); e_.color=(*q,1)
 # ışınsal lif + alttan aydınlanan iris
 at2=N('ShaderNodeMath'); at2.operation='ARCTAN2'; L(se.outputs[0],at2.inputs[0]); L(se.outputs[2],at2.inputs[1]); n=N('ShaderNodeTexNoise'); n.noise_dimensions='1D'; n.inputs['Scale'].default_value=16; n.inputs['Detail'].default_value=3; L(at2.outputs[0],n.inputs['W']); mp=N('ShaderNodeMapRange'); mp.inputs[1].default_value=.3; mp.inputs[2].default_value=.7; mp.inputs[3].default_value=.72; mp.inputs[4].default_value=1.25; L(n.outputs[0],mp.inputs[0]); alt=N('ShaderNodeMapRange'); alt.inputs[1].default_value=.45; alt.inputs[2].default_value=-.45; alt.inputs[3].default_value=.55; alt.inputs[4].default_value=1.55; L(se.outputs[2],alt.inputs[0]); ca=N('ShaderNodeMath'); ca.operation='MULTIPLY'; L(mp.outputs[0],ca.inputs[0]); L(alt.outputs[0],ca.inputs[1]); ak=N('ShaderNodeMath'); ak.operation='GREATER_THAN'; ak.inputs[1].default_value=.60; L(mr.outputs[0],ak.inputs[0]); sc=N('ShaderNodeMix'); sc.data_type='FLOAT'; L(ak.outputs[0],sc.inputs['Factor']); L(ca.outputs[0],sc.inputs[2]); sc.inputs[3].default_value=1; vm=N('ShaderNodeVectorMath'); vm.operation='SCALE'; L(ra.outputs[0],vm.inputs[0]); L(sc.outputs[0],vm.inputs['Scale']); L(vm.outputs[0],b.inputs['Base Color'])
 for s in(1,-1):
@@ -26,7 +26,7 @@ for s in(1,-1):
         for q in range(4): f.append((b0+i*4+q,b0+i*4+(q+1)%4,b0+i*4+4+(q+1)%4,b0+i*4+4+q))
 nes('rd_kirpik',v,f,KR)
 # saç
-SA,nt,b=mal('rd_sac',(.2,.08,.03),.30,Specular_IOR_Level=.55,Coat_Weight=.25,Coat_Roughness=.25); N=nt.nodes.new; L=nt.links.new; uv=N('ShaderNodeUVMap'); uv.uv_map='uv'; mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(22,.35,1); L(uv.outputs[0],mp.inputs[0]); n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1; n.inputs['Detail'].default_value=2.5; n.noise_dimensions='2D'; L(mp.outputs[0],n.inputs['Vector']); ra=N('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].position=.33; e[1].position=.70; e[0].color=(.36,.165,.030,1); e[1].color=(.88,.53,.135,1); L(n.outputs[0],ra.inputs[0]); L(ra.outputs[0],b.inputs['Base Color']); d=N('ShaderNodeBump'); d.inputs['Distance'].default_value=.0013; d.inputs['Strength'].default_value=.75; L(n.outputs[0],d.inputs['Height']); L(d.outputs[0],b.inputs['Normal'])
+SA,nt,b=mal('rd_sac',(.2,.08,.03),.30,Specular_IOR_Level=.55,Coat_Weight=.25,Coat_Roughness=.25); N=nt.nodes.new; L=nt.links.new; uv=N('ShaderNodeUVMap'); uv.uv_map='uv'; mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(13,.30,1); L(uv.outputs[0],mp.inputs[0]); n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1; n.inputs['Detail'].default_value=2.5; n.noise_dimensions='2D'; L(mp.outputs[0],n.inputs['Vector']); ra=N('ShaderNodeValToRGB'); e=ra.color_ramp.elements; e[0].position=.33; e[1].position=.70; e[0].color=(.50,.25,.035,1); e[1].color=(.92,.58,.13,1); L(n.outputs[0],ra.inputs[0]); L(ra.outputs[0],b.inputs['Base Color']); d=N('ShaderNodeBump'); d.inputs['Distance'].default_value=.0013; d.inputs['Strength'].default_value=.55; L(n.outputs[0],d.inputs['Height']); L(d.outputs[0],b.inputs['Normal'])
 C=V((0,-.014,.040)); R=(.1035,.1085,.0985)
 def yz(az,po,h):                                                       # az: 0=ön, +=karakterin +x yanı ; po: tepeden açı ; h: kafa üstü yükseklik
     d=V((math.sin(po)*math.sin(az),math.sin(po)*math.cos(az),math.cos(po))); return C+V((d.x*(R[0]+h),d.y*(R[1]+h),d.z*(R[2]+h)))
@@ -44,25 +44,27 @@ def tutam(az0,po0,az1,po1,gen,kal,lift=.018,uc=.020,kiv=.0,tab=.006,nk=34,ns=20,
     for q in range(nk-1):
         for s in range(ns): s2=(s+1)%ns; fS.append((b0+q*ns+s,b0+q*ns+s2,b0+(q+1)*ns+s2,b0+(q+1)*ns+s))
 r_=lambda a:float(rng.uniform(-a,a))
-# ense ve yan: üç kat, aşağı akar, uçlar dışa kalkar
-for kat,(po0,sn,adet,gen) in enumerate(((70,1.0,13,.024),(42,.86,12,.026),(12,.66,12,.027))):
-    for i in range(adet):
-        az=62+236*(i+.5)/adet+r_(5)+kat*6; yan=min(abs(az-90),abs(az-270)); son=(132 if yan>38 else (100 if yan>20 else 92))*sn+ (26 if kat==0 and yan<=20 else 0)*0+r_(5); yon=1 if az<180 else -1
-        tutam(az-yon*12,po0,az+yon*r_(5),son,gen*1.10*(1+r_(.12)),.0105,lift=.008+.007*kat,uc=.024+.014*rng.random(),kiv=yon*-rng.uniform(4,16),tab=.002+.0045*kat)
-# tepe döngüsünden öne: sağa yatan büyük perçem (karakterin soluna süpürülür), alın açık
-for az0,po0,az1,po1,g,k,li,uc,kv,ta in((-150,10,-58,76,.026,.011,.022,.016,-14,.008),(-120,8,-44,72,.027,.012,.026,.018,-16,.011),(40,16,64,80,.025,.011,.018,.016,14,.008),
-    (-34,30,-38,69,.024,.011,.020,.020,-16,.006),(-30,34,8,62,.024,.011,.022,.022,22,.007),(-38,22,30,64,.028,.013,.030,.022,24,.010),(-40,14,48,67,.029,.013,.034,.024,22,.013),(-34,40,-10,60,.019,.009,.016,.018,-22,.008),
-    (-60,8,62,58,.027,.012,.030,.020,20,.016),(-95,12,44,50,.027,.012,.030,.020,18,.020),(-70,26,26,50,.024,.011,.026,.016,20,.014),(150,10,70,56,.026,.012,.022,.018,10,.016),(-10,42,16,74,.0105,.006,.012,.014,18,.010),(-26,44,-16,72,.0095,.0055,.010,.012,-20,.009),(8,46,34,73,.0100,.006,.010,.014,16,.009)): tutam(az0,po0,az1,po1,g,k,lift=li,uc=uc,kiv=kv,tab=ta)
-for az0,po0,az1,po1,g,k,li,uc,kv,ta in((24,24,60,84,.025,.012,.022,.040,26,.018),(-28,22,-60,86,.025,.012,.022,.042,-26,.018),(60,24,92,80,.026,.012,.020,.044,18,.020),(-64,24,-94,82,.026,.012,.020,.044,-18,.020),(100,26,122,92,.026,.012,.018,.044,14,.019),(-102,26,-124,94,.026,.012,.018,.044,-14,.019),
-    (20,34,46,79,.017,.009,.014,.026,24,.013),(-22,36,-44,80,.017,.009,.014,.026,-26,.012)): tutam(az0,po0,az1,po1,g,k,lift=li,uc=uc,kiv=kv,tab=ta)
-tutam(170,6,10,30,.012,.006,lift=.030,uc=.040,kiv=40,tab=.016); tutam(-170,8,-70,34,.011,.006,lift=.022,uc=.034,kiv=-30,tab=.014)      # asi tutamlar
-for s in(1,-1): tutam(s*80,62,s*78,101,.013,.006,lift=.005,uc=.004,kiv=0,tab=.001); tutam(s*92,66,s*96,97,.012,.006,lift=.006,uc=.008,kiv=s*-6,tab=.002)   # favori
+# çocuksu kabarık kesim: önden hafif yana kaçık ayrım; iki yana dökülen iri tutamlar, uçlar dışa kıvrık; üç kat
+for s in(1,-1):
+    for kat,(po0,gen,tab,li,uc,L_) in enumerate(((34,.027,.002,.008,.026,((40,80),(62,90),(84,97),(106,104),(128,112),(150,118),(172,120))),(22,.029,.009,.014,.036,((36,68),(54,80),(77,89),(100,95),(124,101),(150,106),(174,108))),(12,.030,.017,.020,.042,((50,58),(78,70),(110,78),(142,84),(170,86))))):
+        for a1,p1 in L_:
+            a1=a1+r_(4)+(3 if s>0 else -2); p1=p1+r_(4); tutam(s*max(10,min(165,.62*a1))-3,po0,s*a1,p1,gen*(1+r_(.10)),.0125,lift=li,uc=uc*rng.uniform(.85,1.2),kiv=s*rng.uniform(8,18)*(1 if a1<120 else -.4),tab=tab)
+    tutam(s*6-3,26,s*30-2,63,.022,.011,lift=.016,uc=.022,kiv=s*20,tab=.012)
+tutam(-20,14,14,50,.021,.011,lift=.020,uc=.016,kiv=16,tab=.019)
+# tepede asi tutam: kalkıp öne kıvrılır
+n0=len(vS); kv=[V((-.004,-.030,.138)),V((-.010,-.036,.158)),V((-.020,-.034,.176)),V((-.036,-.024,.187)),V((-.053,-.012,.186)),V((-.064,-.003,.176))]; nk,ns=30,20
+def bz(P_,t): P_=list(P_); [P_.__setitem__(slice(None),[a.lerp(b,t) for a,b in zip(P_,P_[1:])]) for _ in range(len(P_)-1)]; return P_[0]
+kv=[p+V((0,0,(.030+.001*i))) for i,p in enumerate(kv)]; yl=[bz(kv,q/(nk-1)) for q in range(nk)]
+for q,p in enumerate(yl):
+    t=q/(nk-1); tg=(yl[min(q+1,nk-1)]-yl[max(q-1,0)]).normalized(); yn=tg.cross(V((0,1,0))).normalized(); no=yn.cross(tg); g_=.0200*(.7+.3*math.sin(math.pi*min(1,t*1.6)))*max(0,1-max(0,(t-.45)/.55)**1.8)+.0003
+    for s in range(ns): a=2*math.pi*s/ns; vS.append(p+no*math.cos(a)*g_+yn*math.sin(a)*g_*.55); uS.append((7+.5*math.cos(a),t))
+fS+=[(n0+q*ns+s,n0+q*ns+(s+1)%ns,n0+(q+1)*ns+(s+1)%ns,n0+(q+1)*ns+s) for q in range(nk-1) for s in range(ns)]
 S_=nes('rd_sac',vS,fS,SA); ul=S_.data.uv_layers.new(name='uv'); li=np.empty(len(S_.data.loops),int); S_.data.loops.foreach_get('vertex_index',li); ul.data.foreach_set('uv',np.array(uS,f32)[li].ravel())
 # saç altı kabuk
 v=[];f=[];na,np_=72,30
 for i in range(np_+1):
     for j in range(na):
-        az=2*math.pi*j/na; d_=abs((math.degrees(az)+180)%360-180); sm=np.interp(d_,[0,35,55,72,88,104,125,180],[56,60,70,92,84,98,122,128]); v.append(yz(az,math.radians(sm*i/np_),.0022*min(1,(np_-i)/2)-.0006))
+        az=2*math.pi*j/na; d_=abs((math.degrees(az)+180)%360-180); sm=np.interp(d_,[0,14,35,55,72,88,104,125,180],[38,46,64,76,92,84,98,122,128]); v.append(yz(az,math.radians(sm*i/np_),.0022*min(1,(np_-i)/2)-.0006))
 for i in range(np_):
     for j in range(na): f.append((i*na+j,i*na+(j+1)%na,(i+1)*na+(j+1)%na,(i+1)*na+j))
 KB,_,_=mal('rd_kabuk',(.30,.14,.028),.5); nes('rd_kabuk',v,f,KB)
@@ -72,7 +74,7 @@ mk=(VV[:,1]>.03)&(np.abs(VV[:,2]-.039)<.022); Y_=VV[mk]
 def yy(x,z): d=(Y_[:,0]-x)**2+(Y_[:,2]-z)**2; i=np.argsort(d)[:12]; return float(Y_[i,1].max())
 for s in(1,-1):
     n_,ns=30,14; b0=len(vS); yol=[]
-    for i in range(n_): t=i/(n_-1); xx=.0165+.054*t; zz=.0385+.0085*math.sin(math.pi*min(1,t*.95)**.85)-.0035*t+(.0035 if s>0 else 0); yol.append(V((s*xx,yy(s*xx,zz)+.0005,zz)))
+    for i in range(n_): t=i/(n_-1); xx=.0165+.054*t; zz=.0410+.0045*math.sin(math.pi*min(1,t*.95)**.85)-.0045*t+(.0035 if s>0 else 0); yol.append(V((s*xx,yy(s*xx,zz)+.0005,zz)))
     for i,p in enumerate(yol):
         t=i/(n_-1); g_=(.0070*(1-.68*t**1.6))*min(1,(t+.04)/.10)**.5; tg=(yol[min(i+1,n_-1)]-yol[max(0,i-1)]).normalized(); no=V((s*.25*t,1,.1)).normalized(); up=no.cross(tg)*s; up=up if up.z>0 else -up
         for q in range(ns): a=2*math.pi*q/ns; vS.append(p+up*math.cos(a)*g_+no*math.sin(a)*.0034*(1-.5*t)); uS.append((s*3+math.cos(a)*.35+t*.5,t))
