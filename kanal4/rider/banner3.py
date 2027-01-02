@@ -1,6 +1,6 @@
 """YUFFLO banner v3 (film afişi): gök = Poly Haven kloppenheim_06 (CC0, 8K), bulut denizi = Mixkit 10150 x4 (sr), harfler = harf.py, yapılar = simge.py, Yufflo = s4.png. Çıktı out/banner_2560x1440.png + telefon.jpg"""
 import numpy as np,cv2,sys; from PIL import Image; from scipy.ndimage import gaussian_filter1d
-G='/dev/shm/swing2/'; BU='/dev/shm/bulut/'; C='/home/user/Filmler/kanal4/rider/out/'; W,H=2560,1440; SX,SY,SW,SH=507,508,1546,423; UF=768; GX,GY=1490,712
+G='/dev/shm/swing2/'; BU='/dev/shm/bulut/'; C='/home/user/Filmler/kanal4/rider/out/'; W,H=2560,1440; SX,SY,SW,SH=507,508,1546,423; UF=768; GX,GY=1400,700
 yy,xx=np.mgrid[0:H,0:W].astype('f4'); rg=np.random.default_rng(4); im=lambda p:cv2.cvtColor(cv2.imread(p),cv2.COLOR_BGR2RGB).astype('f4')/255; bl=lambda a,s:cv2.GaussianBlur(a.astype('f4'),(0,0),s)
 # gök: güneş GX,GY'de, düz mercek izdüşümü
 p=im(BU+'f/kloppenheim_06_puresky.jpg'); h,w=p.shape[:2]; a=p[int(.45*h):int(.505*h),int(.55*w):int(.66*w)]; s=bl(a[...,0]-a[...,2]*.9,9); iy,ix=np.unravel_index(s.argmax(),s.shape); su=ix+int(.55*w); f=1750.; lon=np.arctan((xx-GX)/f); lat=np.arctan((UF+6-yy)/np.hypot(f,xx-GX)); g=cv2.remap(p,(su+lon/(2*np.pi)*w).astype('f4'),np.clip(h*.497-lat/np.pi*h,0,h-1).astype('f4'),cv2.INTER_CUBIC); g=np.clip(g,0,1)
@@ -21,15 +21,14 @@ def koy(a,x,y,ton=(1,1,1),sis=0.,sar=0.,maske=None):   # a RGBA float; sis = uza
     B[ya:yb,xa:xb]=B[ya:yb,xa:xb]*(1-al)+c*al
 def oku(p,boy=None,en=None,kirp=True):
     a=Image.open(p).convert('RGBA'); a=a.crop(a.getchannel('A').point(lambda v:255*(v>12)).getbbox()) if kirp else a; k=boy/a.height if boy else en/a.width; a=a.resize((round(a.width*k),round(a.height*k)),Image.LANCZOS); return np.asarray(a).astype('f4')/255
-for ad,cx,tb,boy,ss in(('burj',2300,UF+56,330,.34),('piramit',1545,UF+50,112,.26),('eyfel',1385,UF+72,275,.16),('gg',170,UF+48,300,.42),): a=oku(f'{G}sm/{ad}.png',boy); koy(a,int(cx-a.shape[1]/2),tb-boy,(.60,.44,.46),ss,0,kes(tb-16,60,14,26))
-# logo (logo.py): gökte asılı film başlığı, yumuşak gölge
-a=oku(G+'logo.png',en=745); hx,hy=SX+22,SY+int((SH-a.shape[0])*.40); print('logo',a.shape[:2],hx+a.shape[1]); gl=np.zeros((H,W),'f4'); gl[hy:hy+a.shape[0],hx:hx+a.shape[1]]=a[...,3]; B*=(1-.45*bl(np.roll(gl,(12,-4),(0,1)),16)-.25*bl(gl,50))[...,None]; koy(a,hx,hy,(1.15,1.11,1.07),0,.05); glL=gl
+for ad,cx,tb,boy,ss in(('burj',1880,UF+56,305,.24),('piramit',1660,UF+52,128,.26),('gg',745,UF+50,215,.28),('eyfel',1040,UF+72,285,.16)): a=oku(f'{G}sm/{ad}.png',boy); koy(a,int(cx-a.shape[1]/2),tb-boy,(.60,.44,.46),ss,0,kes(tb-16,60,14,26))
+glL=0   # yazı yok (kullanıcı 02.01 'yufflo yazmasın'); logo.py videolar/kapaklar için duruyor
 # güneş ışınları
 pr=np.clip(B.mean(2)-.70,0,1)*(yy<UF+10)*np.exp(-(d[...,0]/700)**2); q=cv2.resize(pr,(W//4,H//4)); top=q.copy(); n=1
 for i in range(1,40): M=cv2.getRotationMatrix2D((GX/4,GY/4),0,1+i*.045); top+=cv2.warpAffine(q,M,(W//4,H//4))*(1-i/40); n+=1-i/40
 top=cv2.resize(top/n,(W,H)); B+=bl(top,3)[...,None]*np.array([1,.62,.30])*.85
 # Yufflo
-o=oku(G+'s4.png',H-(SY+24)); X=1792-o.shape[1]//2; gl=np.zeros((H,W),'f4'); gl[SY+24:SY+24+o.shape[0],X:X+o.shape[1]]=o[...,3]; B*=(1-.30*bl(gl,40))[...,None]; c=o[...,:3]; l=c.mean(2,keepdims=True); c=c+(c*c*(3-2*c)-c)*.35; o[...,:3]=np.clip(l+(c-l)*1.06,0,1); koy(o,X,SY+24,(1.05,1.0,.95),0,.34)
+o=oku(G+'s4.png',H-(SY+24)); X=1322-o.shape[1]//2; gl=np.zeros((H,W),'f4'); gl[SY+24:SY+24+o.shape[0],X:X+o.shape[1]]=o[...,3]; B*=(1-.30*bl(gl,40))[...,None]; c=o[...,:3]; l=c.mean(2,keepdims=True); c=c+(c*c*(3-2*c)-c)*.35; o[...,:3]=np.clip(l+(c-l)*1.06,0,1); koy(o,X,SY+24,(1.05,1.0,.95),0,.34)
 # havada ışık tozu + bitiş
 for i in range(70):
     x,y=rg.uniform(0,W),rg.uniform(250,1250); r=rg.uniform(.8,2.6); v=rg.uniform(.10,.42)*np.exp(-np.hypot(x-GX,y-GY)/900); x1,y1=int(x),int(y)

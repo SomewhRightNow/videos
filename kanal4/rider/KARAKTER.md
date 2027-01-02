@@ -11,3 +11,4 @@ harf.py (3B harfler) + sr (Mixkit 10150 karesi x4, realesr-general-x4v3) + Poly 
 Kanal adı: YUFFLO, adres @yufflo. Açıklama metni: kanal_aciklama.txt
 ## KONSEPT GENİŞLEDİ (kullanıcı 02.01: 'sadece yükseğe çıkma vs olmayacak ki, gezeceğiz, macera vs')
 Yufflo = dünyayı gezen maceracı. Yükseklik/salıncak yalnız BİR tür; okyanus, çöl, mağara, buz, şehir, tarihî yer de olur. Açıklama, başlık ve kapaklar kanalı 'yükseklik' diye daraltmaz. Logo: logo.py (Titan One 'Yufflo', krem + kırmızı); eski düz YUFFLO yazısı beğenilmedi ('garip, çok basic').
+- BANNER'DA YAZI YOK (kullanıcı 02.01 'yufflo yazmasın'): ne ad ne slogan; Yufflo ortada, iki yanında gezilen yerler (banner3.py).
